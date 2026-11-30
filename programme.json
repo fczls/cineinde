@@ -1,82 +1,11 @@
 {
-  "generated_at": "2026-11-28T02:27:32.724904",
+  "generated_at": "2026-11-30T01:45:54.669148",
   "sources": [
     "https://www.cinema-comoedia.com/programme-semaine/",
     "https://www.cinemas-lumiere.com/calendrier-general.html",
     "https://www.lezola.com/films-a-laffiche/"
   ],
   "films": [
-    {
-      "titre": "Le Mystère Lucy Lost",
-      "slug": "le-mystere-lucy-lost",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Olivier Clert",
-      "duree": 89,
-      "genres": [
-        "Animation",
-        "Adventure",
-        "Drama"
-      ],
-      "synopsis": "Lucy vit avec sa famille dans un village sur une petite île isolée. Ses dons extraordinaires suscitent le rejet des habitants. Lorsqu'elle rencontre Milly, une petite fille qu'elle seule peut voir, Lucy embarque dans une grande aventure pour percer le secret de ses mystérieux pouvoirs.",
-      "imdbId": "tt10569744",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "14:10",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRLPWEP#showsession?id=emsx121700009315&ps=EMS1217",
-          "date": "2026-11-28"
-        },
-        {
-          "heure": "14:15",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRLPWEP#showsession?id=emsx121700009316&ps=EMS1217",
-          "date": "2026-11-29"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/96e9a17029320c98.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/lhb1NoiKScRaApfn9rqaG9uS4MY.jpg",
-      "imdbRating": 8.0,
-      "cast": "Charlie Rosenzweig, Zach Valentin-Dattas, Jessica Monceau",
-      "trailer": "https://www.youtube.com/watch?v=6s4q4BuJPyA"
-    },
-    {
-      "titre": "L’Affaire Marie-Claire",
-      "slug": "laffaire-marie-claire",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": null,
-      "duree": 102,
-      "genres": [
-        "Biography",
-        "Drama"
-      ],
-      "synopsis": "Novembre 1972. Au tribunal de Bobigny, un procès hors norme secoue la France entière. Marie-Claire Chevalier, 16 ans, est accusée d’avoir avorté illégalement. À la barre, sa mère et toutes les femmes qui l’ont aidée. Leur avocate, Gisèle Halimi, fait un pari fou, insensé : elle leur demande de ne pas plaider coupable. Gisèle va faire ce qui n’a jamais été fait auparavant, elle va accuser et attaquer la loi, au risque de tout perdre. Au nom de toutes.",
-      "imdbId": "tt35494574",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "16:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITYIL#showsession?id=emsx121700009324&ps=EMS1217",
-          "date": "2026-11-28"
-        },
-        {
-          "heure": "18:15",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITYIL#showsession?id=emsx121700009325&ps=EMS1217",
-          "date": "2026-12-01"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/0dc06559281b7a25.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/rIxB1b3nBfjxP0nHrWyjJArcVwa.jpg",
-      "imdbRating": 7.473,
-      "cast": "Charlotte Gainsbourg, Cécile de France, Grégory Gadebois",
-      "trailer": "https://www.youtube.com/watch?v=v5U17gR-M8k"
-    },
     {
       "titre": "La Gradiva",
       "slug": "la-gradiva",
@@ -93,18 +22,6 @@
       "cinema": "Le Zola",
       "seances": [
         {
-          "heure": "18:10",
-          "version": "VFST",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR324CZ#showsession?id=emsx121700009339&ps=EMS1217",
-          "date": "2026-11-28"
-        },
-        {
-          "heure": "18:15",
-          "version": "VFST",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR324CZ#showsession?id=emsx121700009340&ps=EMS1217",
-          "date": "2026-11-29"
-        },
-        {
           "heure": "17:20",
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FR324CZ#showsession?id=emsx121700009335&ps=EMS1217",
@@ -116,42 +33,6 @@
       "trailer": "https://www.youtube.com/watch?v=qC9Keq5biXw",
       "imdbRating": 7.2,
       "cast": "Colas Quignard, Antonia Buresi, Mitia Capellier-Audat"
-    },
-    {
-      "titre": "Hope",
-      "slug": "hope",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Na Hong-jin",
-      "duree": 157,
-      "genres": [
-        "Action",
-        "Drama",
-        "Horror"
-      ],
-      "synopsis": "Au poste de police de Hope, Bum-seok et Sung-ae se démènent pour défendre leur village à la population vieillissante. Pendant ce temps, Sung-ki et ses amis partent à la poursuite de la bête dans la montagne mais se retrouvent eux-mêmes pris pour cible.",
-      "imdbId": "tt27369017",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "21:00",
-          "version": "VOSTFR",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR9AKWK#showsession?id=emsx121700009318&ps=EMS1217",
-          "date": "2026-11-28"
-        },
-        {
-          "heure": "11:00",
-          "version": "VOSTFR",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR9AKWK#showsession?id=emsx121700009317&ps=EMS1217",
-          "date": "2026-11-29"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/8dbae273aa6e54b4.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/qqHFLg90IUSoTmSMpKOOW5RyqN3.jpg",
-      "trailer": "https://www.youtube.com/watch?v=0R6TmYtmwh8",
-      "imdbRating": 6.9,
-      "cast": "Hwang Jung-min, Zo In-sung, Hoyeon"
     },
     {
       "titre": "Quelques mots d’amour",
@@ -169,12 +50,6 @@
       "source": "zola",
       "cinema": "Le Zola",
       "seances": [
-        {
-          "heure": "16:15",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR8376B#showsession?id=emsx121700009328&ps=EMS1217",
-          "date": "2026-11-29"
-        },
         {
           "heure": "20:10",
           "version": "VF",
@@ -229,6 +104,35 @@
       "trailer": "https://www.youtube.com/watch?v=UbiNV9EOYVQ"
     },
     {
+      "titre": "L’Affaire Marie-Claire",
+      "slug": "laffaire-marie-claire",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": null,
+      "duree": 102,
+      "genres": [
+        "Biography",
+        "Drama"
+      ],
+      "synopsis": "Novembre 1972. Au tribunal de Bobigny, un procès hors norme secoue la France entière. Marie-Claire Chevalier, 16 ans, est accusée d’avoir avorté illégalement. À la barre, sa mère et toutes les femmes qui l’ont aidée. Leur avocate, Gisèle Halimi, fait un pari fou, insensé : elle leur demande de ne pas plaider coupable. Gisèle va faire ce qui n’a jamais été fait auparavant, elle va accuser et attaquer la loi, au risque de tout perdre. Au nom de toutes.",
+      "imdbId": "tt35494574",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "18:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITYIL#showsession?id=emsx121700009325&ps=EMS1217",
+          "date": "2026-12-01"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/0dc06559281b7a25.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/rIxB1b3nBfjxP0nHrWyjJArcVwa.jpg",
+      "imdbRating": 7.543,
+      "cast": "Charlotte Gainsbourg, Cécile de France, Grégory Gadebois",
+      "trailer": "https://www.youtube.com/watch?v=v5U17gR-M8k"
+    },
+    {
       "titre": "Le Noël d’Ernest et Célestine",
       "slug": "le-noel-dernest-et-celestine",
       "titreOriginal": null,
@@ -237,7 +141,7 @@
       "duree": 71,
       "genres": [],
       "synopsis": "La vie d’Ernest et Célestine est toujours pleine de surprises et de fantaisie : cuisiner de délicieuses charabiettes au miel, chercher le cadeau parfait ou encore préparer un spectacle de patinage… les deux complices ne s’ennuient jamais. Et au moment de préparer Noël, tout devient encore plus palpitant ! Avec Ernest et Célestine, Noël est une célébration pleine de poésie, de douceur et de tendresse !",
-      "imdbId": null,
+      "imdbId": "tt52071006",
       "source": "zola",
       "cinema": "Le Zola",
       "seances": [
@@ -246,6 +150,18 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRTS47I#showsession?id=emsx121700009341&ps=EMS1217",
           "date": "2026-12-02"
+        },
+        {
+          "heure": "14:30",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRTS47I#showsession?id=emsx121700009342&ps=EMS1217",
+          "date": "2026-12-05"
+        },
+        {
+          "heure": "14:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRTS47I#showsession?id=emsx121700009343&ps=EMS1217",
+          "date": "2026-12-06"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/e55f0708c7f88dbe.jpg",
@@ -284,11 +200,29 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009347&ps=EMS1217",
           "date": "2026-12-04"
+        },
+        {
+          "heure": "20:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009348&ps=EMS1217",
+          "date": "2026-12-05"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009349&ps=EMS1217",
+          "date": "2026-12-06"
+        },
+        {
+          "heure": "16:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009350&ps=EMS1217",
+          "date": "2026-12-06"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3f8a13d31fa65e58.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/h5sUWuxdA1PkPK7p3Y5jFy0eqQa.jpg",
-      "imdbRating": 5.467,
+      "imdbRating": 5.342,
       "cast": "Louise Coldefy, Julia Piaton, Artus",
       "trailer": "https://www.youtube.com/watch?v=deJSWzIU1H0"
     },
@@ -318,11 +252,23 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009353&ps=EMS1217",
           "date": "2026-12-04"
+        },
+        {
+          "heure": "16:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009354&ps=EMS1217",
+          "date": "2026-12-05"
+        },
+        {
+          "heure": "18:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009355&ps=EMS1217",
+          "date": "2026-12-06"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/a8b3884d0a3c0947.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/GWr6kRbEGppdbGH1huSl0HfV83.jpg",
-      "imdbRating": 6.25,
+      "imdbRating": 6.357,
       "cast": "Malou Khebizi, Zoé Monpart, Kenji Peyran"
     },
     {
@@ -374,6 +320,18 @@
           "version": "VOSTFR",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRC568U#showsession?id=emsx121700009358&ps=EMS1217",
           "date": "2026-12-04"
+        },
+        {
+          "heure": "18:10",
+          "version": "VOSTFR",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC568U#showsession?id=emsx121700009359&ps=EMS1217",
+          "date": "2026-12-05"
+        },
+        {
+          "heure": "20:10",
+          "version": "VOSTFR",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC568U#showsession?id=emsx121700009360&ps=EMS1217",
+          "date": "2026-12-06"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/ece5abead89fb9b7.jpg",
