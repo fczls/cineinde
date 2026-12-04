@@ -1,2100 +1,11 @@
 {
-  "generated_at": "2026-12-02T15:56:32.662402",
+  "generated_at": "2026-12-04T10:07:24.804130",
   "sources": [
     "https://www.cinema-comoedia.com/programme-semaine/",
     "https://www.cinemas-lumiere.com/calendrier-general.html",
     "https://www.lezola.com/films-a-laffiche/"
   ],
   "films": [
-    {
-      "titre": "Jsa",
-      "titreOriginal": null,
-      "annee": 2000,
-      "realisateur": "Park Chan-wook",
-      "duree": null,
-      "genres": [
-        "Action",
-        "Drama",
-        "Thriller"
-      ],
-      "synopsis": "A la suite d'une fusillade dans la Zone Commune de Sécurité (Joint Security Area) séparant les deux Corée : deux soldats de l’armée nord-coréenne sont retrouvés morts. Cette affaire donne lieu a un incident diplomatique majeur entre les deux pays. Afin que la situation ne dégénère pas, une jeune enquêtrice suisse est chargée de mener les auditions des soldats qui étaient en poste... Elle se rend très vite compte que les divers témoignages rendent l’enquête complètement indémêlable… Que s’est-il …",
-      "imdbId": "tt0260991",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "20:30",
-          "version": "VOSTFR"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/a385a2e7d4274831.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/z7w6ACQJTeGYASr1plSwfRe6Ytk.jpg",
-      "imdbRating": 7.838,
-      "cast": "Lee Young-ae, Lee Byung-hun, Song Kang-ho",
-      "trailer": "https://www.youtube.com/watch?v=DxSICecFKvc"
-    },
-    {
-      "titre": "Roma Elastica",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Bertrand Mandico",
-      "duree": null,
-      "genres": [],
-      "synopsis": "1982. Eddie est une actrice qui a eu son heure de gloire américaine. Accompagnée de Valentina, sa fidèle maquilleuse, elle accepte le rôle principal d’un film de science-fiction tourné à Rome, qui pourrait bien être son ultime film...",
-      "imdbId": "tt32596720",
-      "seances": [
-        {
-          "date": "2026-12-04",
-          "heure": "20:30",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/593c841e2e69a23d.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/aVPp9XJeYhAbGSaXOXgX8AtUq6g.jpg",
-      "imdbRating": 0.0,
-      "cast": "Marion Cotillard, Noémie Merlant, Martina Scrinzi",
-      "trailer": "https://www.youtube.com/watch?v=msdvYotBsEc"
-    },
-    {
-      "titre": "Fatherland",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Pawel Pawlikowski",
-      "duree": null,
-      "genres": [
-        "Biography",
-        "Drama",
-        "History"
-      ],
-      "synopsis": "En 1949, Thomas Mann, lauréat du prix Nobel de littérature, retourne pour la première fois en Allemagne depuis la fin de la guerre, accompagné de sa fille Erika, actrice, écrivain et pilote de rallye. Au volant d'une Buick noire, ils entreprennent un voyage éprouvant dans un pays qu’ils ont fui, seize ans plus tôt, lors de la prise de pouvoir du parti nazi. De Francfort, sous domination américaine, jusqu’à Weimar, contrôlée par les Soviétiques, père et fille traversent une Allemagne en ruines, c…",
-      "imdbId": "tt37304295",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "11:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "15:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "17:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "20:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "15:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "17:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "20:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "15:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "17:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "20:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "11:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "15:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "17:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "20:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "11:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "15:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "17:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "20:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "15:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "17:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "20:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "15:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "17:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "20:40",
-          "version": "VOSTFR"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/09f2cce4eaaed128.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/zKoBjLggS4v22a9ZiCvmLaZrht7.jpg",
-      "imdbRating": 7.2,
-      "cast": "Sandra Hüller, Hanns Zischler, August Diehl",
-      "trailer": "https://www.youtube.com/watch?v=SKpy8vPKG1Y"
-    },
-    {
-      "titre": "Behemoth!",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Tony Gilroy",
-      "duree": null,
-      "genres": [
-        "Drama",
-        "Music"
-      ],
-      "synopsis": "Violoncelliste de talent, Alex Serian (Pedro Pascal) rentre chez lui à Los Angeles après vingt ans de tournée. La musique, fil conducteur et passion dévorante de son existence, entraîne alors Alex dans une aventure qui le transformera à jamais.",
-      "imdbId": "tt36415529",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "13:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "15:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "18:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "21:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "13:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "15:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "18:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "21:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "13:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "15:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "18:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "21:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "10:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "13:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "15:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "18:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "21:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "10:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "13:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "15:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "18:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "21:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "13:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "15:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "18:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "21:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "13:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "15:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "18:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "21:00",
-          "version": "VOSTFR"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/a5402f31ff2aa6c6.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/b3YTMlknqSqJVV7I45kIQNVzErs.jpg",
-      "imdbRating": 7.0,
-      "cast": "Pedro Pascal, Olivia Wilde, Eva Victor",
-      "trailer": "https://www.youtube.com/watch?v=16G_ee05Wdw"
-    },
-    {
-      "titre": "Du Fioul dans les Artères",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Pierre le Gall",
-      "duree": null,
-      "genres": [
-        "Drama"
-      ],
-      "synopsis": "Étienne est un chauffeur routier dévoué et passionné. Chevillé à la route chaque semaine, au détriment de sa vie affective, Étienne se contente de brèves entrevues sur des parkings avec des anonymes. Mais lorsqu'il rencontre Bartosz, un routier polonais, son cœur chavire. Malgré des itinéraires incompatibles, Étienne est prêt à tout pour donner à cette histoire le temps d'exister.",
-      "imdbId": "tt35495082",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "16:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "21:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "16:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "21:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "16:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "21:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "16:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "21:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "16:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "21:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "16:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "21:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "16:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "21:10",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/c2f52e5b59903525.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/c4uK9427aoTn8XWZ6kq16FQ7su9.jpg",
-      "imdbRating": 5.2,
-      "cast": "Alexis Manenti, Julian Świeżewski, Armindo Alves de Sa",
-      "trailer": "https://www.youtube.com/watch?v=UamGzlLrqQk"
-    },
-    {
-      "titre": "Mon Fils Président",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Mathias Mlekuz",
-      "duree": null,
-      "genres": [
-        "Documentary"
-      ],
-      "synopsis": "Après avoir traversé l’Europe avec « À BICYCLETTE ! », Mathias embarque à nouveau son ami Philippe pour une aventure singulière à travers la France : accompagner Manolo, le fils cadet qui a pour projet de recueillir les 500 parrainages pour se lancer dans la campagne présidentielle et devenir président ! Une véritable odyssée sous forme de parcours initiatique tendre et humoristique qui révélera à chacun les sentiments profonds qui les unissent.",
-      "imdbId": "tt44935711",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "17:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "19:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "17:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "19:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "17:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "19:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "17:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "19:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "17:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "19:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "17:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "19:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "13:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "17:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "19:05",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/853f4798be7b19b2.jpg",
-      "imdbRating": 0.0,
-      "cast": "Mathias Mlekuz, Philippe Rebbot, Josef Mlekuz",
-      "trailer": "https://www.youtube.com/watch?v=ZIYQ8mAn5KY"
-    },
-    {
-      "titre": "Un Peu Avant Minuit",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Nicolas Pariser",
-      "duree": null,
-      "genres": [
-        "Drama"
-      ],
-      "synopsis": "Sur le point de se séparer de sa compagne avec qui il vit à Nancy, Léo, 49 ans, apprend la mort de son père biologique qu’il n’a jamais connu. Dans l’attente d’un rendez-vous avec un notaire en Italie, il passe quelques jours à Paris où il a vécu plus jeune. De discussions avec sa fille activiste en retrouvailles avec des fantômes de son passé, il interroge son rapport au monde et surtout sa relation aux femmes. A-t-il été droit, respectueux, aimant ?",
-      "imdbId": "tt38807757",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "11:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "20:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "20:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "20:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "11:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "20:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "11:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "20:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "20:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "20:50",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/e035c4755b1d12b6.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/focIzK3CnbgAe6SmpQxH0Gj68Nn.jpg",
-      "imdbRating": 0.0,
-      "cast": "Melvil Poupaud, Chiara Mastroianni, Golshifteh Farahani",
-      "trailer": "https://www.youtube.com/watch?v=SmTFQexauwI"
-    },
-    {
-      "titre": "Le Lièvre",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Gonzague Legout",
-      "duree": null,
-      "genres": [
-        "Drama",
-        "Thriller"
-      ],
-      "synopsis": "Lièvre pour un champion de course de fond qui ne cesse de l’humilier, Ian se lance dans une course clandestine où des centaines de participants courent jusqu’à l’épuisement. À la clé, une somme qui pourrait changer la vie de sa famille. Dans un jeu où s’arrêter mène à la mort, le passé qu’il tente de fuir semble le rattraper…",
-      "imdbId": "tt35495046",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "19:45",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "20:55",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/1c6293d7fe87e016.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/zRtxcUudPe2tQavDoOmxZzj1Oh1.jpg",
-      "imdbRating": 0.0,
-      "cast": "Dali Benssalah, Nailia Harzoune, Sandrine Bonnaire",
-      "trailer": "https://www.youtube.com/watch?v=qFTDyy5HmEM"
-    },
-    {
-      "titre": "Paper Tiger",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "James Gray",
-      "duree": null,
-      "genres": [
-        "Crime",
-        "Drama",
-        "Thriller"
-      ],
-      "synopsis": "New York, Queens, 1986. Deux frères que tout oppose s’unissent pour une affaire douteuse liée à la mafia russe. Mais ce qui devait être une opportunité devient un cauchemar, mettant en péril leur famille, leur intégrité, et leur lien fraternel.",
-      "imdbId": "tt34385689",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "10:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "15:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "18:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "20:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "15:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "18:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "20:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "15:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "18:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "20:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "10:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "15:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "18:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "20:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "10:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "15:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "18:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "20:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "15:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "18:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "20:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "15:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "18:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "20:50",
-          "version": "VOSTFR"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/902b2ac4bef7160f.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
-      "imdbRating": 7.208,
-      "cast": "Adam Driver, Miles Teller, Scarlett Johansson",
-      "trailer": "https://www.youtube.com/watch?v=IXWOWVBUfko"
-    },
-    {
-      "titre": "Un Bon Petit Soldat",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Stéphane Brizé",
-      "duree": 102,
-      "genres": [
-        "Drama"
-      ],
-      "synopsis": "Nouvellement embauchée dans le département des Ressources Humaines d’une grande compagnie d’assurances, Carla Moretti doit travailler à réconcilier le bien-être des salariés avec les objectifs de performance de l’entreprise. Jusqu’à ce qu’elle découvre un cas de management toxique dans un des services dont elle a la responsabilité. Entre compromis et compromissions, la ligne de crête sur laquelle elle évolue devient de plus en plus étroite.",
-      "imdbId": "tt41802342",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "13:35",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "16:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "18:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "20:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "13:35",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "16:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "18:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "20:45",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "13:35",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "16:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "18:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "13:35",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "16:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "18:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "20:45",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "13:35",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "16:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "18:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "20:45",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "13:35",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "16:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "18:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "20:45",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "13:35",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "16:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "18:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "20:45",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/dc3cffeb6ac6db66.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/4NNWt9lFG3VY6SnsttrT9Cph9Fm.jpg",
-      "imdbRating": 6.861,
-      "cast": "Alba Rohrwacher, Vincent Lindon, Sharif Andoura",
-      "trailer": "https://www.youtube.com/watch?v=De3Am0hSQu8"
-    },
-    {
-      "titre": "Merci d'Être Venu",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Alain Cavalier",
-      "duree": null,
-      "genres": [
-        "Documentary"
-      ],
-      "synopsis": "Ceci est l’histoire d’un filmeur. Alain Cavalier, toujours accompagné de sa caméra continue de filmer passionnément la vie, apprenant encore sur lui et surtout sur les autres.  Cependant il prend de l’âge et voit sa vitesse, sa fraîcheur, son audace, sa légèreté baisser.  La gorge un peu serrée mais en riant, il tient un journal filmé de son adieu au cinéma.  Cela sera son dernier film.",
-      "imdbId": "tt41829928",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "15:05",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d1ce64c2f929611f.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/uxUwpYPlFSidyaF7g4NyZvpoksE.jpg",
-      "imdbRating": 0.0,
-      "cast": "Alain Cavalier, Françoise Widhoff, Vincent Lindon",
-      "trailer": "https://www.youtube.com/watch?v=gX9-u-PAxxw"
-    },
-    {
-      "titre": "Congo Boy",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Rafiki Fariala",
-      "duree": 90,
-      "genres": [
-        "Drama"
-      ],
-      "synopsis": "Bangui. Robert a 17 ans et rêve de faire carrière dans la musique. Mais il n'est pas un Centrafricain comme les autres. Il est un réfugié congolais. Lorsque ses parents sont arrêtés, il doit s'occuper seul de ses quatre jeunes frère et sœurs. Il jongle alors entre petits boulots et révisions du bac, tout en évitant les milices qui font régner la terreur dans la ville. Un jour, il apprend qu'un concours musical est organisé. Gagner devient son seul espoir.",
-      "imdbId": "tt41592086",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "18:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "18:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "18:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "18:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "18:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "18:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "18:55",
-          "version": "VOSTFR"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d6b9406be3cb784a.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/mCF79jj7s5KZAyqxvNGJxEnF32P.jpg",
-      "imdbRating": 6.667,
-      "cast": "Bradley Fiomona Dembeasset, Christy Djomanda Louba, Pétruche Mbomba",
-      "trailer": "https://www.youtube.com/watch?v=CJux7slLVFk"
-    },
-    {
-      "titre": "Le Sabre des Gardiens",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Yuen Woo-Ping",
-      "duree": null,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Drama"
-      ],
-      "synopsis": "Dao Ma, le « deuxième fugitif le plus recherché », se voit confier par son bienfaiteur, le chef du clan Mo, une mystérieuse mission d'escorte : accompagner le « fugitif le plus recherché » jusqu'à Chang'an.",
-      "imdbId": "tt32649961",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "18:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "18:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "18:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "18:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "18:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "18:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "18:40",
-          "version": "VOSTFR"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d32ca1e3883a4030.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/29pJrsosphUdOMRDm4gCdhSkluI.jpg",
-      "imdbRating": 8.21,
-      "cast": "Wu Jing, Nicholas Tse Ting-fung, Chen Lijun",
-      "trailer": "https://www.youtube.com/watch?v=7jkL4-uYriY"
-    },
-    {
-      "titre": "Les Braves (coward)",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Lukas Dhont",
-      "duree": null,
-      "genres": [
-        "Drama",
-        "Romance",
-        "War"
-      ],
-      "synopsis": "Le jeune soldat Pierre veut faire ses preuves sur le front pendant la Première Guerre mondiale. Derrière les lignes, il rencontre Francis, chargé de remonter le moral des troupes.",
-      "imdbId": "tt39328391",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "20:55",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/65408f206f2d7f36.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/zrgjYP1YEZUJshVzsIhT63GAoMJ.jpg",
-      "imdbRating": 7.547,
-      "cast": "Emmanuel Macchia, Valentin Campagne, Jef Jacobs",
-      "trailer": "https://www.youtube.com/watch?v=vyRlBGfVlvQ"
-    },
-    {
-      "titre": "Gabin",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Maxence Voiseux",
-      "duree": null,
-      "genres": [
-        "Documentary"
-      ],
-      "synopsis": "Dans le nord de la France, Gabin, le petit dernier de la famille Jourdel, est destiné à reprendre la boucherie de son père. Tiraillé entre loyauté familiale et envies d’échappées, il a d’autres rêves : dresser une vache de concours, devenir éleveur canin, sauver la ferme de sa mère de la faillite. GABIN nous plonge dans la vie de ce jeune garçon, de ses 8 à ses 18 ans.",
-      "imdbId": "tt41829787",
-      "seances": [
-        {
-          "date": "2026-12-05",
-          "heure": "11:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "11:05",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/22c053d6851fac51.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/ofuOuq4xd8oF5Q3v5Kg69jfoFhj.jpg",
-      "imdbRating": 7.0,
-      "cast": "Gabin Jourdel, Patricia Jourdel, Dominique Jourdel",
-      "trailer": "https://www.youtube.com/watch?v=e5-OCne8jRs"
-    },
-    {
-      "titre": "Il Faut Brûler Maman",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Albert Dupontel",
-      "duree": 82,
-      "genres": [
-        "Comedy"
-      ],
-      "synopsis": "Dans une famille de croque-morts, deux sœurs et un frère se retrouvent pour les funérailles de leur mère. Le personnel étant en grève, ils doivent accomplir le protocole funéraire par eux-mêmes.  Comment s’accorder pour brûler maman ?",
-      "imdbId": "tt39562962",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "18:40",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "18:40",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "18:40",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "18:40",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "18:40",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "18:40",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "18:40",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/00afe56222c07ec5.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/h5sUWuxdA1PkPK7p3Y5jFy0eqQa.jpg",
-      "imdbRating": 5.476,
-      "cast": "Louise Coldefy, Julia Piaton, Artus",
-      "trailer": "https://www.youtube.com/watch?v=deJSWzIU1H0"
-    },
-    {
-      "titre": "Club Kid",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Jordan Firstman",
-      "duree": null,
-      "genres": [
-        "Comedy",
-        "Drama"
-      ],
-      "synopsis": "Peter (Jordan Firstman), organisateur de soirées branchées à New York, mène une existence aussi effrénée qu’insouciante, rythmée par les nuits festives et les excès. Sa vie bascule lorsqu'Arlo, le fils de 10 ans dont il ignorait l'existence, frappe à sa porte. Dépassé par ce rôle de père qu'il n'avait jamais envisagé, il est rapidement conquis par le charme et la spontanéité de l’enfant. Au fil du temps, un lien aussi inattendu que profond se tisse entre eux, et Peter découvre enfin qu’il existe…",
-      "imdbId": "tt38058097",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "15:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-02",
-          "heure": "18:05",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "16:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "15:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "18:05",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "10:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "15:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "18:05",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "10:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "15:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "18:05",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "15:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "18:05",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "15:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "18:05",
-          "version": "VOSTFR"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/8277bb435e40d5e7.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/767ZDrZk48YlKM4cmOvdQF9yFHn.jpg",
-      "imdbRating": 8.009,
-      "cast": "Jordan Firstman, Reggie Absolom, Cara Delevingne",
-      "trailer": "https://www.youtube.com/watch?v=uD5JAfk0o1Q"
-    },
-    {
-      "titre": "Wild Horse Nine",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Martin McDonagh",
-      "duree": null,
-      "genres": [
-        "Comedy",
-        "Crime",
-        "Drama"
-      ],
-      "synopsis": "Peu avant le coup d'État chilien de 1973, deux agents de la CIA, Chris et Lee, sont envoyés de Santiago vers l'île de Pâques par leur supérieur, MJ. Au milieu des statues emblématiques de l'île, tandis que ces partenaires de longue date sont confrontés à leur sombre passé et aux complots en cours, Chris noue une relation avec deux étudiantes rebelles qui menace de faire basculer dans le chaos leur séjour dans ce paradis isolé…",
-      "imdbId": "tt15799564",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "20:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "20:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "20:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "20:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "20:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "13:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "20:35",
-          "version": "VOSTFR"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/1734e2c19d6c52e2.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/3uLA0ujne91bkzFStZICCYeqhnt.jpg",
-      "imdbRating": 7.904,
-      "cast": "John Malkovich, Sam Rockwell, Steve Buscemi",
-      "trailer": "https://www.youtube.com/watch?v=UuSVHYjtkcs"
-    },
-    {
-      "titre": "Moulin",
-      "titreOriginal": null,
-      "annee": 2001,
-      "realisateur": "Baz Luhrmann",
-      "duree": null,
-      "genres": [
-        "Drama",
-        "Musical",
-        "Romance"
-      ],
-      "synopsis": "À la fin du XIXe siècle, dans le Paris de la Belle Époque, Christian, un jeune poète désargenté, s'installe dans le quartier de Montmartre. Il découvre un univers où se mêlent sexe, drogue et french cancan, mais se rebelle contre ce milieu décadent en menant une vie de bohème. Christian rêve d'écrire une grande pièce, et le peintre Henri de Toulouse-Lautrec est prêt à lui donner sa chance. Celui-ci a besoin d'un spectacle grandiose pour le Moulin Rouge et le poète est embauché pour rédiger le li…",
-      "imdbId": "tt0203009",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "10:45",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "10:45",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3f3df9e1ada32cc5.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/vvcLSgiviCIU0J0UcwLqWdU8Iup.jpg",
-      "imdbRating": 7.517,
-      "cast": "Ewan McGregor, Nicole Kidman, John Leguizamo",
-      "trailer": "https://www.youtube.com/watch?v=ASxyB5LElV8"
-    },
-    {
-      "titre": "La Gradiva",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Marine Atlan",
-      "duree": null,
-      "genres": [
-        "Drama"
-      ],
-      "synopsis": "Un groupe de lycéens français part en voyage scolaire à Naples pour découvrir les ruines de Pompéi et ses corps pétrifiés par le Vésuve. C’est là que le vertige les saisit brutalement. L’un après l’autre, ils se laissent submerger par le désir et la colère jusqu’à s’y abandonner complètement.",
-      "imdbId": "tt36107185",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-03",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-04",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-05",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-07",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-08",
-          "heure": "13:30",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/1e05c90938cca7a5.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/kt8bR6HCWto7MRzLy1J67OVeOpy.jpg",
-      "imdbRating": 7.191,
-      "cast": "Colas Quignard, Antonia Buresi, Mitia Capellier-Audat",
-      "trailer": "https://www.youtube.com/watch?v=qC9Keq5biXw"
-    },
-    {
-      "titre": "Le Corset",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Louis Clichy",
-      "duree": null,
-      "genres": [
-        "Animation",
-        "Drama",
-        "Family"
-      ],
-      "synopsis": "Dans une ferme au cœur de la Beauce, Christophe, 11 ans, règle ses pas sur ceux de son père. Mais à l’école, à la maison, sur le tracteur, Christophe penche… et tombe. Il est obligé de porter un corset pour filer droit. Tandis que la ferme traverse des moments difficiles, Christophe grandit comme il peut. Il découvre la musique et fait la rencontre de Clara, avec qui tout semble devenir possible.",
-      "imdbId": "tt36639956",
-      "seances": [
-        {
-          "date": "2026-12-06",
-          "heure": "11:00",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/40bd2f7a5a9e0f41.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/15xJ819H4W6bBt5buS9wHJ86HTp.jpg",
-      "imdbRating": 8.156,
-      "cast": "Gary Clichy, Rod Paradot, Dimitri Colas",
-      "trailer": "https://www.youtube.com/watch?v=hBG2AybVRXg"
-    },
-    {
-      "titre": "Le Noël d'Ernest et Célestine",
-      "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
-      "duree": 71,
-      "genres": [],
-      "synopsis": "La vie d’Ernest et Célestine est toujours pleine de surprises et de fantaisie : cuisiner de délicieuses charabiettes au miel, chercher le cadeau parfait ou encore préparer un spectacle de patinage… les deux complices ne s’ennuient jamais. Et au moment de préparer Noël, tout devient encore plus palpitant ! Avec Ernest et Célestine, Noël est une célébration pleine de poésie, de douceur et de tendresse !",
-      "imdbId": "tt52071006",
-      "seances": [
-        {
-          "date": "2026-12-05",
-          "heure": "11:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "11:15",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/9a062bdc4fcef154.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/d9fdoxoPKpHsdEZXDsUqRAHnRjI.jpg",
-      "imdbRating": 0.0
-    },
-    {
-      "titre": "Gruffalo, de Père en Fils",
-      "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
-      "duree": null,
-      "genres": [],
-      "synopsis": "Il n’est jamais très bon qu’un Gruffalo, père ou fils, se montre dans le grand bois profond. Il pourrait être poursuivi par la Grande Méchante Souris. Mais entre un Gruffalo et une souris, lequel des deux est le plus effrayant ?",
-      "imdbId": null,
-      "seances": [
-        {
-          "date": "2026-12-05",
-          "heure": "10:45",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-06",
-          "heure": "10:45",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/4d083bd72e5b2ecc.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/xBZLagWx5YuhbGZ6pnvAUwO40J1.jpg",
-      "imdbRating": 0.0
-    },
-    {
-      "titre": "À la Poursuite de L'Affreunard",
-      "titreOriginal": null,
-      "annee": 2022,
-      "realisateur": "Benjamin Botella",
-      "duree": null,
-      "genres": [
-        "Animation"
-      ],
-      "synopsis": "L'hiver arrive. Pour Yaya, Moumou et Pic, les trois petites marmottes, il est temps d'effectuer leur première hibernation. L'excitation est à son comble au moment du coucher. Heureusement, l'histoire du soir résout souvent tout, sauf quand les parents s'endorment sans avoir fini de la lire. Les trois marmottons n'entendant pas attendre six mois avant de connaître la suite, ils partent dans la montagne pour demander la fin de leur histoire directement au protagoniste : l'horrible Affreunard.",
-      "imdbId": "tt32991524",
-      "seances": [
-        {
-          "date": "2026-12-02",
-          "heure": "10:45",
-          "version": "VF"
-        }
-      ],
-      "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/4bfffd193faf6145.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/abhidDOdrKxz1XkV1QHiM28SDHQ.jpg",
-      "imdbRating": 0.0,
-      "cast": "Amine Gaye, Djiby Gaye, Cléo Dauvillier",
-      "trailer": "https://www.youtube.com/watch?v=7fdC3Wwj-Og"
-    },
-    {
-      "titre": "15/18",
-      "slug": "15-18",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Cédric Kahn",
-      "duree": 104,
-      "genres": [
-        "Drama"
-      ],
-      "synopsis": "Lucia, 17 ans, est amenée par la police dans une unité de soins pédopsychiatriques de l’hôpital public. Ici tous les patients ont entre 15 et 18 ans. Lucia connaît l’endroit, elle y a fait de nombreux séjours. Elle retrouve son amie Eloïse, en hospitalisation longue durée, mais aussi Yasmine, Camilia, Ulysse, André… tous ont des pathologies et des parcours différents. Les médecins les soignent, les écoutent, reçoivent leurs parents, tout en gérant un service en surchauffe. Mais un jour, l’arrivé…",
-      "imdbId": "tt42826707",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "18:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009352&ps=EMS1217",
-          "date": "2026-12-02"
-        },
-        {
-          "heure": "18:10",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009353&ps=EMS1217",
-          "date": "2026-12-04"
-        },
-        {
-          "heure": "16:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009354&ps=EMS1217",
-          "date": "2026-12-05"
-        },
-        {
-          "heure": "18:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009355&ps=EMS1217",
-          "date": "2026-12-06"
-        },
-        {
-          "heure": "18:00",
-          "version": "VFST",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009356&ps=EMS1217",
-          "date": "2026-12-08"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/a8b3884d0a3c0947.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/GWr6kRbEGppdbGH1huSl0HfV83.jpg",
-      "imdbRating": 6.4,
-      "cast": "Malou Khebizi, Zoé Monpart, Kenji Peyran"
-    },
-    {
-      "titre": "Film d’amour et d’anarchie – Rue des fleurs",
-      "slug": "film-damour-et-danarchie-rue-des-fleurs",
-      "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
-      "duree": 120,
-      "genres": [],
-      "synopsis": "La tenancière d’une maison close à Rome, Salomé de Bologne, accueille un soi-disant cousin qui est en réalité un camarade anarchiste. Ce dernier, un simple paysan nommé Tonino, est chargé de préparer un attentat contre Mussolini. Il ne va pas tarder à s’amouracher d’une des pensionnaires, Tripolina, qui cherche à le détourner de sa mission. Tonino se retrouve alors tiraillé entre ses idéaux politiques et son histoire d’amour contrariée...",
-      "imdbId": null,
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "20:30",
-          "version": "VOSTFR",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRM9Q0R#showsession?id=emsx121700009364&ps=EMS1217",
-          "date": "2026-12-02"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/6ed935c2e183f82b.jpg"
-    },
-    {
-      "titre": "Il faut brûler Maman",
-      "slug": "il-faut-bruler-maman",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Albert Dupontel",
-      "duree": 82,
-      "genres": [
-        "Comedy"
-      ],
-      "synopsis": "Dans une famille de croque-morts, deux sœurs et un frère se retrouvent pour les funérailles de leur mère. Le personnel étant en grève, ils doivent accomplir le protocole funéraire par eux-mêmes.  Comment s’accorder pour brûler maman ?",
-      "imdbId": "tt39562962",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "16:10",
-          "version": "VF",
-          "resa_url": null,
-          "date": "2026-12-02"
-        },
-        {
-          "heure": "16:00",
-          "version": "VFST",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009346&ps=EMS1217",
-          "date": "2026-12-03"
-        },
-        {
-          "heure": "20:30",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009347&ps=EMS1217",
-          "date": "2026-12-04"
-        },
-        {
-          "heure": "20:15",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009348&ps=EMS1217",
-          "date": "2026-12-05"
-        },
-        {
-          "heure": "11:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009349&ps=EMS1217",
-          "date": "2026-12-06"
-        },
-        {
-          "heure": "16:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009350&ps=EMS1217",
-          "date": "2026-12-06"
-        },
-        {
-          "heure": "15:30",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009351&ps=EMS1217",
-          "date": "2026-12-07"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3f8a13d31fa65e58.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/h5sUWuxdA1PkPK7p3Y5jFy0eqQa.jpg",
-      "trailer": "https://www.youtube.com/watch?v=deJSWzIU1H0",
-      "imdbRating": 5.476,
-      "cast": "Louise Coldefy, Julia Piaton, Artus"
-    },
     {
       "titre": "Ulya",
       "slug": "ulya",
@@ -2111,12 +22,6 @@
       "source": "zola",
       "cinema": "Le Zola",
       "seances": [
-        {
-          "heure": "18:00",
-          "version": "VOSTFR",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC568U#showsession?id=emsx121700009357&ps=EMS1217",
-          "date": "2026-12-03"
-        },
         {
           "heure": "16:00",
           "version": "VOSTFR",
@@ -2155,30 +60,101 @@
       "trailer": "https://www.youtube.com/watch?v=BxP4wB8qIAU"
     },
     {
-      "titre": "Transmettre",
-      "slug": "transmettre",
+      "titre": "15/18",
+      "slug": "15-18",
       "titreOriginal": null,
-      "annee": 2021,
-      "realisateur": "Michèle Saint-Michel",
-      "duree": 52,
+      "annee": 2026,
+      "realisateur": "Cédric Kahn",
+      "duree": 104,
       "genres": [
-        "Short"
+        "Drama"
       ],
-      "synopsis": "Au cœur d'une vallée vosgienne d'Alsace, la ferme du Runtzenbach incarne un modèle d'agriculture paysanne, biologique et citoyenne. Ce refuge face au monde consumériste est l'œuvre de Monique et Francis Schirck. Elle leur aura apporté, mais aussi beaucoup pris, parfois jusqu'au plus profond de leur chair. De cette vie de labeur, un équilibre, fragile, est enfin trouvé. Mais Francis a 67 ans: l'heure de la retraite a sonné.",
-      "imdbId": "tt15402478",
+      "synopsis": "Lucia, 17 ans, est amenée par la police dans une unité de soins pédopsychiatriques de l’hôpital public. Ici tous les patients ont entre 15 et 18 ans. Lucia connaît l’endroit, elle y a fait de nombreux séjours. Elle retrouve son amie Eloïse, en hospitalisation longue durée, mais aussi Yasmine, Camilia, Ulysse, André… tous ont des pathologies et des parcours différents. Les médecins les soignent, les écoutent, reçoivent leurs parents, tout en gérant un service en surchauffe. Mais un jour, l’arrivé…",
+      "imdbId": "tt42826707",
       "source": "zola",
       "cinema": "Le Zola",
       "seances": [
         {
-          "heure": "20:15",
+          "heure": "18:10",
           "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRH9IGV#showsession?id=emsx121700009344&ps=EMS1217",
-          "date": "2026-12-03"
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009353&ps=EMS1217",
+          "date": "2026-12-04"
+        },
+        {
+          "heure": "16:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009354&ps=EMS1217",
+          "date": "2026-12-05"
+        },
+        {
+          "heure": "18:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009355&ps=EMS1217",
+          "date": "2026-12-06"
+        },
+        {
+          "heure": "18:00",
+          "version": "VFST",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009356&ps=EMS1217",
+          "date": "2026-12-08"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/ac6bf887f4f77c31.jpg",
-      "imdbRating": 7.0,
-      "cast": "Guy Carcassone, Olivier Duhamel, Julie Benetti"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/a8b3884d0a3c0947.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/GWr6kRbEGppdbGH1huSl0HfV83.jpg",
+      "imdbRating": 6.3,
+      "cast": "Malou Khebizi, Zoé Monpart, Kenji Peyran"
+    },
+    {
+      "titre": "Il faut brûler Maman",
+      "slug": "il-faut-bruler-maman",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Albert Dupontel",
+      "duree": 82,
+      "genres": [
+        "Comedy"
+      ],
+      "synopsis": "Dans une famille de croque-morts, deux sœurs et un frère se retrouvent pour les funérailles de leur mère. Le personnel étant en grève, ils doivent accomplir le protocole funéraire par eux-mêmes.  Comment s’accorder pour brûler maman ?",
+      "imdbId": "tt39562962",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "20:30",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009347&ps=EMS1217",
+          "date": "2026-12-04"
+        },
+        {
+          "heure": "20:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009348&ps=EMS1217",
+          "date": "2026-12-05"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009349&ps=EMS1217",
+          "date": "2026-12-06"
+        },
+        {
+          "heure": "16:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009350&ps=EMS1217",
+          "date": "2026-12-06"
+        },
+        {
+          "heure": "15:30",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009351&ps=EMS1217",
+          "date": "2026-12-07"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3f8a13d31fa65e58.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/h5sUWuxdA1PkPK7p3Y5jFy0eqQa.jpg",
+      "imdbRating": 5.476,
+      "cast": "Louise Coldefy, Julia Piaton, Artus",
+      "trailer": "https://www.youtube.com/watch?v=deJSWzIU1H0"
     },
     {
       "titre": "Le Noël d’Ernest et Célestine",
@@ -2196,12 +172,6 @@
         {
           "heure": "14:30",
           "version": "VF",
-          "resa_url": null,
-          "date": "2026-12-02"
-        },
-        {
-          "heure": "14:30",
-          "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRTS47I#showsession?id=emsx121700009342&ps=EMS1217",
           "date": "2026-12-05"
         },
@@ -2213,7 +183,8 @@
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/e55f0708c7f88dbe.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/d9fdoxoPKpHsdEZXDsUqRAHnRjI.jpg"
+      "backdrop": "https://image.tmdb.org/t/p/w1280/d9fdoxoPKpHsdEZXDsUqRAHnRjI.jpg",
+      "imdbRating": 0.0
     },
     {
       "titre": "Confluence",
@@ -2263,69 +234,131 @@
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/26a30c65d49f69ec.jpg"
+    },
+    {
+      "titre": "Le Merveilleux hiver de Tom le chat",
+      "slug": "le-merveilleux-hiver-de-tom-le-chat",
+      "titreOriginal": null,
+      "annee": null,
+      "realisateur": null,
+      "duree": 60,
+      "genres": [],
+      "synopsis": "Les enfants, vous vous souvenez de Tom, le petit chat roux, toujours accompagné de son amie Chat-Souris ? Imaginez un peu : cet hiver, ils vont découvrir la neige pour la première fois ! Mais les deux compères vont aussi faire la connaissance de leur nouveau voisin : un énorme chien tout poilu, qui se lance très vite à leur poursuite… Que la course en luge commence !",
+      "imdbId": null,
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "14:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRILX2C#showsession?id=emsx121700009365&ps=EMS1217",
+          "date": "2026-12-09"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/c264731c18c3f02d.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/sEIuh01YzU02OHjJxCqAkPOu28q.jpg",
+      "imdbRating": 0.0,
+      "cast": "André van Duin, Jan Decleir, Tim Gunther",
+      "trailer": "https://www.youtube.com/watch?v=M7bweX0KNDI"
+    },
+    {
+      "titre": "Un bon petit soldat",
+      "slug": "un-bon-petit-soldat",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Stéphane Brizé",
+      "duree": 102,
+      "genres": [
+        "Drama"
+      ],
+      "synopsis": "Nouvellement embauchée dans le département des Ressources Humaines d’une grande compagnie d’assurances, Carla Moretti doit travailler à réconcilier le bien-être des salariés avec les objectifs de performance de l’entreprise. Jusqu’à ce qu’elle découvre un cas de management toxique dans un des services dont elle a la responsabilité. Entre compromis et compromissions, la ligne de crête sur laquelle elle évolue devient de plus en plus étroite.",
+      "imdbId": "tt41802342",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "16:00",
+          "version": "VFST",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRMLE0L#showsession?id=emsx121700009368&ps=EMS1217",
+          "date": "2026-12-09"
+        },
+        {
+          "heure": "20:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRMLE0L#showsession?id=emsx121700009369&ps=EMS1217",
+          "date": "2026-12-09"
+        },
+        {
+          "heure": "20:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRMLE0L#showsession?id=emsx121700009370&ps=EMS1217",
+          "date": "2026-12-10"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3f5f4957e1285cfb.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/4NNWt9lFG3VY6SnsttrT9Cph9Fm.jpg",
+      "trailer": "https://www.youtube.com/watch?v=De3Am0hSQu8",
+      "imdbRating": 6.861,
+      "cast": "Alba Rohrwacher, Vincent Lindon, Sharif Andoura"
+    },
+    {
+      "titre": "Congo Boy",
+      "slug": "congo-boy",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Rafiki Fariala",
+      "duree": 90,
+      "genres": [
+        "Drama"
+      ],
+      "synopsis": "Bangui. Robert a 17 ans et rêve de faire carrière dans la musique. Mais il n'est pas un Centrafricain comme les autres. Il est un réfugié congolais. Lorsque ses parents sont arrêtés, il doit s'occuper seul de ses quatre jeunes frère et sœurs. Il jongle alors entre petits boulots et révisions du bac, tout en évitant les milices qui font régner la terreur dans la ville. Un jour, il apprend qu'un concours musical est organisé. Gagner devient son seul espoir.",
+      "imdbId": "tt41592086",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "18:15",
+          "version": "VOSTFR",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR3CNW1#showsession?id=emsx121700009376&ps=EMS1217",
+          "date": "2026-12-09"
+        },
+        {
+          "heure": "16:00",
+          "version": "VOSTFR",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR3CNW1#showsession?id=emsx121700009377&ps=EMS1217",
+          "date": "2026-12-10"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/1639bcb33daa8366.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/mCF79jj7s5KZAyqxvNGJxEnF32P.jpg",
+      "imdbRating": 6.571,
+      "cast": "Bradley Fiomona Dembeasset, Christy Djomanda Louba, Pétruche Mbomba",
+      "trailer": "https://www.youtube.com/watch?v=CJux7slLVFk"
+    },
+    {
+      "titre": "L’AIR DES AUTRES",
+      "slug": "lair-des-autres",
+      "titreOriginal": null,
+      "annee": null,
+      "realisateur": null,
+      "duree": 30,
+      "genres": [],
+      "synopsis": "Chaque année en France, la pollution de l’air tue des dizaines de milliers de personnes.\r\nInvisible, silencieuse, elle traverse les villes, s’infiltre dans les écoles, les logements et les\r\ncorps. Mais tout le monde n’y est pas exposé de la même manière.\r\nÀ travers l’enquête de Sanaa, Feris et Abdelaali, cofondateurs de Banlieues Climat, L’Air\r\ndes autres met en lumière une injustice environnementale qui frappe particulièrement les\r\nquartiers populaires. Le documentaire remonte aussi le fil de l…",
+      "imdbId": null,
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "18:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com?EMS1217#showsession?id=emsx121700009387&ps=EMS1217",
+          "date": "2026-12-10"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/8935fefbf9a47e1b.jpg"
     }
   ],
   "evenements": [
-    {
-      "cle": "rencontre|jsa|2026-12",
-      "type": "rencontre",
-      "forme": null,
-      "titre": "JSA",
-      "description": "Projection de \"JSA (Joint Security Area)\" suivie d'une rencontre avec l'auteur Frederik Peeters et d'une vente-dédicace à l'espace-rencontre.",
-      "date_debut": "2026-12-02",
-      "date_fin": "2026-12-02",
-      "precision": "exact",
-      "affiche_url": "https://all.web.img.acsta.net/pictures/18/06/06/14/08/4745325.jpg",
-      "films": [
-        {
-          "titre": "JSA (Joint Security Area)",
-          "dates": [
-            "2026-12-02"
-          ],
-          "affiche": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/69d58e4e7f354ce8.jpg"
-        }
-      ],
-      "creneaux": [
-        {
-          "cinema": "Le Comoedia",
-          "date": "2026-12-02",
-          "heure": null,
-          "titre_film": "JSA (Joint Security Area)",
-          "invite": null,
-          "description": "Projection de \"JSA (Joint Security Area)\" suivie d'une rencontre avec l'auteur Frederik Peeters et d'une vente-dédicace à l'espace-rencontre."
-        }
-      ]
-    },
-    {
-      "cle": "rencontre|le lièvre|2026-12",
-      "type": "rencontre",
-      "forme": null,
-      "titre": "Le Lièvre",
-      "description": "En présence du réalisateur Gonzague Legout, de la comédienne Naïlia Harzoune et de Mounir Akbache, lièvre international lyonnais et entraîneur de l'acteur Dali Benssalah pour le film.",
-      "date_debut": "2026-12-03",
-      "date_fin": "2026-12-03",
-      "precision": "exact",
-      "affiche_url": "https://all.web.img.acsta.net/img/7c/e3/7ce3a73685551efc7e44b8ce7fa42cfa.jpg",
-      "films": [
-        {
-          "titre": "Le Lièvre",
-          "dates": [
-            "2026-12-03"
-          ],
-          "affiche": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3a1b114d7f197b84.jpg"
-        }
-      ],
-      "creneaux": [
-        {
-          "cinema": "Le Comoedia",
-          "date": "2026-12-03",
-          "heure": null,
-          "titre_film": "Le Lièvre",
-          "invite": null,
-          "description": "En présence du réalisateur Gonzague Legout, de la comédienne Naïlia Harzoune et de Mounir Akbache, lièvre international lyonnais et entraîneur de l'acteur Dali Benssalah pour le film."
-        }
-      ]
-    },
     {
       "cle": "avant_premiere|roma elastica|2026-12",
       "type": "avant_premiere",
