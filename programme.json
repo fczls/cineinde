@@ -1,11 +1,108 @@
 {
-  "generated_at": "2026-12-04T10:07:24.804130",
+  "generated_at": "2026-12-06T01:24:10.490557",
   "sources": [
     "https://www.cinema-comoedia.com/programme-semaine/",
     "https://www.cinemas-lumiere.com/calendrier-general.html",
     "https://www.lezola.com/films-a-laffiche/"
   ],
   "films": [
+    {
+      "titre": "Il faut brûler Maman",
+      "slug": "il-faut-bruler-maman",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Albert Dupontel",
+      "duree": 82,
+      "genres": [
+        "Comedy"
+      ],
+      "synopsis": "Dans une famille de croque-morts, deux sœurs et un frère se retrouvent pour les funérailles de leur mère. Le personnel étant en grève, ils doivent accomplir le protocole funéraire par eux-mêmes.  Comment s’accorder pour brûler maman ?",
+      "imdbId": "tt39562962",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009349&ps=EMS1217",
+          "date": "2026-12-06"
+        },
+        {
+          "heure": "16:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009350&ps=EMS1217",
+          "date": "2026-12-06"
+        },
+        {
+          "heure": "15:30",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009351&ps=EMS1217",
+          "date": "2026-12-07"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3f8a13d31fa65e58.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/h5sUWuxdA1PkPK7p3Y5jFy0eqQa.jpg",
+      "imdbRating": 5.455,
+      "cast": "Louise Coldefy, Julia Piaton, Artus",
+      "trailer": "https://www.youtube.com/watch?v=deJSWzIU1H0"
+    },
+    {
+      "titre": "Le Noël d’Ernest et Célestine",
+      "slug": "le-noel-dernest-et-celestine",
+      "titreOriginal": null,
+      "annee": null,
+      "realisateur": null,
+      "duree": 71,
+      "genres": [],
+      "synopsis": "La vie d’Ernest et Célestine est toujours pleine de surprises et de fantaisie : cuisiner de délicieuses charabiettes au miel, chercher le cadeau parfait ou encore préparer un spectacle de patinage… les deux complices ne s’ennuient jamais. Et au moment de préparer Noël, tout devient encore plus palpitant ! Avec Ernest et Célestine, Noël est une célébration pleine de poésie, de douceur et de tendresse !\r\n\r\nDimanche 6 décembre - 14h15\r\nCiné Gourmand offert par KMBO\r\n(distributeur du film)",
+      "imdbId": "tt52071006",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "14:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRTS47I#showsession?id=emsx121700009343&ps=EMS1217",
+          "date": "2026-12-06"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/e55f0708c7f88dbe.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/d9fdoxoPKpHsdEZXDsUqRAHnRjI.jpg",
+      "imdbRating": 0.0
+    },
+    {
+      "titre": "15/18",
+      "slug": "15-18",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Cédric Kahn",
+      "duree": 104,
+      "genres": [
+        "Drama"
+      ],
+      "synopsis": "Lucia, 17 ans, est amenée par la police dans une unité de soins pédopsychiatriques de l’hôpital public. Ici tous les patients ont entre 15 et 18 ans. Lucia connaît l’endroit, elle y a fait de nombreux séjours. Elle retrouve son amie Eloïse, en hospitalisation longue durée, mais aussi Yasmine, Camilia, Ulysse, André… tous ont des pathologies et des parcours différents. Les médecins les soignent, les écoutent, reçoivent leurs parents, tout en gérant un service en surchauffe. Mais un jour, l’arrivé…",
+      "imdbId": "tt42826707",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "18:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009355&ps=EMS1217",
+          "date": "2026-12-06"
+        },
+        {
+          "heure": "18:00",
+          "version": "VFST",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009356&ps=EMS1217",
+          "date": "2026-12-08"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/a8b3884d0a3c0947.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/GWr6kRbEGppdbGH1huSl0HfV83.jpg",
+      "imdbRating": 6.3,
+      "cast": "Malou Khebizi, Zoé Monpart, Kenji Peyran"
+    },
     {
       "titre": "Ulya",
       "slug": "ulya",
@@ -22,18 +119,6 @@
       "source": "zola",
       "cinema": "Le Zola",
       "seances": [
-        {
-          "heure": "16:00",
-          "version": "VOSTFR",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC568U#showsession?id=emsx121700009358&ps=EMS1217",
-          "date": "2026-12-04"
-        },
-        {
-          "heure": "18:10",
-          "version": "VOSTFR",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC568U#showsession?id=emsx121700009359&ps=EMS1217",
-          "date": "2026-12-05"
-        },
         {
           "heure": "20:10",
           "version": "VOSTFR",
@@ -58,133 +143,6 @@
       "imdbRating": 6.5,
       "cast": "Karlis Arnolds Avots, Chulpan Khamatova, Aleksas Kazanavičius",
       "trailer": "https://www.youtube.com/watch?v=BxP4wB8qIAU"
-    },
-    {
-      "titre": "15/18",
-      "slug": "15-18",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Cédric Kahn",
-      "duree": 104,
-      "genres": [
-        "Drama"
-      ],
-      "synopsis": "Lucia, 17 ans, est amenée par la police dans une unité de soins pédopsychiatriques de l’hôpital public. Ici tous les patients ont entre 15 et 18 ans. Lucia connaît l’endroit, elle y a fait de nombreux séjours. Elle retrouve son amie Eloïse, en hospitalisation longue durée, mais aussi Yasmine, Camilia, Ulysse, André… tous ont des pathologies et des parcours différents. Les médecins les soignent, les écoutent, reçoivent leurs parents, tout en gérant un service en surchauffe. Mais un jour, l’arrivé…",
-      "imdbId": "tt42826707",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "18:10",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009353&ps=EMS1217",
-          "date": "2026-12-04"
-        },
-        {
-          "heure": "16:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009354&ps=EMS1217",
-          "date": "2026-12-05"
-        },
-        {
-          "heure": "18:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009355&ps=EMS1217",
-          "date": "2026-12-06"
-        },
-        {
-          "heure": "18:00",
-          "version": "VFST",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRITK1Q#showsession?id=emsx121700009356&ps=EMS1217",
-          "date": "2026-12-08"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/a8b3884d0a3c0947.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/GWr6kRbEGppdbGH1huSl0HfV83.jpg",
-      "imdbRating": 6.3,
-      "cast": "Malou Khebizi, Zoé Monpart, Kenji Peyran"
-    },
-    {
-      "titre": "Il faut brûler Maman",
-      "slug": "il-faut-bruler-maman",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Albert Dupontel",
-      "duree": 82,
-      "genres": [
-        "Comedy"
-      ],
-      "synopsis": "Dans une famille de croque-morts, deux sœurs et un frère se retrouvent pour les funérailles de leur mère. Le personnel étant en grève, ils doivent accomplir le protocole funéraire par eux-mêmes.  Comment s’accorder pour brûler maman ?",
-      "imdbId": "tt39562962",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "20:30",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009347&ps=EMS1217",
-          "date": "2026-12-04"
-        },
-        {
-          "heure": "20:15",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009348&ps=EMS1217",
-          "date": "2026-12-05"
-        },
-        {
-          "heure": "11:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009349&ps=EMS1217",
-          "date": "2026-12-06"
-        },
-        {
-          "heure": "16:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009350&ps=EMS1217",
-          "date": "2026-12-06"
-        },
-        {
-          "heure": "15:30",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAVK3D#showsession?id=emsx121700009351&ps=EMS1217",
-          "date": "2026-12-07"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3f8a13d31fa65e58.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/h5sUWuxdA1PkPK7p3Y5jFy0eqQa.jpg",
-      "imdbRating": 5.476,
-      "cast": "Louise Coldefy, Julia Piaton, Artus",
-      "trailer": "https://www.youtube.com/watch?v=deJSWzIU1H0"
-    },
-    {
-      "titre": "Le Noël d’Ernest et Célestine",
-      "slug": "le-noel-dernest-et-celestine",
-      "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
-      "duree": 71,
-      "genres": [],
-      "synopsis": "La vie d’Ernest et Célestine est toujours pleine de surprises et de fantaisie : cuisiner de délicieuses charabiettes au miel, chercher le cadeau parfait ou encore préparer un spectacle de patinage… les deux complices ne s’ennuient jamais. Et au moment de préparer Noël, tout devient encore plus palpitant ! Avec Ernest et Célestine, Noël est une célébration pleine de poésie, de douceur et de tendresse !\r\n\r\nDimanche 6 décembre - 14h15\r\nCiné Gourmand offert par KMBO\r\n(distributeur du film)",
-      "imdbId": "tt52071006",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "14:30",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRTS47I#showsession?id=emsx121700009342&ps=EMS1217",
-          "date": "2026-12-05"
-        },
-        {
-          "heure": "14:15",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRTS47I#showsession?id=emsx121700009343&ps=EMS1217",
-          "date": "2026-12-06"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/e55f0708c7f88dbe.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/d9fdoxoPKpHsdEZXDsUqRAHnRjI.jpg",
-      "imdbRating": 0.0
     },
     {
       "titre": "Confluence",
@@ -253,6 +211,12 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRILX2C#showsession?id=emsx121700009365&ps=EMS1217",
           "date": "2026-12-09"
+        },
+        {
+          "heure": "14:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRILX2C#showsession?id=emsx121700009366&ps=EMS1217",
+          "date": "2026-12-12"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/c264731c18c3f02d.jpg",
@@ -293,6 +257,18 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRMLE0L#showsession?id=emsx121700009370&ps=EMS1217",
           "date": "2026-12-10"
+        },
+        {
+          "heure": "20:30",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRMLE0L#showsession?id=emsx121700009371&ps=EMS1217",
+          "date": "2026-12-11"
+        },
+        {
+          "heure": "18:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRMLE0L#showsession?id=emsx121700009372&ps=EMS1217",
+          "date": "2026-12-12"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3f5f4957e1285cfb.jpg",
@@ -327,6 +303,18 @@
           "version": "VOSTFR",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FR3CNW1#showsession?id=emsx121700009377&ps=EMS1217",
           "date": "2026-12-10"
+        },
+        {
+          "heure": "18:30",
+          "version": "VOSTFR",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR3CNW1#showsession?id=emsx121700009378&ps=EMS1217",
+          "date": "2026-12-11"
+        },
+        {
+          "heure": "20:30",
+          "version": "VOSTFR",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR3CNW1#showsession?id=emsx121700009379&ps=EMS1217",
+          "date": "2026-12-12"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/1639bcb33daa8366.jpg",
@@ -356,39 +344,43 @@
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/8935fefbf9a47e1b.jpg"
+    },
+    {
+      "titre": "Everytime",
+      "slug": "everytime",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Sandra Wollner",
+      "duree": 119,
+      "genres": [
+        "Drama"
+      ],
+      "synopsis": "Jessie est une adolescente pleine de vie. Son seul problème est qu’elle partage sa chambre avec sa petite sœur. Ella, leur mère, est débordée mais attentive. Quand l’une des trois disparaît, toute la famille est bouleversée et cherche un coupable. Ella décide alors d’un voyage vers le Sud. Sous les rayons du soleil de Tenerife, passé et présent se mêlent peu à peu.",
+      "imdbId": "tt41592057",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "16:00",
+          "version": "VOSTFR",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRHQJOQ#showsession?id=emsx121700009384&ps=EMS1217",
+          "date": "2026-12-11"
+        },
+        {
+          "heure": "15:45",
+          "version": "VOSTFR",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRHQJOQ#showsession?id=emsx121700009380&ps=EMS1217",
+          "date": "2026-12-12"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/e14653baf194737f.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/bRkk5HjNLQMWB3LlZdxySSzxVLi.jpg",
+      "imdbRating": 7.0,
+      "cast": "Birgit Minichmayr, Lotte Keiling, Tristán López",
+      "trailer": "https://www.youtube.com/watch?v=ZVkIJEc-hy0"
     }
   ],
   "evenements": [
-    {
-      "cle": "avant_premiere|roma elastica|2026-12",
-      "type": "avant_premiere",
-      "forme": null,
-      "titre": "Roma Elastica",
-      "description": "En présence du réalisateur Bertrand Mandico.",
-      "date_debut": "2026-12-04",
-      "date_fin": "2026-12-04",
-      "precision": "exact",
-      "affiche_url": "https://all.web.img.acsta.net/img/a8/a9/a8a92f7a9fa9bcd5615f4cef99531427.jpg",
-      "films": [
-        {
-          "titre": "Roma Elastica",
-          "dates": [
-            "2026-12-04"
-          ],
-          "affiche": null
-        }
-      ],
-      "creneaux": [
-        {
-          "cinema": "Le Comoedia",
-          "date": "2026-12-04",
-          "heure": "20:30",
-          "titre_film": "Roma Elastica",
-          "invite": null,
-          "description": "En présence du réalisateur Bertrand Mandico."
-        }
-      ]
-    },
     {
       "cle": "seance_speciale|dernier coup de chapeau pour capelito|2026-12",
       "type": "seance_speciale",
@@ -616,7 +608,7 @@
       "date_debut": "2027-01-07",
       "date_fin": "2027-01-07",
       "precision": "exact",
-      "affiche_url": "https://all.web.img.acsta.net/img/0e/00/0e009be8c8cb8f372d12a2e2c9c25300.jpg",
+      "affiche_url": "https://cms-assets.webediamovies.pro/production/945/aef0431e5d07f21ae1aaa53e171ad94d.jpg",
       "films": [
         {
           "titre": "Coeur secret",
