@@ -20,6 +20,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 > la même PR. Un `fix:` de parsing/sélecteur/casse qui ne touche aucun de ces points ne
 > demande rien. Le CHANGELOG garde la *chronologie* ; l'architecture garde l'*état stable*.
 
+## 2026-12-07
+
+### Corrigé
+
+- **Scraper Lumière adapté à la refonte de cinemas-lumiere.com** (`scraper.py` : `scrape_lumiere`, `_lumiere_parse_schedule_td`, `parse_lumiere_film_detail`) : le site est sorti de maintenance avec un nouveau HTML (Tailwind) et des URLs sans `.html`. L'ancienne URL du calendrier redirige en 301 **en perdant `?week=`** (chaque semaine rendait la même page) et les classes `days` / `cinema` / `movie` / `session` / `version` ont disparu : 0 film extrait, le run vivait sur le repli PDF (sans version ni lien de réservation). La grille se lit désormais via `scope="rowgroup|row"`, `<span class="group/screening">` et `<time datetime>` ; la fiche film via les `<li><strong>Libellé :</strong>`. Semaine du 2 déc. : 33 films, 311 séances, liens cotecine par séance. Certaines fiches de reprises (classiques, jeune public) répondent 404 côté site : leurs séances sont gardées, sans enrichissement.
+- **Événements Lumière adaptés à la même refonte** (`scraper.py` : `scrape_lumiere_events`, `lumiere_event_from_row`, `_lumiere_row_films`) : `/evenement` et `/rendez-vous` (sans `.html`) ; un bloc `<section>` par événement au lieu d'une ligne `<tr>` ; liens films `/film/<slug>`, liens événement `/evenement-<slug>`, italique en `<i>`. L'ancien format reste lu (fixtures de `tests/test_events.py`). Le nom d'un rendez-vous récurrent se lit désormais dans son préfixe en gras (« Le musée fait son cinéma »), le lien ne disant plus que « En savoir plus ». Ces pages détail répondent 404 côté site : `source_url` retombe alors sur la page liste plutôt que sur un lien mort. 7 déc. : 20 événements (0 avant).
+- **Tests** (`tests/test_lumiere_site.py`) : grille (salle, lien et version par séance, séance passée sans lien, URL sans `.html`), fiche film, et événements (bloc `<section>`, rendez-vous nommé par son préfixe, lien détail mort).
+
 ## 2026-11-02
 
 ### Ajouté

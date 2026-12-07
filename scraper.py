@@ -38,7 +38,7 @@ except ImportError:
 # ─────────────────────────────────────────────
 # cinema-comoedia.com (orthographe officielle) — fallback cinema-comedia.fr
 URL_PROGRAMME    = "https://www.cinema-comoedia.com/programme-accessible/"
-URL_LUMIERE_BASE = "https://www.cinemas-lumiere.com/calendrier-general.html"
+URL_LUMIERE_BASE = "https://www.cinemas-lumiere.com/calendrier-general"
 URL_ZOLA_AFFICHE = "https://www.lezola.com/films-a-laffiche/"
 URL_ZOLA_BASE    = "https://www.lezola.com"
 URL_OMDB_BASE    = "https://www.omdbapi.com/"
@@ -1594,20 +1594,23 @@ def scrape_comoedia_pdf(
 # ─────────────────────────────────────────────
 # SCRAPER CINÉMAS LUMIÈRE — calendrier général
 #
-# Structure réelle de la page (inspectée mars 2026) :
-#   <table class="schedule">
-#     <tr class="days">               ← entête : <td> vide + <th class="day-title">×7
-#       <th><time datetime="YYYY-MM-DD HH:MM:SS">…</time></th>
-#     <tr class="cinema striped-background">  ← séparateur de cinéma
-#       <th class="sticky"><div>Lumière <svg><use xlink:href="…#logo-terreaux"/></svg></div></th>
-#       <td>×7  (vides)
-#     <tr class="movie">              ← film
-#       <th class="movie-title sticky"><a href="/film/slug.html">Titre</a></th>
-#       <td class="schedule">×7
-#         <time datetime="YYYY-MM-DD HH:MM:SS" class="session …">
-#           HHhMM
-#           <div class="dropdown-content"><div class="version">VF</div></div>
-#         </time>
+# Structure réelle de la page (refonte Tailwind, inspectée décembre 2026 ;
+# les URLs ont perdu leur « .html », l'ancienne redirige en 301 SANS ?week=) :
+#   <table>
+#     <thead><tr>                     ← entête : <td> vide + <th scope="col">×7
+#       <th><time datetime="YYYY-MM-DD">mer. 02/12</time></th>
+#     <tbody>                         ← un <tbody> par cinéma
+#       <tr><th scope="rowgroup">     ← séparateur de cinéma
+#         <span>Lumière</span><svg/><span class="sr-only">Terreaux</span>
+#       <tr><th scope="row"><a href="…/film/slug">Titre</a></th>   ← film
+#         <td>×7
+#           <span class="group/screening …">        ← une séance
+#             <a href="https://…cotecine.fr/reserver/r/N/">   (absent si passée)
+#               <time datetime="YYYY-MM-DD HH:MM:SS">HHhMM</time></a>
+#             <span class="pointer-events-none …">(VOST)</span>  ← version (infobulle)
+#           </span>
+# Les classes sémantiques d'avant (days/cinema/movie/session/version) ont
+# disparu : on s'appuie sur scope=, <time datetime> et group/screening.
 # ─────────────────────────────────────────────
 
 def _direct_children(node: dict, tag: str) -> list[dict]:
@@ -1648,27 +1651,6 @@ def _lumiere_cinema_from_row(row: dict) -> str | None:
     return None
 
 
-def _lumiere_parse_days_row(row: dict) -> list[date | None]:
-    """
-    Extrait les dates depuis la ligne <tr class='days'>.
-    Retourne [None, date_col1, ..., date_col7] (None = colonne titre).
-    Les dates sont lues depuis l'attribut datetime des <time> dans les <th>.
-    """
-    col_dates: list[date | None] = [None]  # index 0 = colonne titre
-    for child in row["children"]:
-        if child["tag"] == "th":
-            time_nodes = find_nodes(child, tag="time")
-            if time_nodes:
-                dt_str = time_nodes[0]["attrs"].get("datetime", "")
-                try:
-                    col_dates.append(date.fromisoformat(dt_str[:10]))
-                    continue
-                except ValueError:
-                    pass
-            col_dates.append(None)
-    return col_dates
-
-
 def is_valid_resa_url(href: str | None) -> bool:
     """
     Allowlist des liens de réservation (condition Sécu ① du doc « Accès
@@ -1691,22 +1673,24 @@ def is_valid_resa_url(href: str | None) -> bool:
 
 def _lumiere_parse_schedule_td(td: dict) -> list[dict]:
     """
-    Extrait les séances depuis un <td class='schedule'>.
-    Chaque <time datetime="YYYY-MM-DD HH:MM:SS" class="session"> → une séance.
-    La version est dans le <div class="version"> imbriqué, et le lien de
-    réservation cotecine est le <a> imbriqué DANS ce même <time>.
+    Extrait les séances depuis un <td> de la grille.
+    Chaque <span class="group/screening"> → une séance : son <time datetime=
+    "YYYY-MM-DD HH:MM:SS">, sa version (infobulle <span class="pointer-events-none">)
+    et son lien de réservation cotecine (le <a> qui enveloppe le <time>, absent
+    pour une séance passée).
 
     ⚠️ Chercher le <a> au périmètre du <td> renverrait le PREMIER lien du jour
     pour toutes les séances → toutes pointent sur la 1re séance (mauvaise heure,
-    et « séance passée » dès que la 1re est jouée). Le lien vit dans le <time>
-    (cf. doc de recherche « Accès billetterie », spike SP1 : 275/275 imbriqués).
+    et « séance passée » dès que la 1re est jouée). Le lien se lit au périmètre
+    de la séance (cf. doc de recherche « Accès billetterie », spike SP1).
     """
     seances: list[dict] = []
 
-    for time_node in find_nodes(td, tag="time"):
-        if "session" not in time_node["attrs"].get("class", ""):
+    for screening in find_nodes(td, tag="span", cls="group/screening"):
+        time_nodes = find_nodes(screening, tag="time")
+        if not time_nodes:
             continue
-        dt_str = time_node["attrs"].get("datetime", "")
+        dt_str = time_nodes[0]["attrs"].get("datetime", "")
         if not dt_str or len(dt_str) < 16:
             continue
         try:
@@ -1715,12 +1699,12 @@ def _lumiere_parse_schedule_td(td: dict) -> list[dict]:
             continue
         heure = dt_str[11:16]  # "HH:MM" from "YYYY-MM-DD HH:MM:SS"
 
-        version_nodes = find_nodes(time_node, tag="div", cls="version")
+        version_nodes = find_nodes(screening, tag="span", cls="pointer-events-none")
         version = detect_version(text_of(version_nodes[0]).strip()) if version_nodes else "VF"
 
-        # Lien propre à CETTE séance : le <a> imbriqué dans son <time>.
+        # Lien propre à CETTE séance : le <a> de son group/screening.
         resa_url: str | None = None
-        for link in find_nodes(time_node, tag="a"):
+        for link in find_nodes(screening, tag="a"):
             href = link["attrs"].get("href", "")
             if is_valid_resa_url(href):
                 resa_url = href
@@ -1735,7 +1719,7 @@ def _lumiere_parse_schedule_td(td: dict) -> list[dict]:
 
 
 def _lumiere_extract_movie_row(row: dict, cinema: str) -> dict | None:
-    """Extrait un film depuis une <tr class='movie'>."""
+    """Extrait un film depuis une ligne <tr><th scope="row">."""
     # Titre depuis le <th> direct (non-récursif pour garder la bonne structure)
     th_children = _direct_children(row, "th")
     if not th_children:
@@ -1758,9 +1742,7 @@ def _lumiere_extract_movie_row(row: dict, cinema: str) -> dict | None:
     # Séances depuis les <td> directs
     seances: list[dict] = []
     for td in _direct_children(row, "td"):
-        td_cls = td["attrs"].get("class", "")
-        if "schedule" in td_cls:
-            seances.extend(_lumiere_parse_schedule_td(td))
+        seances.extend(_lumiere_parse_schedule_td(td))
 
     if not seances:
         return None
@@ -1783,60 +1765,89 @@ def _lumiere_extract_movie_row(row: dict, cinema: str) -> dict | None:
 
 def _lumiere_fetch_film_detail(slug: str) -> dict:
     """
-    Fetche la page de détail d'un film Lumière (/film/<slug>.html).
+    Fetche la page de détail d'un film Lumière (/film/<slug>).
     Extrait : poster, realisateur, annee, duree, cast, synopsis.
     Retourne un dict partiel (seulement les champs trouvés).
     """
-    url = f"https://www.cinemas-lumiere.com/film/{slug}.html"
+    url = f"https://www.cinemas-lumiere.com/film/{slug}"
     try:
         html = fetch(url, timeout=10)
     except RuntimeError as e:
         log.warning(f"  Lumière détail impossible pour {slug}: {e}")
         return {}
+    return parse_lumiere_film_detail(html)
 
+
+def parse_lumiere_film_detail(html: str) -> dict:
+    """
+    Fiche film Lumière (refonte décembre 2026) → champs d'enrichissement.
+
+      <article>
+        <img src="…/affiche-….jpg" alt="Affiche du film « Titre »">
+        <ul><li><strong>Durée :</strong> 02h35</li>
+            <li><strong>De :</strong> Réalisateur</li>
+            <li><strong>Avec :</strong> A, B, C</li> …</ul>
+        <h1>Titre</h1>
+        <p>Pays | VOSTF | 2026 | 2h35</p>          ← seule source fiable de l'année
+        <h2>Résumé</h2> <div><div class="rich-text"><p>…</p></div></div>
+    """
     root = parse_html(html)
+    articles = find_nodes(root, tag="article")
+    scope = articles[0] if articles else root
     result: dict = {}
 
-    # Poster : <figure class="poster"><img data-src="https://...">
-    poster_figs = find_nodes(root, tag="figure", cls="poster")
-    if poster_figs:
-        img_nodes = find_nodes(poster_figs[0], tag="img")
-        if img_nodes:
-            ds = img_nodes[0]["attrs"].get("data-src", "")
-            if ds and ds.startswith("http"):
-                result["poster"] = ds
+    # Poster : l'<img> dont l'alt commence par « Affiche du film ».
+    for img in find_nodes(scope, tag="img"):
+        src = img["attrs"].get("src", "")
+        if img["attrs"].get("alt", "").lower().startswith("affiche") and src.startswith("http"):
+            result["poster"] = src
+            break
 
-    # Réalisateur : <p class="filmmakers">de Prénom Nom</p>
-    filmmakers = find_nodes(root, tag="p", cls="filmmakers")
-    if filmmakers:
-        txt = re.sub(r"^de\s+", "", text_of(filmmakers[0]).strip(), flags=re.I)
-        if txt:
-            result["realisateur"] = txt
+    # Fiche technique : <li><strong>Libellé :</strong> valeur</li>
+    for li in find_nodes(scope, tag="li"):
+        strongs = _direct_children(li, "strong")
+        if not strongs:
+            continue
+        label = text_of(strongs[0]).rstrip(" :").strip().lower()
+        # La valeur est le texte propre du <li> (hors <strong>) : text_of(li)
+        # place ce texte AVANT celui des enfants, on ne peut pas le découper.
+        value = re.sub(r"\s+", " ", li["text"]).strip()
+        if not value:
+            continue
+        if label == "de":
+            result.setdefault("realisateur", value)
+        elif label == "avec":
+            result.setdefault("cast", value)
+        elif label == "durée":
+            m_dur = re.search(r"(\d{1,2})h(\d{2})", value)
+            if m_dur:
+                result.setdefault("duree", int(m_dur.group(1)) * 60 + int(m_dur.group(2)))
 
-    # Informations : <p class="informations">Pays | [version] | [année] | durée</p>
-    # Exemples : "France | 1h39"  /  "États-Unis | VOSTF | 2026 | 2h29"
-    infos = find_nodes(root, tag="p", cls="informations")
-    if infos:
-        info_txt = text_of(infos[0]).strip()
-        m_year = re.search(r"\b(19\d{2}|20\d{2})\b", info_txt)
-        if m_year:
-            result["annee"] = int(m_year.group(1))
-        m_dur = re.search(r"(\d{1,2})h(\d{2})", info_txt)
-        if m_dur:
-            result["duree"] = int(m_dur.group(1)) * 60 + int(m_dur.group(2))
+    # Année : ligne « Pays | [version] | [année] | durée » sous le titre.
+    # (La « Date de sortie » de la fiche vaut parfois 01/01/AAAA : on l'ignore.)
+    for p in find_nodes(scope, tag="p"):
+        txt = text_of(p)
+        if "|" in txt and len(txt) < 200:
+            m_year = re.search(r"\b(19\d{2}|20\d{2})\b", txt)
+            if m_year:
+                result["annee"] = int(m_year.group(1))
+                break
 
-    # Acteurs : <p class="actors">Avec A, B, C</p>
-    actors_nodes = find_nodes(root, tag="p", cls="actors")
-    if actors_nodes:
-        txt = re.sub(r"^Avec\s+", "", text_of(actors_nodes[0]).strip(), flags=re.I)
-        if txt:
-            result["cast"] = txt
+    # Synopsis : le bloc qui suit le <h2>Résumé</h2>.
+    def _apres_resume(n: dict) -> dict | None:
+        enfants = n["children"]
+        for i, c in enumerate(enfants):
+            if c["tag"] == "h2" and text_of(c).strip().lower().startswith("résumé"):
+                return enfants[i + 1] if i + 1 < len(enfants) else None
+            trouve = _apres_resume(c)
+            if trouve:
+                return trouve
+        return None
 
-    # Synopsis : <div class="section synopsis"><p>...</p></div>
-    synopsis_sections = find_nodes(root, tag="div", cls="synopsis")
-    if synopsis_sections:
-        p_nodes = find_nodes(synopsis_sections[0], tag="p")
-        synop = text_of(p_nodes[0] if p_nodes else synopsis_sections[0]).strip()
+    bloc = _apres_resume(scope)
+    if bloc:
+        p_nodes = find_nodes(bloc, tag="p")
+        synop = text_of(p_nodes[0] if p_nodes else bloc).strip()
         if synop:
             result["synopsis"] = synop[:500] + ("…" if len(synop) > 500 else "")
 
@@ -1874,22 +1885,20 @@ def scrape_lumiere(week_date: date | None = None) -> list[dict]:
 
     films: list[dict] = []
     current_cinema = "Lumière Terreaux"
-    col_dates: list[date | None] = []
 
     for row in rows:
-        row_class = row["attrs"].get("class", "")
+        ths = _direct_children(row, "th")
+        if not ths:
+            continue
+        scope = ths[0]["attrs"].get("scope", "")
 
-        if "days" in row_class:
-            col_dates = _lumiere_parse_days_row(row)
-            log.debug(f"Lumière col_dates: {col_dates}")
-
-        elif "cinema" in row_class:
+        if scope == "rowgroup":          # séparateur de cinéma
             cinema = _lumiere_cinema_from_row(row)
             if cinema:
                 current_cinema = cinema
                 log.debug(f"Section cinéma : {current_cinema}")
 
-        elif "movie" in row_class:
+        elif scope == "row":             # film (scope="col" = entête des jours)
             film = _lumiere_extract_movie_row(row, current_cinema)
             if film:
                 films.append(film)
@@ -2300,8 +2309,9 @@ def scrape_lumiere_pdf(url: str = URL_LUMIERE_PDF) -> list:
 #   • Comoedia  /tous-les-evenements  → le TYPE est étiqueté à la source, et
 #     chaque événement expose un JSON Gatsby (/page-data/…/page-data.json)
 #     avec dates, affiche, description HTML et liens films `?date=YYYY-MM-DD`.
-#   • Lumière   evenement.html + rendez-vous.html → pages WYSIWYG : sections
-#     <h2> + lignes de <table>. Pas de champ type : préfixe en gras × section.
+#   • Lumière   /evenement + /rendez-vous → pages WYSIWYG : sections <h2> +
+#     un bloc <section> par événement (des lignes de <table> avant la refonte
+#     de décembre 2026). Pas de champ type : préfixe en gras × section.
 #     ⚠️ avant-premieres.html est PÉRIMÉE (non purgée) — jamais ingérée.
 #
 # Le « dict événement » (contrat C5, miroir du C1 des films) :
@@ -2313,8 +2323,8 @@ def scrape_lumiere_pdf(url: str = URL_LUMIERE_PDF) -> list:
 
 URL_COMOEDIA_EVENTS = "https://www.cinema-comoedia.com/tous-les-evenements"
 URL_LUMIERE_SITE    = "https://www.cinemas-lumiere.com"
-URL_LUMIERE_EVENTS  = f"{URL_LUMIERE_SITE}/evenement.html"
-URL_LUMIERE_RDV     = f"{URL_LUMIERE_SITE}/rendez-vous.html"
+URL_LUMIERE_EVENTS  = f"{URL_LUMIERE_SITE}/evenement"
+URL_LUMIERE_RDV     = f"{URL_LUMIERE_SITE}/rendez-vous"
 
 # Priorité de source pour le TITRE CANONIQUE (§9.2). Surtout PAS « le premier
 # récupéré » : main() scrape Comoedia d'abord, donc Comoedia gagnerait toujours
@@ -2772,6 +2782,11 @@ def scrape_comoedia_events(ref: "date | None" = None) -> list:
 
 # ── Cinémas Lumière ───────────────────────────────────────────────────────
 
+# Lien vers une page événement : `evenement/<slug>.html` avant la refonte de
+# décembre 2026, `/evenement-<slug>` depuis. Jamais la page liste `/evenement`.
+_LUMIERE_EV_HREF = r"[^\"]*/?evenement(?:/[^\"]+\.html|-[^\"/]+)"
+
+
 def _lumiere_abs(url: str) -> str:
     if not url:
         return ""
@@ -2782,17 +2797,18 @@ def _lumiere_abs(url: str) -> str:
 
 def _lumiere_row_films(fragment: str) -> list:
     """
-    Films liés d'une ligne : liens `film/<slug>.html`, puis — à défaut — les
-    items de liste en italique (« <li><em>Le château de l'araignée</em> (1957)
-    </li> », rétrospective Kurosawa : les titres y sont annoncés SANS lien).
+    Films liés d'une ligne : liens `film/<slug>` (`.html` avant la refonte de
+    décembre 2026), puis — à défaut — les items de liste en italique
+    (« <li><em>Le château de l'araignée</em> (1957)</li> », rétrospective
+    Kurosawa : les titres y sont annoncés SANS lien ; <i> depuis la refonte).
     """
     films: dict = {}
-    for m in re.finditer(r"<a[^>]+href=\"([^\"]*film/[^\"]+\.html)\"[^>]*>(.*?)</a>",
+    for m in re.finditer(r"<a[^>]+href=\"((?:[^\"]*/)?film/[^\"]+)\"[^>]*>(.*?)</a>",
                          fragment, re.S | re.I):
         inner = _html_to_text(m.group(2))
         if not inner or "lire la suite" in inner.lower():
             continue
-        slug_m = re.search(r"film/([^/\"]+)\.html", m.group(1))
+        slug_m = re.search(r"film/([^/\"?#]+?)(?:\.html)?(?:[?#]|$)", m.group(1))
         titre = inner if len(inner) > 1 else _deslugify(slug_m.group(1) if slug_m else "")
         if not titre:
             continue
@@ -2801,10 +2817,10 @@ def _lumiere_row_films(fragment: str) -> list:
     for m in re.finditer(r"<li\b[^>]*>(.*?)</li>", fragment, re.S | re.I):
         if "href" in m.group(1):
             continue                      # déjà pris par la passe « liens »
-        em = re.search(r"<em\b[^>]*>(.*?)</em>", m.group(1), re.S | re.I)
+        em = re.search(r"<(em|i)\b[^>]*>(.*?)</\1>", m.group(1), re.S | re.I)
         if not em:
             continue
-        titre = re.sub(r"\s*\(\d{4}\)\s*$", "", _html_to_text(em.group(1))).strip()
+        titre = re.sub(r"\s*\(\d{4}\)\s*$", "", _html_to_text(em.group(2))).strip()
         if 1 < len(titre) < 90:
             films.setdefault(_normalize_title_key(titre), {"titre": titre, "dates": []})
     return list(films.values())
@@ -2844,11 +2860,22 @@ def lumiere_event_from_row(fragment: str, section: str, page_url: str,
     # porte vraiment du texte.
     titre_lien = None
     for inner in re.findall(
-            r"<a[^>]+href=\"[^\"]*evenement/[^\"]+\.html\"[^>]*>(.*?)</a>", fragment, re.S | re.I):
+            rf"<a[^>]+href=\"{_LUMIERE_EV_HREF}\"[^>]*>(.*?)</a>", fragment, re.S | re.I):
         cand = _html_to_text(inner)
-        if cand and "lire la suite" not in cand.lower() and 2 < len(cand) < 120:
+        if (cand and not re.search(r"lire la suite|en savoir plus", cand, re.I)
+                and 2 < len(cand) < 120):
             titre_lien = cand
             break
+
+    # Refonte de décembre 2026 : le lien ne dit plus que « En savoir plus sur
+    # l'événement », le nom du rendez-vous est le préfixe en gras qui ouvre le
+    # bloc (« LE MUSÉE FAIT SON CINÉMA »). Les préfixes génériques n'en sont pas.
+    if not titre_lien and re.search(rf"href=\"{_LUMIERE_EV_HREF}\"", fragment, re.I):
+        strong_m = re.search(r"<strong\b[^>]*>(.*?)</strong>", fragment, re.S | re.I)
+        nom = _html_to_text(strong_m.group(1)) if strong_m else ""
+        if (3 < len(nom) < 80 and nom == nom.upper()
+                and not re.match(r"(AVANT-PREMI[ÈE]RE|S[ÉE]ANCE)", nom)):
+            titre_lien = nom[:1] + nom[1:].lower()
 
     films = _lumiere_row_films(fragment)
     titre = titre_bloc or titre_cycle or titre_lien or (films[0]["titre"] if films else None)
@@ -2885,7 +2912,7 @@ def lumiere_event_from_row(fragment: str, section: str, page_url: str,
     # titres de films sur ces pages : on ne retient que ce qui décrit vraiment
     # une présentation de séance.
     invite = None
-    for em in re.findall(r"<em\b[^>]*>(.*?)</em>", fragment, re.S | re.I):
+    for _, em in re.findall(r"<(em|i)\b[^>]*>(.*?)</\1>", fragment, re.S | re.I):
         cand = _html_to_text(em)
         if 15 < len(cand) < 300 and re.search(
                 r"présent|présence|animée?\s+par|échange|partenariat|dans le cadre|suivi",
@@ -2899,7 +2926,7 @@ def lumiere_event_from_row(fragment: str, section: str, page_url: str,
             resa_url = href
             break
 
-    ev_link_m = re.search(r"href=\"([^\"]*evenement/[^\"]+\.html)\"", fragment, re.I)
+    ev_link_m = re.search(rf"href=\"({_LUMIERE_EV_HREF})\"", fragment, re.I)
     source_url = _lumiere_abs(ev_link_m.group(1)) if ev_link_m else page_url
 
     # Ligne de film simple (pas de titre d'événement propre) : l'événement EST
@@ -2947,25 +2974,26 @@ def _lumiere_row_description(fragment: str) -> "str | None":
     return None
 
 
-def _lumiere_event_page_films(url: str) -> list:
-    """Films listés sur une page événement Lumière (`evenement/<slug>.html`)."""
+def _lumiere_event_page_films(url: str) -> "list | None":
+    """Films listés sur une page événement Lumière ; None si inaccessible."""
     try:
         html = fetch(url, timeout=15)
     except RuntimeError as e:
         log.warning(f"  Lumière page événement inaccessible ({url}) : {e}")
-        return []
+        return None
     body = html[html.find("<body"):] or html
     return _lumiere_row_films(body)
 
 
 def scrape_lumiere_events(ref: "date | None" = None, suivre_details: bool = True) -> list:
     """
-    Événements des Cinémas Lumière : `evenement.html` + `rendez-vous.html`.
+    Événements des Cinémas Lumière : `/evenement` + `/rendez-vous`.
 
     ⚠️ `avant-premieres.html` n'est JAMAIS ingérée : page non purgée, contenu
     périmé de plusieurs semaines (vérifié 2026-07-27).
     """
     events = []
+    page_de: dict = {}          # id(ev) → page liste d'où il vient
     for page_url in (URL_LUMIERE_EVENTS, URL_LUMIERE_RDV):
         try:
             html = fetch(page_url, timeout=20)
@@ -2974,12 +3002,13 @@ def scrape_lumiere_events(ref: "date | None" = None, suivre_details: bool = True
             continue
         body = html[html.find("<body"):] or html
 
-        # Sections <h2> et lignes <tr> dans l'ordre du document : chaque ligne
-        # hérite de la dernière section rencontrée.
+        # Titres <h2> et blocs événement dans l'ordre du document : chaque bloc
+        # hérite du dernier <h2> rencontré. Bloc = <section> depuis la refonte
+        # de décembre 2026, ligne <tr> avant.
         marqueurs = [(m.start(), "h2", _html_to_text(m.group(1)))
                      for m in re.finditer(r"<h2\b[^>]*>(.*?)</h2>", body, re.S | re.I)]
-        marqueurs += [(m.start(), "tr", m.group(0))
-                      for m in re.finditer(r"<tr\b[^>]*>.*?</tr>", body, re.S | re.I)]
+        marqueurs += [(m.start(), "bloc", m.group(0))
+                      for m in re.finditer(r"<(tr|section)\b[^>]*>.*?</\1>", body, re.S | re.I)]
         marqueurs.sort(key=lambda x: x[0])
 
         section = ""
@@ -2990,6 +3019,7 @@ def scrape_lumiere_events(ref: "date | None" = None, suivre_details: bool = True
             ev = lumiere_event_from_row(payload, section, page_url, ref)
             if ev:
                 events.append(ev)
+                page_de[id(ev)] = page_url
 
     # Pages événement dédiées : elles portent la liste complète des films
     # (rétrospectives, festivals) que la ligne de tableau ne donne pas toujours.
@@ -2997,10 +3027,19 @@ def scrape_lumiere_events(ref: "date | None" = None, suivre_details: bool = True
         vues = set()
         for ev in events:
             url = ev.get("source_url") or ""
-            if "evenement/" not in url or url in vues:
+            if url in (URL_LUMIERE_EVENTS, URL_LUMIERE_RDV) or "evenement" not in url:
+                continue
+            if url in vues:
                 continue
             vues.add(url)
             extra = _lumiere_event_page_films(url)
+            if extra is None:
+                # Lien mort côté site (fréquent depuis la refonte) : on renvoie
+                # plutôt vers la page liste que vers une 404.
+                for autre in events:
+                    if autre.get("source_url") == url:
+                        autre["source_url"] = page_de.get(id(autre), URL_LUMIERE_EVENTS)
+                continue
             connus = {_normalize_title_key(f["titre"]) for f in ev["films"]}
             connus.add(_normalize_title_key(ev["titre"]))   # l'événement n'est pas son propre film
             for f in extra:
