@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T22:43:28.139021",
+  "generated_at": "2026-12-22T02:00:15.733307",
   "sources": [
     "https://www.cinema-comoedia.com/programme-semaine/",
     "https://www.cinemas-lumiere.com/calendrier-general",
@@ -7,144 +7,32 @@
   ],
   "films": [
     {
-      "titre": "The Last Pickpocket in New York",
-      "slug": "the-last-pickpocket-in-new-york",
+      "titre": "Le Fils idéal",
+      "slug": "le-fils-ideal",
       "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Noah Segan",
-      "duree": 89,
+      "annee": 2027,
+      "realisateur": "Hirokazu Kore-eda",
+      "duree": 126,
       "genres": [
-        "Crime",
-        "Sci-Fi",
-        "Thriller"
+        "Drama"
       ],
-      "synopsis": "Harry est le dernier pickpocket de New York. Alors que l'argent liquide se fait rare, il continue d'exercer son art en toute discrétion. Un jour, Harry dérobe une mystérieuse clef USB à un jeune mafieux et se retrouve pris en chasse par une dangereuse organisation criminelle...",
-      "imdbId": "tt36482679",
+      "synopsis": "Dans un futur proche, Otone et son mari Kensuke, qui ont perdu leur enfant, se voient proposer un robot humanoïde totalement identique à leur fils.",
+      "imdbId": "tt38551209",
       "source": "lumiere",
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-21",
+          "date": "2026-12-28",
           "heure": "20:30",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266030/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266032/"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/ddaf7047e44bbdb5.jpg",
-      "cast": "John Turturro, Steve Buscemi, Giancarlo Esposito, WILL PRICE, Tatiana Maslany",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/oahXjJ0UxnkJthITntGMrXVXQsJ.jpg",
-      "imdbRating": 7.136,
-      "trailer": "https://www.youtube.com/watch?v=9MSRQD8hJ3s"
-    },
-    {
-      "titre": "La bola negra",
-      "slug": "la-bola-negra",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Javier Calvo & Javier Ambrossi",
-      "duree": 155,
-      "genres": [
-        "Drama",
-        "History",
-        "Musical"
-      ],
-      "synopsis": "Espagne 1932, 1937, 2017. Trois hommes. Trois époques. Un même fil invisible de désir, de douleur et d'héritage. La bola negra traverse le temps pour révéler ce qui les unit.",
-      "imdbId": "tt35511966",
-      "source": "lumiere",
-      "cinema": "Lumière Terreaux",
-      "seances": [
-        {
-          "date": "2026-12-19",
-          "heure": "10:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "14:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "16:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "20:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "10:15",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266532/"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "13:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266533/"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "16:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266535/"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "20:10",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266534/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "10:20",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266566/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "13:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266567/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "18:45",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266460/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "20:30",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266584/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "13:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266582/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "16:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266580/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "20:10",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266581/"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/5ff1cb008f1b9e75.jpg",
-      "cast": "P. Cruz, Guitarricadelafuente, M. Bernardeau",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/wM4LLukeBIfhjn7LcVP6VIced4p.jpg",
-      "imdbRating": 7.779,
-      "trailer": "https://www.youtube.com/watch?v=FyqKNUmEjj0"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/0afb08fed292ffea.jpg",
+      "cast": "Haruka Ayase, Daigo Yamamoto, Rimu Kuwaki, Nana Seino, Kan'ichirô",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/amb1K8scReOvlUjRAyntKoZ7MLJ.jpg",
+      "imdbRating": 6.6,
+      "trailer": "https://www.youtube.com/watch?v=sLGEri6Kvlw"
     },
     {
       "titre": "Dune : Troisième partie",
@@ -164,104 +52,306 @@
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "10:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "14:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "17:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "20:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "10:20",
+          "date": "2026-12-23",
+          "heure": "10:15",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266541/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266715/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "14:00",
+          "date": "2026-12-23",
+          "heure": "14:10",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266542/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266716/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "16:50",
+          "date": "2026-12-23",
+          "heure": "17:20",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266540/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266717/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "20:00",
+          "date": "2026-12-23",
+          "heure": "20:30",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266543/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266718/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "10:20",
+          "date": "2026-12-24",
+          "heure": "10:15",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266552/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266712/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "14:00",
+          "date": "2026-12-24",
+          "heure": "14:10",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266553/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266713/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "16:50",
+          "date": "2026-12-24",
+          "heure": "17:20",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266554/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266714/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "20:45",
+          "date": "2026-12-25",
+          "heure": "14:10",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266555/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266709/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "14:00",
+          "date": "2026-12-25",
+          "heure": "17:20",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266579/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266710/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "16:50",
+          "date": "2026-12-25",
+          "heure": "20:30",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266583/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266711/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "20:00",
+          "date": "2026-12-26",
+          "heure": "10:15",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266578/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266705/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "14:10",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266706/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "17:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266707/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "20:30",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266708/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "10:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266701/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "14:10",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266702/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "17:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266703/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "20:30",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266704/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "10:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266693/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "14:10",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266694/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "17:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266695/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "20:30",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266696/"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/683a426049e51fb2.jpg",
-      "cast": "Timothée Chalamet, Zendaya, Jason Momoa",
+      "cast": "Timothée Chalamet, Zendaya, Jason Momoa, Anya Taylor-Joy, Florence Pugh",
       "backdrop": "https://image.tmdb.org/t/p/w1280/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg",
-      "imdbRating": 7.4,
+      "imdbRating": 7.437,
       "trailer": "https://www.youtube.com/watch?v=-Gbb_JIht8k"
+    },
+    {
+      "titre": "La bola negra",
+      "slug": "la-bola-negra",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Javier Calvo & Javier Ambrossi",
+      "duree": 155,
+      "genres": [
+        "Drama",
+        "History",
+        "Musical"
+      ],
+      "synopsis": "Espagne 1932, 1937, 2017. Trois hommes. Trois époques. Un même fil invisible de désir, de douleur et d'héritage. La bola negra traverse le temps pour révéler ce qui les unit.",
+      "imdbId": "tt35511966",
+      "source": "lumiere",
+      "cinema": "Lumière Terreaux",
+      "seances": [
+        {
+          "date": "2026-12-23",
+          "heure": "10:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266671/"
+        },
+        {
+          "date": "2026-12-23",
+          "heure": "14:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266672/"
+        },
+        {
+          "date": "2026-12-23",
+          "heure": "17:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266673/"
+        },
+        {
+          "date": "2026-12-23",
+          "heure": "20:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266674/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "10:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266675/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "14:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266676/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "17:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266677/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "14:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266678/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "17:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266679/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "20:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266680/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "10:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266681/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "14:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266682/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "17:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266683/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "20:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266684/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "10:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266685/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "14:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266686/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "17:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266687/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "20:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266688/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "10:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266689/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "14:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266691/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "17:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266690/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "20:25",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266692/"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/5ff1cb008f1b9e75.jpg",
+      "cast": "P. Cruz, Guitarricadelafuente, M. Bernardeau",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wM4LLukeBIfhjn7LcVP6VIced4p.jpg",
+      "imdbRating": 7.741,
+      "trailer": "https://www.youtube.com/watch?v=FyqKNUmEjj0"
     },
     {
       "titre": "Carmen, l'oiseau rebelle",
       "slug": "carmen-loiseau-rebelle",
       "titreOriginal": null,
       "annee": 2026,
-      "realisateur": "Sébastien Laudenbach",
+      "realisateur": "SEBASTIEN LAUDENBACH",
       "duree": 90,
       "genres": [
         "Animation",
@@ -274,67 +364,40 @@
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "10:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "15:05",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "16:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "10:15",
+          "date": "2026-12-23",
+          "heure": "17:00",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266537/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266634/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "15:05",
+          "date": "2026-12-24",
+          "heure": "17:00",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266538/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266633/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "16:55",
+          "date": "2026-12-25",
+          "heure": "17:00",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266539/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266632/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "10:15",
+          "date": "2026-12-26",
+          "heure": "17:00",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266556/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266631/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "15:05",
+          "date": "2026-12-27",
+          "heure": "17:00",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266557/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266630/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "16:55",
+          "date": "2026-12-28",
+          "heure": "17:00",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266558/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "15:05",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266572/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "16:55",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266573/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266629/"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3cd0cc93f9f1fae8.jpg",
@@ -344,82 +407,304 @@
       "trailer": "https://www.youtube.com/watch?v=ESeCaB0FtT0"
     },
     {
-      "titre": "Ed Wood",
-      "slug": "ed-wood",
+      "titre": "Mariage au goût d'orange",
+      "slug": "mariage-au-gout-dorange",
       "titreOriginal": null,
-      "annee": 1994,
-      "realisateur": "Tim Burton",
-      "duree": null,
+      "annee": 2026,
+      "realisateur": "Christophe Honoré",
+      "duree": 115,
       "genres": [
-        "Biography",
-        "Comedy",
         "Drama"
       ],
-      "synopsis": "Évocation de la vie d'Ed Wood, réalisateur considéré de son vivant comme le plus mauvais de tous les temps. Aujourd'hui, il est adulé et vénéré par des milliers d'amateurs de bizarrerie et de fantastique à travers le monde.",
-      "imdbId": "tt0109707",
+      "synopsis": "La fratrie Puig comprend sept enfants. Et c'est aujourd'hui qu'on marie le petit dernier : Jacques. Nous sommes en mars 1978 dans les faubourgs de Nantes. Le père n'assiste pas aux noces, il a été banni de la famille. Les frères et les soeurs eux sont tous là, heureux de se retrouver. Jacques va épouser Martine. Entre eux deux, c'est un mariage d'amour. Mais est-ce que l'amour peut sauver des blessures de l'enfance ?",
+      "imdbId": "tt42007277",
       "source": "lumiere",
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "20:00",
-          "version": "VOSTFR"
+          "date": "2026-12-23",
+          "heure": "10:15",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266635/"
+        },
+        {
+          "date": "2026-12-23",
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266636/"
+        },
+        {
+          "date": "2026-12-23",
+          "heure": "16:20",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266637/"
+        },
+        {
+          "date": "2026-12-23",
+          "heure": "18:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266638/"
+        },
+        {
+          "date": "2026-12-23",
+          "heure": "20:55",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266639/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "10:15",
+          "version": "VFST",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266640/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266641/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "16:20",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266642/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "18:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266643/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266644/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "16:20",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266645/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "18:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266646/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "20:55",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266647/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "10:15",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266652/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266651/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "16:20",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266650/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "18:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266649/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "20:55",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266648/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "10:15",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266653/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266654/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "16:20",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266655/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "18:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266656/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "20:55",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266657/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "10:15",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266658/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "13:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266659/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "15:55",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266660/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "18:10",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266661/"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/4cd75178e8905a61.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/tqMHRbbOjYh2jldzFBvph2Ti4lf.jpg",
-      "imdbRating": 7.5,
-      "cast": "Johnny Depp, Martin Landau, Sarah Jessica Parker",
-      "trailer": "https://www.youtube.com/watch?v=hCBY4ASlWGE"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/ba92185d3373e96e.jpg",
+      "cast": "Adèle Exarchopoulos, Vincent Lacoste, Paul Kircher",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/6OOdXEQEMsOgcL71MDr84xfdc9M.jpg",
+      "imdbRating": 6.524,
+      "trailer": "https://www.youtube.com/watch?v=6ENzbJy2qPE"
     },
     {
-      "titre": "MIDNIGHT MOVIE : SOIRÉE TIM BURTON",
-      "slug": "midnight-movie-soiree-tim-burton",
+      "titre": "Roma Elastica",
+      "slug": "roma-elastica",
       "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
-      "duree": null,
+      "annee": 2026,
+      "realisateur": "Bertrand Mandico",
+      "duree": 107,
       "genres": [],
-      "synopsis": null,
-      "imdbId": null,
+      "synopsis": "1982. Eddie est une actrice qui a eu son heure de gloire américaine. Accompagnée de Valentina, sa fidèle maquilleuse, elle accepte le rôle principal d'un film de science-fiction tourné à Rome, qui pourrait bien être son ultime film...",
+      "imdbId": "tt32596720",
       "source": "lumiere",
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "20:00",
-          "version": "VOSTFR"
-        }
-      ]
-    },
-    {
-      "titre": "Batman, le défi",
-      "slug": "batman-le-defi",
-      "titreOriginal": null,
-      "annee": 1992,
-      "realisateur": "Tim Burton",
-      "duree": null,
-      "genres": [
-        "Action",
-        "Crime",
-        "Fantasy"
-      ],
-      "synopsis": "Abandonné à la naissance à cause de sa difformité, le surdoué et richissime héritier Oswald Cobblepot grandit dans les égouts de Gotham City parmi une troupe de saltimbanques et se fait appeler « Le Pingouin ». Des années plus tard, il s'associe à l'homme d'affaires Max Shreck pour corrompre les habitants de Gotham et devenir maire. Le justicier masqué Batman, alias Bruce Wayne, tente de les arrêter. Entretemps, Selina Kyle, timide secrétaire effacée travaillant pour Shreck, découvre la preuve d…",
-      "imdbId": "tt0103776",
-      "source": "lumiere",
-      "cinema": "Lumière Terreaux",
-      "seances": [
+          "date": "2026-12-23",
+          "heure": "10:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266611/"
+        },
         {
-          "date": "2026-12-19",
-          "heure": "22:30",
-          "version": "VOSTFR"
+          "date": "2026-12-23",
+          "heure": "18:50",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266612/"
+        },
+        {
+          "date": "2026-12-23",
+          "heure": "21:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266613/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "10:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266610/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "18:50",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266609/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "18:50",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266607/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "21:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266608/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "10:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266605/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "18:50",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266604/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "21:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266603/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "10:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266602/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "18:50",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266600/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "21:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266601/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "10:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266599/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "18:50",
+          "version": "VFST",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266598/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "21:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266597/"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/db1f9b47515d8910.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/9vYIWoJ3EoD8UoCiZOCTszrkRVZ.jpg",
-      "imdbRating": 6.957,
-      "cast": "Michael Keaton, Danny DeVito, Michelle Pfeiffer",
-      "trailer": "https://www.youtube.com/watch?v=SU8QKdCk6VY"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/6f0954362f24d2fd.jpg",
+      "cast": "Marion Cotillard, Noémie Merlant, Martina La Manna, Agnese Claisse, Milutin Dapcevic",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/aVPp9XJeYhAbGSaXOXgX8AtUq6g.jpg",
+      "imdbRating": 0.0,
+      "trailer": "https://www.youtube.com/watch?v=msdvYotBsEc"
     },
     {
       "titre": "Fatherland",
@@ -439,200 +724,83 @@
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "18:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "20:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "13:20",
+          "date": "2026-12-23",
+          "heure": "13:30",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266544/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266614/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "18:45",
+          "date": "2026-12-23",
+          "heure": "15:15",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266545/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266615/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "20:40",
+          "date": "2026-12-24",
+          "heure": "13:30",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266546/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266616/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "13:20",
+          "date": "2026-12-24",
+          "heure": "15:15",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266559/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266617/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "16:50",
+          "date": "2026-12-25",
+          "heure": "13:30",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266568/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266618/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "18:45",
+          "date": "2026-12-25",
+          "heure": "15:15",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266560/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266619/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "13:20",
+          "date": "2026-12-26",
+          "heure": "13:30",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266569/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266620/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "18:45",
+          "date": "2026-12-26",
+          "heure": "15:15",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266570/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266621/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "20:40",
+          "date": "2026-12-27",
+          "heure": "13:30",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266571/"
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266622/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "15:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266623/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "13:30",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266624/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "15:15",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266625/"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/c9a11e50c386c002.jpg",
       "cast": "H. Zischler, S. Hüller, A. Diehl",
       "backdrop": "https://image.tmdb.org/t/p/w1280/zKoBjLggS4v22a9ZiCvmLaZrht7.jpg",
-      "imdbRating": 7.1,
+      "imdbRating": 7.02,
       "trailer": "https://www.youtube.com/watch?v=SKpy8vPKG1Y"
-    },
-    {
-      "titre": "Mariage au goût d'orange",
-      "slug": "mariage-au-gout-dorange",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Christophe Honoré",
-      "duree": 115,
-      "genres": [
-        "Drama"
-      ],
-      "synopsis": "La fratrie Puig comprend sept enfants. Et c'est aujourd'hui qu'on marie le petit dernier : Jacques. Nous sommes en mars 1978 dans les faubourgs de Nantes. Le père n'assiste pas aux noces, il a été banni de la famille. Les frères et les soeurs eux sont tous là, heureux de se retrouver. Jacques va épouser Martine. Entre eux deux, c'est un mariage d'amour. Mais est-ce que l'amour peut sauver des blessures de l'enfance ?",
-      "imdbId": "tt42007277",
-      "source": "lumiere",
-      "cinema": "Lumière Terreaux",
-      "seances": [
-        {
-          "date": "2026-12-19",
-          "heure": "10:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "14:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "16:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "18:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "10:15",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266547/"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266548/"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "16:15",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266549/"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "18:30",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266550/"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "20:45",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266551/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "10:15",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266562/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266563/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "16:15",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266564/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "18:30",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266565/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266574/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "16:15",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266575/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "18:30",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266576/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "20:45",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266577/"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/ba92185d3373e96e.jpg",
-      "cast": "Adèle Exarchopoulos, Vincent Lacoste, Paul Kircher",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/6OOdXEQEMsOgcL71MDr84xfdc9M.jpg",
-      "imdbRating": 6.55,
-      "trailer": "https://www.youtube.com/watch?v=6ENzbJy2qPE"
     },
     {
       "titre": "Je vois des immeubles tomber comme la foudre",
@@ -650,353 +818,301 @@
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "16:05",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "21:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "13:50",
+          "date": "2026-12-23",
+          "heure": "15:55",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42754/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42822/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "18:20",
+          "date": "2026-12-24",
+          "heure": "15:55",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42755/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42841/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "16:05",
+          "date": "2026-12-25",
+          "heure": "15:55",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42791/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42850/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "21:00",
+          "date": "2026-12-26",
+          "heure": "15:55",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42793/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42870/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "14:00",
+          "date": "2026-12-27",
+          "heure": "15:55",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42802/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42837/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "20:45",
+          "date": "2026-12-28",
+          "heure": "15:55",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42804/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42882/"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d5994992522fc97f.jpg",
-      "cast": "Anthony Boyle, Joe Cole, Jay Lycurgo",
+      "cast": "Anthony Boyle, Joe Cole, Jay Lycurgo, Daryl McCormack, Lola Petticrew",
       "backdrop": "https://image.tmdb.org/t/p/w1280/hpeJZsjwcySRYOxveHZlETVBwE3.jpg",
-      "imdbRating": 5.8,
+      "imdbRating": 6.2,
       "trailer": "https://www.youtube.com/watch?v=zykVRYgvDiU"
     },
     {
-      "titre": "Un bon petit soldat",
-      "slug": "un-bon-petit-soldat",
+      "titre": "Une famille de Singapour",
+      "slug": "une-famille-de-singapour",
       "titreOriginal": null,
       "annee": 2026,
-      "realisateur": "Stéphane Brizé",
-      "duree": 102,
+      "realisateur": "Anthony Chen",
+      "duree": 157,
       "genres": [
-        "Drama"
+        "Drama",
+        "Family"
       ],
-      "synopsis": "Nouvellement embauchée dans le département des Ressources Humaines d'une grande compagnie d'assurances, Carla Moretti doit travailler à réconcilier le bien-être des salariés avec les objectifs de performance de l'entreprise. Jusqu'à ce qu'elle découvre un cas de management toxique dans un des services dont elle a la responsabilité. Entre compromis et compromissions, la ligne de crête sur laquelle elle évolue devient de plus en plus étroite.",
-      "imdbId": "tt41802342",
+      "synopsis": "Singapour, aujourd'hui. Junyang, 21 ans, est amoureux d'une jeune fille timide et rêve sa vie sans accomplir grand-chose. Son père, un veuf qui travaille dur pour les faire vivre, courtise une femme exubérante. Ensemble, les deux générations devront cohabiter et réinventer une famille.",
+      "imdbId": "tt13848364",
       "source": "lumiere",
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "16:25",
-          "version": "VF"
+          "date": "2026-12-23",
+          "heure": "13:40",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42817/"
         },
         {
-          "date": "2026-12-19",
-          "heure": "20:55",
-          "version": "VF"
+          "date": "2026-12-23",
+          "heure": "20:45",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42818/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "13:50",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42762/"
+          "date": "2026-12-24",
+          "heure": "13:40",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42828/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "18:30",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42763/"
+          "date": "2026-12-25",
+          "heure": "20:45",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42849/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "16:25",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42800/"
+          "date": "2026-12-26",
+          "heure": "13:40",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42861/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "20:55",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42801/"
+          "date": "2026-12-26",
+          "heure": "20:45",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42862/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "16:25",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42811/"
+          "date": "2026-12-27",
+          "heure": "13:40",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42877/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "20:55",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42812/"
+          "date": "2026-12-27",
+          "heure": "20:45",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42878/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "13:40",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42873/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "20:45",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42874/"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/48c8f037f8d98004.jpg",
-      "cast": "Alba Rohrwacher, Vincent Lindon, Sharif Andoura",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/4NNWt9lFG3VY6SnsttrT9Cph9Fm.jpg",
-      "imdbRating": 6.966,
-      "trailer": "https://www.youtube.com/watch?v=De3Am0hSQu8"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/cfbc7ed268d2d682.jpg",
+      "cast": "Yann Yann Yeo, Koh Jia Ler, Andi Lim, Regene Lim, Alaric Tay",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/9xGnS3dtcSUm5YTbxXAqqeLMcp2.jpg",
+      "imdbRating": 6.0,
+      "trailer": "https://www.youtube.com/watch?v=yxF3y92E9l8"
     },
     {
-      "titre": "Paper Tiger",
-      "slug": "paper-tiger",
+      "titre": "The Education Of Jane Cumming",
+      "slug": "the-education-of-jane-cumming",
       "titreOriginal": null,
       "annee": 2026,
-      "realisateur": "James Gray",
+      "realisateur": "Sophie Heldman",
       "duree": 114,
       "genres": [
-        "Crime",
-        "Drama",
-        "Thriller"
-      ],
-      "synopsis": "Deux frères que tout oppose s'unissent pour une affaire douteuse liée à la mafia russe. Mais ce qui devait être une opportunité devient un cauchemar, mettant en péril leur famille, leur intégrité, et leur lien fraternel.",
-      "imdbId": "tt34385689",
-      "source": "lumiere",
-      "cinema": "Lumière Bellecour",
-      "seances": [
-        {
-          "date": "2026-12-19",
-          "heure": "13:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "18:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "16:00",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42756/"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "20:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42761/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "13:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42790/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "18:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42796/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "16:15",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42803/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "18:20",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42807/"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/be634f73251a1712.jpg",
-      "cast": "Adam Driver, Scarlett Johansson, Miles Teller",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/rtnb10BltqPY1p1WFPMhy4tQNzr.jpg",
-      "imdbRating": 7.03,
-      "trailer": "https://www.youtube.com/watch?v=IXWOWVBUfko"
-    },
-    {
-      "titre": "La Panthère des neiges",
-      "slug": "la-panthere-des-neiges",
-      "titreOriginal": null,
-      "annee": 2021,
-      "realisateur": "Marie Amiguet, Vincent Munier",
-      "duree": 92,
-      "genres": [
-        "Documentary"
-      ],
-      "synopsis": "Au coeur des hauts plateaux tibétains, le photographe Vincent Munier entraîne l'écrivain Sylvain Tesson dans sa quête de la panthère des neiges. Il l'initie à l'art délicat de l'affût, à la lecture des traces et à la patience nécessaire pour entrevoir les bêtes. En parcourant les sommets habités par des présences invisibles, les deux hommes tissent un dialogue sur notre place parmi les êtres vivants et célèbrent la beauté du monde.",
-      "imdbId": "tt11937680",
-      "source": "lumiere",
-      "cinema": "Lumière Bellecour",
-      "seances": [
-        {
-          "date": "2026-12-22",
-          "heure": "18:45",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42460/"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/da62b0934f70e897.jpg",
-      "cast": "Sylvain Tesson, Vincent Munier",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/qw0nzEPtZ3TVz3kEerwFsz0IX7e.jpg",
-      "imdbRating": 8.0,
-      "trailer": "https://www.youtube.com/watch?v=g3wepiH_hjY"
-    },
-    {
-      "titre": "Du fioul dans les artères",
-      "slug": "du-fioul-dans-les-arteres",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Pierre Le Gall",
-      "duree": 91,
-      "genres": [
         "Drama"
       ],
-      "synopsis": "Étienne est routier. Accroché à la route, il réduit sa vie affective à des rencontres anonymes et éphémères sur des parkings. Quand il croise Bartosz, un camionneur polonais, sa solitude est bouleversée.",
-      "imdbId": "tt35495082",
+      "synopsis": "Édimbourg, 1810. Jane Pirie et Marianne Woods, deux enseignantes, se lancent dans l'aventure d'une vie indépendante à deux et ouvrent un pensionnat pour jeunes filles. L'arrivée de Jane Cumming, adolescente métisse venue des Indes, bouleverse leur fragile équilibre. Tiré d'une histoire vraie, THE EDUCATION OF JANE CUMMING est un drame historique qui aborde, avec élégance et sensibilité,  des questions universelles : la différence, l'émancipation des femmes et le poids des conventions.",
+      "imdbId": "tt27811182",
       "source": "lumiere",
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "16:45",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42759/"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "18:45",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42760/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "16:45",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42795/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "20:55",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42797/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "16:30",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42806/"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/612f30dad2afe309.jpg",
-      "cast": "Alexis Manenti, Julian Swiezewski, Armindo Alves",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/c4uK9427aoTn8XWZ6kq16FQ7su9.jpg",
-      "imdbRating": 6.962,
-      "trailer": "https://www.youtube.com/watch?v=UamGzlLrqQk"
-    },
-    {
-      "titre": "La Gradiva",
-      "slug": "la-gradiva",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Marine Atlan",
-      "duree": 145,
-      "genres": [
-        "Drama"
-      ],
-      "synopsis": "Un groupe de lycéens français part en voyage scolaire à Naples pour découvrir les ruines de Pompéi et ses corps pétrifiés par le Vésuve. C'est là que le vertige les saisit brutalement. L'un après l'autre, ils se laissent submerger par le désir et la colère jusqu'à s'y abandonner complètement.",
-      "imdbId": "tt36107185",
-      "source": "lumiere",
-      "cinema": "Lumière Bellecour",
-      "seances": [
-        {
-          "date": "2026-12-19",
-          "heure": "14:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "18:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "15:55",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42758/"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "20:30",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42757/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "14:00",
-          "version": "VFST",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42794/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "18:15",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42792/"
-        },
-        {
-          "date": "2026-12-22",
+          "date": "2026-12-23",
           "heure": "13:40",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42805/"
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42821/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "20:35",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42808/"
+          "date": "2026-12-23",
+          "heure": "18:30",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42820/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "13:40",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42840/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "18:30",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42830/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "18:30",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42848/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "13:40",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42869/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "18:30",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42864/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "13:40",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42836/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "18:30",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42880/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "13:40",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42881/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "18:30",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42876/"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/95bf97efaae1652e.jpg",
-      "cast": "A. Buresi, C. Quignard, S. Gerin",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/kt8bR6HCWto7MRzLy1J67OVeOpy.jpg",
-      "imdbRating": 7.2,
-      "trailer": "https://www.youtube.com/watch?v=qC9Keq5biXw"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/dd6ff0b2a291a488.jpg",
+      "cast": "Flora Nicholson, CLARE DUNNE, Mia Tharia, Fiona Shaw, Sadie Shimmin",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/oEUKetllZMCOXB9oLzisi0s3ZaV.jpg",
+      "imdbRating": 0.0
+    },
+    {
+      "titre": "The Baltimorons - Noël à Baltimore",
+      "slug": "the-baltimorons-noel-a-baltimore",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Jay Duplass",
+      "duree": 100,
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "synopsis": "Le veille de Noël, Cliff, humoriste qui se relève doucement d'une grosse dépression, se casse une dent. Il se rend chez Didi, dentiste de garde et fraîchement divorcée. Par un concours de circonstances, leur rencontre se transforme en odyssée urbaine dans les rues glacées de Baltimore. Entre rencontres improbables et aveux désarmants, Didi et Cliff font durer leur virée jusqu'au bout de la nuit.",
+      "imdbId": "tt35520290",
+      "source": "lumiere",
+      "cinema": "Lumière Bellecour",
+      "seances": [
+        {
+          "date": "2026-12-23",
+          "heure": "14:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42813/"
+        },
+        {
+          "date": "2026-12-23",
+          "heure": "18:35",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42814/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "16:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42826/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "18:35",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42845/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "16:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42855/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "20:50",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42856/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "14:00",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42832/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "18:35",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42833/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "16:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42859/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "20:50",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42860/"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/e4c0cb60ca9381a6.jpg",
+      "cast": "Michael Strassner, Liz Larsen, Olivia Luccardi, Chris Strassner, Jessie Cohen",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/coon7luAq01HIUr4qWvujZ04EDX.jpg",
+      "imdbRating": 6.369,
+      "trailer": "https://www.youtube.com/watch?v=F6t-h68UuhI"
     },
     {
       "titre": "Club Kid",
@@ -1015,149 +1131,251 @@
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "14:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "18:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "16:00",
+          "date": "2026-12-23",
+          "heure": "16:05",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42764/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42815/"
         },
         {
-          "date": "2026-12-20",
+          "date": "2026-12-23",
           "heure": "20:40",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42765/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42816/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "14:00",
+          "date": "2026-12-24",
+          "heure": "18:25",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42798/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42827/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "18:30",
+          "date": "2026-12-25",
+          "heure": "16:05",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42799/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42844/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "14:00",
+          "date": "2026-12-25",
+          "heure": "20:40",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42809/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42846/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "18:30",
+          "date": "2026-12-26",
+          "heure": "13:50",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42810/"
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42853/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "18:25",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42854/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "16:05",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42834/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "20:40",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42835/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "13:50",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42857/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "18:25",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42858/"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/5df60d82359a38f4.jpg",
-      "cast": "Jordan Firstman, Reggie Absolom, Diego Calva",
+      "cast": "Jordan Firstman, Reggie Absolom, Diego Calva, Cara Delevingne, Miss Benny",
       "backdrop": "https://image.tmdb.org/t/p/w1280/m5zcXuV4qR9fBgXjPndLIPOcasF.jpg",
       "imdbRating": 8.0,
       "trailer": "https://www.youtube.com/watch?v=uD5JAfk0o1Q"
     },
     {
-      "titre": "Le Facteur Humain",
-      "slug": "le-facteur-humain",
+      "titre": "Du fioul dans les artères",
+      "slug": "du-fioul-dans-les-arteres",
       "titreOriginal": null,
       "annee": 2026,
-      "realisateur": "Nicolas Saada",
-      "duree": 64,
-      "genres": [],
-      "synopsis": "Simon, ingénieur cognitif chez Forbin, géant du numérique, découvre que la technologie qu'il vient de concevoir permettra à l'entreprise de contrôler les cerveaux des êtres humains via leurs smartphones. Sabotant ce projet, il voit Forbin et ses hommes se lancer à ses trousses. Réfugié au musée d'Orsay, où des rebelles recourent à l'art pour échapper à la mainmise du numérique, Simon tente de convaincre son ancienne petite amie, Anna, de rejoindre sa lutte. Mais le musée lui-même se révélera bie…",
-      "imdbId": "tt33511122",
-      "source": "lumiere",
-      "cinema": "Lumière Fourmi",
-      "seances": [
-        {
-          "date": "2026-12-19",
-          "heure": "18:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "19:10",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238775/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "13:40",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238781/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "15:45",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238796/"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/c1e5a91f248f8dbd.jpg",
-      "cast": "Stéphane Bak, Mathilde Ollivier, Grégoire Colin, Frederick Wiseman, Dimitri Doré",
-      "imdbRating": 4.0
-    },
-    {
-      "titre": "Six mois dans la maison rose et bleue",
-      "slug": "six-mois-dans-la-maison-rose-et-bleue",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Bruno Santamaría Razo",
-      "duree": 104,
+      "realisateur": "Pierre Le Gall",
+      "duree": 91,
       "genres": [
         "Drama"
       ],
-      "synopsis": "Mexico, début des années 90. Bruno grandit dans une famille joyeuse et insouciante. Le jour de ses onze ans, il apprend que son père est malade, mais tout le monde continue à chanter et danser pour conjurer le sort, comme dans une chanson de salsa. Trente ans plus tard, Bruno filme. Il cherche à se souvenir de ces six mois dans la maison rose et bleue de son enfance.",
-      "imdbId": "tt41742035",
+      "synopsis": "Étienne est routier. Accroché à la route, il réduit sa vie affective à des rencontres anonymes et éphémères sur des parkings. Quand il croise Bartosz, un camionneur polonais, sa solitude est bouleversée.",
+      "imdbId": "tt35495082",
       "source": "lumiere",
-      "cinema": "Lumière Fourmi",
+      "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-19",
+          "date": "2026-12-23",
           "heure": "16:40",
-          "version": "VOSTFR"
+          "version": "VFST",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42819/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "12:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238772/"
+          "date": "2026-12-24",
+          "heure": "16:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42829/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "20:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238776/"
+          "date": "2026-12-25",
+          "heure": "16:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42847/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "16:35",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238783/"
+          "date": "2026-12-26",
+          "heure": "16:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42863/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "20:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238802/"
+          "date": "2026-12-27",
+          "heure": "16:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42879/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "16:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42875/"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3139abd33597b68b.jpg",
-      "cast": "Jade Reyes, Sofía Espinosa, Gabino Rodriguez, Eduardo Gómez, Valeria Vanegas",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/tvd38hTtDf9VzWlApQI2ANtwXK3.jpg",
-      "imdbRating": 7.5,
-      "trailer": "https://www.youtube.com/watch?v=M9cxzZJ5mBk"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/612f30dad2afe309.jpg",
+      "cast": "Alexis Manenti, Julian Swiezewski, Armindo Alves, Stéphanie Chamot, Michael Lavin",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/c4uK9427aoTn8XWZ6kq16FQ7su9.jpg",
+      "imdbRating": 7.0,
+      "trailer": "https://www.youtube.com/watch?v=UamGzlLrqQk"
+    },
+    {
+      "titre": "La Gradiva",
+      "slug": "la-gradiva",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Marine Atlan",
+      "duree": 145,
+      "genres": [
+        "Drama"
+      ],
+      "synopsis": "Un groupe de lycéens français part en voyage scolaire à Naples pour découvrir les ruines de Pompéi et ses corps pétrifiés par le Vésuve. C'est là que le vertige les saisit brutalement. L'un après l'autre, ils se laissent submerger par le désir et la colère jusqu'à s'y abandonner complètement.",
+      "imdbId": "tt36107185",
+      "source": "lumiere",
+      "cinema": "Lumière Bellecour",
+      "seances": [
+        {
+          "date": "2026-12-23",
+          "heure": "18:10",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42823/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "18:10",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42842/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "18:10",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42851/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "18:10",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42871/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "18:10",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42838/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "18:10",
+          "version": "VFST",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42883/"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/95bf97efaae1652e.jpg",
+      "cast": "A. Buresi, C. Quignard, S. Gerin",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/afIh0heLLZ9Yne6zaxP8haQ9CRl.jpg",
+      "imdbRating": 7.2,
+      "trailer": "https://www.youtube.com/watch?v=qC9Keq5biXw"
+    },
+    {
+      "titre": "Mysterious Skin",
+      "slug": "mysterious-skin",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Gregg Araki",
+      "duree": 105,
+      "genres": [
+        "Drama"
+      ],
+      "synopsis": "À huit ans, Brian se réveille dans la cave de sa maison, le nez en sang, sans souvenir de ce qui lui est arrivé. Dix ans plus tard, convaincu d'avoir été enlevé par des extraterrestres, il tente de retrouver Neil, un garçon de son ancienne équipe de baseball devenu un jeune homme magnétique et insaisissable. Avec lui, Brian cherche à dénouer le mystère de leur enfance, qui les empêche encore de vivre.",
+      "imdbId": "tt0370986",
+      "source": "lumiere",
+      "cinema": "Lumière Bellecour",
+      "seances": [
+        {
+          "date": "2026-12-23",
+          "heure": "20:55",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42824/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "13:50",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42825/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "20:55",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42852/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "20:55",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42872/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "20:55",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42839/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "20:55",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42884/"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/9a5963349d22ae40.jpg",
+      "cast": "Brady Corbet, JOSEPH GORDON-LEVITT, Elisabeth Shue, Michelle Trachtenberg, Chase Ellison",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/fg7n4tQTPnUV5JLjlkI0daeLbbn.jpg",
+      "imdbRating": 7.722,
+      "trailer": "https://www.youtube.com/watch?v=Ql147MSr0f0"
     },
     {
       "titre": "Demain je tombe amoureux",
@@ -1175,21 +1393,28 @@
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "12:40",
-          "version": "VF"
+          "date": "2026-12-23",
+          "heure": "15:50",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238918/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "14:45",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238769/"
+          "date": "2026-12-25",
+          "heure": "16:30",
+          "version": "VFST",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238941/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "16:15",
+          "date": "2026-12-26",
+          "heure": "13:00",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238778/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238953/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "18:20",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238969/"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/911f61ea714aaa44.jpg",
@@ -1214,39 +1439,46 @@
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "18:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "20:50",
+          "date": "2026-12-23",
+          "heure": "20:40",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238767/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238920/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "20:30",
+          "date": "2026-12-24",
+          "heure": "17:00",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238930/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "14:50",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238940/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "14:45",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238949/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "19:10",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238965/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "17:00",
           "version": "VFST",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238780/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238799/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "21:10",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238794/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238981/"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/c0885a966a9df317.jpg",
       "cast": "Louise Coldefy, Julia Piaton, Artus, Albert Dupontel, Johann Dionnet",
       "backdrop": "https://image.tmdb.org/t/p/w1280/h5sUWuxdA1PkPK7p3Y5jFy0eqQa.jpg",
-      "imdbRating": 5.5,
+      "imdbRating": 5.563,
       "trailer": "https://www.youtube.com/watch?v=deJSWzIU1H0"
     },
     {
@@ -1265,38 +1497,40 @@
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "12:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-19",
-          "heure": "17:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "12:40",
+          "date": "2026-12-23",
+          "heure": "18:30",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238768/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238919/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "13:40",
+          "date": "2026-12-25",
+          "heure": "18:45",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238786/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238942/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "13:40",
+          "date": "2026-12-26",
+          "heure": "18:40",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238795/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238955/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "20:35",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238970/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "20:55",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238983/"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3884becba954bf40.jpg",
       "cast": "Manijeh Hekmat",
       "backdrop": "https://image.tmdb.org/t/p/w1280/vMZSG9ppXdHHSW7zXoThi4EvU6o.jpg",
-      "imdbRating": 7.5,
+      "imdbRating": 7.75,
       "trailer": "https://www.youtube.com/watch?v=Y8pq8JeAUws"
     },
     {
@@ -1317,27 +1551,34 @@
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-19",
+          "date": "2026-12-23",
           "heure": "20:20",
-          "version": "VOSTFR"
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238915/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "18:25",
+          "date": "2026-12-25",
+          "heure": "18:30",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238766/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238934/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "18:40",
+          "date": "2026-12-26",
+          "heure": "20:50",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238784/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238947/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "18:50",
+          "date": "2026-12-27",
+          "heure": "16:50",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238793/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238959/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "20:55",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238975/"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/f27294627801b2ba.jpg",
@@ -1347,97 +1588,116 @@
       "trailer": "https://www.youtube.com/watch?v=UuSVHYjtkcs"
     },
     {
-      "titre": "Behemoth!",
-      "slug": "behemoth",
+      "titre": "Paper Tiger",
+      "slug": "paper-tiger",
       "titreOriginal": null,
       "annee": 2026,
-      "realisateur": "Tony Gilroy",
-      "duree": 127,
+      "realisateur": "James Gray",
+      "duree": 114,
       "genres": [
+        "Crime",
         "Drama",
-        "Music"
+        "Thriller"
       ],
-      "synopsis": "Violoncelliste de talent, Alex Serian revient à Los Angeles, après vingt années passées sur les routes. La musique, qui a toujours été le fil conducteur de son existence, une force aussi omniprésente que dévorante, entraîne Alex dans une aventure qui le changera à jamais.",
-      "imdbId": "tt36415529",
+      "synopsis": "Deux frères que tout oppose s'unissent pour une affaire douteuse liée à la mafia russe. Mais ce qui devait être une opportunité devient un cauchemar, mettant en péril leur famille, leur intégrité, et leur lien fraternel.",
+      "imdbId": "tt34385689",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "13:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-20",
+          "date": "2026-12-23",
           "heure": "20:20",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238771/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238911/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "21:00",
+          "date": "2026-12-24",
+          "heure": "16:10",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238785/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238927/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "20:30",
+          "date": "2026-12-25",
+          "heure": "21:05",
           "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238798/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238939/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "18:25",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238951/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "20:50",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238966/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "16:20",
+          "version": "VOSTFR",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238977/"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/16788f5497e3903d.jpg",
-      "cast": "Pedro Pascal, Will Arnett, Eva Victor, Olivia Wilde, Kaya Ralls",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/b3YTMlknqSqJVV7I45kIQNVzErs.jpg",
-      "imdbRating": 7.0,
-      "trailer": "https://www.youtube.com/watch?v=16G_ee05Wdw"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/be634f73251a1712.jpg",
+      "cast": "Adam Driver, Scarlett Johansson, Miles Teller, Rosslyn Luke, Michael Alix",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
+      "imdbRating": 7.1,
+      "trailer": "https://www.youtube.com/watch?v=IXWOWVBUfko"
     },
     {
-      "titre": "Le Grinch",
-      "slug": "le-grinch",
+      "titre": "Un bon petit soldat",
+      "slug": "un-bon-petit-soldat",
       "titreOriginal": null,
-      "annee": 2018,
-      "realisateur": "SCOTT MOSIER, Yarrow Cheney",
-      "duree": 86,
+      "annee": 2026,
+      "realisateur": "Stéphane Brizé",
+      "duree": 102,
       "genres": [
-        "Animation",
-        "Comedy",
-        "Family"
+        "Drama"
       ],
-      "synopsis": "Chaque année à Noël, les Chous viennent perturber la tranquillité solitaire du Grinch avec des célébrations toujours plus grandioses, brillantes et bruyantes. Quand les Chous déclarent qu'ils vont célébrer Noël trois fois plus fort cette année, le Grinch réalise qu'il n'a plus qu'une solution pour retrouver la paix et la tranquillité: il doit voler Noël.",
-      "imdbId": "tt2709692",
+      "synopsis": "Nouvellement embauchée dans le département des Ressources Humaines d'une grande compagnie d'assurances, Carla Moretti doit travailler à réconcilier le bien-être des salariés avec les objectifs de performance de l'entreprise. Jusqu'à ce qu'elle découvre un cas de management toxique dans un des services dont elle a la responsabilité. Entre compromis et compromissions, la ligne de crête sur laquelle elle évolue devient de plus en plus étroite.",
+      "imdbId": "tt41802342",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "14:50",
-          "version": "VF"
+          "date": "2026-12-24",
+          "heure": "13:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238922/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "14:50",
+          "date": "2026-12-25",
+          "heure": "19:00",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238773/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238938/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "14:00",
+          "date": "2026-12-26",
+          "heure": "12:40",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238777/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238948/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "15:50",
+          "date": "2026-12-27",
+          "heure": "15:10",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238800/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238963/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "13:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238971/"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d81eee05031e5ed4.jpg",
-      "cast": "Laurent Lafitte, Lior Chabbat, Nicolas Marié",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/5lWIYxYEqWi8j3ZloxXntw3ImBo.jpg",
-      "imdbRating": 6.87,
-      "trailer": "https://www.youtube.com/watch?v=SXWg6qcokc8"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/48c8f037f8d98004.jpg",
+      "cast": "Alba Rohrwacher, Vincent Lindon, Sharif Andoura, David Talbot, Renaud Petitjean",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/4NNWt9lFG3VY6SnsttrT9Cph9Fm.jpg",
+      "imdbRating": 6.933,
+      "trailer": "https://www.youtube.com/watch?v=De3Am0hSQu8"
     },
     {
       "titre": "Le Noël d'Ernest et Célestine",
@@ -1455,33 +1715,52 @@
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "14:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "14:50",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238764/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "15:05",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238782/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "15:30",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238791/"
-        },
-        {
           "date": "2026-12-23",
           "heure": "14:00",
           "version": "VF",
           "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/237592/"
+        },
+        {
+          "date": "2026-12-23",
+          "heure": "14:10",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238807/"
+        },
+        {
+          "date": "2026-12-23",
+          "heure": "14:20",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238914/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "15:45",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238923/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "15:00",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238932/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "12:30",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238944/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "15:15",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238958/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "15:45",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238972/"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3022b5b76caaad77.jpg",
@@ -1489,98 +1768,58 @@
       "imdbRating": 5.0
     },
     {
-      "titre": "Les Misérables",
-      "slug": "les-miserables",
+      "titre": "Hugo Cabret",
+      "slug": "hugo-cabret",
       "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Fred Cavayé",
-      "duree": 176,
+      "annee": 2011,
+      "realisateur": "Martin Scorsese",
+      "duree": 128,
       "genres": [
-        "Action",
-        "Drama",
-        "History"
-      ],
-      "synopsis": "Libéré après 19 ans de bagne pour le vol d'un pain, Jean Valjean décide de changer de vie et de faire le bien autour de lui. Sous une fausse identité, il devient avec le temps un notable respecté de tous. Venant en aide à Fantine, une ouvrière mourante, il promet de sauver sa fille, Cosette, des griffes des cruels Thénardier. Mais son passé le rattrape : l'inspecteur Javert, un policier implacable au passé lui aussi tourmenté, le traque sans relâche afin de le renvoyer au bagne. Dans un Paris en…",
-      "imdbId": "tt35518109",
-      "source": "lumiere",
-      "cinema": "Lumière Fourmi",
-      "seances": [
-        {
-          "date": "2026-12-19",
-          "heure": "19:45",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "16:55",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238770/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "15:45",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238787/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "17:10",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238797/"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/b8970f4e86d03f3a.jpg",
-      "cast": "Vincent Lindon, Tahar Rahim, Camille Cottin, Benjamin Lavernhe, Noémie Merlant",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/2IAY24dGrbGnafJ3ENXmCDTDvxg.jpg",
-      "imdbRating": 7.026,
-      "trailer": "https://www.youtube.com/watch?v=ZZRo2fIbomE"
-    },
-    {
-      "titre": "Le Corset",
-      "slug": "le-corset",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Louis Clichy",
-      "duree": 90,
-      "genres": [
-        "Animation",
+        "Adventure",
         "Drama",
         "Family"
       ],
-      "synopsis": "Dans une ferme au coeur de la Beauce, Christophe, 11 ans, règle ses pas sur ceux de son père. Mais à l'école, à la maison, sur le tracteur, Christophe penche... et tombe. Il est obligé de porter un corset pour filer droit. Tandis que la ferme traverse des moments difficiles, Christophe grandit comme il peut. Il découvre la musique et fait la rencontre de Clara, avec qui tout semble devenir possible.",
-      "imdbId": "tt36639956",
+      "synopsis": "Dans le Paris des années 30, le jeune Hugo est un orphelin de douze ans qui vit dans une gare. Son passé est un mystère et son destin une énigme. De son père, il ne lui reste qu'un étrange automate dont il cherche la clé - en forme de coeur - qui pourrait le faire fonctionner. En rencontrant Isabelle, il a peut-être trouvé la clé, mais ce n'est que le début de l'aventure...",
+      "imdbId": "tt0970179",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "16:30",
-          "version": "VF"
+          "date": "2026-12-24",
+          "heure": "13:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238926/"
         },
         {
-          "date": "2026-12-20",
-          "heure": "16:30",
+          "date": "2026-12-25",
+          "heure": "14:40",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238765/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238936/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "18:30",
+          "date": "2026-12-26",
+          "heure": "14:00",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238779/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238483/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "17:00",
+          "date": "2026-12-27",
+          "heure": "12:40",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238792/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238957/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "13:50",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238976/"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d169654620115137.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/15xJ819H4W6bBt5buS9wHJ86HTp.jpg",
-      "imdbRating": 8.1,
-      "cast": "Gary Clichy, Rod Paradot, Dimitri Colas",
-      "trailer": "https://www.youtube.com/watch?v=hBG2AybVRXg"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/48e7cae4f9cb45d7.jpg",
+      "cast": "Asa Butterfield, Chloe Grace Moretz, Ben Kingsley, Sacha Baron Cohen, Ray Winstone",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/Aj81Gu3u1a64qXFOLDuF5gdxyy0.jpg",
+      "imdbRating": 7.17,
+      "trailer": "https://www.youtube.com/watch?v=NkfHwcM4Aqg"
     },
     {
       "titre": "Les Braves (Coward)",
@@ -1600,27 +1839,34 @@
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "20:25",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "16:35",
+          "date": "2026-12-23",
+          "heure": "15:50",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238774/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238916/"
         },
         {
-          "date": "2026-12-21",
-          "heure": "20:55",
+          "date": "2026-12-25",
+          "heure": "20:50",
           "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238789/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238943/"
         },
         {
-          "date": "2026-12-22",
-          "heure": "17:50",
+          "date": "2026-12-26",
+          "heure": "20:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238952/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "12:40",
           "version": "VFST",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238801/"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238962/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "20:30",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238979/"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/a4651485a1768c06.jpg",
@@ -1630,177 +1876,277 @@
       "trailer": "https://www.youtube.com/watch?v=vyRlBGfVlvQ"
     },
     {
-      "titre": "Congo Boy",
-      "slug": "congo-boy",
+      "titre": "Camembert",
+      "slug": "camembert",
       "titreOriginal": null,
       "annee": 2026,
-      "realisateur": "Rafiki Fariala",
-      "duree": 90,
+      "realisateur": "Matthieu Rumani, Nicolas Slomka",
+      "duree": 91,
       "genres": [
-        "Drama"
+        "Comedy"
       ],
-      "synopsis": "Bangui. Robert a 17 ans et rêve de faire carrière dans la musique. Mais il n'est pas un Centrafricain comme les autres. Il est un réfugié congolais. Lorsque ses parents sont arrêtés, il doit s'occuper seul de ses quatre jeunes frère et soeurs. Il jongle alors entre petits boulots et révisions du bac, tout en évitant les milices qui font régner la terreur dans la ville. Un jour, il apprend qu'un concours musical est organisé. Gagner devient son seul espoir.",
-      "imdbId": "tt41592086",
+      "synopsis": "Stan, trentenaire d'origine modeste, rencontre pour la première fois la famille de sa petite amie Cléo. Il découvre alors la tradition familiale : à chaque anniversaire de France, l'impressionnante maîtresse de maison, on lance une partie de Trivial Pursuit ©. Il sait qu'il n'a aucune chance face à ces amoureux de la culture, mais il n'a pas le choix : toute la famille doit participer, sans exception. Qu'est-ce qui pourrait mal tourner ? Après tout ce n'est qu'un jeu de société...",
+      "imdbId": "tt39314834",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-19",
-          "heure": "15:35",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-20",
-          "heure": "13:00",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238763/"
-        },
-        {
-          "date": "2026-12-21",
-          "heure": "19:05",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238788/"
-        },
-        {
-          "date": "2026-12-22",
-          "heure": "13:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238790/"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/5a62c0b32118b3cc.jpg",
-      "cast": "Bradley Fiomona, Dieufera Sana, Hubert Ngbolo, Christy Djomanda Louba, Gloria Ambacko",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/mCF79jj7s5KZAyqxvNGJxEnF32P.jpg",
-      "imdbRating": 6.6,
-      "trailer": "https://www.youtube.com/watch?v=CJux7slLVFk"
-    },
-    {
-      "titre": "Il faut sauver Noël",
-      "slug": "il-faut-sauver-noel",
-      "titreOriginal": null,
-      "annee": 2014,
-      "realisateur": "Douglas Barr",
-      "duree": 42,
-      "genres": [
-        "Drama",
-        "Family",
-        "Fantasy"
-      ],
-      "synopsis": "Au village, tout le monde se prépare pour Noël. Mais cette année, un évènement va venir perturber la fête : toutes les décorations ont disparu, plus aucune boule pour décorer les sapins ! Nos deux jeunes héros vont devoir découvrir qui se cache derrière ce mystère.\r\nUn programme de 2 courts métrages.\r\n\r\nCINÉ DOUDOU\r\nDIMANCHE 20 DÉCEMBRE - 10H30",
-      "imdbId": "tt3595848",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "10:30",
+          "date": "2026-12-23",
+          "heure": "16:20",
           "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR67C8U#showsession?id=emsx121700009450&ps=EMS1217",
-          "date": "2026-12-20"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238910/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "17:20",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238924/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "16:35",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238933/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "17:00",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238945/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "19:10",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238960/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "17:15",
+          "version": "VFST",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238973/"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/b92f668a83b0a685.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/kqxutpfTc3QjFqZ6IMso54Hxtug.jpg",
-      "imdbRating": 5.957,
-      "cast": "Tiffani Thiessen, Josh Hopkins, Max Charles",
-      "trailer": "https://www.youtube.com/watch?v=UH5AcQQzA94"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/021da6d77de72c21.jpg",
+      "cast": "Kristin Scott Thomas, Alex Lutz, Pascale Arbillot, Bernard Le Coq, Panayotis Pascot",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/s81ElK32D29xS9B6U44NNYl4qbx.jpg",
+      "imdbRating": 6.641,
+      "trailer": "https://www.youtube.com/watch?v=KemlQpBeiJM"
     },
     {
-      "titre": "Demain je tombe amoureux",
-      "slug": "demain-je-tombe-amoureux",
+      "titre": "Jupiter",
+      "slug": "jupiter",
       "titreOriginal": null,
       "annee": 2026,
-      "realisateur": "Martin Provost",
-      "duree": 107,
+      "realisateur": "Alexandre Smia",
+      "duree": 87,
       "genres": [
-        "Comedy"
+        "Action",
+        "Adventure",
+        "Romance"
       ],
-      "synopsis": "Le jour de son départ à la retraite, Émile, professeur de lettres à Dieppe, donne à ses jeunes élèves un dernier cours sur la littérature et l’amour, les encourageant à devenir les poètes de leurs propres existences. Une élève l'interroge sur ses propres sentiments. Émile est-il toujours amoureux de sa femme ? Incapable de répondre, il découvre, une fois rentré chez lui, que sa femme l’a quitté. Le voilà contraint d’appliquer à lui-même ses propres préceptes. Deux rencontres et une retrouvaille …",
-      "imdbId": "tt38970702",
-      "source": "zola",
-      "cinema": "Le Zola",
+      "synopsis": "Fraîchement élu, le président Paul Archambault doit affronter une crise sans précédent : son homologue russe, cible d'un attentat, brandit un ultimatum nucléaire menaçant un allié de la France. Face au risque d'escalade militaire, le président réunit son état-major dans le bunker de l'Elysée. Dans le secret du Poste de Commandement Jupiter, Paul va devoir prendre une décision vertigineuse.",
+      "imdbId": "tt1617661",
+      "source": "lumiere",
+      "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "heure": "16:30",
+          "date": "2026-12-23",
+          "heure": "18:20",
           "version": "VF",
-          "resa_url": null,
-          "date": "2026-12-19"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238909/"
         },
         {
-          "heure": "14:00",
+          "date": "2026-12-24",
+          "heure": "19:10",
           "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYND09#showsession?id=emsx121700009463&ps=EMS1217",
-          "date": "2026-12-20"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238925/"
         },
         {
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYND09#showsession?id=emsx121700009464&ps=EMS1217",
-          "date": "2026-12-21"
-        },
-        {
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYND09#showsession?id=emsx121700009465&ps=EMS1217",
-          "date": "2026-12-22"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/2ac53d9e887a6ce5.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/1WVVqnO9Zz7S4T87Ly5at3WHiC.jpg",
-      "trailer": "https://www.youtube.com/watch?v=730ijaYKF5k",
-      "imdbRating": 6.333,
-      "cast": "Fabrice Luchini, Emmanuelle Devos, Chiara Mastroianni, Carole Bouquet, Hélène Alexandridis"
-    },
-    {
-      "titre": "Mariage au goût d’orange",
-      "slug": "mariage-au-gout-dorange",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Christophe Honoré",
-      "duree": 115,
-      "genres": [
-        "Drama"
-      ],
-      "synopsis": "La fratrie Puig comprend sept enfants. Et c’est aujourd’hui qu’on marie le petit dernier : Jacques. Nous sommes en mars 1978 dans les faubourgs de Nantes. Le père n’assiste pas aux noces, il a été banni de la famille. Les frères et les sœurs eux sont tous là, heureux de se retrouver. Jacques va épouser Martine. Entre eux deux, c’est un mariage d’amour. Mais est-ce que l’amour peut sauver des blessures de l’enfance ?",
-      "imdbId": "tt42007277",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "21:00",
-          "version": "VF",
-          "resa_url": null,
-          "date": "2026-12-19"
-        },
-        {
-          "heure": "16:15",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR97CUT#showsession?id=emsx121700009469&ps=EMS1217",
-          "date": "2026-12-20"
-        },
-        {
-          "heure": "18:30",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR97CUT#showsession?id=emsx121700009470&ps=EMS1217",
-          "date": "2026-12-21"
-        },
-        {
+          "date": "2026-12-25",
           "heure": "20:50",
           "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR97CUT#showsession?id=emsx121700009471&ps=EMS1217",
-          "date": "2026-12-21"
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238935/"
         },
         {
-          "heure": "18:20",
-          "version": "VFST",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR97CUT#showsession?id=emsx121700009472&ps=EMS1217",
-          "date": "2026-12-22"
+          "date": "2026-12-26",
+          "heure": "18:55",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238946/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "21:00",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238961/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "19:05",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238974/"
         }
       ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/38ddac343cb2eec6.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/6OOdXEQEMsOgcL71MDr84xfdc9M.jpg",
-      "trailer": "https://www.youtube.com/watch?v=6ENzbJy2qPE",
-      "imdbRating": 6.55,
-      "cast": "Adèle Exarchopoulos, Vincent Lacoste, Paul Kircher"
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/fe61802be17fe950.jpg",
+      "cast": "Denis Menochet, André Dussollier, Reda Kateb, Ella Rumpf, Dominique Blanc",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/w4hk4QG05nDuSgimpa7XAM6OyPX.jpg",
+      "imdbRating": 5.475,
+      "trailer": "https://www.youtube.com/watch?v=uvYX7bFHEu8"
+    },
+    {
+      "titre": "Le Corset",
+      "slug": "le-corset",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Louis Clichy",
+      "duree": 90,
+      "genres": [
+        "Animation",
+        "Drama",
+        "Family"
+      ],
+      "synopsis": "Dans une ferme au coeur de la Beauce, Christophe, 11 ans, règle ses pas sur ceux de son père. Mais à l'école, à la maison, sur le tracteur, Christophe penche... et tombe. Il est obligé de porter un corset pour filer droit. Tandis que la ferme traverse des moments difficiles, Christophe grandit comme il peut. Il découvre la musique et fait la rencontre de Clara, avec qui tout semble devenir possible.",
+      "imdbId": "tt36639956",
+      "source": "lumiere",
+      "cinema": "Lumière Fourmi",
+      "seances": [
+        {
+          "date": "2026-12-23",
+          "heure": "18:25",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238917/"
+        },
+        {
+          "date": "2026-12-24",
+          "heure": "18:30",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238928/"
+        },
+        {
+          "date": "2026-12-25",
+          "heure": "17:10",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238937/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "16:30",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238950/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "17:20",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238964/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "18:35",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238978/"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d169654620115137.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/15xJ819H4W6bBt5buS9wHJ86HTp.jpg",
+      "imdbRating": 8.1,
+      "cast": "Gary Clichy, Rod Paradot, Dimitri Colas",
+      "trailer": "https://www.youtube.com/watch?v=hBG2AybVRXg"
+    },
+    {
+      "titre": "Les Misérables",
+      "slug": "les-miserables",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Fred Cavayé",
+      "duree": 176,
+      "genres": [
+        "Action",
+        "Drama",
+        "History"
+      ],
+      "synopsis": "Libéré après 19 ans de bagne pour le vol d'un pain, Jean Valjean décide de changer de vie et de faire le bien autour de lui. Sous une fausse identité, il devient avec le temps un notable respecté de tous. Venant en aide à Fantine, une ouvrière mourante, il promet de sauver sa fille, Cosette, des griffes des cruels Thénardier. Mais son passé le rattrape : l'inspecteur Javert, un policier implacable au passé lui aussi tourmenté, le traque sans relâche afin de le renvoyer au bagne. Dans un Paris en…",
+      "imdbId": "tt35518109",
+      "source": "lumiere",
+      "cinema": "Lumière Fourmi",
+      "seances": [
+        {
+          "date": "2026-12-24",
+          "heure": "13:40",
+          "version": "VFST",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238929/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "15:15",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238954/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "15:00",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238968/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "13:40",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238980/"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/b8970f4e86d03f3a.jpg",
+      "cast": "Vincent Lindon, Tahar Rahim, Camille Cottin, Benjamin Lavernhe, Noémie Merlant",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/2IAY24dGrbGnafJ3ENXmCDTDvxg.jpg",
+      "imdbRating": 7.026,
+      "trailer": "https://www.youtube.com/watch?v=ZZRo2fIbomE"
+    },
+    {
+      "titre": "Route Algéricaine",
+      "slug": "route-algericaine",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Rabah Ameur-zaïmeche",
+      "duree": 108,
+      "genres": [
+        "Drama",
+        "Western"
+      ],
+      "synopsis": "Slimane, un vieux routier fatigué et malade, et Smaïn, son rippeur, ont pour mission de convoyer une cargaison au fin fond du Sahara algérien. En route, ils se font violemment agresser et dérober leur camion. Anna, une jeune chercheuse universitaire, et Sofiane, son compagnon de voyage, découvrent bientôt les deux hommes agonisants et leur portent secours...",
+      "imdbId": "tt43459267",
+      "source": "lumiere",
+      "cinema": "Lumière Fourmi",
+      "seances": [
+        {
+          "date": "2026-12-24",
+          "heure": "18:45",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238921/"
+        },
+        {
+          "date": "2026-12-26",
+          "heure": "20:50",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238956/"
+        },
+        {
+          "date": "2026-12-27",
+          "heure": "12:50",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238967/"
+        },
+        {
+          "date": "2026-12-28",
+          "heure": "18:45",
+          "version": "VF",
+          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238982/"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/ca2ebf869d3ee251.jpg",
+      "cast": "Slimane Dazi, Salim Ameur-zaïmeche, Ameziane Alioui, Smaïn Ameur-Zaïmèche, Liah O'Prey",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/jfHsmTiMT1NVCwdGMFgHs3Eeudj.jpg",
+      "imdbRating": 6.0,
+      "trailer": "https://www.youtube.com/watch?v=_EX0PQjcJu8"
     },
     {
       "titre": "Paper Tiger",
@@ -1820,24 +2166,6 @@
       "cinema": "Le Zola",
       "seances": [
         {
-          "heure": "18:40",
-          "version": "VOSTFR",
-          "resa_url": null,
-          "date": "2026-12-19"
-        },
-        {
-          "heure": "18:45",
-          "version": "VOSTFR",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRI6YHI#showsession?id=emsx121700009455&ps=EMS1217",
-          "date": "2026-12-20"
-        },
-        {
-          "heure": "16:10",
-          "version": "VOSTFR",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRI6YHI#showsession?id=emsx121700009456&ps=EMS1217",
-          "date": "2026-12-21"
-        },
-        {
           "heure": "11:00",
           "version": "VOSTFR",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRI6YHI#showsession?id=emsx121700009457&ps=EMS1217",
@@ -1851,10 +2179,38 @@
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/bbb8126af117c89f.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/rtnb10BltqPY1p1WFPMhy4tQNzr.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
       "trailer": "https://www.youtube.com/watch?v=IXWOWVBUfko",
-      "imdbRating": 7.03,
-      "cast": "Adam Driver, Scarlett Johansson, Miles Teller"
+      "imdbRating": 7.1,
+      "cast": "Adam Driver, Scarlett Johansson, Miles Teller, Rosslyn Luke, Michael Alix"
+    },
+    {
+      "titre": "Demain je tombe amoureux",
+      "slug": "demain-je-tombe-amoureux",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Martin Provost",
+      "duree": 107,
+      "genres": [
+        "Comedy"
+      ],
+      "synopsis": "Le jour de son départ à la retraite, Émile, professeur de lettres à Dieppe, donne à ses jeunes élèves un dernier cours sur la littérature et l’amour, les encourageant à devenir les poètes de leurs propres existences. Une élève l'interroge sur ses propres sentiments. Émile est-il toujours amoureux de sa femme ? Incapable de répondre, il découvre, une fois rentré chez lui, que sa femme l’a quitté. Le voilà contraint d’appliquer à lui-même ses propres préceptes. Deux rencontres et une retrouvaille …",
+      "imdbId": "tt38970702",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYND09#showsession?id=emsx121700009465&ps=EMS1217",
+          "date": "2026-12-22"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/2ac53d9e887a6ce5.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/1WVVqnO9Zz7S4T87Ly5at3WHiC.jpg",
+      "trailer": "https://www.youtube.com/watch?v=730ijaYKF5k",
+      "imdbRating": 6.333,
+      "cast": "Fabrice Luchini, Emmanuelle Devos, Chiara Mastroianni, Carole Bouquet, Hélène Alexandridis"
     },
     {
       "titre": "L’île des souvenirs",
@@ -1874,18 +2230,6 @@
       "cinema": "Le Zola",
       "seances": [
         {
-          "heure": "14:15",
-          "version": "VF",
-          "resa_url": null,
-          "date": "2026-12-19"
-        },
-        {
-          "heure": "11:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRXGT5X#showsession?id=emsx121700009448&ps=EMS1217",
-          "date": "2026-12-21"
-        },
-        {
           "heure": "16:10",
           "version": "VOSTFR",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRXGT5X#showsession?id=emsx121700009449&ps=EMS1217",
@@ -1894,9 +2238,37 @@
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/22cd3f13768aab15.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/2o9FzuBzCqrDTdlHRuEVnGD2d5h.jpg",
-      "imdbRating": 8.0,
+      "imdbRating": 7.98,
       "cast": "H.E.R., Liza Soberano, Dave Franco",
       "trailer": "https://www.youtube.com/watch?v=LDH21du8XfI"
+    },
+    {
+      "titre": "Mariage au goût d’orange",
+      "slug": "mariage-au-gout-dorange",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Christophe Honoré",
+      "duree": 115,
+      "genres": [
+        "Drama"
+      ],
+      "synopsis": "La fratrie Puig comprend sept enfants. Et c’est aujourd’hui qu’on marie le petit dernier : Jacques. Nous sommes en mars 1978 dans les faubourgs de Nantes. Le père n’assiste pas aux noces, il a été banni de la famille. Les frères et les sœurs eux sont tous là, heureux de se retrouver. Jacques va épouser Martine. Entre eux deux, c’est un mariage d’amour. Mais est-ce que l’amour peut sauver des blessures de l’enfance ?",
+      "imdbId": "tt42007277",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "18:20",
+          "version": "VFST",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR97CUT#showsession?id=emsx121700009472&ps=EMS1217",
+          "date": "2026-12-22"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/38ddac343cb2eec6.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/6OOdXEQEMsOgcL71MDr84xfdc9M.jpg",
+      "trailer": "https://www.youtube.com/watch?v=6ENzbJy2qPE",
+      "imdbRating": 6.524,
+      "cast": "Adèle Exarchopoulos, Vincent Lacoste, Paul Kircher"
     },
     {
       "titre": "À la poursuite de l’Affreunard",
@@ -1924,6 +2296,12 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FR8BXW4#showsession?id=emsx121700009481&ps=EMS1217",
           "date": "2026-12-24"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR8BXW4#showsession?id=emsx121700009482&ps=EMS1217",
+          "date": "2026-12-28"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/eab5a234190fd8c7.jpg",
@@ -1964,11 +2342,29 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009476&ps=EMS1217",
           "date": "2026-12-25"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009477&ps=EMS1217",
+          "date": "2026-12-26"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009478&ps=EMS1217",
+          "date": "2026-12-27"
+        },
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009479&ps=EMS1217",
+          "date": "2026-12-28"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d46843ffd7679a77.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/sXkqpLj3Ew146Qxuq7SSodKW0xv.jpg",
-      "imdbRating": 6.056,
+      "imdbRating": 6.037,
       "cast": "Christian Clavier, François-Xavier Demaison, Bernard Alane",
       "trailer": "https://www.youtube.com/watch?v=aLascH50G9E"
     },
@@ -2000,11 +2396,23 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009527&ps=EMS1217",
           "date": "2026-12-24"
+        },
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009530&ps=EMS1217",
+          "date": "2026-12-26"
+        },
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009529&ps=EMS1217",
+          "date": "2026-12-27"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/f5c34a1fcdb0403f.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg",
-      "imdbRating": 6.484,
+      "imdbRating": 6.5,
       "cast": "Hailee Steinfeld, Rashida Jones, Jodie Foster",
       "trailer": "https://www.youtube.com/watch?v=6GNIXIzfv94"
     },
@@ -2038,11 +2446,29 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009497&ps=EMS1217",
           "date": "2026-12-25"
+        },
+        {
+          "heure": "18:25",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009498&ps=EMS1217",
+          "date": "2026-12-26"
+        },
+        {
+          "heure": "16:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009499&ps=EMS1217",
+          "date": "2026-12-27"
+        },
+        {
+          "heure": "16:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009500&ps=EMS1217",
+          "date": "2026-12-28"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/664dc3534a31f9f7.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/dRtgP0SUHcIQNZuzU4PzUlYmzOd.jpg",
-      "imdbRating": 5.75,
+      "imdbRating": 5.8,
       "cast": "Gaspar Bellegarde, Noah Harray, Lukas Larrue"
     },
     {
@@ -2073,6 +2499,24 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009490&ps=EMS1217",
           "date": "2026-12-25"
+        },
+        {
+          "heure": "20:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009491&ps=EMS1217",
+          "date": "2026-12-26"
+        },
+        {
+          "heure": "20:20",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009492&ps=EMS1217",
+          "date": "2026-12-27"
+        },
+        {
+          "heure": "17:50",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009493&ps=EMS1217",
+          "date": "2026-12-28"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/fc86db615e1e5829.jpg",
@@ -2080,121 +2524,49 @@
       "trailer": "https://www.youtube.com/watch?v=vyRlBGfVlvQ",
       "imdbRating": 7.5,
       "cast": "Emmanuel Macchia, Valentin Campagne, Jonas Wertz, Jef Jacobs, Willem De Schryver"
+    },
+    {
+      "titre": "Gabin",
+      "slug": "gabin",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Maxence Voiseux",
+      "duree": 105,
+      "genres": [
+        "Documentary"
+      ],
+      "synopsis": "Dans le nord de la France, Gabin, le petit dernier de la famille Jourdel, est destiné à reprendre la boucherie de son père. Tiraillé entre loyauté familiale et envies d’échappées, il a d’autres rêves : dresser une vache de concours, devenir éleveur canin, sauver la ferme de sa mère de la faillite. GABIN nous plonge dans la vie de ce jeune garçon, de ses 8 à ses 18 ans.",
+      "imdbId": "tt41829787",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "16:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009501&ps=EMS1217",
+          "date": "2026-12-26"
+        },
+        {
+          "heure": "18:10",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009502&ps=EMS1217",
+          "date": "2026-12-27"
+        },
+        {
+          "heure": "20:20",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009503&ps=EMS1217",
+          "date": "2026-12-28"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/4ddf8f311985f003.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ofuOuq4xd8oF5Q3v5Kg69jfoFhj.jpg",
+      "imdbRating": 7.333,
+      "cast": "Gabin Jourdel, Patricia Jourdel, Dominique Jourdel",
+      "trailer": "https://www.youtube.com/watch?v=e5-OCne8jRs"
     }
   ],
   "evenements": [
-    {
-      "cle": "rencontre|batman, le défi|2026-12",
-      "type": "rencontre",
-      "forme": null,
-      "titre": "Batman, le défi",
-      "description": "MIDNIGHT MOVIE - Samedi 19 décembre à 22h30 au Lumière Terreaux Séance animée par Hiba Ziane avec un quiz et des goodies à gagner.",
-      "date_debut": "2026-12-19",
-      "date_fin": "2026-12-19",
-      "precision": "exact",
-      "affiche_url": "https://www.cinemas-lumiere.com/storage/file_manager_files/2026/12/batman-le-defi.jpg",
-      "films": [
-        {
-          "titre": "Batman, le défi",
-          "dates": [],
-          "affiche": null
-        }
-      ],
-      "creneaux": [
-        {
-          "cinema": "Lumière Terreaux",
-          "date": "2026-12-19",
-          "heure": "22:30",
-          "titre_film": "Batman, le défi",
-          "invite": "Séance animée par Hiba Ziane avec un quiz et des goodies à gagner.",
-          "description": null
-        }
-      ]
-    },
-    {
-      "cle": "rencontre|ed wood|2026-12",
-      "type": "rencontre",
-      "forme": null,
-      "titre": "Ed Wood",
-      "description": "MIDNIGHT MOVIE - Samedi 19 décembre à 20h au Lumière Terreaux Séance animée par Hiba Ziane avec un quiz et des goodies à gagner.",
-      "date_debut": "2026-12-19",
-      "date_fin": "2026-12-19",
-      "precision": "exact",
-      "affiche_url": "https://www.cinemas-lumiere.com/storage/file_manager_files/2026/12/ed-wood.jpg",
-      "films": [
-        {
-          "titre": "Ed Wood",
-          "dates": [],
-          "affiche": null
-        }
-      ],
-      "creneaux": [
-        {
-          "cinema": "Lumière Terreaux",
-          "date": "2026-12-19",
-          "heure": "20:00",
-          "titre_film": "Ed Wood",
-          "invite": "Séance animée par Hiba Ziane avec un quiz et des goodies à gagner.",
-          "description": null
-        }
-      ]
-    },
-    {
-      "cle": "rencontre|la bola negra|2026-12",
-      "type": "rencontre",
-      "forme": null,
-      "titre": "La Bola Negra",
-      "description": "Espagne 1932, 1937, 2017. Trois hommes. Trois époques. Un même fil invisible de désir, de douleur et d'héritage. LA BOLA NEGRA traverse le temps pour révéler ce qui les unit.",
-      "date_debut": "2026-12-21",
-      "date_fin": "2026-12-21",
-      "precision": "exact",
-      "affiche_url": "https://www.cinemas-lumiere.com/storage/file_manager_files/2026/11/la-bola-negra-affiche-6afb69cfcc8af.jpg",
-      "films": [
-        {
-          "titre": "La Bola Negra",
-          "dates": [],
-          "affiche": null
-        }
-      ],
-      "creneaux": [
-        {
-          "cinema": "Lumière Terreaux",
-          "date": "2026-12-21",
-          "heure": "18:45",
-          "titre_film": "La Bola Negra",
-          "invite": "Séance présentée et suivie d'un échange avec l'association SOSHomophobie",
-          "description": null
-        }
-      ]
-    },
-    {
-      "cle": "avant_premiere|the last pickpocket in new york|2026-12",
-      "type": "avant_premiere",
-      "forme": null,
-      "titre": "The Last Pickpocket in New York",
-      "description": "Harry est le dernier pickpocket de New York. Alors que l'argent liquide se fait rare, il continue d'exercer son art en toute discrétion. Un jour, Harry dérobe une mystérieuse clef USB à un jeune mafieux et se retrouve pris en chasse par une dangereuse organisation criminelle…",
-      "date_debut": "2026-12-21",
-      "date_fin": "2026-12-21",
-      "precision": "exact",
-      "affiche_url": "https://www.cinemas-lumiere.com/storage/file_manager_files/ccp/posters/12a89a219f418bbb012ee6ffd21e3dfd8158d1e6.jpg",
-      "films": [
-        {
-          "titre": "The Last Pickpocket in New York",
-          "dates": [],
-          "affiche": null
-        }
-      ],
-      "creneaux": [
-        {
-          "cinema": "Lumière Terreaux",
-          "date": "2026-12-21",
-          "heure": "20:30",
-          "titre_film": "The Last Pickpocket in New York",
-          "invite": "Séance présentée",
-          "description": null
-        }
-      ]
-    },
     {
       "cle": "seance_speciale|la panthère des neiges|2026-12",
       "type": "seance_speciale",
@@ -2430,7 +2802,7 @@
       "titre": "Loups tendres et loufoques",
       "description": "Projection du film \"Loups tendres et loufoques\" suivie d'un atelier ciné-lecture \"C'est moi le plus fort !\", puis d'un goûter 100% Bio.",
       "date_debut": "2027-01-06",
-      "date_fin": "2027-01-06",
+      "date_fin": "2027-01-13",
       "precision": "exact",
       "affiche_url": "https://all.web.img.acsta.net/pictures/19/03/14/11/02/3005949.jpg",
       "films": [
@@ -2448,6 +2820,14 @@
           "titre_film": null,
           "invite": null,
           "description": "Projection du film \"Loups tendres et loufoques\" suivie d'un atelier ciné-lecture \"C'est moi le plus fort !\", puis d'un goûter 100% Bio."
+        },
+        {
+          "cinema": "Le Comoedia",
+          "date": "2027-01-13",
+          "heure": "10:45",
+          "titre_film": "Loups tendres et loufoques",
+          "invite": null,
+          "description": "Une séance jeune public inclusive pour les spectateurs porteurs de handicap(s), leurs accompagnant(s) et le tout public."
         }
       ]
     },
@@ -2538,6 +2918,34 @@
       ]
     },
     {
+      "cle": "rencontre|millennium actress|2027-01",
+      "type": "rencontre",
+      "forme": null,
+      "titre": "Millennium Actress",
+      "description": "MIDNIGHT MOVIE - Samedi 9 janvier à 22h30 au Lumière Terreaux Séance animée par Hiba Ziane",
+      "date_debut": "2027-01-09",
+      "date_fin": "2027-01-09",
+      "precision": "exact",
+      "affiche_url": "https://www.cinemas-lumiere.com/storage/file_manager_files/ccp/posters/3e7789d1e1422a788f75aceebb85bafbe6ec87ca.jpg",
+      "films": [
+        {
+          "titre": "Millennium Actress",
+          "dates": [],
+          "affiche": null
+        }
+      ],
+      "creneaux": [
+        {
+          "cinema": "Lumière Terreaux",
+          "date": "2027-01-09",
+          "heure": "22:30",
+          "titre_film": "Millennium Actress",
+          "invite": "Séance animée par Hiba Ziane",
+          "description": null
+        }
+      ]
+    },
+    {
       "cle": "seance_speciale|only nanarland 3|2027-01",
       "type": "seance_speciale",
       "forme": null,
@@ -2556,6 +2964,34 @@
           "titre_film": "ONLY NANARLAND 3",
           "invite": null,
           "description": "Soirée Only Nanarland revient au Comoedia, pour sa 3ème édition, au programme 2 films aussi mabouls que vitaminés : \"Savulun Battal Gazi Geliyor\" et \"Tue et Tue Encore\" !"
+        }
+      ]
+    },
+    {
+      "cle": "rencontre|tokyo godfathers|2027-01",
+      "type": "rencontre",
+      "forme": null,
+      "titre": "Tokyo Godfathers",
+      "description": "MIDNIGHT MOVIE - Samedi 9 janvier à 20h au Lumière Terreaux Séance animée par Hiba Ziane",
+      "date_debut": "2027-01-09",
+      "date_fin": "2027-01-09",
+      "precision": "exact",
+      "affiche_url": "https://www.cinemas-lumiere.com/storage/file_manager_files/2026/12/tokyo-godfathers.jpg",
+      "films": [
+        {
+          "titre": "Tokyo Godfathers",
+          "dates": [],
+          "affiche": null
+        }
+      ],
+      "creneaux": [
+        {
+          "cinema": "Lumière Terreaux",
+          "date": "2027-01-09",
+          "heure": "20:00",
+          "titre_film": "Tokyo Godfathers",
+          "invite": "Séance animée par Hiba Ziane",
+          "description": null
         }
       ]
     },
@@ -2674,7 +3110,7 @@
       "titre": "Mutoscope 2027",
       "description": "Festival des courts-métrages qui ont un petit (ou un gros) quelque chose de différent ! Avec 6 séances de compétition, d'ouverture, de clôture et la reprise du Palmarès !",
       "date_debut": "2027-01-15",
-      "date_fin": "2027-01-17",
+      "date_fin": "2027-01-19",
       "precision": "exact",
       "affiche_url": "https://cms-assets.webediamovies.pro/production/945/3b34bde3b31ccaa5385b5b143ed6bc63.jpg",
       "films": [],
@@ -2690,44 +3126,29 @@
       ]
     },
     {
-      "cle": "seance_speciale|le musée fait son cinéma|2027-01",
-      "type": "seance_speciale",
+      "cle": "rencontre|in the mood for love|2027-01",
+      "type": "rencontre",
       "forme": null,
-      "titre": "Le musée fait son cinéma",
-      "description": "LE MUSÉE FAIT SON CINÉMA Un samedi par mois à 10h30 au Lumière Terreaux En partenariat avec le Musée des Beaux-Arts Le Musée des Beaux-Arts et les Cinémas Lumière vous invitent à découvrir ou redécouvrir des films sur grand écran, à travers un rendez-vous proposé une fois par mois à 10h30.",
+      "titre": "In the Mood for Love",
+      "description": "LE MUSÉE FAIT SON CINÉMA - Samedi 16 Janvier à 10h30 au Lumière Terreaux Séance présentée par l'équipe du Musée des Beaux-Arts et suivie d'une visite commentée « Amour(s) » proposée l’après-midi ( sur inscription et dans la limite des places disponibles)",
       "date_debut": "2027-01-16",
       "date_fin": "2027-01-16",
-      "precision": "en_cours",
+      "precision": "exact",
       "affiche_url": "https://www.cinemas-lumiere.com/storage/file_manager_files/nos/pages/./in-the-mood-for-love.jpeg",
       "films": [
         {
-          "titre": "Le Festin de Babette",
-          "dates": [],
-          "affiche": null
-        },
-        {
           "titre": "In the Mood for Love",
-          "dates": [
-            "2027-01-16"
-          ],
+          "dates": [],
           "affiche": null
         }
       ],
       "creneaux": [
         {
           "cinema": "Lumière Terreaux",
-          "date": null,
-          "heure": "10:30",
-          "titre_film": null,
-          "invite": "En partenariat avec le Musée des Beaux-Arts",
-          "description": null
-        },
-        {
-          "cinema": "Lumière Terreaux",
           "date": "2027-01-16",
           "heure": "10:30",
           "titre_film": "In the Mood for Love",
-          "invite": null,
+          "invite": "Séance présentée par l'équipe du Musée des Beaux-Arts et suivie d'une visite commentée « Amour(s) » proposée l’après-midi (",
           "description": null
         }
       ]
@@ -3014,6 +3435,36 @@
           "titre_film": "Beaux Seigneurs",
           "invite": null,
           "description": "Dans le cadre du festival Télérama 2027 - Projection suivie d'une rencontre en duplex avec le réalisateur Maxime Roy et les acteurs Anthony Bajon, Olivier Gourmet et Ella Benoit."
+        }
+      ]
+    },
+    {
+      "cle": "seance_speciale|la chenille qui fait des trous|2027-01",
+      "type": "seance_speciale",
+      "forme": null,
+      "titre": "La Chenille qui fait des trous",
+      "description": "Projection suivie d'un atelier collage et papier découpé, puis d'un goûter 100 % bio.",
+      "date_debut": "2027-01-27",
+      "date_fin": "2027-01-27",
+      "precision": "exact",
+      "affiche_url": "https://cms-assets.webediamovies.pro/production/945/cedf05b602bc95a3aa6628b8585a0e9a.jpg",
+      "films": [
+        {
+          "titre": "La Chenille qui fait des trous",
+          "dates": [
+            "2027-01-27"
+          ],
+          "affiche": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/35cd39943da5ce6c.jpg"
+        }
+      ],
+      "creneaux": [
+        {
+          "cinema": "Le Comoedia",
+          "date": "2027-01-27",
+          "heure": null,
+          "titre_film": "La Chenille qui fait des trous",
+          "invite": null,
+          "description": "Projection suivie d'un atelier collage et papier découpé, puis d'un goûter 100 % bio."
         }
       ]
     },
