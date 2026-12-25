@@ -63,6 +63,14 @@ jobs:
           fi
           python3 scraper.py --output programme.json $PDF_ARG $WEEK_ARG
 
+      # Lecture seule : signale doublons, fiches vides et réalisateurs discordants
+      # dans le journal du run, sans jamais le faire échouer.
+      - name: Contrôler les fiches
+        continue-on-error: true
+        env:
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+        run: python3 tools/controle_fiches.py
+
       - name: Commit et push programme.json + pdf_state.json
         run: |
           git config user.name "github-actions[bot]"

@@ -78,3 +78,15 @@ un historique tronqué. Procédure de mise à jour : § « Avant de pousser » c
 
 `scraper.py` (Comoedia : site, PDF en secours ; + Lumière) → Supabase (source) + `programme.json` (fallback). Ne jamais
 committer de clé : secrets via GitHub Actions. Détails : `docs/architecture/`.
+
+## Fin d'échange
+
+Après une modification du code ou des données (une simple question ne déclenche rien) :
+
+1. **Documentation** : `CHANGELOG.md`, `README.md` si l'usage change, et `docs/architecture/` si un invariant
+   ou un contrat change.
+2. **Données** : si le scraper ou la base ont changé, `python3 tools/controle_fiches.py` (lecture seule ;
+   doublons, fiches vides, réalisateurs discordants).
+3. **Consignes** : si une instruction a manqué ou induit en erreur, proposer la modification de `CLAUDE.md`.
+
+Signaler les écarts. Ne rien supprimer ni corriger en base sans accord.

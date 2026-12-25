@@ -22,6 +22,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## 2026-12-25
 
+### Ajouté
+
+- **Contrôle des fiches** (`tools/controle_fiches.py`) : doublons probables, fiches sans affiche ou synopsis, réalisateurs discordants. Lecture seule, lancé à la fin de chaque run du scraper (`.github/workflows/scraper.yml`) sans le faire échouer.
+- **Routine de fin d'échange** (`CLAUDE.md`).
+
 ### Modifié
 
 - **Nouvelle façon de lier un film à TMDB : le réalisateur fait foi** (`scraper.py` : `_tmdb_search`, `_realisateur_concorde`, `_enrich_omdb_fallback`, `groupes_par_film`).
