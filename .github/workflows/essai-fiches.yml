@@ -1,0 +1,76 @@
+name: Essai fiches film
+
+# ESSAI : lancement à la main seulement, n'écrit ni en base ni dans le dépôt.
+# La version précédente des fiches (le repli) voyage d'un passage à l'autre par
+# le cache Actions ; la base prendra ce rôle à l'intégration au scraper.
+on:
+  workflow_dispatch:
+    inputs:
+      accepter:
+        description: 'Changement signalé à valider : titre du film, ou "tout"'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: essai-fiches
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Reprendre la version précédente
+        uses: actions/cache/restore@v4
+        with:
+          path: data/essai-fiches
+          key: essai-fiches-${{ github.run_id }}
+          restore-keys: essai-fiches-
+
+      - name: Enrichir et contrôler
+        id: essai
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          ACCEPTER: ${{ inputs.accepter }}
+        run: |
+          python3 scripts/essai_fiches.py --wikipedia ${ACCEPTER:+--accepter "$ACCEPTER"} | tee journal.txt
+          exit ${PIPESTATUS[0]}
+
+      - name: Ouvrir ou compléter l'alerte
+        if: failure() && steps.essai.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITRE: '[fiches] Contrôle en échec'
+        run: |
+          {
+            echo "Passage : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            # alertes.md si le script a fini, sinon la fin du journal (panne d'une source)
+            if [ -s data/essai-fiches/alertes.md ]; then head -c 50000 data/essai-fiches/alertes.md
+            else tail -n 40 journal.txt; fi
+          } > corps.md
+          num=$(gh issue list --state open --search 'in:title "[fiches] Contrôle en échec"' --json number --jq '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body-file corps.md
+          else gh issue create --title "$TITRE" --body-file corps.md; fi
+
+      - name: Garder la version pour le prochain passage
+        if: always() && hashFiles('data/essai-fiches/fiches.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/essai-fiches
+          key: essai-fiches-${{ github.run_id }}
+
+      - name: Fichiers à relire
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: essai-fiches
+          path: data/essai-fiches
+          if-no-files-found: ignore

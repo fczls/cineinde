@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labo — la fiche « en savoir plus » · CinéInde</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../src/tokens.css">
+<link rel="stylesheet" href="../../src/components.css">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   LABO — LA FICHE « EN SAVOIR PLUS »
+   Trois partis pris pour loger équipe, palmarès et anecdotes à côté des séances.
+   N'EST PAS de la production : non lintée par check_tokens.py. Les styles de la
+   fiche (.d-*) viennent tels quels de src/components.css.
+
+   — sans paramètre           → le banc (variante, film, desktop/mobile) ;
+   — ?solo=a|b|c&film=slug    → la fiche seule, chargée en <iframe> par le banc
+                                pour avoir de vraies media queries.
+   Données : séances extraites de programme.json ; palmarès et anecdotes relevés
+   sur Wikipédia (25/12/2026), filmographies en partie de mémoire : DÉMO, à vérifier. Aucun appel réseau pour ces données.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@font-face{font-family:'Riegraf';src:url('../../assets/fonts/Riegraf-Bold.otf') format('opentype');font-weight:normal;font-style:normal;font-display:swap;}
+@font-face{font-family:'Riegraf';src:url('../../assets/fonts/Riegraf-Italic.otf') format('opentype');font-weight:normal;font-style:italic;font-display:swap;}
+
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
+button{font-family:inherit;color:inherit;cursor:pointer;}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+/* ── Banc ── */
+.bench{display:flex;flex-direction:column;height:100vh;}
+.bench-bar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);}
+.grp{display:flex;gap:4px;align-items:center;}
+.grp b{font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-right:6px;font-weight:500;}
+.grp button{background:none;border:1px solid var(--border);border-radius:var(--radius-pill);padding:6px 14px;font-size:var(--fs-sm);color:var(--text-2);}
+.grp button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text);}
+.bench-note{padding:10px 16px;font-size:var(--fs-sm);color:var(--text-2);line-height:1.6;border-bottom:1px solid var(--border);}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;}
+.stage iframe{border:0;width:100%;height:100%;}
+.stage.desktop{justify-content:flex-start;overflow-x:auto;}
+.stage.desktop iframe{min-width:900px;}
+.stage.mobile iframe{width:375px;height:min(760px,100%);border:1px solid var(--border2);border-radius:var(--radius-2xl);}
+
+/* ── La fiche, reprise de la prod ── */
+.fiche{display:flex;gap:16px;padding:16px;height:100vh;box-sizing:border-box;justify-content:center;}
+.visual{flex:1 1 0;min-width:0;max-width:620px;border:1px solid var(--border);border-radius:var(--radius-3xl);overflow:hidden;}
+.visual img{width:100%;height:100%;object-fit:cover;display:block;}
+.panel{position:relative;flex:0 0 min(560px,100%);border:1px solid var(--border);border-radius:var(--radius-3xl);overflow:hidden;}
+.scroll{height:100%;overflow-y:auto;}
+/* La prod mobile fait défiler .d-body ; ici c'est .scroll, sinon le sélecteur ne colle pas. */
+.scroll .d-body{padding:24px;overflow:visible;border:0;}
+@media(max-width:820px){.fiche{padding:8px;}.visual{display:none;}.panel{flex:1;}}
+
+.view{animation:in .24s ease both;}
+@keyframes in{from{opacity:0;transform:translateY(8px);}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+.h{font-size:var(--fs-sm);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin:32px 0 12px;font-weight:500;}
+.h:first-child{margin-top:0;}
+.empty{font-size:var(--fs-md);color:var(--text-2);line-height:1.7;border:1px dashed var(--border2);border-radius:var(--radius-lg);padding:16px;}
+.src{margin-top:28px;font-size:var(--fs-sm);color:var(--text-3);}
+.src a{color:var(--text-2);}
+
+/* ── A · deux volets ── */
+.volets{position:sticky;top:0;z-index:4;background:var(--bg);padding:10px 0;margin-bottom:12px;}
+.volets-track{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;background:var(--bg3);border-radius:var(--radius-pill);}
+.volets-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:var(--radius-pill);background:var(--text);transition:transform .25s cubic-bezier(.4,0,.2,1);}
+.volets-track[data-i="1"] .volets-thumb{transform:translateX(100%);}
+.volets-track button{position:relative;background:none;border:0;padding:10px;font-size:var(--fs-md);font-weight:500;color:var(--text-2);transition:color .2s;}
+.volets-track button[aria-selected="true"]{color:var(--bg);}
+.award{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.award strong{font-weight:500;font-size:var(--fs-lg);}
+.award span{grid-column:1;font-size:var(--fs-md);color:var(--text-2);line-height:1.6;}
+.award em{grid-column:2;grid-row:1;font-style:normal;font-size:var(--fs-sm);color:var(--gold);white-space:nowrap;}
+.award em.nom{color:var(--text-3);}
+.person{padding:12px 0;border-bottom:1px solid var(--border);}
+.person small{display:block;font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px;}
+.person b{font-weight:500;font-size:var(--fs-lg);}
+.person p{margin:6px 0 0;font-size:var(--fs-md);line-height:1.6;color:var(--text-2);}
+.anec{counter-reset:a;list-style:none;padding:0;margin:0;}
+.anec li{counter-increment:a;display:grid;grid-template-columns:32px 1fr;gap:8px;margin-bottom:14px;font-size:var(--fs-lg);line-height:1.7;}
+.anec li::before{content:counter(a);font-family:var(--font-display);font-size:var(--fs-2xl);color:var(--gold);line-height:1.1;}
+
+/* ── B · rubriques ── */
+.rub{position:sticky;top:0;z-index:4;background:var(--bg);display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--border);margin:0 -24px 20px;padding:0 24px;scrollbar-width:none;}
+.rub button{flex:1 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:14px 8px 12px;font-size:var(--fs-md);color:var(--text-3);}
+.rub button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--gold);}
+.rub button sup{font-size:var(--fs-xs);margin-left:3px;color:var(--gold);}
+.rub button:disabled{opacity:.35;cursor:default;}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;}
+.team details{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);}
+.team details[open]{grid-column:1/-1;border-color:var(--border2);}
+.team summary{list-style:none;cursor:pointer;padding:14px;position:relative;}
+.team summary::-webkit-details-marker{display:none;}
+.team summary::after{content:'+';position:absolute;right:14px;top:10px;color:var(--text-3);font-size:var(--fs-lg);}
+.team details[open] summary::after{content:'−';}
+.team details p{margin:0;padding:0 14px 14px;font-size:var(--fs-md);line-height:1.7;color:var(--text-2);}
+.av{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--radius-pill);background:var(--bg4);color:var(--gold-light);font-family:var(--font-display);margin-bottom:10px;}
+.team small{display:block;font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:2px;}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.score div{text-align:center;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);}
+.score b{display:block;font-family:var(--font-display);font-size:var(--fs-3xl);font-weight:normal;color:var(--gold);line-height:1;}
+.score div + div b{color:var(--text);}
+.score span{font-size:var(--fs-sm);color:var(--text-2);}
+.deck{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;}
+.deck article{scroll-snap-align:start;background:var(--bg3);border-radius:var(--radius-xl);padding:24px;min-height:180px;font-family:var(--font-display-italic);font-style:italic;font-size:var(--fs-xl);line-height:1.6;}
+.deck-nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:var(--fs-sm);color:var(--text-3);}
+.deck-nav button{width:44px;height:44px;border-radius:var(--radius-pill);background:none;border:1px solid var(--border2);}
+
+/* ── C · bascule flottante ── */
+.scroll.pad .d-body{padding-bottom:96px;}
+.float{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;display:flex;gap:4px;padding:4px;border-radius:var(--radius-pill);background:var(--scrim-xl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border2);white-space:nowrap;}
+.float button{background:none;border:0;border-radius:var(--radius-pill);padding:12px 20px;font-size:var(--fs-md);color:var(--text-2);}
+.float button[aria-selected="true"]{background:var(--text);color:var(--bg);}
+.compact-title{font-family:var(--font-display);font-size:var(--fs-2xl);margin:0 0 4px;font-weight:normal;}
+.compact-sub{font-size:var(--fs-md);color:var(--text-3);margin-bottom:8px;}
+.laurel{text-align:center;padding:28px 0;border-bottom:1px solid var(--border);}
+.laurel b{display:block;font-family:var(--font-display);font-size:var(--fs-3xl);font-weight:normal;color:var(--gold);line-height:1.15;}
+.laurel span{display:block;font-size:var(--fs-md);color:var(--text-2);margin-top:8px;line-height:1.7;}
+.gen{text-align:center;}
+.gen div{margin-bottom:24px;}
+.gen small{display:block;font-size:var(--fs-xs);letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px;}
+.gen b{display:block;font-family:var(--font-display);font-weight:normal;font-size:var(--fs-2xl);}
+.gen p{margin:6px auto 0;max-width:36ch;font-size:var(--fs-md);line-height:1.7;color:var(--text-2);}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px;scroll-padding:0 24px;scrollbar-width:none;}
+.rail article{scroll-snap-align:start;border:1px solid var(--border2);border-radius:var(--radius-xl);padding:20px;font-size:var(--fs-lg);line-height:1.7;}
+.rail article small{display:block;color:var(--gold);font-size:var(--fs-sm);margin-bottom:8px;}
+.more{background:none;border:0;padding:0;margin:14px 0 0;color:var(--text-2);font-size:var(--fs-md);text-decoration:underline;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ── Données ─────────────────────────────────────────────────────────────── */
+const PROG = {"hugo": {"titre": "Hugo Cabret", "realisateur": "Martin Scorsese", "annee": 2011, "duree": 128, "synopsis": "Dans le Paris des années 30, le jeune Hugo est un orphelin de douze ans qui vit dans une gare. Son passé est un mystère et son destin une énigme. De son père, il ne lui reste qu'un étrange automate dont il cherche la clé - en forme de coeur - qui pourrait le faire fonctionner. En rencontrant Isabelle, il a peut-être trouvé la clé, mais ce n'est que le début de l'aventure...", "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/48e7cae4f9cb45d7.jpg", "backdrop": "https://image.tmdb.org/t/p/w1280/Aj81Gu3u1a64qXFOLDuF5gdxyy0.jpg", "trailer": "https://www.youtube.com/watch?v=NkfHwcM4Aqg", "cast": "Asa Butterfield, Chloe Grace Moretz, Ben Kingsley, Sacha Baron Cohen, Ray Winstone", "note": 7.2, "seances": [{"date": "2026-12-25", "heure": "14:40", "version": "VF", "cinema": "Lumière Fourmi"}, {"date": "2026-12-26", "heure": "14:00", "version": "VF", "cinema": "Lumière Fourmi"}, {"date": "2026-12-27", "heure": "12:40", "version": "VF", "cinema": "Lumière Fourmi"}, {"date": "2026-12-28", "heure": "13:50", "version": "VF", "cinema": "Lumière Fourmi"}, {"date": "2026-12-29", "heure": "13:50", "version": "VF", "cinema": "Lumière Fourmi"}]}, "fatherland": {"titre": "Fatherland", "realisateur": "Pawel Pawlikowski", "annee": 2026, "duree": 82, "synopsis": "En 1949, Thomas Mann, lauréat du prix Nobel de littérature, retourne pour la première fois en Allemagne depuis la fin de la guerre, accompagné de sa fille Erika, actrice, écrivain et pilote de rallye. Au volant d'une Buick noire, ils entreprennent un voyage éprouvant dans un pays qu’ils ont fui, seize ans plus tôt, lors de la prise de pouvoir du parti nazi. De Francfort, sous domination américaine, jusqu’à Weimar, contrôlée par les Soviétiques, père et fille traversent une Allemagne en ruines, c…", "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/09f2cce4eaaed128.jpg", "backdrop": "https://image.tmdb.org/t/p/w1280/zKoBjLggS4v22a9ZiCvmLaZrht7.jpg", "trailer": "https://www.youtube.com/watch?v=SKpy8vPKG1Y", "cast": "Sandra Hüller, Hanns Zischler, August Diehl", "note": 7.042, "seances": [{"date": "2026-12-25", "heure": "13:55", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-25", "heure": "16:10", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-25", "heure": "18:30", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-25", "heure": "20:25", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-26", "heure": "13:55", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-26", "heure": "16:10", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-26", "heure": "18:30", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-26", "heure": "20:25", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-27", "heure": "13:55", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-27", "heure": "16:10", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-27", "heure": "18:30", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-27", "heure": "20:25", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-28", "heure": "13:55", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-28", "heure": "16:10", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-28", "heure": "18:30", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-28", "heure": "20:25", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-29", "heure": "13:55", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-29", "heure": "16:10", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-29", "heure": "18:30", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-29", "heure": "20:25", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-25", "heure": "13:30", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-25", "heure": "15:15", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-26", "heure": "13:30", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-26", "heure": "15:15", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-27", "heure": "13:30", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-27", "heure": "15:15", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-28", "heure": "13:30", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-28", "heure": "15:15", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-29", "heure": "13:30", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-29", "heure": "15:15", "version": "VOSTFR", "cinema": "Lumière Terreaux"}]}, "roma": {"titre": "Roma Elastica", "realisateur": "Bertrand Mandico", "annee": 2026, "duree": 107, "synopsis": "1982. Eddie est une actrice qui a eu son heure de gloire américaine. Accompagnée de Valentina, sa fidèle maquilleuse, elle accepte le rôle principal d’un film de science-fiction tourné à Rome, qui pourrait bien être son ultime film...", "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/593c841e2e69a23d.jpg", "backdrop": "https://image.tmdb.org/t/p/w1280/aVPp9XJeYhAbGSaXOXgX8AtUq6g.jpg", "trailer": "https://www.youtube.com/watch?v=msdvYotBsEc", "cast": "Marion Cotillard, Noémie Merlant, Martina Scrinzi", "note": null, "seances": [{"date": "2026-12-25", "heure": "13:20", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-25", "heure": "16:50", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-25", "heure": "19:05", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-25", "heure": "21:15", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-26", "heure": "13:20", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-26", "heure": "16:50", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-26", "heure": "19:05", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-26", "heure": "21:15", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-27", "heure": "13:20", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-27", "heure": "16:50", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-27", "heure": "19:05", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-27", "heure": "21:15", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-28", "heure": "13:20", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-28", "heure": "16:50", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-28", "heure": "19:05", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-28", "heure": "21:15", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-29", "heure": "13:20", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-29", "heure": "16:50", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-29", "heure": "19:05", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-29", "heure": "21:15", "version": "VOSTFR", "cinema": "Le Comoedia"}, {"date": "2026-12-25", "heure": "18:50", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-25", "heure": "21:00", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-26", "heure": "10:20", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-26", "heure": "18:50", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-26", "heure": "21:00", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-27", "heure": "10:20", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-27", "heure": "18:50", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-27", "heure": "21:00", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-28", "heure": "10:20", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-28", "heure": "18:50", "version": "VFST", "cinema": "Lumière Terreaux"}, {"date": "2026-12-28", "heure": "21:00", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-29", "heure": "10:20", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-29", "heure": "18:50", "version": "VOSTFR", "cinema": "Lumière Terreaux"}, {"date": "2026-12-29", "heure": "21:00", "version": "VOSTFR", "cinema": "Lumière Terreaux"}]}};
+
+// team : [rôle, nom, notable] · awards : [prix, détail, résultat, gagné?]
+const INFOS = {
+  hugo: {
+    headline: ['5 Oscars', 'sur 11 nominations : photographie, direction artistique, mixage, montage son, effets visuels'],
+    won: 8, nom: 14,
+    awards: [
+      ['Oscars 2012', 'Photographie, direction artistique, mixage, montage son, effets visuels', '5 prix', true],
+      ['Oscars 2012', 'Dont meilleur film et meilleur réalisateur parmi les six autres', '6 nominations', false],
+      ['BAFTA', '8 nominations, dont meilleur réalisateur', '2 prix', true],
+      ['Golden Globes', 'Meilleur réalisateur pour Martin Scorsese, 3 nominations au total', '1 prix', true],
+    ],
+    team: [
+      ['Réalisation', 'Martin Scorsese', 'Taxi Driver, Raging Bull, Les Affranchis. Hugo est son premier film en 3D.'],
+      ['Image', 'Robert Richardson', 'Trois Oscars de la photographie : JFK, Aviator et Hugo. Aussi Platoon et Casino.'],
+      ['Musique', 'Howard Shore', 'Trois Oscars pour Le Seigneur des anneaux. Le Silence des agneaux. Cinquième collaboration avec Scorsese.'],
+      ['Scénario', 'John Logan', 'Adapte L’Invention de Hugo Cabret, le roman illustré de Brian Selznick.'],
+      ['Montage', 'Thelma Schoonmaker', 'Monteuse attitrée de Scorsese, oscarisée pour Raging Bull, Aviator et Les Infiltrés.'],
+    ],
+    anec: [
+      'L’automate s’inspire de deux mécaniques réelles : celle de Maillardet et « l’écrivain » de Jaquet-Droz.',
+      'C’est le premier film en 3D de Scorsese, qui trouvait que le relief rendait les acteurs plus directs émotionnellement.',
+      'Un amphithéâtre de la Sorbonne a été transformé en salle de cinéma des années 1930.',
+      'Chloë Grace Moretz a pris un accent britannique si convaincant que Scorsese l’a d’abord crue anglaise.',
+    ],
+    src: 'https://en.wikipedia.org/wiki/Hugo_(film)',
+  },
+  fatherland: {
+    headline: ['Prix de la mise en scène', 'Festival de Cannes 2026, ex æquo avec La Bola Negra'],
+    won: 1, nom: 13,
+    awards: [
+      ['Cannes 2026', 'Meilleure mise en scène, Paweł Pawlikowski (ex æquo)', 'Lauréat', true],
+      ['Prix du cinéma européen', 'Dont meilleur film', '11 nominations', false],
+      ['Golden Globes', 'Film en langue non anglaise ; second rôle féminin, Sandra Hüller', '2 nominations', false],
+      ['Oscars', 'Représente la Pologne, retenu dans la présélection de décembre', 'En lice', false],
+    ],
+    team: [
+      ['Réalisation', 'Paweł Pawlikowski', 'Ida (Oscar du meilleur film étranger) et Cold War (mise en scène à Cannes en 2018).'],
+      ['Image', 'Łukasz Żal', 'Le noir et blanc d’Ida et de Cold War, puis La Zone d’intérêt.'],
+      ['Musique', 'Marcin Masecki', 'Pianiste et compositeur polonais.'],
+      ['Avec', 'Sandra Hüller', 'Toni Erdmann, Anatomie d’une chute, La Zone d’intérêt.'],
+      ['Décors', 'Katarzyna Sobańska et Marcel Sławiński', 'Les décors ont été construits en pleine rue, sur des bâtiments existants.'],
+    ],
+    anec: [
+      'Pawlikowski a refusé d’adapter Le Magicien de Colm Tóibín, pour imaginer à sa façon le retour de Thomas Mann en 1949.',
+      'Comme Ida et Cold War, le film est en noir et blanc. Il a été tourné en grande partie dans l’ordre chronologique.',
+      'Le réalisateur évite les studios : le tournage s’est fait surtout en Pologne, dans des rues réaménagées.',
+      'Commencé à Legnica en août 2025, le tournage a duré 38 jours.',
+    ],
+    src: 'https://en.wikipedia.org/wiki/Fatherland_(2026_film)',
+  },
+  roma: {
+    headline: ['Prix de la mise en scène', 'Fantastic Fest 2026'],
+    won: 2, nom: 3,
+    awards: [
+      ['Fantastic Fest 2026', 'Meilleur réalisateur, Bertrand Mandico', 'Lauréat', true],
+      ['Festival du film fantastique de Strasbourg', 'Mention spéciale du jury', 'Mention', true],
+      ['Cannes 2026', 'Queer Palm ; présenté en séance de minuit', 'Nomination', false],
+      ['Fantastic Fest 2026', 'Meilleur film', 'Nomination', false],
+      ['Festival du film fantastique de Strasbourg', 'Compétition Crossovers', 'Sélection', false],
+    ],
+    team: [
+      ['Réalisation', 'Bertrand Mandico', 'Les Garçons sauvages, After Blue, Conann.'],
+      ['Image', 'Nicolas Eveilleau', 'Collaborateur fréquent de Mandico. Tournage en 35 mm.'],
+      ['Musique', 'Pierre Desprats', 'Compositeur des Garçons sauvages et d’After Blue.'],
+      ['Avec', 'Marion Cotillard', 'Oscar de la meilleure actrice pour La Môme.'],
+    ],
+    anec: [
+      'Le film a été tourné en 35 mm à Nice, à La Gaude et dans les studios de Cinecittà.',
+      'Il rend hommage aux maîtres et aux légendes du cinéma italien.',
+    ],
+    src: 'https://en.wikipedia.org/wiki/Roma_Elastica',
+  },
+};
+
+const FILMS = [['hugo','Hugo Cabret'],['fatherland','Fatherland'],['roma','Roma Elastica']];
+const VARIANTS = {
+  a: ['A · Deux volets', 'Un commutateur « Séances / Le film » à la place du titre « Prochaines séances », qui reste collé en haut. Le volet Le film se lit d’une traite : palmarès, équipe, anecdotes.'],
+  b: ['B · Rubriques', 'Quatre onglets : Séances, Équipe, Palmarès, Anecdotes. On va droit à ce qu’on cherche ; les compteurs disent ce qu’il y a avant de cliquer. Équipe en fiches dépliables, anecdotes une à une.'],
+  c: ['C · Coulisses', 'Une bascule flottante en bas, toujours sous le pouce, fait passer de la fiche pratique à une page éditoriale : le prix marquant en grand, un générique, les anecdotes à faire défiler.'],
+};
+
+const params = new URLSearchParams(location.search);
+const root = document.getElementById('root');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ── Banc ────────────────────────────────────────────────────────────────── */
+function bench() {
+  const st = { v:'a', film:'hugo', device:'desktop' };
+  const grp = (label, key, list) => `<div class="grp"><b>${label}</b>${list.map(([id,n]) =>
+    `<button data-k="${key}" data-v="${id}">${n}</button>`).join('')}</div>`;
+  root.innerHTML = `<div class="bench">
+    <div class="bench-bar">
+      ${grp('Variante','v',Object.entries(VARIANTS).map(([k,v]) => [k,v[0]]))}
+      ${grp('Film','film',FILMS)}
+      ${grp('Écran','device',[['desktop','Desktop'],['mobile','Mobile']])}
+    </div>
+    <div class="bench-note" id="note"></div>
+    <div class="stage" id="stage"><iframe title="Prototype de fiche" id="frame"></iframe></div>
+  </div>`;
+  const paint = () => {
+    root.querySelectorAll('button[data-k]').forEach(b => b.setAttribute('aria-pressed', st[b.dataset.k] === b.dataset.v));
+    document.getElementById('note').textContent = VARIANTS[st.v][1];
+    document.getElementById('stage').className = 'stage ' + st.device;
+    const src = `?solo=${st.v}&film=${st.film}`;
+    const f = document.getElementById('frame');
+    if (f.getAttribute('src') !== src) f.setAttribute('src', src);
+  };
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]');
+    if (b) { st[b.dataset.k] = b.dataset.v; paint(); }
+  });
+  paint();
+}
+
+/* ── Fiche ───────────────────────────────────────────────────────────────── */
+function seances(film) {
+  const days = {};
+  film.seances.forEach(s => (days[s.date] ||= []).push(s));
+  return Object.keys(days).sort().slice(0,5).map((k,i) => {
+    const lbl = i === 0 ? "Aujourd'hui" : new Date(k+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short'});
+    const byCine = {};
+    days[k].forEach(s => (byCine[s.cinema] ||= []).push(s));
+    return `<div class="d-day"><div class="d-day-lbl">${lbl}</div>${Object.entries(byCine).map(([c,list]) =>
+      `<div class="d-day-row"><span class="d-cine-tag">${esc(c.replace(/^(Le |Lumière )/,''))}</span><span class="d-chips">${
+        list.sort((a,b)=>a.heure.localeCompare(b.heure)).map(s =>
+          `<div class="d-chip"><span>${s.heure}</span><span class="cv">${s.version}</span></div>`).join('')
+      }</span></div>`).join('')}</div>`;
+  }).join('');
+}
+const source = i => `<div class="src">Démo : palmarès et anecdotes tirés de <a href="${i.src}" target="_blank" rel="noopener noreferrer">Wikipédia</a> (25/12/2026). Une partie des références de filmographie est ajoutée de mémoire, à vérifier.</div>`;
+const awardList = i => i.awards.map(([p,d,r,w]) =>
+  `<div class="award"><strong>${esc(p)}</strong><em class="${w?'':'nom'}">${esc(r)}</em><span>${esc(d)}</span></div>`).join('');
+const head = f => `
+  <div class="d-hero"><img class="d-back sharp" src="${f.backdrop}" alt="">
+    <a class="d-trailer-btn" href="${f.trailer}" target="_blank" rel="noopener noreferrer">Bande-annonce</a></div>`;
+const intro = f => `
+  <div class="d-title-row"><div class="d-title">${esc(f.titre)}</div>
+    ${f.note ? `<div class="d-score"><span class="d-score-num">${f.note.toFixed(1)}</span><span class="d-score-lbl">IMDb</span></div>` : ''}</div>
+  <div class="d-crew">
+    <div class="d-ci"><span class="lbl">Réalisation</span><span class="val">${esc(f.realisateur)}</span></div>
+    <div class="d-ci"><span class="lbl">Année</span><span class="val">${f.annee}</span></div>
+    <div class="d-ci"><span class="lbl">Durée</span><span class="val">${f.duree} min</span></div>
+    <div class="d-ci d-ci-cast"><span class="lbl">Avec</span><span class="val">${esc(f.cast.split(',').slice(0,3).join(', '))}</span></div>
+  </div>
+  <p class="d-synopsis">${esc(f.synopsis)}</p>`;
+
+/* A — deux volets */
+function viewA(f, i) {
+  const panes = [
+    () => seances(f),
+    () => `<div class="h">Palmarès</div>${awardList(i)}
+      <div class="h">L’équipe</div>${i.team.map(([r,n,t]) => `<div class="person"><small>${r}</small><b>${esc(n)}</b><p>${esc(t)}</p></div>`).join('')}
+      <div class="h">Le saviez-vous ?</div><ol class="anec">${i.anec.map(a => `<li><span>${esc(a)}</span></li>`).join('')}</ol>${source(i)}`,
+  ];
+  return { body: `${intro(f)}
+    <div class="volets"><div class="volets-track" role="tablist" data-i="0"><span class="volets-thumb"></span>
+      <button role="tab" data-tab="0" aria-selected="true">Séances</button>
+      <button role="tab" data-tab="1" aria-selected="false">Le film</button></div></div>
+    <div id="pane"></div>`, panes,
+    onTab: (n) => document.querySelector('.volets-track').dataset.i = n };
+}
+
+/* B — rubriques */
+function viewB(f, i) {
+  const initials = n => n.split(' ').filter(w => /^\p{Lu}/u.test(w)).slice(0,2).map(w => w[0]).join('');
+  const panes = [
+    () => seances(f),
+    () => `<div class="team">${i.team.map(([r,n,t]) => `<details><summary><span class="av">${initials(n)}</span><small>${r}</small>${esc(n)}</summary><p>${esc(t)}</p></details>`).join('')}</div>${source(i)}`,
+    () => `<div class="score"><div><b>${i.won}</b><span>récompense${i.won>1?'s':''}</span></div><div><b>${i.nom}</b><span>nomination${i.nom>1?'s':''} sans prix</span></div></div>${awardList(i)}${source(i)}`,
+    () => `<div class="deck" id="deck">${i.anec.map(a => `<article>${esc(a)}</article>`).join('')}</div>
+      <div class="deck-nav"><button data-deck="-1" aria-label="Anecdote précédente">←</button><span id="pos">1 / ${i.anec.length}</span><button data-deck="1" aria-label="Anecdote suivante">→</button></div>${source(i)}`,
+  ];
+  const tabs = [['Séances'],['Équipe',i.team.length],['Palmarès',i.awards.length],['Anecdotes',i.anec.length]];
+  return { body: `${intro(f)}
+    <div class="rub" role="tablist">${tabs.map(([l,c],n) =>
+      `<button role="tab" data-tab="${n}" aria-selected="${n===0}" ${c===0?'disabled':''}>${l}${c?`<sup>${c}</sup>`:''}</button>`).join('')}</div>
+    <div id="pane"></div>`, panes,
+    after() {
+      const d = document.getElementById('deck');
+      if (d) d.addEventListener('scroll', () => {
+        document.getElementById('pos').textContent = `${Math.round(d.scrollLeft/d.clientWidth)+1} / ${i.anec.length}`;
+      });
+    } };
+}
+
+/* C — coulisses */
+function viewC(f, i) {
+  const panes = [
+    () => `${intro(f)}<div class="d-week-lbl">Prochaines séances</div>${seances(f)}`,
+    () => `<h2 class="compact-title">${esc(f.titre)}</h2><div class="compact-sub">${esc(f.realisateur)} · ${f.annee}</div>
+      <div class="laurel"><b>${esc(i.headline[0])}</b><span>${esc(i.headline[1])}</span>
+        <button class="more" data-more aria-expanded="false">Tout le palmarès</button><div id="all" hidden style="text-align:left;margin-top:12px">${awardList(i)}</div></div>
+      <div class="h">Le saviez-vous ?</div>
+      <div class="rail">${i.anec.map((a,n) => `<article><small>${n+1} / ${i.anec.length}</small>${esc(a)}</article>`).join('')}</div>
+      <div class="h" style="text-align:center">Générique</div>
+      <div class="gen">${i.team.map(([r,n,t]) => `<div><small>${r}</small><b>${esc(n)}</b><p>${esc(t)}</p></div>`).join('')}</div>${source(i)}`,
+  ];
+  return { body: `<div id="pane"></div>`, panes, floating: `<div class="float" role="tablist">
+      <button role="tab" data-tab="0" aria-selected="true">Séances</button>
+      <button role="tab" data-tab="1" aria-selected="false">Coulisses</button></div>` };
+}
+
+function solo(v, key) {
+  const f = PROG[key], i = INFOS[key];
+  const view = { a:viewA, b:viewB, c:viewC }[v](f, i);
+  root.innerHTML = `<div class="fiche">
+    <div class="visual"><img src="${f.poster}" alt="Affiche — ${esc(f.titre)}"></div>
+    <div class="panel"><div class="scroll ${view.floating?'pad':''}" id="scroll">${head(f)}<div class="d-body">${view.body}</div></div>${view.floating||''}</div>
+  </div>`;
+  const scroll = document.getElementById('scroll');
+  const show = n => {
+    const pane = document.getElementById('pane');
+    pane.innerHTML = `<div class="view">${view.panes[n]()}</div>`;
+    view.after?.();
+  };
+  show(0);
+  root.addEventListener('click', e => {
+    const tab = e.target.closest('[data-tab]');
+    if (tab) {
+      const n = +tab.dataset.tab;
+      // Si le sélecteur est collé en haut, on ramène le contenu à son début
+      // plutôt que de laisser le lecteur au milieu du nouveau volet.
+      const bar = document.querySelector('.volets, .rub');
+      const stuck = bar && bar.getBoundingClientRect().top <= scroll.getBoundingClientRect().top + 1;
+      document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b === tab));
+      view.onTab?.(n);
+      show(n);
+      if (view.floating) scroll.scrollTop = n ? document.querySelector('.d-hero').offsetHeight : 0;
+      else if (stuck) scroll.scrollTop += document.getElementById('pane').getBoundingClientRect().top - scroll.getBoundingClientRect().top - bar.offsetHeight - 12;
+      return;
+    }
+    const deck = e.target.closest('[data-deck]');
+    if (deck) { const d = document.getElementById('deck'); d.scrollBy({left: deck.dataset.deck * (d.clientWidth+12)}); }
+    const more = e.target.closest('[data-more]');
+    if (more) {
+      const all = document.getElementById('all');
+      all.hidden = !all.hidden;
+      more.textContent = all.hidden ? 'Tout le palmarès' : 'Replier';
+      more.setAttribute('aria-expanded', !all.hidden);
+    }
+  });
+}
+
+params.has('solo') ? solo(params.get('solo'), params.get('film') || 'hugo') : bench();
+</script>
+</body>
+</html>
