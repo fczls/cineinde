@@ -2,6 +2,29 @@
   "$description": "Historique des design tokens, dérivé de l'historique git de design/tokens.json par design/build_tokens_changelog.py. Ne pas éditer à la main.",
   "entries": [
     {
+      "date": "2026-12-25",
+      "commit": "f6e742b",
+      "summary": "feat: passer l'intro, et retouches de la fiche film",
+      "changes": [
+        {
+          "kind": "added",
+          "path": "fontSize.figure",
+          "group": "Tailles de police",
+          "var": "--fs-figure",
+          "to": "32px",
+          "desc": "Chiffre mis en avant (totaux du palmarès)."
+        },
+        {
+          "kind": "added",
+          "path": "fontSize.title",
+          "group": "Tailles de police",
+          "var": "--fs-title",
+          "to": "20px",
+          "desc": "Intertitres de section en police de titre (onglet Coulisses)."
+        }
+      ]
+    },
+    {
       "date": "2026-07-29",
       "commit": "3bb3158",
       "summary": "fix(evenements): typo de marque, ordre de liste, sections, et retours d'interface",
