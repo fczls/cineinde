@@ -48,6 +48,16 @@ class TestWikipedia(unittest.TestCase):
             E.texte_tournage(ARTICLE),
             "Le film a été tourné 12 août 2025 à la ville de Legnica, en trente-huit jours.")
 
+    def test_modeles_porteurs_de_texte(self):
+        for wiki, attendu in (
+            ("le roman de {{Lien|langue=en|trad=Colin Meloy|fr=Colin Meloy}} est", "le roman de Colin Meloy est"),
+            ("intitulé {{anglais|Wild Horse Nine}}.", "intitulé Wild Horse Nine."),
+            ("{{Citation étrangère|lang=en|Reel Nature}}", "Reel Nature"),
+            ("elle {{incise|déjà là}} revient", "elle — déjà là — revient"),
+            ("{{nombre|50|fois}} à {{tmp|-30|°C}}, {{formatnum:7000}} km{{,}}", "50 fois à -30 °C, 7000 km"),
+        ):
+            self.assertEqual(E.nettoyer(wiki), attendu)
+
     def test_article_sans_rubrique(self):
         self.assertEqual(E.lignes_prix("== Synopsis ==\nRien."), [])
         self.assertIsNone(E.texte_tournage("== Synopsis ==\nRien."))
@@ -116,6 +126,13 @@ class TestGardeFous(unittest.TestCase):
         self.assertEqual((f["tournage"], f["equipe"]), ("Tourné à Rome.", [self.REAL]))
         self.assertEqual(len(a), 2)
 
+    def test_trou_dans_le_tournage_retenu_sauf_si_accepte(self):
+        troue = fiche(tournage="Le roman de est adapté.")
+        f, a = E.controler(troue, None)
+        self.assertEqual((f["tournage"], len(a)), (None, 1))
+        f, a = E.controler(troue, None, accepte=True)
+        self.assertEqual((f["tournage"], a), ("Le roman de est adapté.", []))
+
     def test_temoin_sous_le_seuil(self):
         self.assertEqual(len(E.temoins({})), len(E.TEMOINS))
 
@@ -126,9 +143,10 @@ class TestEquipe(unittest.TestCase):
                 {"nom": "Oscar", "annee": "2005", "oeuvre": "Aviator", "oeuvre_qid": "Q2"}]
         self.assertEqual(E.prix_passes(prix, "Q1"), [{"nom": "Oscar", "annee": "2005", "oeuvre": "Aviator"}])
 
-    def test_decorations_exclues(self):
-        prix = [{"nom": "officier de la Légion d'honneur", "annee": "2020", "oeuvre": None, "oeuvre_qid": None}]
-        self.assertEqual(E.prix_passes(prix, "Q1"), [])
+    def test_prix_sans_film_exclus(self):
+        sans = {"nom": "doctorat honoris causa", "annee": "2020", "oeuvre": None, "oeuvre_qid": None}
+        sans_libelle = {"nom": "Prix", "annee": "2020", "oeuvre": "Q42", "oeuvre_qid": "Q42"}
+        self.assertEqual(E.prix_passes([sans, sans_libelle], "Q1"), [])
 
     def test_tmdb_prioritaire_wikidata_en_secours(self):
         wd = {"qid": "Q1", "wikipedia": None, "prix_film": [], "prix_pour_ce_film": [],
@@ -151,6 +169,21 @@ class TestEquipe(unittest.TestCase):
         with mock.patch.object(t, "get", side_effect=lambda chemin, **k: reponses[chemin]):
             self.assertEqual(t.equipe("tt1", "7")["Montage"][0]["autres_films"],
                              ["Connu (2010)", "Peu vu (2001)"])
+
+    def test_noms_latins_et_films_sortis_seulement(self):
+        film = lambda i, titre, date="2001-01-01": {
+            "id": i, "job": "Editor", "title": titre, "release_date": date, "vote_count": i}
+        reponses = {
+            ("movie/7/credits", "fr-FR"): {"crew": [{"id": 1, "name": "近藤龍人", "job": "Editor"}]},
+            ("person/1", None): {"also_known_as": ["콘도", "Ryuto Kondo"]},
+            ("person/1/movie_credits", "fr-FR"): {"crew": [
+                film(8, "万引き家族"), film(9, "ترانه"), film(10, "Pas sorti", "2999-01-01")]},
+            ("person/1/movie_credits", "en-US"): {"crew": [film(8, "Shoplifters"), film(9, "ترانه")]},
+        }
+        t = E.Tmdb("cle")
+        with mock.patch.object(t, "get", side_effect=lambda c, **k: reponses[(c, k.get("language"))]):
+            monteur = t.equipe("tt1", "7")["Montage"][0]
+        self.assertEqual(monteur, {"nom": "Ryuto Kondo", "autres_films": ["Shoplifters (2001)"]})
 
 
 if __name__ == "__main__":
