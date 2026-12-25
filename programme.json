@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T14:07:18.263699",
+  "generated_at": "2026-12-25T14:34:20.389262",
   "sources": [
     "https://www.cinema-comoedia.com/programme-semaine/",
     "https://www.cinemas-lumiere.com/calendrier-general",
@@ -541,12 +541,14 @@
     {
       "titre": "Le Procès",
       "titreOriginal": null,
-      "annee": null,
+      "annee": 2026,
       "realisateur": "Kai Stänicke",
       "duree": 122,
-      "genres": [],
-      "synopsis": null,
-      "imdbId": null,
+      "genres": [
+        "Drama"
+      ],
+      "synopsis": "Après 14 ans, Hein revient dans son village insulaire, mais la communauté ne le reconnaît pas et exige un procès pour prouver son identité.",
+      "imdbId": "tt33522697",
       "seances": [
         {
           "date": "2026-12-25",
@@ -575,7 +577,12 @@
         }
       ],
       "source": "comoedia",
-      "cinema": "Le Comoedia"
+      "cinema": "Le Comoedia",
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/62336041f561b0ce.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/3hHlBvryPY0wI6ugM73PqVBEtfJ.jpg",
+      "imdbRating": 7.0,
+      "cast": "Paul Boche, Stephanie Amarell, Philip Froissant",
+      "trailer": "https://www.youtube.com/watch?v=gO8-nORL7UI"
     },
     {
       "titre": "Les Carnets d'Ozu",
@@ -2035,8 +2042,7 @@
         {
           "date": "2026-12-25",
           "heure": "15:15",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266619/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-26",
