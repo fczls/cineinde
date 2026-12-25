@@ -90,13 +90,16 @@ class TestGroupesParFilm(unittest.TestCase):
 
 
 class TestRecoursTmdb(unittest.TestCase):
-    def cherche(self, filmographie, annee=2027):
+    def cherche(self, filmographie, annee=2027, durees=None):
         def faux(url, timeout=15):
             if "search/person" in url:
                 return json.dumps({"results": [{"id": 7, "name": "Sho Miyake"}]})
+            if "/movie/" in url:
+                i = int(url.split("/movie/")[1].split("?")[0])
+                return json.dumps({"runtime": (durees or {}).get(i, 89)})
             return json.dumps({"crew": filmographie})
         with mock.patch.object(S, "fetch", faux):
-            return S._tmdb_par_realisateur("Sho Miyake", annee)
+            return S._tmdb_par_realisateur("Sho Miyake", annee, 89)
 
     @staticmethod
     def film(i, date, job="Director"):
@@ -111,12 +114,37 @@ class TestRecoursTmdb(unittest.TestCase):
         self.assertIsNone(self.cherche(
             [self.film(1, "2025-11-07"), self.film(2, "2026-05-01")]))
 
+    def test_autre_duree_autre_film(self):
+        self.assertIsNone(self.cherche([self.film(1, "2025-11-07")], durees={1: 78}))
+
+    def test_la_duree_departage_deux_candidats(self):
+        films = [self.film(1, "2025-11-07"), self.film(2, "2026-05-01")]
+        self.assertEqual(self.cherche(films, durees={2: 25})["id"], 1)
+
     def test_indices_fournis_par_le_comoedia(self):
         movies = [dict(MOVIES[0], originalTitle="I See Buildings Fall Like Lightning",
                        release="2026-12-16T00:00:00.000Z")]
         f = S.comoedia_films_from_api(SCHEDULE, movies)[0]
         self.assertEqual((f["titreRecherche"], f["anneeSortie"], f["titreOriginal"]),
                          ("I See Buildings Fall Like Lightning", 2026, None))
+
+
+class TestCorrespondanceManuelle(unittest.TestCase):
+    def test_tmdb_id_lu_dans_le_tableur(self):
+        films = S.applique_corrections([{"titre": "Un été en hiver", "cinema": "Le Comoedia"}])
+        self.assertEqual(films[0]["tmdbId"], 1462735)
+
+    def test_fiche_designee_sans_recherche(self):
+        def faux(url, timeout=15):
+            self.assertNotIn("search/", url)
+            return json.dumps({"id": 5, "imdb_id": "tt1", "release_date": "2025-11-07",
+                               "poster_path": "/a.jpg", "overview": "Résumé",
+                               "genres": [{"name": "Drame"}], "cast": [], "results": []})
+        film = {"titre": "Un été en hiver", "tmdbId": 5}
+        with mock.patch.object(S, "fetch", faux):
+            S._enrich_tmdb_first(film, "Un été en hiver")
+        self.assertEqual((film["imdbId"], film["annee"], film["synopsis"], film["genres"]),
+                         ("tt1", 2025, "Résumé", ["Drame"]))
 
 
 if __name__ == "__main__":

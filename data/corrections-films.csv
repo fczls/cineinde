@@ -1,4 +1,5 @@
-cinema,titre_source,titre,imdb_id,ignorer,note
-Le Comoedia,Memento 2,Memento,,,"Numéro de salle collé au titre par le PDF. L'imdb_id laissé vide : l'association se refait sur le titre corrigé."
-Le Comoedia,Tati au Cinéma ! 2,,,oui,"Nom du cycle Tati, pas un titre de film."
-Le Comoedia,Je vois des immeubles tomber comme de la foudre,Je vois des immeubles tomber comme la foudre,,,"« de » en trop dans la grille PDF : TMDB ne trouvait rien, d’où une seconde fiche."
+cinema,titre_source,titre,imdb_id,tmdb_id,ignorer,note
+Le Comoedia,Memento 2,Memento,,,,Numéro de salle collé au titre par le PDF. L'imdb_id laissé vide : l'association se refait sur le titre corrigé.
+Le Comoedia,Tati au Cinéma ! 2,,,,oui,"Nom du cycle Tati, pas un titre de film."
+Le Comoedia,Je vois des immeubles tomber comme de la foudre,Je vois des immeubles tomber comme la foudre,,,,"« de » en trop dans la grille PDF : TMDB ne trouvait rien, d’où une seconde fiche."
+,Un été en hiver,,,1462735,,La recherche TMDB ne la trouve pas : fiche désignée à la main.

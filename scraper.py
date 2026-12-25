@@ -1523,8 +1523,21 @@ def upsert_all_to_supabase(films: list[dict]) -> None:
             # jour UNIQUEMENT quand elles sont encore NULL en base (filtre
             # .is_(col, "null")) → jamais d'écrasement d'une valeur existante,
             # et no-op une fois remplies. Idem applicable aux nouveaux champs.
-            for col, val in (("backdrop", entry.get("backdrop")),
-                             ("trailer", entry.get("trailer"))):
+            # Correspondance posée à la main : toute la fiche restée vide est
+            # complétée, sans quoi la règle n'aurait d'effet qu'à la création.
+            a_completer = [("backdrop", entry.get("backdrop")),
+                           ("trailer", entry.get("trailer"))]
+            if entry.get("tmdbId"):
+                a_completer += [(col, entry.get(cle)) for col, cle in (
+                    ("annee", "annee"), ("poster", "poster"), ("synopsis", "synopsis"),
+                    ("imdb_rating", "imdbRating"), ("cast", "cast"))]
+                if entry.get("genres"):
+                    try:
+                        client.table("films").update({"genres": entry["genres"]}) \
+                            .eq("id", film_id).eq("genres", "{}").execute()
+                    except Exception as e:
+                        log.warning(f"Backfill genres échoué (« {titre} ») : {e}")
+            for col, val in a_completer:
                 if val:
                     try:
                         client.table("films").update({col: val}) \
@@ -4215,6 +4228,8 @@ def charge_corrections(chemin: "Path | None" = None) -> list:
       • `titre`        : le titre corrigé (vide = inchangé) ;
       • `imdb_id`      : force un identifiant (vide = l'association se refait
                          d'elle-même à partir du titre corrigé) ;
+      • `tmdb_id`      : force la fiche TMDB (le nombre de son URL) quand la
+                         recherche échoue ; complète aussi une ligne restée vide ;
       • `ignorer`      : « oui » retire l'entrée — pour ce qui n'est pas un film
                          (nom de cycle capté par le PDF, par exemple) ;
       • `note`         : pourquoi, pour le prochain lecteur.
@@ -4241,6 +4256,7 @@ def charge_corrections(chemin: "Path | None" = None) -> list:
             "cle": _cle_correction(src),
             "titre": (r.get("titre") or "").strip(),
             "imdb_id": (r.get("imdb_id") or "").strip(),
+            "tmdb_id": (r.get("tmdb_id") or "").strip(),
             "ignorer": (r.get("ignorer") or "").strip().lower() in ("oui", "yes", "true", "1", "x"),
             "source": src,
         })
@@ -4285,6 +4301,8 @@ def applique_corrections(films: list, regles: "list | None" = None) -> list:
         if regle["imdb_id"]:
             film["imdbId"] = regle["imdb_id"]
             n_imdb += 1
+        if regle.get("tmdb_id"):
+            film["tmdbId"] = int(regle["tmdb_id"])
         sortie.append(film)
 
     inutiles = [r["source"] for r in regles if r["source"] not in utilisees]
@@ -4396,12 +4414,14 @@ def _tmdb_search(query: str, annee: int | None, realisateur: str | None = None) 
     return None
 
 
-def _tmdb_par_realisateur(realisateur: str, annee: int) -> dict | None:
+def _tmdb_par_realisateur(realisateur: str, annee: int, duree: int) -> dict | None:
     """
     Dernier recours quand aucun titre ne répond : le seul film que ce
     réalisateur a signé autour de `annee`. La fenêtre va de deux ans avant (un
-    film sort en France après ses festivals) à un an après. Deux candidats ou
-    plus → None : on ne devine pas.
+    film sort en France après ses festivals) à un an après. La durée doit
+    concorder à 4 minutes près : sans elle, un film encore absent de TMDB
+    héritait du précédent du même auteur (« La passion de la liberté » liée à
+    « Nous n'avons pas peur des ruines »). Deux candidats ou plus → None.
     """
     trouves: dict = {}
     try:
@@ -4417,7 +4437,10 @@ def _tmdb_par_realisateur(realisateur: str, annee: int) -> dict | None:
                 for m in json.loads(fetch(url, timeout=8)).get("crew") or []:
                     an = (m.get("release_date") or "")[:4]
                     if m.get("job") == "Director" and an.isdigit() and -2 <= int(an) - annee <= 1:
-                        trouves[m["id"]] = m
+                        url = f"{URL_TMDB_BASE}movie/{m['id']}?api_key={TMDB_API_KEY}"
+                        minutes = json.loads(fetch(url, timeout=8)).get("runtime") or 0
+                        if minutes and abs(minutes - duree) <= 4:
+                            trouves[m["id"]] = m
     except Exception as e:
         log.warning(f"  ✗ TMDB filmographie erreur pour «{realisateur}»: {e}")
         return None
@@ -4462,8 +4485,24 @@ def _enrich_tmdb_first(film: dict, titre: str) -> None:
     realisateur = film.get("realisateur")
     tmdb_id = None
 
+    # A0. Fiche désignée à la main (data/corrections-films.csv)
+    if film.get("tmdbId"):
+        url = f"{URL_TMDB_BASE}movie/{film['tmdbId']}?api_key={TMDB_API_KEY}&language=fr-FR"
+        try:
+            m = json.loads(fetch(url, timeout=8))
+            tmdb_id = m["id"]
+            _apply_tmdb_movie(film, m)
+            if not film.get("imdbId") and m.get("imdb_id"):
+                film["imdbId"] = m["imdb_id"]
+            if not film.get("annee") and (m.get("release_date") or "")[:4].isdigit():
+                film["annee"] = int(m["release_date"][:4])
+            if not film.get("genres"):
+                film["genres"] = [g["name"] for g in m.get("genres") or []]
+        except Exception as e:
+            log.warning(f"  ✗ TMDB fiche {film['tmdbId']} illisible pour {titre}: {e}")
+
     # A. Find par imdb_id (le plus fiable)
-    if film.get("imdbId"):
+    if not tmdb_id and film.get("imdbId"):
         url = f"{URL_TMDB_BASE}find/{film['imdbId']}?api_key={TMDB_API_KEY}&language=fr-FR&external_source=imdb_id"
         try:
             data = json.loads(fetch(url, timeout=8))
@@ -4499,8 +4538,9 @@ def _enrich_tmdb_first(film: dict, titre: str) -> None:
             m = _tmdb_search(film["titreRecherche"], annee, realisateur)
         # Essai 5 : la filmographie du réalisateur
         annee_repere = annee or film.get("anneeSortie")
-        if not m and realisateur and annee_repere:
-            m = _tmdb_par_realisateur(realisateur, int(annee_repere))
+        duree = film.get("duree")
+        if not m and realisateur and annee_repere and isinstance(duree, int):
+            m = _tmdb_par_realisateur(realisateur, int(annee_repere), duree)
             if m:
                 log.info(f"  ✓ TMDB par réalisateur : {titre} → «{m.get('title')}»")
         if m:
@@ -4792,7 +4832,7 @@ def main():
         groupes = groupes_par_film(all_films)
         unique_films = [g[0] for g in groupes]
         for g in groupes:
-            for indice in ("titreRecherche", "anneeSortie"):
+            for indice in ("titreRecherche", "anneeSortie", "tmdbId"):
                 valeur = next((f[indice] for f in g if f.get(indice)), None)
                 if valeur:
                     g[0][indice] = valeur
@@ -4840,6 +4880,8 @@ def main():
     # 5. Upsert tous les films (Comoedia + Lumière) dans Supabase (avant filtrage)
     if not args.dry_run and not args.events_only:
         upsert_all_to_supabase(all_films)
+    for film in all_films:
+        film.pop("tmdbId", None)
 
     # 5bis. Événements — APRÈS l'upsert des films (la jointure des créneaux a
     # besoin des films/séances du run) et AVANT le filtrage semaine (qui
