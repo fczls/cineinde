@@ -24,15 +24,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Ajouté
 
+- **Bandeau évènement dans la fiche film** (`src/template.html` : `evEncarts`, `evTexteSeance`, `evEncartHtml` ; `src/components.css` : `.d-ev*`) : avant-première, rencontre, séance spéciale, ou nom du festival, sous le titre, avec date, heure et salle. Replié par défaut ; déplié, il donne l'invité, le texte de la séance et les autres dates. Flèche vers le bas fermé, vers le haut ouvert. Il suit le filtre cinéma et vaut pour toute fiche, qu'on vienne des séances ou des évènements. Les horaires, eux, n'ont pas de style propre : un contour les distinguant a été essayé puis retiré, il passait pour un style par défaut quand toutes les séances relevaient du même évènement.
+  - Une description qui n'est que le synopsis recopié par la salle est écartée, par mots-clés (`evTexteSeance`) : un texte de séance tourné autrement pourrait l'être aussi.
+  - Le bandeau peut annoncer une séance absente de « Prochaines séances », quand le programme ne la porte pas encore.
+- **Liste noire des mentions vides** (`data/mentions-vides.txt` ; `evLireMentions`, `evMentionUtile`) : « Séance présentée » et équivalents ne s'affichent plus ; sans autre détail, le bandeau n'est pas dépliable. Un terme par ligne, lu au chargement : en ajouter un ne demande aucun build. Seule la mention entière est écartée.
+- **Bouton « Voir les passés (n) »** à côté du titre de la liste des évènements : il les rappelle, grisés, et redevient masquant au changement de mois ou d'onglet.
+- **Affiche au survol de la liste des évènements** : même effet qu'en vue Liste des séances. Désactivé sur écran tactile ; transitions coupées en mouvement réduit (aux deux endroits).
+- **Maquette des trois versions de l'encart évènement** (`design/lab/encart-evenement.html`) : la version « bandeau » a été retenue.
 - **Onglet « Coulisses » des fiches film** (`src/template.html` : `ajouterCoulisses` ; `src/components.css` : `.co-*`) : à côté de « Séances », l'équipe (autres films, prix passés), le palmarès (totaux, 10 lignes puis tout) et « Genèse et tournage » en cartes à faire défiler. Un film sans contenu garde sa fiche d'avant.
 - **`fiches.json`**, régénéré à chaque run du scraper (`.github/workflows/scraper.yml`) par `scripts/essai_fiches.py --wikipedia`. Aucune écriture en base ; la version committée sert de repli, et une anomalie ouvre l'issue « [fiches] Contrôle en échec ».
 - **Essai fiches, qualité** : prix passés rattachés à un film, mots conservés dans les textes Wikipédia, noms en alphabet latin, films non sortis exclus.
-- **Évènement réduit à un film** (`src/template.html` : `evFilmSeul`, `evFicheSansSeance`, `evSeancesHtml`) : le clic ouvre directement la fiche du film, l'affiche n'apparaît plus trois fois. Un film absent du programme a aussi sa fiche, construite depuis la base (ou l'affiche et le texte de l'évènement), avec les horaires annoncés, « Séance à venir » ou « Séance passée ».
-- **Fiche film sous filtre cinéma** : elle montre la salle filtrée, et non la première salle trouvée (`openFilm`).
-- **Bandeau évènement dans la fiche film** (`src/template.html` : `evEncarts`, `evTexteSeance`, `evEncartHtml` ; `src/components.css`) : avant-première, rencontre, séance spéciale ou festival sous le titre, replié par défaut ; les horaires des séances ne sont pas distingués. Une description qui n'est que le synopsis recopié est écartée. Maquette comparative : `design/lab/encart-evenement.html`.
-- **Liste noire des mentions vides** (`data/mentions-vides.txt`, un terme par ligne ; `evLireMentions`, `evMentionUtile`) : « Séance présentée » et équivalents ne s'affichent plus ; sans autre détail, le bandeau n'est pas dépliable.
-- **Évènements passés masqués** (`src/template.html` : `evPasse`, `evTogglePasses` ; `src/components.css`) : la liste et la sélection du mois ne montrent plus que l'à-venir. Un bouton « Voir les passés (n) » à côté du titre de la liste les rappelle, grisés. Passé = dernière date connue (dans la salle filtrée) antérieure à aujourd'hui, heure locale.
-- **Affiche au survol de la liste des évènements** : même effet qu'en vue Liste des séances. Désactivé sur écran tactile ; transitions coupées en mouvement réduit (aux deux endroits).
 - **Essai « équipe, palmarès, tournage »** (`scripts/essai_fiches.py`, `.github/workflows/essai-fiches.yml`) : Wikidata, TMDB et Wikipédia FR, sans appel à un modèle et sans écriture en base. Contrôles de lisibilité, repli sur la version précédente, films témoins, issue GitHub en cas d'échec. Lancement manuel seulement ; le site ne change pas.
 - **Prototype de fiche « en savoir plus »** (`design/lab/fiche-film.html`) : trois variantes du sélecteur, contenu de démonstration.
 - **Contrôle des fiches** (`tools/controle_fiches.py`) : doublons probables, fiches sans affiche ou synopsis, réalisateurs discordants. Lecture seule, lancé à la fin de chaque run du scraper (`.github/workflows/scraper.yml`) sans le faire échouer.
@@ -40,6 +41,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Modifié
 
+- **Évènements passés masqués** (`evPasse`, `evTogglePasses`) : la liste et la sélection du mois ne montrent plus que l'à-venir. Passé = dernière date connue (dans la salle filtrée) antérieure à aujourd'hui, heure locale.
+- **Évènement réduit à un film** (`evFilmSeul`, `evFicheSansSeance`, `evSeancesHtml`) : le clic ouvre directement la fiche du film au lieu du détail de l'évènement. Un film absent du programme a aussi sa fiche, construite depuis la base (les évènements chargent désormais la fiche complète du film lié) ou, à défaut, depuis l'affiche et le texte de l'évènement, avec les horaires annoncés, « Séance à venir » ou « Séance passée ».
 - **Nouvelle façon de lier un film à TMDB : le réalisateur fait foi** (`scraper.py` : `_tmdb_search`, `_realisateur_concorde`, `_enrich_omdb_fallback`, `groupes_par_film`).
   - **Pourquoi** : la recherche se faisait sur le titre (et l'année quand la source la donne) et prenait le premier résultat, donc l'homonyme le plus en vue. Au 25 déc., 10 des 113 fiches à l'affiche étaient liées à un autre film (affiche, synopsis, note) : « Le Procès » de Kai Stänicke affiché comme celui de Welles, « L'Aurore » de Murnau liée à un film de 2015, « Tiger », « Okinawa »… Une fiche fausse n'est jamais réécrite par le scraper : il a fallu les supprimer.
   - **Comment** : quand le cinéma donne un réalisateur, les premiers résultats du titre (avec puis sans année) sont passés en revue, et seul un film de ce réalisateur est retenu. La comparaison ignore la casse et les accents, admet l'ordre nom/prénom inversé et les translittérations ; un prénom commun ne suffit pas. La recherche OMDb de secours applique la même règle.
@@ -52,6 +55,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Corrigé
 
+- **Affiche répétée trois fois** dans le détail d'un évènement réduit à un film.
+- **Fiche film sous filtre cinéma** : elle montre la salle filtrée, et non la première salle trouvée (`openFilm`).
 - **Fiches restées vides** (`scraper.py` : `_champs_a_completer`) : une fiche existante reçoit désormais affiche, synopsis, note, casting et genres manquants (« Le Dîner de cons », « Hugo Cabret »). Rien n'est écrasé, et rien n'est copié si les `imdb_id` diffèrent.
 - **PDF Comoedia : colonne vide entre les titres et les jours** (`scraper.py` : `clean_pdf_table`) : la colonne des titres était supposée juste avant le premier jour, d'où 0 film extrait et un run en échec (sortie 4) le 23 déc. C'est désormais la colonne la plus remplie avant les jours. PDF du 23 déc. : 18 films, 293 séances.
 - **Versions VF/VOST d'un même film** (`scraper.py` : `clean_pdf_table`) : les libellés écrits dans les cases horaires sont lus, au lieu de tout classer VF.
