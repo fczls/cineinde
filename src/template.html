@@ -1797,7 +1797,6 @@ function evEncartHtml({ ev, creneaux }, titreFilm) {
 
 function renderDetail(film) {
   const poster = film._poster || null;
-  const note   = film.note ? film.note.toFixed(1) : null;
   const cast   = film._cast    || '';
   const synop  = film._synopsis || film.synopsis;
   const today  = new Date(); today.setHours(0,0,0,0);
@@ -1872,7 +1871,6 @@ function renderDetail(film) {
     <div class="d-body fade">
       <div class="d-title-row">
         <div class="d-title">${film.titre}</div>
-        ${note ? `<div class="d-score"><span class="d-score-num">${note}</span><span class="d-score-lbl">IMDb</span></div>` : ''}
       </div>
       ${film.titreOriginal && film.titreOriginal !== film.titre ? `<div class="d-orig">${film.titreOriginal}</div>` : ''}
       ${encarts.length ? `<div class="d-evs">${encarts.map(e => evEncartHtml(e, film.titre)).join('')}</div>` : ''}
@@ -1882,8 +1880,8 @@ function renderDetail(film) {
         <div class="d-ci"><span class="lbl">Durée</span><span class="val">${film.duree ? film.duree + ' min' : '—'}</span></div>
         ${cast ? `<div class="d-ci d-ci-cast"><span class="lbl">Avec</span><span class="val">${cast}</span></div>` : ''}
       </div>
-      <div class="d-genres">${(film.genres||[]).map(g=>`<span class="d-genre">${g}</span>`).join('')}</div>
       ${synop ? `<p class="d-synopsis">${synop}</p>` : ''}
+      <div class="d-genres">${(film.genres||[]).map(g=>`<span class="d-genre">${g}</span>`).join('')}</div>
       <div class="d-seances">
       <div class="d-week-head">
         <div class="d-week-lbl">${film.seancesHtml ? 'Séances' : 'Prochaines séances'}</div>
@@ -2030,6 +2028,36 @@ function coulissesHtml(f) {
   return blocs.length ? blocs.join('') + coSources(f) : '';
 }
 
+// Films ⇄ récompenses : le contenu sortant s'efface, l'entrant apparaît, et ce
+// qui suit glisse vers sa nouvelle place (transform seul, pas de hauteur animée).
+// L'état voulu est lu sur le bouton : un second clic pendant le fondu l'emporte.
+async function coBascule(ligne) {
+  const colonne = ligne.lastElementChild;
+  const appliquer = () => {
+    const ouvert = ligne.querySelector('[data-co-prix]').getAttribute('aria-expanded') === 'true';
+    ligne.querySelector('[data-co-detail]').hidden = !ouvert;
+    const films = ligne.querySelector('[data-co-films]');
+    if (films) films.hidden = ouvert;
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return appliquer();
+  colonne.getAnimations().forEach(a => a.cancel());
+  const sortie = colonne.animate({ opacity: [1, 0], transform: ['none', 'translateY(-4px)'] },
+    { duration: 220, easing: 'ease-in', fill: 'forwards' });
+  try { await sortie.finished; } catch { return; }   // annulée par un nouveau clic
+  const suite = [];
+  for (let el = ligne; el && el.id !== 'dCoulisses'; el = el.parentElement)
+    for (let s = el.nextElementSibling; s; s = s.nextElementSibling) suite.push(s);
+  const avant = suite.map(s => s.getBoundingClientRect().top);
+  appliquer();
+  sortie.cancel();
+  suite.forEach((s, i) => {
+    const d = avant[i] - s.getBoundingClientRect().top;
+    if (d) s.animate({ transform: [`translateY(${d}px)`, 'none'] }, { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
+  });
+  colonne.animate({ opacity: [0, 1], transform: ['translateY(6px)', 'none'] },
+    { duration: 420, delay: 120, easing: 'ease-out', fill: 'backwards' });
+}
+
 async function ajouterCoulisses(film, body) {
   if (!film.imdbId || !body) return;
   const fiche = (await loadFiches()).get(film.imdbId);
@@ -2067,9 +2095,7 @@ async function ajouterCoulisses(film, body) {
       const ouvrir = prix.getAttribute('aria-expanded') === 'false';
       const ligne = prix.closest('.co-person');
       prix.setAttribute('aria-expanded', ouvrir);
-      ligne.querySelector('[data-co-detail]').hidden = !ouvrir;
-      const films = ligne.querySelector('[data-co-films]');
-      if (films) films.hidden = ouvrir;
+      coBascule(ligne);
     }
     const all = e.target.closest('[data-co-all]');
     if (all) {

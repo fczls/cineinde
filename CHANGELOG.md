@@ -44,6 +44,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Modifié
 
+- **Fiche film : les pastilles de genre passent sous le synopsis** (`src/template.html`, `.d-genres`, `.d-synopsis`).
+- **Coulisses : transition douce entre les films et les récompenses d'une personne** (`coBascule`) : fondu à l'aller comme au retour, et la suite de la liste glisse vers sa place. `transform` et `opacity` seulement, API native ; instantané si le mouvement est réduit.
+- **Fiche film : horaires sans contour au repos, 2 px de plus en haut et en bas** (`.d-chip`) ; la note IMDb n'est plus affichée ; le type d'évènement passe de 10 à 12 px.
+- **Podium du palmarès : le dessus de la marche « sélection » est plus fuyant** (10 px → 24 px de retrait, `.co-marche.sel .co-dessus`), et celui de la marche « nomination » aussi (16 px).
 - **Coulisses, palmarès de l'équipe** (`scripts/essai_fiches.py` : `prix_passes` ; `coOeuvre`) : deux colonnes par personne (nom et total des récompenses à gauche, ses films à droite) ; le total ouvre, à la place des films, une liste titrée par film, « 4 récompenses sur Ida, parmi : », avec les 3 prix les plus prestigieux. Les nominations sont désormais collectées et ne s'affichent que pour un film sans récompense. Contrat C6 modifié ; `fiches.json` recalculé.
 - **Coulisses, palmarès du film** (`coGroupes`, `.co-podium`, `.co-ceremonie`) : les totaux deviennent un podium dans le même ordre, avec une couronne de lauriers gravée sur la marche des récompenses (`coPodium`) ; les lignes sont groupées par cérémonie, chaque catégorie portant son type (lauréat, nomination, sélection).
 - **Fiche film, or clair** (`--gold-light`) : les dates des séances, la consigne de réservation et les titres de l'onglet Coulisses (ces derniers passent en Riegraf, de 12 à 20 px, sans capitales, avec le nouveau token `--fs-title`). Les chiffres du palmarès passent de 24 à 32 px (`--fs-figure`). Les dates commencent par une majuscule, y compris dans le bandeau évènement.
@@ -62,6 +66,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Corrigé
 
+- **Fiche film : horaires réservables et non réservables alignés** : « VF » avait une case de 42 px sur les seules pastilles réservables (`a.d-chip.resa .dc-swap`), ce qui décalait Lumière par rapport au Comoedia.
 - **Coulisses, largeur inégale des paragraphes** : le `text-wrap` hérité du body coupait certaines lignes bien avant le bord (`.co-bloc`). Le détail d'une ligne de palmarès passe aussi sous l'étiquette, sur toute la largeur.
 - **Pastilles d'horaire sur grand écran** : le texte est centré dans la pastille de 140 px de la grille, au lieu de laisser un vide à droite.
 - **Affiche répétée trois fois** dans le détail d'un évènement réduit à un film.
