@@ -557,8 +557,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 .d-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 .d-chip{font-family:'DM Mono',monospace;font-size:var(--fs-md);padding:4px 10px;border-radius:var(--radius-md);background:var(--overlay-sm);border:1px solid var(--border);color:var(--text);display:flex;align-items:center;gap:6px;}
 .d-chip.past{color:var(--text-3);opacity:.45;}
-.d-chip.is-ev, a.d-chip.resa.is-ev{border-color:var(--gold);}
-.d-chip.is-ev::before{content:'✦';font-size:var(--fs-xs);color:var(--gold);margin-right:6px;}
 /* ── Bandeau évènement de la fiche film ── */
 .d-evs{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px;}
 .d-ev{border-radius:var(--radius-lg);background:var(--overlay-gold-sm);}

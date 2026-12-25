@@ -429,8 +429,8 @@ function cardSlotHtml(s, cls, ver, film, cinema) {
 // Composant 1 — pastille de la fiche « Séances de la semaine ». Lien valide →
 // <a> réservable (survol : la version bascule en billet) ; sinon → pastille
 // informative (span) inchangée.
-function detailChipHtml(s, past, soon, deLEvenement) {
-  const cls = (past ? ' past' : '') + (deLEvenement ? ' is-ev' : '');
+function detailChipHtml(s, past, soon) {
+  const cls = (past ? ' past' : '');
   const url = (ENABLE_RESA_LINKS && !past) ? safeResaUrl(s.resa_url) : null;
   const timeH = escHtml(s.h), verH = escHtml(s.v);
   if (url) {
@@ -1801,12 +1801,9 @@ function renderDetail(film) {
   const synop  = film._synopsis || film.synopsis;
   const today  = new Date(); today.setHours(0,0,0,0);
 
-  // Évènements du film : le bandeau les annonce, leurs horaires sont marqués.
+  // Évènements du film, annoncés par le bandeau. Les horaires restent neutres.
   let encarts = evEncarts(evData, film.titre, filtreCinema, dKey(today));
   if (!encarts.length && film.seancesHtml) encarts = evEncarts(evData, film.titre, filtreCinema, '');
-  const creneauxEv = new Set(encarts.flatMap(e =>
-    e.creneaux.map(c => `${c.cinema}|${c.date}|${c.heure}`)));
-  const estEv = s => creneauxEv.has(`${s.cinema}|${dKey(s.date)}|${s.h}`);
 
   // Grouper par jour puis par cinéma (si plusieurs cinémas)
   const byDay = {};
@@ -1836,14 +1833,14 @@ function renderDetail(film) {
             const short = SHORT_CINEMA[cinema] || cinema;
             const chips = sess.sort((a,b)=>a.h.localeCompare(b.h)).map(s => {
               const past=isTod&&isPast(s.h), soon=isTod&&isSoon(s.h);
-              return detailChipHtml(s, past, soon, estEv(s));
+              return detailChipHtml(s, past, soon);
             }).join('');
             return `<div class="d-day-row"><span class="d-cine-tag">${short}</span><span class="d-chips">${chips}</span></div>`;
           }).join('');
       } else {
         const chips = seances.sort((a,b)=>a.h.localeCompare(b.h)).map(s => {
           const past=isTod&&isPast(s.h), soon=isTod&&isSoon(s.h);
-          return detailChipHtml(s, past, soon, estEv(s));
+          return detailChipHtml(s, past, soon);
         }).join('');
         content = `<div class="d-chips">${chips}</div>`;
       }

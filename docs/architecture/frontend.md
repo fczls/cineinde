@@ -108,7 +108,7 @@ Trois états d'affordance (`evFilmEtat`) : « Détails et séances » + `+` (fil
 
 ### Bandeau évènement dans la fiche film
 
-`renderDetail` affiche un bandeau par évènement à venir du film (`evEncarts` : créneaux au même `titre_film`, ou évènement à un seul film ; filtre cinéma appliqué) et marque les horaires correspondants. `evTexteSeance` écarte, par mots-clés, la description qui n'est que le synopsis recopié. Le bandeau peut annoncer une séance absente de « Prochaines séances » : le créneau d'évènement vient plus loin que la semaine scrapée, ou n'y figure pas.
+`renderDetail` affiche un bandeau par évènement à venir du film (`evEncarts` : créneaux au même `titre_film`, ou évènement à un seul film ; filtre cinéma appliqué). Les horaires ne portent aucun style propre. `evTexteSeance` écarte, par mots-clés, la description qui n'est que le synopsis recopié. Le bandeau peut annoncer une séance absente de « Prochaines séances » : le créneau d'évènement vient plus loin que la semaine scrapée, ou n'y figure pas.
 
 ---
 

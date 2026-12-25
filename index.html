@@ -637,8 +637,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 .d-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 .d-chip{font-family:'DM Mono',monospace;font-size:var(--fs-md);padding:4px 10px;border-radius:var(--radius-md);background:var(--overlay-sm);border:1px solid var(--border);color:var(--text);display:flex;align-items:center;gap:6px;}
 .d-chip.past{color:var(--text-3);opacity:.45;}
-.d-chip.is-ev, a.d-chip.resa.is-ev{border-color:var(--gold);}
-.d-chip.is-ev::before{content:'✦';font-size:var(--fs-xs);color:var(--gold);margin-right:6px;}
 /* ── Bandeau évènement de la fiche film ── */
 .d-evs{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px;}
 .d-ev{border-radius:var(--radius-lg);background:var(--overlay-gold-sm);}
@@ -1814,8 +1812,8 @@ function cardSlotHtml(s, cls, ver, film, cinema) {
 // Composant 1 — pastille de la fiche « Séances de la semaine ». Lien valide →
 // <a> réservable (survol : la version bascule en billet) ; sinon → pastille
 // informative (span) inchangée.
-function detailChipHtml(s, past, soon, deLEvenement) {
-  const cls = (past ? ' past' : '') + (deLEvenement ? ' is-ev' : '');
+function detailChipHtml(s, past, soon) {
+  const cls = (past ? ' past' : '');
   const url = (ENABLE_RESA_LINKS && !past) ? safeResaUrl(s.resa_url) : null;
   const timeH = escHtml(s.h), verH = escHtml(s.v);
   if (url) {
@@ -3186,12 +3184,9 @@ function renderDetail(film) {
   const synop  = film._synopsis || film.synopsis;
   const today  = new Date(); today.setHours(0,0,0,0);
 
-  // Évènements du film : le bandeau les annonce, leurs horaires sont marqués.
+  // Évènements du film, annoncés par le bandeau. Les horaires restent neutres.
   let encarts = evEncarts(evData, film.titre, filtreCinema, dKey(today));
   if (!encarts.length && film.seancesHtml) encarts = evEncarts(evData, film.titre, filtreCinema, '');
-  const creneauxEv = new Set(encarts.flatMap(e =>
-    e.creneaux.map(c => `${c.cinema}|${c.date}|${c.heure}`)));
-  const estEv = s => creneauxEv.has(`${s.cinema}|${dKey(s.date)}|${s.h}`);
 
   // Grouper par jour puis par cinéma (si plusieurs cinémas)
   const byDay = {};
@@ -3221,14 +3216,14 @@ function renderDetail(film) {
             const short = SHORT_CINEMA[cinema] || cinema;
             const chips = sess.sort((a,b)=>a.h.localeCompare(b.h)).map(s => {
               const past=isTod&&isPast(s.h), soon=isTod&&isSoon(s.h);
-              return detailChipHtml(s, past, soon, estEv(s));
+              return detailChipHtml(s, past, soon);
             }).join('');
             return `<div class="d-day-row"><span class="d-cine-tag">${short}</span><span class="d-chips">${chips}</span></div>`;
           }).join('');
       } else {
         const chips = seances.sort((a,b)=>a.h.localeCompare(b.h)).map(s => {
           const past=isTod&&isPast(s.h), soon=isTod&&isSoon(s.h);
-          return detailChipHtml(s, past, soon, estEv(s));
+          return detailChipHtml(s, past, soon);
         }).join('');
         content = `<div class="d-chips">${chips}</div>`;
       }
