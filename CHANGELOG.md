@@ -24,6 +24,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Ajouté
 
+- **Essai « équipe, palmarès, tournage »** (`scripts/essai_fiches.py`, `.github/workflows/essai-fiches.yml`) : Wikidata, TMDB et Wikipédia FR, sans appel à un modèle et sans écriture en base. Contrôles de lisibilité, repli sur la version précédente, films témoins, issue GitHub en cas d'échec. Lancement manuel seulement ; le site ne change pas.
+- **Prototype de fiche « en savoir plus »** (`design/lab/fiche-film.html`) : trois variantes du sélecteur, contenu de démonstration.
 - **Contrôle des fiches** (`tools/controle_fiches.py`) : doublons probables, fiches sans affiche ou synopsis, réalisateurs discordants. Lecture seule, lancé à la fin de chaque run du scraper (`.github/workflows/scraper.yml`) sans le faire échouer.
 - **Routine de fin d'échange** (`CLAUDE.md`).
 
