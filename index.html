@@ -3164,8 +3164,8 @@ function evEncartHtml({ ev, creneaux }, titreFilm) {
   ].filter(Boolean).join(' · ');
   // Un festival ou un cycle se nomme ; sinon le type suffit.
   const nom = normalizeTitle(ev.titre) !== normalizeTitle(titreFilm) ? ev.titre : EV_TYPE_LABEL[ev.type];
-  const texte = evTexteSeance(ev);
-  const invites = [...new Set(creneaux.map(c => (c.invite || c.description || '').trim()).filter(Boolean))]
+  const texte = evMentionUtile(evTexteSeance(ev));
+  const invites = [...new Set(creneaux.map(c => evMentionUtile(c.invite || c.description)).filter(Boolean))]
     .filter(t => !texte.includes(t));
   const autres = creneaux.slice(1).map(quand);
   const detail = invites.map(t => `<p><strong>${escHtml(t)}</strong></p>`).join('')
@@ -3663,6 +3663,23 @@ function evTexteSeance(ev) {
   const t = (ev.description || '').trim();
   if ((ev.films || []).length !== 1) return t;
   return /séance|en présence|présentée?(?![a-zà-ÿ])|rencontre|débat|projection|festival|club|cycle|hommage|animée?(?![a-zà-ÿ])|suivie? d|à l.occasion|découvrez|avant-première|ciné-/i.test(t) ? t : '';
+}
+
+// Liste noire : des mentions qui ne disent rien de plus que le bandeau. Les
+// termes vivent dans data/mentions-vides.txt. Seule la mention ENTIÈRE est
+// écartée (casse, espaces et point final ignorés).
+const evMentionNue = t => normalizeTitle(t).replace(/[\s.!]+$/, '');
+let evMentionsVides = new Set();
+// @test-export:evLireMentions
+function evLireMentions(contenu) {
+  evMentionsVides = new Set((contenu || '').split('\n')
+    .filter(l => l.trim() && !l.trim().startsWith('#'))
+    .map(evMentionNue));
+}
+// @test-export:evMentionUtile
+function evMentionUtile(texte) {
+  const t = (texte || '').trim();
+  return evMentionsVides.has(evMentionNue(t)) ? '' : t;
 }
 
 // Mois qui portent au moins un évènement du périmètre : c'est cette liste qui
@@ -5235,6 +5252,14 @@ async function boot() {
   } catch(e) {
     console.error('[CinémasLyon] Erreur loadAll:', e);
     allFilms = ensureFilms([]);
+  }
+  // Liste noire des mentions, lue avant qu'une fiche puisse s'ouvrir par URL.
+  // Absente ou illisible : les mentions s'affichent toutes, rien ne casse.
+  try {
+    const res = await fetch('./data/mentions-vides.txt');
+    if (res.ok) evLireMentions(await res.text());
+  } catch(e) {
+    console.warn('[CinémasLyon] mentions-vides.txt non chargé :', e?.message || e);
   }
   // Les évènements se chargent APRÈS les films : le niveau 1 comme le niveau 2
   // s'appuient sur `allFilms` (affiche TMDB, résolution des séances).
