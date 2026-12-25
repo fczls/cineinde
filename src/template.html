@@ -241,7 +241,10 @@
             </button>
           </div>
         </div>
-        <div class="ev-label ev-label-list" id="evListLabel">Toute la programmation du mois</div>
+        <div class="ev-list-head" id="evListHead">
+          <div class="ev-label" id="evListLabel">Toute la programmation du mois</div>
+          <button type="button" class="ev-label ev-past-btn hidden" id="evPastBtn" onclick="evTogglePasses()" aria-pressed="false" aria-controls="evList"></button>
+        </div>
         <div class="ev-list" id="evList"></div>
         <div class="ev-next-wrap"><button type="button" class="ev-next" id="evNextMonth" onclick="evGoNextMonth()">Mois suivant</button></div>
       </div>
@@ -2070,6 +2073,16 @@ function evDansLeMois(ev, mois) {
   return d <= mois && mois <= f;
 }
 
+// Passé = la dernière date connue dans le périmètre est antérieure à
+// aujourd'hui. Mêmes dates que la chip : ce que la ligne annonce décide. Sans
+// aucune date (« Cet été »), seule une fin explicite peut trancher.
+// @test-export:evPasse
+function evPasse(ev, cinema, aujourdhui) {
+  const { dates } = evChipDates(ev, cinema);
+  const fin = dates.length ? [...dates].sort().pop() : ev.date_fin;
+  return !!fin && fin < aujourdhui;
+}
+
 // Mois qui portent au moins un évènement du périmètre : c'est cette liste qui
 // alimente LES TROIS chemins de navigation (flèches, sélecteur, « Mois
 // suivant ») — un mois vide n'est atteignable par aucun.
@@ -2283,6 +2296,24 @@ function evScopeEvents(mois = evMois) {
   return evData.filter(ev => evEnScope(ev, filtreCinema, filtreType) && evDansLeMois(ev, mois));
 }
 
+// Date LOCALE : `toISOString` est en UTC et daterait encore d'hier entre
+// minuit et 1 h (ou 2 h) à Lyon.
+function evAujourdhui() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+const evAVenir = events => events.filter(ev => !evPasse(ev, filtreCinema, evAujourdhui()));
+// Les évènements passés sont masqués tant que le bouton ne les rappelle pas.
+let evVoirPasses = false;
+
+function evTogglePasses() {
+  evVoirPasses = !evVoirPasses;
+  // La liste seule change : la sélection ne tire que dans l'à-venir, la
+  // re-rendre rejouerait l'éventail pour rien.
+  const events = evScopeEvents();
+  renderEvList(events);
+}
+
 // ── Préchargement des mois voisins ────────────────────────────────────────
 // Changer de mois doit être instantané. On résout les affiches des mois
 // adjacents dès que le mois courant est posé : la sonde est la MÊME que celle
@@ -2300,7 +2331,7 @@ async function evPrechargerMois(mois) {
   if (_evMoisPrecharges.has(cle)) return;
   _evMoisPrecharges.add(cle);
 
-  const sel = pickSelection(evScopeEvents(mois), evSeeds[mois] || mois,
+  const sel = pickSelection(evAVenir(evScopeEvents(mois)), evSeeds[mois] || mois,
                             `${filtreCinema}|${filtreType}|${mois}`);
   for (const ev of sel) {
     if (ev._afficheOk) continue;               // déjà tranché
@@ -2339,14 +2370,14 @@ function renderEvents() {
   elResume.classList.toggle('hidden', !resume);
   if (resume) elResume.innerHTML = evResumeHtml(resume);
 
-  renderEvSelection(events);
+  renderEvSelection(evAVenir(events));
   renderEvList(events);
 
   const suivant = evMoisSuivant();
   const btn = document.getElementById('evNextMonth');
   btn.classList.toggle('hidden', !suivant);
   if (suivant) btn.textContent = 'Mois suivant';
-  document.getElementById('evListLabel').classList.toggle('hidden', !events.length);
+  document.getElementById('evListHead').classList.toggle('hidden', !events.length);
 }
 
 // Rend les segments typés du résumé. Une icône est SOUDÉE au premier mot qui la
@@ -2998,10 +3029,17 @@ function evFanFocus(i) {
 
 function renderEvList(events) {
   const el = document.getElementById('evList');
-  const tries = sortEvents(events, evMois);
+  const aVenir = new Set(evAVenir(events));
+  const nPasses = events.length - aVenir.size;
+  const btn = document.getElementById('evPastBtn');
+  btn.classList.toggle('hidden', !nPasses);
+  btn.setAttribute('aria-pressed', String(evVoirPasses));
+  btn.textContent = evVoirPasses ? 'Masquer les passés' : `Voir les passés (${nPasses})`;
+
+  const tries = sortEvents(evVoirPasses ? events : [...aVenir], evMois);
   el.innerHTML = tries.map(ev => {
     const chip = evChipDates(ev, filtreCinema);
-    return `<div class="ev-row" onclick="openEvent('${esc(ev.cle)}')">
+    return `<div class="ev-row${aVenir.has(ev) ? '' : ' is-passe'}" data-poster="${escAttr(evAffiche(ev) || '')}" onclick="openEvent('${esc(ev.cle)}')">
       <span class="ev-chip">${escHtml(eventDateChip(chip.dates, evMois, { mode: chip.mode, precision: ev.precision }))}</span>
       <span class="ev-cat">${escHtml(evSousClasse(ev))}</span>
       <span class="ev-sep-dot">•</span>
@@ -3039,6 +3077,7 @@ function setEvMois(mois) {
   if (!mois || mois === evMois) return;
   evMois = mois;
   evSelIdx = 0;
+  evVoirPasses = false;
   renderEvents();
   pushRoute();
 }
@@ -3430,6 +3469,7 @@ function swTab(t) {
     filtreType = 'tous';
     evMois = null;
     evSelIdx = 0;
+    evVoirPasses = false;
     renderEvents();
   }
   document.getElementById('sidePanel').classList.toggle('hidden', t==='events' && !document.body.classList.contains('detail-open'));
@@ -3611,7 +3651,7 @@ boot();
 </div>
 
 <script>
-// ── Compact list poster tooltip ──
+// ── Affiche au survol : vue Liste des séances et liste des évènements ──
 (function() {
   const tooltip = document.getElementById('compactPosterTooltip');
   const layerA  = document.getElementById('compactPosterA');
@@ -3624,6 +3664,10 @@ boot();
   let lastSrc = '';
   let lastRowY = null;
 
+  const ROWS = '.compact-row, .ev-row';
+  // Au doigt, le « survol » simulé resterait collé après l'ouverture du détail.
+  const peutSurvoler = window.matchMedia('(hover: hover)');
+
   function show(row, poster) {
     clearTimeout(hideTimer);
     const src = poster || FALLBACK;
@@ -3632,7 +3676,9 @@ boot();
     const slot = row.querySelector('.compact-poster-slot');
     const rect = slot ? slot.getBoundingClientRect() : row.getBoundingClientRect();
     const TW = 193, TH = 289;
-    let x = (slot ? rect.left + (rect.width - TW) / 2 : rect.left + rect.width * 0.5 - TW / 2) - 100;
+    // Ligne d'évènement : pas de colonne réservée, et le titre est à gauche —
+    // l'affiche se pose sur le filet, côté droit.
+    let x = slot ? rect.left + (rect.width - TW) / 2 - 100 : rect.right - TW - 72;
     let y = rect.top + rect.height / 2 - TH / 2;
     x = Math.max(8, Math.min(window.innerWidth - TW - 8, x));
     y = Math.max(8, Math.min(window.innerHeight - TH - 8, y));
@@ -3671,12 +3717,16 @@ boot();
   }
 
   document.addEventListener('mouseover', function(e) {
-    const row = e.target.closest('.compact-row');
-    if (row) show(row, row.dataset.poster);
+    const row = e.target.closest(ROWS);
+    if (row && peutSurvoler.matches) show(row, row.dataset.poster);
   });
   document.addEventListener('mouseout', function(e) {
-    const row = e.target.closest('.compact-row');
-    if (row) hide();
+    if (e.target.closest(ROWS)) hide();
+  });
+  // Le clic ouvre le détail et masque la liste sous le curseur : aucun
+  // `mouseout` n'est garanti, on retire l'affiche nous-mêmes.
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('.ev-row')) hide();
   });
 })();
 </script>

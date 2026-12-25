@@ -387,6 +387,9 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 #compactPosterTooltip .poster-layer.from-bottom{transform:translateY(8px);}
 #compactPosterTooltip .poster-layer.active{opacity:1;transform:translateY(0);}
 #compactPosterTooltip .poster-layer img{width:100%;height:100%;object-fit:cover;display:block;}
+@media (prefers-reduced-motion: reduce){
+  #compactPosterTooltip,#compactPosterTooltip .poster-layer{transition:none;}
+}
 
 /* ── CINEMA CHIP (slot row label in "Tous" mode) ── */
 .card-cinema-chip{
@@ -670,7 +673,12 @@ html:not(.motion-ready) a.d-chip.resa:focus-visible .dc-tkt{ opacity:1; }
   font-family:var(--font-display-italic);font-style:italic;
   font-size:var(--fs-md);color:var(--text-2);
 }
-.ev-label-list{margin-top:112px;}
+.ev-list-head{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:112px 0 24px;}
+.ev-list-head .ev-label{margin:0;}
+.ev-past-btn{background:transparent;cursor:pointer;transition:color .18s,border-color .18s,background .18s;}
+.ev-past-btn:hover{color:var(--text);border-color:var(--overlay-lg);background:var(--bg3);}
+.ev-past-btn[aria-pressed="true"]{color:var(--gold);}
+.ev-past-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 /* La pastille de la SÉLECTION descend franchement, et l'éventail remonte par-
    dessus : en arrivant, l'animation vient la recouvrir au lieu de s'afficher en
    dessous. La pastille n'est donc pas un titre posé au-dessus d'un bloc, c'est
@@ -813,6 +821,7 @@ html:not(.motion-ready) a.d-chip.resa:focus-visible .dc-tkt{ opacity:1; }
 .ev-row:last-child{border-bottom:none;}
 .ev-row:hover .ev-plus-sm{background:var(--bg4);color:var(--text);}
 .ev-row:hover .ev-row-titre{color:var(--gold);}
+.ev-row.is-passe > *{opacity:.7;}
 .ev-chip{
   flex-shrink:0;padding:4px 12px;border-radius:var(--radius-pill);
   background:var(--bg3);color:var(--text-2);font-size:var(--fs-sm);white-space:nowrap;

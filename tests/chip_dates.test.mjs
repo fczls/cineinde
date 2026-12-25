@@ -32,10 +32,10 @@ const deps = {
                                 .toLowerCase().replace(/\s+/g, ' ').trim(),
 };
 const api = new Function(...Object.keys(deps),
-  `${bloc}\n return { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents };`
+  `${bloc}\n return { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse };`
 )(...Object.values(deps));
 
-const { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents } = api;
+const { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse } = api;
 
 let vert = 0;
 const test = (nom, fn) => {
@@ -308,6 +308,25 @@ test('les créneaux identiques ne sont pas dupliqués par la fusion', () => {
   ]);
   assert.equal(out.length, 1);
   assert.equal(out[0].creneaux.length, 1, 'même signature = un seul créneau');
+});
+
+console.log('évènements passés');
+
+test('passé quand la dernière date est antérieure à aujourd’hui', () => {
+  const e = { date_debut: '2026-08-01', date_fin: '2026-08-14', creneaux: [] };
+  assert.equal(evPasse(e, 'tous', '2026-08-15'), true);
+  assert.equal(evPasse(e, 'tous', '2026-08-14'), false, 'le jour même reste visible');
+});
+
+test('sous filtre cinéma, seules les séances de la salle comptent', () => {
+  const e = { date_debut: '2026-08-02', date_fin: '2026-08-20', creneaux: [
+    { cinema: 'A', date: '2026-08-02' }, { cinema: 'B', date: '2026-08-20' }] };
+  assert.equal(evPasse(e, 'A', '2026-08-15'), true);
+  assert.equal(evPasse(e, 'tous', '2026-08-15'), false);
+});
+
+test('sans aucune date, jamais passé', () => {
+  assert.equal(evPasse({ precision: 'saison', creneaux: [] }, 'tous', '2026-08-15'), false);
 });
 
 console.log(`\n${vert} tests OK`);
