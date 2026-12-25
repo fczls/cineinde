@@ -1774,8 +1774,9 @@ function visualFallback(img) {
 // Bandeau d'un évènement dans la fiche : replié, il dit quoi et quand ; déplié,
 // ce qui distingue la séance. Sans rien à déplier, ce n'est qu'une ligne.
 function evEncartHtml({ ev, creneaux }, titreFilm) {
+  const majuscule = s => s.charAt(0).toUpperCase() + s.slice(1);
   const quand = c => [
-    new Date(c.date + 'T00:00:00').toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'short' }),
+    majuscule(new Date(c.date + 'T00:00:00').toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'short' })),
     c.heure && c.heure !== '00:00' ? c.heure : 'horaire à venir',
     SHORT_CINEMA[c.cinema] || c.cinema,
   ].filter(Boolean).join(' · ');
@@ -1916,8 +1917,8 @@ function coPersonnes(f) {
   return [...m.values()];
 }
 const coEquipe = f => coPersonnes(f).map(p => `<div class="co-person"><small>${escHtml(p.roles.join(' · '))}</small><b>${escHtml(p.nom)}</b>
-  ${p.autres_films?.length ? `<p>Aussi : ${p.autres_films.map(escHtml).join(', ')}</p>` : ''}
-  ${p.prix_passes?.length ? `<p>Primé : ${p.prix_passes.map(x => `${escHtml(x.nom)}${x.annee ? ' ' + escHtml(x.annee) : ''}, pour <i>${escHtml(x.oeuvre)}</i>`).join(' ; ')}</p>` : ''}</div>`).join('');
+  ${p.autres_films?.length ? `<p>${p.autres_films.map(escHtml).join(', ')}</p>` : ''}
+  ${p.prix_passes?.length ? `<ul>${p.prix_passes.map(x => `<li>${escHtml(x.nom.charAt(0).toUpperCase() + x.nom.slice(1))}${x.annee ? ' ' + escHtml(x.annee) : ''}, pour <i>${escHtml(x.oeuvre)}</i></li>`).join('')}</ul>` : ''}</div>`).join('');
 
 const CO_TYPES = [['recompenses','Lauréat',''], ['nominations','Nomination','nom'], ['selections','Sélection','nom'], ['autres','Prix / sélection','nom']];
 const CO_VISIBLES = 10;
@@ -1939,17 +1940,9 @@ function coPalmares(f) {
     ${all.length > CO_VISIBLES ? `<button type="button" class="co-all" data-co-all aria-expanded="false">Voir les ${all.length} lignes</button>` : ''}`;
 }
 
-// Le texte est découpé en cartes d'environ 230 signes, sur des fins de phrase.
-function coTournage(f) {
-  const cartes = [];
-  f.tournage.split(/(?<=[.!?…])\s+(?=[A-ZÀ-Ý«])/).forEach(p => {
-    const der = cartes[cartes.length - 1];
-    if (der && (der + p).length < 230) cartes[cartes.length - 1] = der + ' ' + p; else cartes.push(p);
-  });
-  const n = cartes.length;
-  return `<div class="co-rail ${n === 1 ? 'solo' : ''}">${cartes.map((t, i) => `<article><small>${i + 1} / ${n}</small>${escHtml(t)}</article>`).join('')}</div>
-    ${n > 1 ? `<div class="co-rail-nav"><button type="button" data-co-rail="-1" aria-label="Carte précédente">←</button><button type="button" data-co-rail="1" aria-label="Carte suivante">→</button></div>` : ''}`;
-}
+// Un seul bloc : le texte est un récit continu (700 signes au plus), le découper
+// en cartes coupait les anecdotes et les citations au milieu.
+const coTournage = f => `<article class="co-recit">${escHtml(f.tournage)}</article>`;
 
 function coSources(f) {
   const l = [];
@@ -1959,6 +1952,10 @@ function coSources(f) {
     l.push(`<a href="${escHtml(f.wikipedia)}" target="_blank" rel="noopener noreferrer">Wikipédia</a> (CC BY-SA)`);
   return `<div class="co-src">Sources : ${l.join(', ')}.</div>`;
 }
+
+// Coupe (icône « trophy » de Lucide) : signale, avant d'ouvrir l'onglet, que le
+// film a été récompensé. Les prix passés de l'équipe ne comptent pas.
+const CO_COUPE = '<svg class="co-coupe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Film récompensé"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg>';
 
 // Une rubrique vide est omise ; un film sans aucune rubrique n'a pas d'onglets.
 function coulissesHtml(f) {
@@ -1983,7 +1980,7 @@ async function ajouterCoulisses(film, body) {
   if (!film.seancesHtml) seances.querySelector('.d-week-lbl').classList.add('hidden');   // l'onglet le dit déjà
   seances.insertAdjacentHTML('beforebegin', `<div class="co-tabs" role="tablist">
     <button type="button" role="tab" aria-selected="true" aria-controls="dSeances">Séances</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="dCoulisses">Coulisses</button></div>`);
+    <button type="button" role="tab" aria-selected="false" aria-controls="dCoulisses">Coulisses${fiche.palmares?.recompenses?.length ? CO_COUPE : ''}</button></div>`);
   seances.insertAdjacentHTML('afterend', `<div id="dCoulisses" role="tabpanel" class="hidden">${html}</div>`);
 
   const barre = body.querySelector('.co-tabs');
@@ -2009,12 +2006,6 @@ async function ajouterCoulisses(film, body) {
       coulisses.querySelectorAll('[data-co-extra]').forEach(x => x.hidden = !ouvrir);
       all.setAttribute('aria-expanded', ouvrir);
       all.textContent = ouvrir ? 'Replier' : `Voir les ${coLignes(fiche).length} lignes`;
-    }
-    const fleche = e.target.closest('[data-co-rail]');
-    if (fleche) {
-      const rail = coulisses.querySelector('.co-rail');
-      rail.scrollBy({ left: fleche.dataset.coRail * (rail.firstElementChild.offsetWidth + 10),
-                      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   });
 }

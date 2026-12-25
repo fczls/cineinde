@@ -63,7 +63,9 @@
   --fs-md: 14px;
   --fs-lg: 16px;
   --fs-xl: 18px;
+  --fs-title: 20px;
   --fs-2xl: 24px;
+  --fs-figure: 32px;
   --fs-3xl: 38px;
   /* Rayons */
   --radius-sm: 4px;
@@ -633,9 +635,10 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 .d-synopsis{font-size:var(--fs-lg);line-height:1.8;color:var(--text);margin-bottom:28px;}
 .d-week-lbl{font-size:var(--fs-sm);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px;}
 .d-day{margin-bottom:20px;}
-.d-day-lbl{font-size:var(--fs-lg);color:var(--text-3);margin-bottom:8px;}
+.d-day-lbl{font-size:var(--fs-lg);color:var(--gold-light);margin-bottom:8px;}
+.d-day-lbl::first-letter{text-transform:uppercase;}
 .d-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
-.d-chip{font-family:'DM Mono',monospace;font-size:var(--fs-md);padding:4px 10px;border-radius:var(--radius-md);background:var(--overlay-sm);border:1px solid var(--border);color:var(--text);display:flex;align-items:center;gap:6px;}
+.d-chip{font-family:'DM Mono',monospace;font-size:var(--fs-md);padding:4px 10px;border-radius:var(--radius-md);background:var(--overlay-sm);border:1px solid var(--border);color:var(--text);display:flex;align-items:center;justify-content:center;gap:6px;}
 .d-chip.past{color:var(--text-3);opacity:.45;}
 /* ── Bandeau évènement de la fiche film ── */
 .d-evs{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px;}
@@ -707,7 +710,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 .d-resa-tkt{ width:24px; height:20px; flex:0 0 auto; }
 .d-resa-txt{
   display:flex; flex-wrap:wrap; gap:0 6px; min-width:0; padding-right:12px;
-  font-size:var(--fs-md); line-height:1.5; letter-spacing:.02em; color:var(--text-2);
+  font-size:var(--fs-md); line-height:1.5; letter-spacing:.02em; color:var(--gold-light);
 }
 .d-resa-note{ color:var(--text-3); font-style:italic; }
 .d-chip .dc-time{ font-family:inherit; }
@@ -1235,28 +1238,29 @@ body.detail-open #detailBackdrop{opacity:1;pointer-events:auto;}
 .co-tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--gold);}
 /* Mobile : .d-body défile avec 16px de marge ; la barre colle à son bord. */
 @media(max-width:820px){ .co-tabs{top:-16px;} }
+/* Les lignes vont jusqu'au bord : le `text-wrap` hérité du body les raccourcit
+   inégalement d'un paragraphe à l'autre. */
+.co-bloc{text-wrap:wrap;}
+.co-coupe{margin-left:8px;vertical-align:text-bottom;color:var(--gold);}
 .co-bloc + .co-bloc{margin-top:40px;}
-.co-h{font-size:var(--fs-sm);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;}
+.co-h{font-family:var(--font-display);font-size:var(--fs-title);font-weight:normal;color:var(--gold-light);margin-bottom:12px;}
 .co-person{padding:12px 0;border-bottom:1px solid var(--border);}
 .co-person small{display:block;font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px;}
 .co-person b{font-weight:500;font-size:var(--fs-lg);color:var(--text);}
-.co-person p{margin-top:6px;font-size:var(--fs-md);line-height:1.6;color:var(--text-2);}
+.co-person p,.co-person ul{margin-top:6px;font-size:var(--fs-md);line-height:1.6;color:var(--text-2);}
+.co-person ul{padding-left:18px;}
+.co-person li + li{margin-top:4px;}
 .co-totaux{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:8px;font-size:var(--fs-md);color:var(--gold);}
-.co-totaux b{font-family:var(--font-display);font-weight:normal;font-size:var(--fs-2xl);margin-right:6px;}
+.co-totaux b{font-family:var(--font-display);font-weight:normal;font-size:var(--fs-figure);margin-right:6px;}
 .co-award{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--border);}
 .co-award[hidden]{display:none;}
 .co-award strong{font-weight:500;font-size:var(--fs-lg);color:var(--text);}
-.co-award span{grid-column:1;font-size:var(--fs-md);color:var(--text-2);line-height:1.6;}
+.co-award span{grid-column:1 / -1;font-size:var(--fs-md);color:var(--text-2);line-height:1.6;}
 .co-award em{grid-column:2;grid-row:1;font-style:normal;font-size:var(--fs-sm);color:var(--gold);white-space:nowrap;}
 /* Récompense en or ; nominations et sélections en gris, totaux compris. */
 .co-award em.nom,.co-totaux .nom{color:var(--text-3);}
 .co-all{margin-top:16px;width:100%;background:none;border:1px solid var(--border2);border-radius:var(--radius-pill);padding:12px;font:inherit;font-size:var(--fs-md);color:var(--text-2);cursor:pointer;}
-.co-rail{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
-.co-rail.solo{grid-auto-columns:100%;}
-.co-rail article{scroll-snap-align:start;border:1px solid var(--border2);border-radius:var(--radius-xl);padding:20px;font-size:var(--fs-lg);line-height:1.7;color:var(--text);}
-.co-rail small{display:block;color:var(--gold);font-size:var(--fs-sm);margin-bottom:8px;}
-.co-rail-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;}
-.co-rail-nav button{width:44px;height:44px;border-radius:var(--radius-pill);background:none;border:1px solid var(--border2);color:var(--text);cursor:pointer;}
+.co-recit{border:1px solid var(--border2);border-radius:var(--radius-xl);padding:20px;font-size:var(--fs-lg);line-height:1.7;color:var(--text);}
 .co-src{margin-top:28px;font-size:var(--fs-sm);color:var(--text-3);}
 .co-src a{color:var(--text-2);}
 
@@ -1382,6 +1386,18 @@ html.intro-on{overflow:hidden;}
 }
 @keyframes fn-entre{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
 
+/* ── « Passer l'intro » : discret, au coin bas droit de la moitié gauche ──── */
+.fn-passer{
+  position:absolute;right:calc(50% + 64px);bottom:64px;z-index:4;
+  padding:8px 16px;border-radius:var(--radius-pill);cursor:pointer;
+  border:1px solid var(--border2);background:transparent;color:var(--text-3);
+  font-family:'DM Sans',sans-serif;font-size:var(--fs-sm);white-space:nowrap;
+  opacity:0;animation:fn-entre .8s ease .4s forwards;
+  transition:color .18s,border-color .18s;
+}
+.fn-passer:hover{color:var(--text);border-color:var(--overlay-lg);}
+.fn-passer:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
 /* ── Mobile : la fenêtre est l'écran entier ───────────────────────────────── */
 /* ⚠️ `right:auto` ici mettrait la fenêtre à 0 de large : en absolu sans droite ni
    largeur, la boîte se réduit à son contenu — et son contenu est la bobine,
@@ -1403,7 +1419,10 @@ html.intro-on{overflow:hidden;}
   /* Le filet se cale en pied d'écran. Il est SORTI du bloc « n sorties » côté
      markup : dedans, ses 52% se calculeraient sur la largeur du libellé (85px)
      et non sur celle de l'écran. */
-  .fn-filet{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:52%;}
+  /* Remonté pour laisser le pied d'écran au bouton. */
+  .fn-filet{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);width:52%;}
+  /* Centré par les marges : `transform` est déjà pris par l'animation d'entrée. */
+  .fn-passer{left:0;right:0;bottom:32px;width:fit-content;margin:0 auto;color:var(--text-2);}
 }
 </style>
 </head>
@@ -3157,8 +3176,9 @@ function visualFallback(img) {
 // Bandeau d'un évènement dans la fiche : replié, il dit quoi et quand ; déplié,
 // ce qui distingue la séance. Sans rien à déplier, ce n'est qu'une ligne.
 function evEncartHtml({ ev, creneaux }, titreFilm) {
+  const majuscule = s => s.charAt(0).toUpperCase() + s.slice(1);
   const quand = c => [
-    new Date(c.date + 'T00:00:00').toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'short' }),
+    majuscule(new Date(c.date + 'T00:00:00').toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'short' })),
     c.heure && c.heure !== '00:00' ? c.heure : 'horaire à venir',
     SHORT_CINEMA[c.cinema] || c.cinema,
   ].filter(Boolean).join(' · ');
@@ -3299,8 +3319,8 @@ function coPersonnes(f) {
   return [...m.values()];
 }
 const coEquipe = f => coPersonnes(f).map(p => `<div class="co-person"><small>${escHtml(p.roles.join(' · '))}</small><b>${escHtml(p.nom)}</b>
-  ${p.autres_films?.length ? `<p>Aussi : ${p.autres_films.map(escHtml).join(', ')}</p>` : ''}
-  ${p.prix_passes?.length ? `<p>Primé : ${p.prix_passes.map(x => `${escHtml(x.nom)}${x.annee ? ' ' + escHtml(x.annee) : ''}, pour <i>${escHtml(x.oeuvre)}</i>`).join(' ; ')}</p>` : ''}</div>`).join('');
+  ${p.autres_films?.length ? `<p>${p.autres_films.map(escHtml).join(', ')}</p>` : ''}
+  ${p.prix_passes?.length ? `<ul>${p.prix_passes.map(x => `<li>${escHtml(x.nom.charAt(0).toUpperCase() + x.nom.slice(1))}${x.annee ? ' ' + escHtml(x.annee) : ''}, pour <i>${escHtml(x.oeuvre)}</i></li>`).join('')}</ul>` : ''}</div>`).join('');
 
 const CO_TYPES = [['recompenses','Lauréat',''], ['nominations','Nomination','nom'], ['selections','Sélection','nom'], ['autres','Prix / sélection','nom']];
 const CO_VISIBLES = 10;
@@ -3322,17 +3342,9 @@ function coPalmares(f) {
     ${all.length > CO_VISIBLES ? `<button type="button" class="co-all" data-co-all aria-expanded="false">Voir les ${all.length} lignes</button>` : ''}`;
 }
 
-// Le texte est découpé en cartes d'environ 230 signes, sur des fins de phrase.
-function coTournage(f) {
-  const cartes = [];
-  f.tournage.split(/(?<=[.!?…])\s+(?=[A-ZÀ-Ý«])/).forEach(p => {
-    const der = cartes[cartes.length - 1];
-    if (der && (der + p).length < 230) cartes[cartes.length - 1] = der + ' ' + p; else cartes.push(p);
-  });
-  const n = cartes.length;
-  return `<div class="co-rail ${n === 1 ? 'solo' : ''}">${cartes.map((t, i) => `<article><small>${i + 1} / ${n}</small>${escHtml(t)}</article>`).join('')}</div>
-    ${n > 1 ? `<div class="co-rail-nav"><button type="button" data-co-rail="-1" aria-label="Carte précédente">←</button><button type="button" data-co-rail="1" aria-label="Carte suivante">→</button></div>` : ''}`;
-}
+// Un seul bloc : le texte est un récit continu (700 signes au plus), le découper
+// en cartes coupait les anecdotes et les citations au milieu.
+const coTournage = f => `<article class="co-recit">${escHtml(f.tournage)}</article>`;
 
 function coSources(f) {
   const l = [];
@@ -3342,6 +3354,10 @@ function coSources(f) {
     l.push(`<a href="${escHtml(f.wikipedia)}" target="_blank" rel="noopener noreferrer">Wikipédia</a> (CC BY-SA)`);
   return `<div class="co-src">Sources : ${l.join(', ')}.</div>`;
 }
+
+// Coupe (icône « trophy » de Lucide) : signale, avant d'ouvrir l'onglet, que le
+// film a été récompensé. Les prix passés de l'équipe ne comptent pas.
+const CO_COUPE = '<svg class="co-coupe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Film récompensé"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg>';
 
 // Une rubrique vide est omise ; un film sans aucune rubrique n'a pas d'onglets.
 function coulissesHtml(f) {
@@ -3366,7 +3382,7 @@ async function ajouterCoulisses(film, body) {
   if (!film.seancesHtml) seances.querySelector('.d-week-lbl').classList.add('hidden');   // l'onglet le dit déjà
   seances.insertAdjacentHTML('beforebegin', `<div class="co-tabs" role="tablist">
     <button type="button" role="tab" aria-selected="true" aria-controls="dSeances">Séances</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="dCoulisses">Coulisses</button></div>`);
+    <button type="button" role="tab" aria-selected="false" aria-controls="dCoulisses">Coulisses${fiche.palmares?.recompenses?.length ? CO_COUPE : ''}</button></div>`);
   seances.insertAdjacentHTML('afterend', `<div id="dCoulisses" role="tabpanel" class="hidden">${html}</div>`);
 
   const barre = body.querySelector('.co-tabs');
@@ -3392,12 +3408,6 @@ async function ajouterCoulisses(film, body) {
       coulisses.querySelectorAll('[data-co-extra]').forEach(x => x.hidden = !ouvrir);
       all.setAttribute('aria-expanded', ouvrir);
       all.textContent = ouvrir ? 'Replier' : `Voir les ${coLignes(fiche).length} lignes`;
-    }
-    const fleche = e.target.closest('[data-co-rail]');
-    if (fleche) {
-      const rail = coulisses.querySelector('.co-rail');
-      rail.scrollBy({ left: fleche.dataset.coRail * (rail.firstElementChild.offsetWidth + 10),
-                      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   });
 }

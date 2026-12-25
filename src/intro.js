@@ -449,6 +449,12 @@ async function jouer(ecran, data, webglOk) {
       <div class="fn-lampe"></div>
     </div>`;
 
+  // La sortie visible. Son clic remonte jusqu'à l'écran, qui passe déjà au clic.
+  // L'écran n'est plus masqué aux lecteurs d'écran : il porte désormais une commande.
+  ecran.removeAttribute('aria-hidden');
+  ecran.insertAdjacentHTML('beforeend',
+    '<button type="button" class="fn-passer">Passer l\'intro</button>');
+
   const cadre  = ecran.querySelector(mobile ? '.fn-slot' : '.fn-cadre');
   const bobine = ecran.querySelector('.fn-bobine');
   const jauge  = ecran.querySelector('.fn-filet i');
