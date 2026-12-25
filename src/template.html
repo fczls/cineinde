@@ -1916,28 +1916,89 @@ function coPersonnes(f) {
   });
   return [...m.values()];
 }
-const coEquipe = f => coPersonnes(f).map(p => `<div class="co-person"><small>${escHtml(p.roles.join(' · '))}</small><b>${escHtml(p.nom)}</b>
-  ${p.autres_films?.length ? `<p>${p.autres_films.map(escHtml).join(', ')}</p>` : ''}
-  ${p.prix_passes?.length ? `<ul>${p.prix_passes.map(x => `<li>${escHtml(x.nom.charAt(0).toUpperCase() + x.nom.slice(1))}${x.annee ? ' ' + escHtml(x.annee) : ''}, pour <i>${escHtml(x.oeuvre)}</i></li>`).join('')}</ul>` : ''}</div>`).join('');
+// Une ligne en deux colonnes : la personne et le total de ses récompenses à
+// gauche, ses films à droite. Le bouton remplace les films par le détail.
+// Sans aucune récompense, le total est celui des nominations.
+function coPrix(liste, i) {
+  const oeuvres = (liste || []).filter(o => o.top);
+  if (!oeuvres.length) return ['', ''];
+  const somme = type => oeuvres.filter(o => o.type === type).reduce((s, o) => s + o.total, 0);
+  const [n, mot] = somme('recompenses') ? [somme('recompenses'), 'récompense'] : [somme('nominations'), 'nomination'];
+  return [`<button type="button" class="co-prix" data-co-prix aria-expanded="false" aria-controls="coPrix${i}">${n} ${mot}${n > 1 ? 's' : ''}</button>`,
+    `<div id="coPrix${i}" data-co-detail hidden>${oeuvres.map(coOeuvre).join('')}</div>`];
+}
+// « 2 récompenses sur Aviator, parmi : … » ; nominations si le film n'a rien gagné.
+function coOeuvre(o) {
+  const mot = o.type === 'recompenses' ? 'récompense' : 'nomination';
+  return `<h4>${o.total} ${mot}${o.total > 1 ? 's' : ''} sur <i>${escHtml(o.oeuvre)}</i>${o.total > o.top.length ? ', parmi' : ''} :</h4>
+    <ul>${o.top.map(x => `<li>${escHtml(coMaj(x.nom))}${x.annee ? ' ' + escHtml(x.annee) : ''}</li>`).join('')}</ul>`;
+}
+const coMaj = t => t.charAt(0).toUpperCase() + t.slice(1);
+const coEquipe = f => coPersonnes(f).map((p, i) => {
+  const [bouton, detail] = coPrix(p.prix_passes, i);
+  const films = p.autres_films?.length ? `<ul data-co-films>${p.autres_films.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul>` : '';
+  return `<div class="co-person"><div><small>${escHtml(p.roles.join(' · '))}</small><b>${escHtml(p.nom)}</b>${bouton}</div>
+    <div>${films}${detail}</div></div>`;
+}).join('');
 
 const CO_TYPES = [['recompenses','Lauréat',''], ['nominations','Nomination','nom'], ['selections','Sélection','nom'], ['autres','Prix / sélection','nom']];
 const CO_VISIBLES = 10;
 const coLignes = f => CO_TYPES.flatMap(([k, tag, cls]) => (f.palmares?.[k] || []).map(t => ({ t, tag, cls })));
-const coPluriel = (n, mot) => `<b>${n}</b>${mot}${n > 1 ? 's' : ''}`;
-function coPalmares(f) {
-  const all = coLignes(f), p = f.palmares;
-  const totaux = [
-    p.total_recompenses ? `<span>${coPluriel(p.total_recompenses, 'récompense')}</span>` : '',
-    p.total_nominations ? `<span class="nom">${coPluriel(p.total_nominations, 'nomination')}</span>` : '',
-    p.selections?.length ? `<span class="nom">${coPluriel(p.selections.length, 'sélection')}</span>` : '',
-  ].join('');
-  const ligne = ({ t, tag, cls }, n) => {
-    const i = t.indexOf(' : ');
-    const [titre, detail] = i > 0 ? [t.slice(0, i), t.slice(i + 3)] : [t, ''];
-    return `<div class="co-award" ${n >= CO_VISIBLES ? 'data-co-extra hidden' : ''}><strong>${escHtml(titre)}</strong><em class="${cls}">${tag}</em>${detail ? `<span>${escHtml(detail)}</span>` : ''}</div>`;
+// Couronne de lauriers : gravée dans la marche des récompenses, et en petit
+// sur l'onglet « Coulisses ».
+// Une branche : une tige en arc et ses feuilles par paires ; l'autre est son miroir.
+const CO_BRANCHE = (() => {
+  const rad = d => d * Math.PI / 180, R = 8.5;
+  const point = a => [12 + R * Math.cos(rad(a)), 12 + R * Math.sin(rad(a))];
+  const feuille = (a, biais) => {
+    const [x, y] = point(a), sens = a + 90 + biais;
+    const cx = x + 1.9 * Math.cos(rad(sens)), cy = y + 1.9 * Math.sin(rad(sens));
+    return `<ellipse cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" rx="2.2" ry="1" transform="rotate(${sens} ${cx.toFixed(2)} ${cy.toFixed(2)})"/>`;
   };
-  return `<div class="co-totaux">${totaux}</div>${all.map(ligne).join('')}
-    ${all.length > CO_VISIBLES ? `<button type="button" class="co-all" data-co-all aria-expanded="false">Voir les ${all.length} lignes</button>` : ''}`;
+  const [x0, y0] = point(100), [x1, y1] = point(236);
+  return `<path d="M${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}" fill="none" stroke-width="1"/>`
+    + [118, 146, 174, 202].map(a => feuille(a, -38) + feuille(a, 38)).join('') + feuille(232, 0);
+})();
+const coLauriers = (classe, taille, attrs, plus = 0) => `<svg class="${classe}" viewBox="0 0 24 24" width="${taille}" height="${taille}" ${attrs}><g fill="currentColor" stroke="currentColor" stroke-width="${plus}">${CO_BRANCHE}<g transform="matrix(-1 0 0 1 24 0)">${CO_BRANCHE}</g></g></svg>`;
+const CO_GRAVURE = coLauriers('co-grave', 50, 'aria-hidden="true"');
+
+// Podium : la hauteur dit le rang (récompense, nomination, sélection), pas la
+// quantité. Une rubrique absente ne fait pas monter les suivantes.
+function coPodium(p) {
+  const marches = [
+    [p.total_recompenses, 'récompense', 'or'],
+    [p.total_nominations, 'nomination', 'nom'],
+    [p.selections?.length, 'sélection', 'sel'],
+  ].filter(([n]) => n).map(([n, mot, rang]) => `<div class="co-marche ${rang}"><div class="co-bloc-marche"><div class="co-dessus"></div>
+    <div class="co-face">${rang === 'or' ? CO_GRAVURE : ''}<b>${n}</b></div></div><span>${mot}${n > 1 ? 's' : ''}</span></div>`);
+  return marches.length ? `<div class="co-podium">${marches.join('')}</div>` : '';
+}
+
+// Regroupé par cérémonie (« Oscars 2012 : Meilleur son ») : le titre du groupe
+// porte la cérémonie, chaque ligne la catégorie et son type. Un intitulé sans
+// « : » reste une ligne seule. Les groupes suivent leur première apparition.
+function coGroupes(f) {
+  const m = new Map();
+  coLignes(f).forEach(({ t, tag, cls }) => {
+    const i = t.indexOf(' : ');
+    const [ceremonie, categorie] = i > 0 ? [t.slice(0, i), t.slice(i + 3)] : ['', t];
+    const cle = ceremonie || t;
+    if (!m.has(cle)) m.set(cle, { ceremonie, lignes: [] });
+    m.get(cle).lignes.push({ categorie, tag, cls });
+  });
+  return [...m.values()];
+}
+function coPalmares(f) {
+  const p = f.palmares, nb = coLignes(f).length;
+  let n = 0;   // rang de la ligne, tous groupes confondus : 10 visibles d'abord
+  const cache = i => i >= CO_VISIBLES ? 'data-co-extra hidden' : '';
+  const groupes = coGroupes(f).map(g => {
+    const debut = n;
+    const lignes = g.lignes.map(l => `<li class="co-award" ${cache(n++)}><span>${escHtml(coMaj(l.categorie))}</span><em class="${l.cls}">${l.tag}</em></li>`).join('');
+    return `<div class="co-ceremonie" ${cache(debut)}>${g.ceremonie ? `<h4>${escHtml(g.ceremonie)}</h4>` : ''}<ul>${lignes}</ul></div>`;
+  }).join('');
+  return `${coPodium(p)}${groupes}
+    ${nb > CO_VISIBLES ? `<button type="button" class="co-all" data-co-all aria-expanded="false">Voir les ${nb} lignes</button>` : ''}`;
 }
 
 // Un seul bloc : le texte est un récit continu (700 signes au plus), le découper
@@ -1953,9 +2014,10 @@ function coSources(f) {
   return `<div class="co-src">Sources : ${l.join(', ')}.</div>`;
 }
 
-// Coupe (icône « trophy » de Lucide) : signale, avant d'ouvrir l'onglet, que le
-// film a été récompensé. Les prix passés de l'équipe ne comptent pas.
-const CO_COUPE = '<svg class="co-coupe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Film récompensé"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg>';
+// Les lauriers signalent, avant d'ouvrir l'onglet, que le film a été
+// récompensé (les prix passés de l'équipe ne comptent pas). Traits épaissis :
+// l'icône est petite.
+const CO_LAURIERS = coLauriers('co-lauriers', 20, 'role="img" aria-label="Film récompensé"', .5);
 
 // Une rubrique vide est omise ; un film sans aucune rubrique n'a pas d'onglets.
 function coulissesHtml(f) {
@@ -1980,7 +2042,7 @@ async function ajouterCoulisses(film, body) {
   if (!film.seancesHtml) seances.querySelector('.d-week-lbl').classList.add('hidden');   // l'onglet le dit déjà
   seances.insertAdjacentHTML('beforebegin', `<div class="co-tabs" role="tablist">
     <button type="button" role="tab" aria-selected="true" aria-controls="dSeances">Séances</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="dCoulisses">Coulisses${fiche.palmares?.recompenses?.length ? CO_COUPE : ''}</button></div>`);
+    <button type="button" role="tab" aria-selected="false" aria-controls="dCoulisses">Coulisses${fiche.palmares?.recompenses?.length ? CO_LAURIERS : ''}</button></div>`);
   seances.insertAdjacentHTML('afterend', `<div id="dCoulisses" role="tabpanel" class="hidden">${html}</div>`);
 
   const barre = body.querySelector('.co-tabs');
@@ -2000,6 +2062,15 @@ async function ajouterCoulisses(film, body) {
   });
   const coulisses = body.querySelector('#dCoulisses');
   coulisses.addEventListener('click', e => {
+    const prix = e.target.closest('[data-co-prix]');
+    if (prix) {
+      const ouvrir = prix.getAttribute('aria-expanded') === 'false';
+      const ligne = prix.closest('.co-person');
+      prix.setAttribute('aria-expanded', ouvrir);
+      ligne.querySelector('[data-co-detail]').hidden = !ouvrir;
+      const films = ligne.querySelector('[data-co-films]');
+      if (films) films.hidden = ouvrir;
+    }
     const all = e.target.closest('[data-co-all]');
     if (all) {
       const ouvrir = all.getAttribute('aria-expanded') === 'false';

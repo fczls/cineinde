@@ -24,7 +24,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Ajouté
 
-- **Coupe sur l'onglet « Coulisses »** (`CO_COUPE`, icône Lucide en SVG ; `.co-coupe`) quand le film lui-même a au moins une récompense ; les nominations, les sélections et les prix passés de l'équipe ne comptent pas.
+- **Essais de palmarès en halos** (`design/lab/palmares-halos.html`) : la variante retenue pour test (cercles alignés : halo complet pour les récompenses, deux cercles pour les nominations, un pour les sélections) et un essai en podium, sur les données de `fiches.json`. Le podium a ensuite été porté sur le site, avec des réglages propres.
+- **Lauriers sur l'onglet « Coulisses »** (`CO_LAURIERS`, SVG maison ; `.co-lauriers`) quand le film lui-même a au moins une récompense ; les nominations, les sélections et les prix passés de l'équipe ne comptent pas.
 - **Bouton « Passer l'intro »** (`src/intro.js`, `src/components.css` : `.fn-passer`) : discret, à 64 px du bas et du bord droit de la moitié gauche ; sur mobile, centré à 32 px du bas, le filet de progression remontant à 88 px pour lui laisser la place. Le clic ailleurs, la molette et les touches passent toujours l'intro. L'écran d'arrivée n'est plus masqué aux lecteurs d'écran, puisqu'il porte une commande.
 - **Bandeau évènement dans la fiche film** (`src/template.html` : `evEncarts`, `evTexteSeance`, `evEncartHtml` ; `src/components.css` : `.d-ev*`) : avant-première, rencontre, séance spéciale, ou nom du festival, sous le titre, avec date, heure et salle. Replié par défaut ; déplié, il donne l'invité, le texte de la séance et les autres dates. Flèche vers le bas fermé, vers le haut ouvert. Il suit le filtre cinéma et vaut pour toute fiche, qu'on vienne des séances ou des évènements. Les horaires, eux, n'ont pas de style propre : un contour les distinguant a été essayé puis retiré, il passait pour un style par défaut quand toutes les séances relevaient du même évènement.
   - Une description qui n'est que le synopsis recopié par la salle est écartée, par mots-clés (`evTexteSeance`) : un texte de séance tourné autrement pourrait l'être aussi.
@@ -43,7 +44,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Modifié
 
-- **Coulisses, équipe** (`coEquipe`) : les mentions « Aussi » et « Primé » disparaissent ; les prix passés forment une liste à puces.
+- **Coulisses, palmarès de l'équipe** (`scripts/essai_fiches.py` : `prix_passes` ; `coOeuvre`) : deux colonnes par personne (nom et total des récompenses à gauche, ses films à droite) ; le total ouvre, à la place des films, une liste titrée par film, « 4 récompenses sur Ida, parmi : », avec les 3 prix les plus prestigieux. Les nominations sont désormais collectées et ne s'affichent que pour un film sans récompense. Contrat C6 modifié ; `fiches.json` recalculé.
+- **Coulisses, palmarès du film** (`coGroupes`, `.co-podium`, `.co-ceremonie`) : les totaux deviennent un podium dans le même ordre, avec une couronne de lauriers gravée sur la marche des récompenses (`coPodium`) ; les lignes sont groupées par cérémonie, chaque catégorie portant son type (lauréat, nomination, sélection).
 - **Fiche film, or clair** (`--gold-light`) : les dates des séances, la consigne de réservation et les titres de l'onglet Coulisses (ces derniers passent en Riegraf, de 12 à 20 px, sans capitales, avec le nouveau token `--fs-title`). Les chiffres du palmarès passent de 24 à 32 px (`--fs-figure`). Les dates commencent par une majuscule, y compris dans le bandeau évènement.
 - **« Genèse et tournage » en un seul bloc** (`coTournage`) : le découpage en cartes de 230 signes coupait anecdotes et citations au milieu. Les flèches et le défilement horizontal disparaissent.
 - **Évènements passés masqués** (`evPasse`, `evTogglePasses`) : la liste et la sélection du mois ne montrent plus que l'à-venir. Passé = dernière date connue (dans la salle filtrée) antérieure à aujourd'hui, heure locale.

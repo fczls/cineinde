@@ -1159,24 +1159,56 @@ body.detail-open #detailBackdrop{opacity:1;pointer-events:auto;}
 /* Les lignes vont jusqu'au bord : le `text-wrap` hérité du body les raccourcit
    inégalement d'un paragraphe à l'autre. */
 .co-bloc{text-wrap:wrap;}
-.co-coupe{margin-left:8px;vertical-align:text-bottom;color:var(--gold);}
+.co-lauriers{margin-left:8px;vertical-align:text-bottom;color:var(--gold);}
 .co-bloc + .co-bloc{margin-top:40px;}
 .co-h{font-family:var(--font-display);font-size:var(--fs-title);font-weight:normal;color:var(--gold-light);margin-bottom:12px;}
-.co-person{padding:12px 0;border-bottom:1px solid var(--border);}
+.co-person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;padding:12px 0;border-bottom:1px solid var(--border);}
 .co-person small{display:block;font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px;}
 .co-person b{font-weight:500;font-size:var(--fs-lg);color:var(--text);}
-.co-person p,.co-person ul{margin-top:6px;font-size:var(--fs-md);line-height:1.6;color:var(--text-2);}
-.co-person ul{padding-left:18px;}
+.co-prix{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:10px;background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;font-size:var(--fs-md);color:var(--gold);}
+/* plus / moins : deux traits, le vertical disparaît à l'ouverture */
+.co-prix::after{content:'';width:10px;height:10px;background:linear-gradient(currentColor,currentColor) center/10px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 10px no-repeat;}
+.co-prix[aria-expanded="true"]::after{background-size:10px 2px,0 0;}
+.co-person h4{font-size:var(--fs-md);font-weight:500;color:var(--text);}
+.co-person ul{font-size:var(--fs-md);line-height:1.6;color:var(--text-2);}
+.co-person ul[data-co-films]{list-style:none;}
+.co-person h4 + ul{margin-top:6px;padding-left:18px;}
+.co-person ul + h4{margin-top:14px;}
 .co-person li + li{margin-top:4px;}
-.co-totaux{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:8px;font-size:var(--fs-md);color:var(--gold);}
-.co-totaux b{font-family:var(--font-display);font-weight:normal;font-size:var(--fs-figure);margin-right:6px;}
-.co-award{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--border);}
-.co-award[hidden]{display:none;}
-.co-award strong{font-weight:500;font-size:var(--fs-lg);color:var(--text);}
-.co-award span{grid-column:1 / -1;font-size:var(--fs-md);color:var(--text-2);line-height:1.6;}
-.co-award em{grid-column:2;grid-row:1;font-style:normal;font-size:var(--fs-sm);color:var(--gold);white-space:nowrap;}
+/* Podium des totaux : dessus en perspective, face en léger dégradé. --teinte
+   colore la marche ; pas d'angle du côté d'une marche plus haute (à gauche). */
+.co-podium{display:flex;align-items:flex-end;justify-content:center;padding:24px 0;margin-bottom:12px;}
+.co-marche{--teinte:var(--text);flex:0 0 calc(100% / 3);min-width:0;display:flex;flex-direction:column;align-items:center;}
+/* récompenses : un champagne, à mi-chemin entre l'or du site et le blanc cassé */
+.co-marche.or{--teinte:color-mix(in srgb,var(--gold) 50%,var(--text));}
+.co-marche.sel{--teinte:color-mix(in srgb,var(--text) 60%,transparent);}
+.co-bloc-marche{width:100%;}
+.co-dessus{height:18px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);background:linear-gradient(color-mix(in srgb,var(--teinte) 32%,transparent),color-mix(in srgb,var(--teinte) 15%,transparent));}
+.co-marche + .co-marche .co-dessus{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,0 100%);}
+/* chiffres tous au centre de la face la plus basse (56px) */
+.co-face{height:56px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:calc((56px - var(--fs-figure) * 1.2) / 2);background:
+  linear-gradient(transparent 45%,color-mix(in srgb,var(--bg) 50%,transparent)),
+  linear-gradient(90deg,color-mix(in srgb,var(--teinte) 4%,transparent),transparent 22% 78%,color-mix(in srgb,var(--teinte) 4%,transparent)),
+  linear-gradient(color-mix(in srgb,var(--teinte) 11%,transparent),color-mix(in srgb,var(--teinte) 7%,transparent));}
+.co-marche.or .co-face{height:114px;}
+.co-marche.nom .co-face{height:82px;}
+.co-face b{font-family:var(--font-display);font-weight:normal;font-size:var(--fs-figure);line-height:1.2;opacity:.75;background:linear-gradient(var(--text) 30%,color-mix(in srgb,var(--text) 45%,transparent));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.co-marche.or .co-face b{opacity:1;background-image:linear-gradient(color-mix(in srgb,var(--teinte) 55%,var(--text)) 15%,var(--teinte) 55%,color-mix(in srgb,var(--teinte) 55%,transparent));}
+.co-marche span{margin-top:2px;font-size:var(--fs-md);line-height:1.6;color:var(--text-3);}
+.co-marche.or span{color:color-mix(in srgb,var(--teinte) 75%,var(--text-3));}
+.co-grave{margin-bottom:12px;filter:drop-shadow(0 1px 0 color-mix(in srgb,var(--teinte) 16%,transparent));animation:co-graver .9s ease-out .15s both;}
+.co-grave g{opacity:.85;}
+.co-grave{color:var(--bg);}
+@keyframes co-graver{from{opacity:0;transform:translateY(4px) scale(.94);filter:blur(4px);}}
+@media(prefers-reduced-motion:reduce){.co-grave{animation:none;}}
+.co-ceremonie{padding:16px 0;border-bottom:1px solid var(--border);}
+.co-ceremonie h4{font-weight:500;font-size:var(--fs-lg);color:var(--text);margin-bottom:16px;}
+.co-ceremonie ul{list-style:none;display:flex;flex-direction:column;gap:16px;}
+.co-award{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:var(--fs-md);line-height:1.6;color:var(--text-2);}
+.co-ceremonie[hidden],.co-award[hidden]{display:none;}
+.co-award em{font-style:normal;font-size:var(--fs-md);color:var(--gold);white-space:nowrap;}
 /* Récompense en or ; nominations et sélections en gris, totaux compris. */
-.co-award em.nom,.co-totaux .nom{color:var(--text-3);}
+.co-award em.nom{color:var(--text-3);}
 .co-all{margin-top:16px;width:100%;background:none;border:1px solid var(--border2);border-radius:var(--radius-pill);padding:12px;font:inherit;font-size:var(--fs-md);color:var(--text-2);cursor:pointer;}
 .co-recit{border:1px solid var(--border2);border-radius:var(--radius-xl);padding:20px;font-size:var(--fs-lg);line-height:1.7;color:var(--text);}
 .co-src{margin-top:28px;font-size:var(--fs-sm);color:var(--text-3);}
