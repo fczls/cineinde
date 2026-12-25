@@ -1,0 +1,10 @@
+# Mentions d'évènement qui n'apportent rien : le bandeau de la fiche film ne les affiche pas.
+# Un terme par ligne. Majuscules, espaces et point final sont ignorés ; les accents comptent.
+# Seule la mention ENTIÈRE est écartée : « Séance présentée par … » reste affichée.
+
+Séance présentée
+Séance spéciale
+Séance
+Projection
+Avant-première
+Rencontre

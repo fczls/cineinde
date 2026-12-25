@@ -32,10 +32,10 @@ const deps = {
                                 .toLowerCase().replace(/\s+/g, ' ').trim(),
 };
 const api = new Function(...Object.keys(deps),
-  `${bloc}\n return { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse, evFilmSeul, evEncarts, evTexteSeance };`
+  `${bloc}\n return { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse, evFilmSeul, evEncarts, evTexteSeance, evMentionUtile, evLireMentions };`
 )(...Object.values(deps));
 
-const { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse, evFilmSeul, evEncarts, evTexteSeance } = api;
+const { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse, evFilmSeul, evEncarts, evTexteSeance, evMentionUtile, evLireMentions } = api;
 
 let vert = 0;
 const test = (nom, fn) => {
@@ -354,6 +354,19 @@ test('une description qui n’est que le synopsis est écartée', () => {
   const films = [{ titre: 'A' }];
   assert.equal(evTexteSeance({ films, description: 'Un homme retourne dans sa ville natale.' }), '');
   assert.ok(evTexteSeance({ films, description: 'En présence du réalisateur.' }));
+});
+
+test('une mention générique seule est écartée, pas une mention qui précise', () => {
+  evLireMentions(readFileSync(join(racine, 'data', 'mentions-vides.txt'), 'utf8'));
+  assert.equal(evMentionUtile('Séance présentée'), '');
+  assert.equal(evMentionUtile(' SÉANCE PRÉSENTÉE. '), '');
+  assert.equal(evMentionUtile('Séance présentée par Bertrand Mougnaud'), 'Séance présentée par Bertrand Mougnaud');
+});
+
+test('le fichier de mentions ignore commentaires et lignes vides', () => {
+  evLireMentions('# Séance animée\r\n\r\nDébat\r\n');
+  assert.equal(evMentionUtile('débat.'), '');
+  assert.equal(evMentionUtile('Séance animée'), 'Séance animée');
 });
 
 console.log(`\n${vert} tests OK`);

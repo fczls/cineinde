@@ -141,6 +141,8 @@ Le scraper enrichit les films via **OMDb** et **TMDB** (posters, synopsis, notes
 
 Quand le cinéma donne un réalisateur, seule une fiche qui le porte est retenue. Si un film reste sans fiche, renseigner le nombre de son URL TMDB dans la colonne `tmdb_id` de `data/corrections-films.csv` (qui sert aussi à corriger un titre ou à écarter une entrée).
 
+Dans la fiche film, le bandeau évènement n'affiche pas les mentions qui n'apportent rien (« Séance présentée »). Pour en écarter une autre, ajouter une ligne à `data/mentions-vides.txt` et pousser : aucun build nécessaire.
+
 Le **résumé du mois** de l'onglet Évènements est produit par l'API Claude (`ANTHROPIC_API_KEY`, optionnel) : sans clé, le bloc est simplement absent du site.
 
 ---
