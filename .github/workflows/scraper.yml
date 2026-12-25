@@ -26,6 +26,11 @@ on:
         required: false
         default: ''
 
+# contents : committer les données ; issues : signaler une fiche retenue.
+permissions:
+  contents: write
+  issues: write
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
@@ -71,11 +76,36 @@ jobs:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
         run: python3 tools/controle_fiches.py
 
-      - name: Commit et push programme.json + pdf_state.json
+      # Onglet « Coulisses » des fiches. Aucune écriture en base : le front lit
+      # fiches.json. La version committée sert de repli, rubrique par rubrique.
+      # Ne fait jamais échouer le run : au pire, fiches.json reste en l'état.
+      - name: Enrichir les fiches (Coulisses)
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data/essai-fiches
+          if [ -f fiches.json ]; then cp fiches.json data/essai-fiches/; fi
+          code=0
+          python3 scripts/essai_fiches.py --wikipedia || code=$?
+          # 0 : tout va bien ; 3 : anomalies, le repli est déjà appliqué dans le fichier.
+          if [ "$code" != 0 ] && [ "$code" != 3 ]; then exit "$code"; fi
+          cp data/essai-fiches/fiches.json fiches.json
+          if [ "$code" = 3 ]; then
+            titre="[fiches] Contrôle en échec"
+            { echo "Run : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; echo; cat data/essai-fiches/alertes.md; } > corps.md
+            num=$(gh issue list --state open --search "$titre in:title" --json number --jq '.[0].number // empty')
+            if [ -n "$num" ]; then gh issue comment "$num" --body-file corps.md; else gh issue create --title "$titre" --body-file corps.md; fi
+            rm corps.md
+          fi
+
+      - name: Commit et push programme.json + pdf_state.json + fiches.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f programme.json pdf_state.json
+          if [ -f fiches.json ]; then git add fiches.json; fi
           git diff --cached --quiet || git commit -m "chore: mise à jour programme $(date '+%Y-%m-%d')"
           git pull --rebase
           git push

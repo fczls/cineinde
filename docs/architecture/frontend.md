@@ -102,6 +102,12 @@ Trois états d'affordance (`evFilmEtat`) : « Détails et séances » + `+` (fil
 
 ---
 
+## Onglet Coulisses des fiches (2026-12-25)
+
+`renderDetail` rend la fiche comme avant, puis `ajouterCoulisses` charge `fiches.json` (une fois, à la première fiche ouverte) et, si le film y a du contenu, pose les onglets « Séances / Coulisses » autour de `.d-seances`. La jointure se fait par **identifiant IMDb**. Fichier absent ou film inconnu : la fiche reste sans onglets. Les textes viennent de tiers (Wikipédia, TMDB, Wikidata) : **tout passe par `escHtml`**. La barre est collante : sur mobile dans `.d-body` (`top:-16px`, sa marge), sur desktop dans `.detail-wrap`.
+
+---
+
 ## Routing par URL (2026-07-29)
 
 L'app n'avait aucun routing ; le parcours a maintenant trois profondeurs (niveau 1 → détail événement → fiche film), donc une URL.

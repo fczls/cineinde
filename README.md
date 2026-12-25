@@ -145,6 +145,10 @@ Le **résumé du mois** de l'onglet Évènements est produit par l'API Claude (`
 
 ---
 
+### Fiches « Coulisses »
+
+`scripts/essai_fiches.py --wikipedia` produit l'équipe, le palmarès et le texte de tournage de chaque film (Wikidata, TMDB, Wikipédia FR). Le scraper le lance en CI et committe `fiches.json`, lu par le front. Une rubrique qui régresse garde sa version précédente ; l'option `--accepter "Titre"` la remplace quand même (workflow « essai-fiches », lancé à la main, pour regarder sans publier).
+
 ## Tests
 
 Aucune dépendance à installer — stdlib Python et node.

@@ -24,6 +24,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Ajouté
 
+- **Onglet « Coulisses » des fiches film** (`src/template.html` : `ajouterCoulisses` ; `src/components.css` : `.co-*`) : à côté de « Séances », l'équipe (autres films, prix passés), le palmarès (totaux, 10 lignes puis tout) et « Genèse et tournage » en cartes à faire défiler. Un film sans contenu garde sa fiche d'avant.
+- **`fiches.json`**, régénéré à chaque run du scraper (`.github/workflows/scraper.yml`) par `scripts/essai_fiches.py --wikipedia`. Aucune écriture en base ; la version committée sert de repli, et une anomalie ouvre l'issue « [fiches] Contrôle en échec ».
+- **Essai fiches, qualité** : prix passés rattachés à un film, mots conservés dans les textes Wikipédia, noms en alphabet latin, films non sortis exclus.
 - **Évènement réduit à un film** (`src/template.html` : `evFilmSeul`, `evFicheSansSeance`, `evSeancesHtml`) : le clic ouvre directement la fiche du film, l'affiche n'apparaît plus trois fois. Un film absent du programme a aussi sa fiche, construite depuis la base (ou l'affiche et le texte de l'évènement), avec les horaires annoncés, « Séance à venir » ou « Séance passée ».
 - **Fiche film sous filtre cinéma** : elle montre la salle filtrée, et non la première salle trouvée (`openFilm`).
 - **Évènements passés masqués** (`src/template.html` : `evPasse`, `evTogglePasses` ; `src/components.css`) : la liste et la sélection du mois ne montrent plus que l'à-venir. Un bouton « Voir les passés (n) » à côté du titre de la liste les rappelle, grisés. Passé = dernière date connue (dans la salle filtrée) antérieure à aujourd'hui, heure locale.

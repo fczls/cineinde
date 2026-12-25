@@ -75,7 +75,7 @@ Pour chaque film : upsert `cinemas` (par nom) → upsert `films` (clé I1) → u
 
 | Workflow | Cron | Rôle | Notes |
 |---|---|---|---|
-| **scraper.yml** | `0 20 */2 * *` (un jour sur deux, 20h UTC) | run scraper → commit `chore: mise à jour programme` sur `main` | Cadence J/2 choisie pour reprendre toute maj sous ≤48h sans angle mort (CHANGELOG 2026-07-08). Secrets : OMDB/TMDB/SUPABASE + **ANTHROPIC_API_KEY (optionnel**, résumé du mois de l'onglet Événements : absent ⇒ warning et bloc absent, rien d'autre ne change). Peut `exit 4` (garde-fou I6). |
+| **scraper.yml** | `0 20 */2 * *` (un jour sur deux, 20h UTC) | run scraper → `fiches.json` (onglet Coulisses) → commit `chore: mise à jour programme` sur `main` | Cadence J/2 choisie pour reprendre toute maj sous ≤48h sans angle mort (CHANGELOG 2026-07-08). Secrets : OMDB/TMDB/SUPABASE + **ANTHROPIC_API_KEY (optionnel**, résumé du mois de l'onglet Événements : absent ⇒ warning et bloc absent, rien d'autre ne change). Peut `exit 4` (garde-fou I6). |
 | **cleanup.yml** | `0 3 * * 4` (jeudi 3h UTC) | purge séances anciennes + films orphelins | `scripts/cleanup_old_seances.py --days 10`. Garde la table sous le plafond REST (invariant I8). Dispatch manuel avec `dry_run`. |
 | **pages.yml** | sur push `main` | déploie `index.html` sur GitHub Pages | Pages ne déploie que `main` → pas d'URL de preview PR (cf. *Workflow* (vault Obsidian)) |
 
