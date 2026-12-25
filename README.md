@@ -9,7 +9,7 @@ Site programme des cinémas Le Comoedia et Cinémas Lumière (Terreaux, Bellecou
 | Composant | Description |
 |-----------|-------------|
 | **Frontend** | `index.html` — programme (navigation flottante, vues Détaillée/Liste & 1J/7J) et **onglet Évènements** (résumé du mois, sélection, programmation mensuelle, détail) ; routing par URL ; charge Supabase (source principale), fallback `programme.json` |
-| **Scraper** | `scraper.py` — scrape Comoedia PDF + Lumière + Zola (séances) et Comoedia + Lumière (évènements), produit `programme.json` et upsert Supabase |
+| **Scraper** | `scraper.py` — scrape Comoedia (site, PDF en secours) + Lumière + Zola (séances) et Comoedia + Lumière (évènements), produit `programme.json` et upsert Supabase |
 | **Base de données** | Supabase (PostgreSQL) — source principale du frontend |
 | **CI** | GitHub Actions — scraper un jour sur deux (20h UTC) |
 
@@ -110,7 +110,7 @@ Pour activer Supabase : renseigner `SUPABASE_URL` et `SUPABASE_ANON_KEY` dans la
 
 **Séances**
 
-- **Le Comoedia** : PDF hebdomadaire (`/horaires-semaine-complete/`)
+- **Le Comoedia** : séances lues sur le site ; PDF hebdomadaire (`/horaires-semaine-complete/`) en secours
 - **Cinémas Lumière** : `https://www.cinemas-lumiere.com/calendrier-general.html`
 - **Le Zola** : `https://www.lezola.com/films-a-laffiche/`
 

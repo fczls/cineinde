@@ -76,5 +76,5 @@ un historique tronqué. Procédure de mise à jour : § « Avant de pousser » c
 
 ## Pipeline de données (rappel)
 
-`scraper.py` (Comoedia PDF + Lumière) → Supabase (source) + `programme.json` (fallback). Ne jamais
+`scraper.py` (Comoedia : site, PDF en secours ; + Lumière) → Supabase (source) + `programme.json` (fallback). Ne jamais
 committer de clé : secrets via GitHub Actions. Détails : `docs/architecture/`.

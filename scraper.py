@@ -20,6 +20,7 @@ import unicodedata
 import hashlib
 from datetime import datetime, date, timedelta
 from pathlib import Path
+from urllib.parse import urlencode
 from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
 from urllib.parse import urlparse
@@ -1275,6 +1276,18 @@ def _reals_compatible(a: str, b: str) -> bool:
     return bool(ta & tb)
 
 
+def _meme_titre_et_realisateur(titre: str, realisateur: str, cand: dict) -> bool:
+    """
+    Même titre et même réalisateur, tous deux renseignés : le même film, même si
+    les années divergent (reprise datée de sa ressortie — « Mysterious Skin »
+    2004 / 2026).
+    """
+    return (
+        _normalize_title_key(titre) == _normalize_title_key(cand.get("titre") or "")
+        and bool(_name_tokens(realisateur) & _name_tokens(cand.get("realisateur") or ""))
+    )
+
+
 def upsert_all_to_supabase(films: list[dict]) -> None:
     """
     Upsert tous les films (Comoedia + Lumière) et leurs séances dans Supabase.
@@ -1302,6 +1315,7 @@ def upsert_all_to_supabase(films: list[dict]) -> None:
     film_ids: "dict[tuple, str]" = {}          # (titre normalisé, annee, real) → film_id (repli)
     film_ids_by_imdb: "dict[str, str]" = {}    # imdb_id → film_id (clé primaire, option B)
     film_years_by_imdb: "dict[str, int]" = {}  # imdb_id → annee canonique (garde-fou)
+    film_refs_by_imdb: "dict[str, dict]" = {}  # imdb_id → titre + réalisateur
     seances_count = 0
 
     # Index des films déjà en base, par titre normalisé → rattachement robuste
@@ -1365,20 +1379,24 @@ def upsert_all_to_supabase(films: list[dict]) -> None:
         # TMDB (imdb_id partagé par erreur) ne fusionne pas deux films
         # distincts. Cf. exploration « Dédup inter-sources ».
         if imdb_id and imdb_id in film_ids_by_imdb:
-            if _years_close(annee, film_years_by_imdb.get(imdb_id)):
+            if (_years_close(annee, film_years_by_imdb.get(imdb_id))
+                    or _meme_titre_et_realisateur(
+                        titre, realisateur, film_refs_by_imdb.get(imdb_id, {}))):
                 film_id = film_ids_by_imdb[imdb_id]
             else:
                 imdb_blocked = True
         elif imdb_id:
             existing = (
-                client.table("films").select("id,annee")
+                client.table("films").select("id,annee,titre,realisateur")
                 .eq("imdb_id", imdb_id).limit(1).execute()
             )
             if existing.data:
-                if _years_close(annee, existing.data[0].get("annee")):
+                if (_years_close(annee, existing.data[0].get("annee"))
+                        or _meme_titre_et_realisateur(titre, realisateur, existing.data[0])):
                     film_id = existing.data[0]["id"]
                     film_ids_by_imdb[imdb_id] = film_id
                     film_years_by_imdb[imdb_id] = existing.data[0].get("annee")
+                    film_refs_by_imdb[imdb_id] = existing.data[0]
                 else:
                     imdb_blocked = True
 
@@ -1468,6 +1486,8 @@ def upsert_all_to_supabase(films: list[dict]) -> None:
             if store_imdb:
                 film_ids_by_imdb.setdefault(store_imdb, film_id)
                 film_years_by_imdb.setdefault(store_imdb, annee)
+                film_refs_by_imdb.setdefault(
+                    store_imdb, {"titre": titre, "realisateur": realisateur})
             _remember_film(film_id, titre, annee, realisateur, store_imdb)
 
             # Backfill des métadonnées TMDB sur les lignes DÉJÀ créées : les
@@ -1517,6 +1537,88 @@ def upsert_all_to_supabase(films: list[dict]) -> None:
         f"Supabase : {len(set(film_ids.values()))} films, {seances_count} séances "
         f"upsertés ({len(cinema_ids)} cinémas)"
     )
+
+
+# ── Source principale : le site du Comoedia ────
+# L'interface que sa page « horaires » interroge elle-même (non documentée) :
+# titres canoniques, réalisateur, durée et séances. La grille PDF, composée à la
+# main (titres fautifs, colonnes mouvantes), ne sert plus que de secours.
+URL_COMOEDIA_API = f"{URL_COMOEDIA_BASE}/api/gatsby-source-boxofficeapi"
+COMOEDIA_THEATER_ID = "P3757"
+
+
+def comoedia_films_from_api(schedule: dict, movies: list) -> list[dict]:
+    """
+    Assemble les « film dicts » (contrat C1) depuis les réponses `schedule`
+    (film_id → jour → séances) et `movies`. `annee` reste à None (I2) : la date
+    fournie est celle de sortie, fausse pour une reprise.
+    """
+    fiches = {str(m.get("id")): m for m in movies}
+    films: list[dict] = []
+    for film_id, jours in schedule.items():
+        fiche = fiches.get(str(film_id)) or {}
+        titre = (fiche.get("title") or "").strip()
+        if not titre:
+            log.warning(f"Comoedia : film {film_id} sans fiche — séances ignorées")
+            continue
+        seances: dict[tuple, dict] = {}
+        for h in (h for liste in jours.values() for h in liste):
+            debut = h.get("startsAt") or ""
+            if len(debut) < 16:
+                continue
+            vo = "Localization.Version.Original" in (h.get("tags") or [])
+            jour, heure = debut[:10], debut[11:16]
+            seances[(jour, heure)] = {
+                "date": jour, "heure": heure, "version": "VOSTFR" if vo else "VF",
+            }
+        if not seances:
+            continue
+        noms = [
+            " ".join(filter(None, [n["person"].get("firstName"), n["person"].get("lastName")]))
+            for n in ((fiche.get("directors") or {}).get("nodes") or []) if n.get("person")
+        ]
+        duree = fiche.get("runtime")
+        films.append({
+            "titre": titre,
+            "titreOriginal": None,
+            "annee": None,
+            "realisateur": ", ".join(n for n in noms if n) or None,
+            "duree": duree // 60 if duree else None,
+            "genres": [],
+            "synopsis": None,
+            "imdbId": None,
+            "seances": [seances[k] for k in sorted(seances)],
+            "source": "comoedia",
+            "cinema": "Le Comoedia",
+        })
+    return films
+
+
+def scrape_comoedia_site(semaines: int = 10) -> list[dict]:
+    """Séances Comoedia à partir d'aujourd'hui. [] si indisponible → repli PDF."""
+    debut = date.today()
+    try:
+        params = urlencode({
+            # JSON compact obligatoire : avec des espaces, le site répond 500.
+            "theaters": json.dumps({"id": COMOEDIA_THEATER_ID, "timeZone": "Europe/Paris"},
+                                   separators=(",", ":")),
+            "from": f"{debut.isoformat()}T00:00:00",
+            "to": f"{(debut + timedelta(weeks=semaines)).isoformat()}T00:00:00",
+        })
+        reponse = json.loads(fetch(f"{URL_COMOEDIA_API}/schedule?{params}", timeout=30))
+        schedule = reponse[COMOEDIA_THEATER_ID]["schedule"]
+        if not schedule:
+            log.warning("Site Comoedia : aucune séance annoncée")
+            return []
+        ids = urlencode([("basic", "false")] + [("ids", i) for i in schedule])
+        movies = json.loads(fetch(f"{URL_COMOEDIA_API}/movies?{ids}", timeout=30))
+        films = comoedia_films_from_api(schedule, movies)
+    except Exception as e:
+        log.warning(f"Site Comoedia illisible ({e})")
+        return []
+    log.info(f"Comoedia (site) : {len(films)} films, "
+             f"{sum(len(f['seances']) for f in films)} séances")
+    return films
 
 
 # ── Orchestrateur PDF principal ────────────────
@@ -4482,14 +4584,18 @@ def main():
     log.info(f"Multi-Cinémas Lyon Scraper — {datetime.now().strftime('%A %d %B %Y %H:%M')}")
     log.info("═" * 55)
 
-    # 1. Scraping Comoedia (PDF uniquement — programme-accessible obsolète)
+    # 1. Scraping Comoedia (site du cinéma, PDF hebdo en secours)
     comoedia_films: list[dict] = []
     if not args.no_comoedia_pdf:
-        comoedia_films = scrape_comoedia_pdf(
-            pdf_file=args.pdf_file,
-            pdf_url_override=args.pdf_url,
-            dry_run=args.dry_run,
-        )
+        # Un PDF passé à la main est un ordre explicite : le site est court-circuité.
+        if not (args.pdf_file or args.pdf_url):
+            comoedia_films = scrape_comoedia_site()
+        if not comoedia_films:
+            comoedia_films = scrape_comoedia_pdf(
+                pdf_file=args.pdf_file,
+                pdf_url_override=args.pdf_url,
+                dry_run=args.dry_run,
+            )
     # 0 film Comoedia ce run n'est PAS forcément une panne : le PDF hebdo n'est
     # publié qu'une fois par semaine alors que le scraper tourne un jour sur deux,
     # donc les runs suivants dédupliquent légitimement (« PDF déjà traité »). La
@@ -4718,8 +4824,8 @@ def main():
             log.error(
                 f"Échec volontaire : Lumière a publié la semaine {wk_start} → "
                 f"{wk_end}, mais Comoedia y est absent — pipeline Comoedia cassé, "
-                "à corriger. Vérifier /horaires-semaine-complete/ "
-                "(lien « programme de la semaine ») ou passer --pdf-url."
+                "à corriger. Vérifier l'interface du site (URL_COMOEDIA_API), puis le PDF "
+                "de /horaires-semaine-complete/, ou passer --pdf-url."
             )
             sys.exit(4)
 

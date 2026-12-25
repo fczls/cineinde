@@ -1,7 +1,7 @@
 # Architecture — Pipeline de données (scraper.py)
 
 > Fonctionnement interne du scraper : les sources (*variants*), les étapes de `main()`, l'enrichissement, le garde-fou. Les invariants/contrats transverses vivent dans [Vue d'ensemble](README.md).
-> Dernière mise à jour : 2026-07-29
+> Dernière mise à jour : 2026-12-25
 
 ---
 
@@ -11,9 +11,20 @@ Chaque source a son parser dédié mais produit le **même « film dict »** (co
 
 | Source | Fonction | Format brut | Modèle de semaine | Métadonnées | Fragilité |
 |---|---|---|---|---|---|
-| **Comoedia** | `scrape_comoedia_pdf()` (scraper.py:1303) | **PDF** hebdo (magazine 2 colonnes) | 1 PDF = 1 semaine, publié 1×/sem | pauvres (titre en CAPS → `_titlecase_fr`) | 🔴 haute (layout PDF, découverte d'URL CDN) — refondu sans préavis, cf. § ci-dessous |
+| **Comoedia** (principale) | `scrape_comoedia_site()` | **JSON** du site (non documenté) | liste roulante, 10 semaines demandées | titre, réalisateur, durée | 🟡 moyenne (interface non documentée) → repli PDF |
+| **Comoedia** (secours) | `scrape_comoedia_pdf()` (scraper.py:1303) | **PDF** hebdo (magazine 2 colonnes) | 1 PDF = 1 semaine, publié 1×/sem | pauvres (titre en CAPS → `_titlecase_fr`) | 🔴 haute (layout PDF, découverte d'URL CDN) — refondu sans préavis, cf. § ci-dessous |
 | **Lumière** | `scrape_lumiere()` (scraper.py:1610) | **HTML** rendu serveur, param `?week=YYYY-MM-DD` | semaine explicite (`get_last_wednesday`) | pauvres à la liste, enrichies par page détail | 🟡 moyenne (redesign HTML) ; résa cotecine = deep-link **par séance** — le `<a>` est lu au périmètre du `<time>` (`_lumiere_parse_schedule_td`), **pas** du `<td>`, sinon toutes les séances du jour héritent du lien de la 1re → « séance passée » (bug corrigé 2026-07-20, spike SP1). `resa_url` volatil (token horaire `D{epoch}`, I5), filtré par `is_valid_resa_url` (allowlist, C3) |
 | **Le Zola** | `scrape_zola()` | **HTML** WordPress, index `/films-a-laffiche/` → fiches `/movies/{slug}/` (sélecteurs documentés en tête du module dans scraper.py) | pas de param semaine — carrousel roulant ~15 jours, borné ensuite par `filter_current_week` | riches, mais `annee`/`realisateur`/`genres` **volontairement non ingérés** (I2 — année de sortie FR ≠ année de production ; genres FR ≠ vocabulaire OMDb anglais des autres films) | 🟡 moyenne (thème WordPress maison) ; résa TicketingCiné **stable** (pas de token volatil, contrairement au cotecine Lumière → rien à ajouter aux champs volatils I5) |
+
+### Comoedia : le site d'abord, le PDF en secours (2026-12-25)
+
+`scrape_comoedia_site()` interroge l'interface de la page « horaires » du cinéma
+(`/api/gatsby-source-boxofficeapi/schedule` puis `/movies`) : titres canoniques,
+réalisateur, durée, séances sur 10 semaines. Elle n'est pas documentée, d'où le
+repli automatique sur le PDF si elle échoue ou ne rend rien. `--pdf-file` et
+`--pdf-url` court-circuitent le site. Le paramètre `theaters` doit être un JSON
+compact (avec des espaces : erreur 500). `annee` reste à `None` (I2) : la date
+fournie est celle de sortie, fausse pour une reprise.
 
 ### Le PDF Comoedia : tout est trouvé, rien n'est indexé (2026-09-20)
 
@@ -100,7 +111,7 @@ Effet direct sur le niveau 2 des événements : un film annoncé entre dans `fil
 
 Ordre **significatif** (certains invariants en dépendent) :
 
-1. **Scrape Comoedia PDF** (sauf `--no-comoedia-pdf`). 0 film ≠ panne : le PDF hebdo peut être déjà traité (dédup) ou pas encore publié → santé évaluée en fin de run (I6).
+1. **Scrape Comoedia** : site, sinon PDF (sauf `--no-comoedia-pdf`). 0 film ≠ panne : le PDF hebdo peut être déjà traité (dédup) ou pas encore publié → santé évaluée en fin de run (I6).
 2. **Scrape Lumière** (sauf `--no-lumiere`), override `--lumiere-week`.
 2bis. **Scrape Le Zola** (sauf `--no-zola`).
 3. **Fusion** `all_films = comoedia + lumiere + zola`. Vide → `exit 2`.

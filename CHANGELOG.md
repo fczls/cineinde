@@ -22,6 +22,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## 2026-12-25
 
+### Modifié
+
+- **Source Comoedia : le site du cinéma, le PDF en secours** (`scraper.py` : `scrape_comoedia_site`, `comoedia_films_from_api`) : titres canoniques, réalisateur, durée et séances sur 10 semaines. La grille PDF écrivait « tomber comme de la foudre » : TMDB ne trouvait rien et le film avait deux fiches. Correction ajoutée aussi pour le repli (`data/corrections-films.csv`).
+- **Films à années divergentes** (`scraper.py` : `upsert_all_to_supabase`) : même titre et même réalisateur → une seule fiche (« Mysterious Skin » 2004 / 2026).
+
 ### Corrigé
 
 - **PDF Comoedia : colonne vide entre les titres et les jours** (`scraper.py` : `clean_pdf_table`) : la colonne des titres était supposée juste avant le premier jour, d'où 0 film extrait et un run en échec (sortie 4) le 23 déc. C'est désormais la colonne la plus remplie avant les jours. PDF du 23 déc. : 18 films, 293 séances.
