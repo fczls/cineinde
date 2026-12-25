@@ -23,6 +23,8 @@ src/template.html  ────────────────────�
 
 Fichiers générés à ne pas éditer : `index.html`, `src/tokens.css`, le bloc `:root` (marqueurs `@tokens`).
 
+`fiches.json` (onglet Coulisses des fiches) est aussi généré, par `scripts/essai_fiches.py` à chaque run du scraper : ne pas l'éditer à la main.
+
 ### Avant de pousser : le changelog des tokens
 
 **Si un commit de la série à pousser touche `design/tokens.json`**, alors avant `git push` :
