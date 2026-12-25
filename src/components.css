@@ -557,6 +557,24 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 .d-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 .d-chip{font-family:'DM Mono',monospace;font-size:var(--fs-md);padding:4px 10px;border-radius:var(--radius-md);background:var(--overlay-sm);border:1px solid var(--border);color:var(--text);display:flex;align-items:center;gap:6px;}
 .d-chip.past{color:var(--text-3);opacity:.45;}
+.d-chip.is-ev, a.d-chip.resa.is-ev{border-color:var(--gold);}
+.d-chip.is-ev::before{content:'✦';font-size:var(--fs-xs);color:var(--gold);margin-right:6px;}
+/* ── Bandeau évènement de la fiche film ── */
+.d-evs{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px;}
+.d-ev{border-radius:var(--radius-lg);background:var(--overlay-gold-sm);}
+.d-ev summary,.d-ev-ligne{display:flex;align-items:center;gap:12px;padding:12px 14px;}
+.d-ev summary{cursor:pointer;list-style:none;border-radius:var(--radius-lg);}
+.d-ev summary::-webkit-details-marker{display:none;}
+.d-ev summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.d-ev-tete{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-md);color:var(--text);}
+.d-ev-type{font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--gold);}
+.d-ev-type::before{content:'✦';margin-right:6px;}
+.d-ev-chev{flex-shrink:0;color:var(--gold);transition:transform .2s ease;}
+.d-ev[open] .d-ev-chev{transform:rotate(180deg);}
+.d-ev-detail{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px;font-size:var(--fs-md);line-height:1.6;color:var(--text-2);}
+.d-ev-detail p{margin:0;}
+.d-ev-detail strong{color:var(--text);font-weight:500;}
+@media (prefers-reduced-motion: reduce){ .d-ev-chev{transition:none;} }
 .d-chip .cv{font-size:var(--fs-md);opacity:.5;letter-spacing:.06em;}
 .d-day-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;}
 .d-day-row:last-child{margin-bottom:0;}

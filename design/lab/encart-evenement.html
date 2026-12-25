@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labo — l'encart évènement dans la fiche film · CinéInde</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../src/tokens.css">
+<link rel="stylesheet" href="../../src/components.css">
+<style>
+/* LABO — trois partis pris pour l'encart évènement. Pas de la production, non
+   linté. Contenus d'évènement relevés dans programme.json (25/12/2026) ; les
+   séances ordinaires autour sont INVENTÉES pour la démonstration. */
+@font-face{font-family:'Riegraf';src:url('../../assets/fonts/Riegraf-Bold.otf') format('opentype');font-display:swap;}
+@font-face{font-family:'Riegraf';src:url('../../assets/fonts/Riegraf-Italic.otf') format('opentype');font-style:italic;font-display:swap;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
+button{font-family:inherit;color:inherit;cursor:pointer;}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;gap:6px;}
+.bar button{background:none;border:1px solid var(--border2);border-radius:var(--radius-pill);padding:6px 14px;font-size:var(--fs-sm);color:var(--text-2);}
+.bar button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text);}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(320px,1fr));gap:20px;padding:20px;align-items:start;}
+@media(max-width:1040px){.cols{grid-template-columns:minmax(0,520px);justify-content:center;}}
+.col h2{margin:0 0 4px;font-family:var(--font-display);font-weight:normal;font-size:var(--fs-2xl);}
+.col .why{margin:0 0 12px;font-size:var(--fs-sm);line-height:1.6;color:var(--text-2);min-height:58px;}
+.fiche{border:1px solid var(--border);border-radius:var(--radius-2xl);overflow:hidden;}
+.hero{height:150px;background:var(--bg2) center 30%/cover;mask-image:linear-gradient(#000 55%,transparent);}
+.fiche .d-body{padding:0 22px 26px;}
+.fiche .d-title{margin-bottom:6px;}
+.meta{font-size:var(--fs-sm);color:var(--text-3);margin-bottom:16px;}
+.syn{font-size:var(--fs-md);line-height:1.7;color:var(--text-2);margin:0 0 22px;}
+
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500;}
+.badge::before{content:'✦';font-size:var(--fs-sm);letter-spacing:0;}
+details summary{list-style:none;cursor:pointer;}
+details summary::-webkit-details-marker{display:none;}
+.more summary{font-size:var(--fs-sm);color:var(--text-3);text-decoration:underline;text-underline-offset:3px;margin-top:8px;}
+.more[open] summary{margin-bottom:8px;}
+.more p,.txt{margin:0;font-size:var(--fs-md);line-height:1.65;color:var(--text-2);}
+.d-chip.is-ev{border-color:var(--gold);color:var(--gold);}
+.d-chip.is-ev::before{content:'✦';font-size:var(--fs-xs);margin-right:6px;}
+.avenir{font-size:var(--fs-sm);color:var(--text-3);font-style:italic;}
+
+/* A — billet */
+.billet{display:grid;grid-template-columns:78px 1fr;border:1px solid var(--gold-dim);border-radius:var(--radius-lg);background:var(--bg2);margin-bottom:12px;}
+.talon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-right:1px dashed var(--gold-dim);padding:12px 6px;text-align:center;}
+.talon .j{font-family:var(--font-display);font-size:var(--fs-2xl);line-height:1;}
+.talon .m{font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);}
+.talon .h{margin-top:8px;font-family:'DM Mono',monospace;font-size:var(--fs-sm);color:var(--gold);}
+.corps{padding:14px 16px;min-width:0;}
+.invite{font-family:var(--font-display-italic);font-style:italic;font-size:var(--fs-xl);line-height:1.35;margin:6px 0 0;}
+.salle{font-size:var(--fs-sm);color:var(--text-3);margin-top:6px;}
+.billets{margin-bottom:24px;}
+
+/* B — dans les séances */
+.note{margin-top:10px;padding:2px 0 2px 14px;border-left:2px solid var(--gold);}
+.note summary{display:flex;flex-direction:column;gap:4px;}
+.note .l{font-size:var(--fs-md);line-height:1.5;}
+.note .l small{color:var(--text-3);font-size:var(--fs-sm);text-decoration:underline;text-underline-offset:3px;margin-left:4px;}
+.note[open] .l small{display:none;}
+.note p{margin:8px 0 0;}
+
+/* C — bandeau */
+.bandeau{border-radius:var(--radius-lg);background:var(--overlay-gold-sm);margin-bottom:8px;}
+.bandeau summary{display:flex;align-items:center;gap:12px;padding:12px 14px;}
+.bandeau .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.bandeau .q{font-size:var(--fs-md);}
+.bandeau .chev{color:var(--gold);transition:transform .2s;}
+.bandeau[open] .chev{transform:rotate(90deg);}
+.bandeau .in{padding:0 14px 14px;}
+.bandeaux{margin-bottom:18px;}
+@media(prefers-reduced-motion:reduce){.bandeau .chev{transition:none;}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" role="group" aria-label="Type de contenu"></div>
+<div class="cols" id="cols"></div>
+<script>
+const P={"Le Fils idéal": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/0afb08fed292ffea.jpg", "Le Père Noël est une ordure": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d2a3fb5b1ca8b5ca.jpg", "La Troisième nuit": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/f40816b0a4c98fbe.jpg", "Tiger": "https://www.cinemas-lumiere.com/storage/file_manager_files/2026/12/tiger-affiche.jpg", "Le Bon, la Brute et le Truand": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/f70b18ce4f318e3f.jpg"};
+const T='Lumière Terreaux',F='Lumière Fourmi',C='Le Comoedia';
+const CAS={
+ avp:{nom:'Avant-première',titre:'Le Fils idéal',meta:'Hirokazu Kore-eda',syn:'Dans un futur proche, Otone et son mari Kensuke, qui ont perdu leur enfant, se voient proposer un robot humanoïde totalement identique à leur fils.',
+  ev:[{type:'Avant-première',jour:'2026-12-28',h:'20:30',salle:T,invite:'Séance présentée'}]},
+ renc:{nom:'Rencontre',titre:'Le Père Noël est une ordure',meta:'Jean-Marie Poiré',syn:'Le soir de Noël, la permanence d’une ligne d’écoute est envahie par des visiteurs de plus en plus encombrants.',
+  ev:[{type:'Rencontre',jour:'2026-12-31',h:'18:00',salle:F,invite:'Présentée par Bertrand Mougnaud, avec un quiz et des goodies à gagner',texte:'Le Club de la Fourmi : un rendez-vous au Lumière Fourmi autour d’un film culte.'}]},
+ spec:{nom:'Séance accessible',titre:'La Troisième nuit',meta:'Daniel Auteuil',syn:'Synopsis du film (à sa place habituelle).',
+  ev:[{type:'Séance spéciale',jour:'2027-01-05',h:'14:00',salle:C,invite:'Séance ST-SME, présentée en LSF',texte:'Projection en ST-SME, précédée d’une présentation signée en LSF et suivie d’une visite guidée thématique (bilingue LSF) au Mémorial National Prison de Montluc.'}]},
+ fest:{nom:'Festival',titre:'Tiger',meta:'Japon',syn:'Taiga, 35 ans, travaille dans un salon de massage. Apprenant que son père est gravement malade, il retourne dans sa ville natale.',
+  ev:[{type:'Festival Kinotayo 2027',jour:'2027-01-11',h:'20:30',salle:T,invite:'Séance présentée dans le cadre du festival'}]},
+ deux:{nom:'Deux évènements',titre:'La Troisième nuit',meta:'Daniel Auteuil',syn:'Synopsis du film (à sa place habituelle).',
+  ev:[{type:'Séance spéciale',jour:'2027-01-05',h:'14:00',salle:C,invite:'Séance ST-SME, présentée en LSF',texte:'Projection en ST-SME, précédée d’une présentation signée en LSF et suivie d’une visite guidée thématique au Mémorial de Montluc.'},
+      {type:'Avant-première',jour:'2027-01-05',h:'20:45',salle:C,invite:'En présence de Daniel Auteuil et Antoine Reinartz',texte:'En présence du réalisateur et interprète Daniel Auteuil, du comédien Antoine Reinartz et de Valérie Portheret, conseillère historique du film.'}]},
+ tbd:{nom:'Horaire non publié',titre:'Le Bon, la Brute et le Truand',meta:'Sergio Leone',syn:'Synopsis du film (à sa place habituelle).',seul:true,
+  ev:[{type:'Séance spéciale',jour:'2027-01-03',h:null,salle:C,invite:'Projection unique en hommage à Clint Eastwood (1930-2026)'}]},
+};
+const date=j=>new Date(j+'T00:00:00');
+const long=j=>date(j).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short'});
+const court=s=>s.replace('Lumière ','');
+const hr=e=>e.h||'horaire à venir';
+
+/* Séances groupées par jour ; les horaires d'évènement sont marqués. */
+function seances(c,apresJour){
+  const jours={};
+  c.ev.forEach(e=>(jours[e.jour]??=[]).push({h:e.h,ev:e}));
+  if(!c.seul){
+    const premier=Object.keys(jours).sort()[0];
+    jours[premier].push({h:'16:10'});
+    const l=date(premier);l.setDate(l.getDate()+1);
+    jours[l.toLocaleDateString('sv')]??=[{h:'14:00'},{h:'18:20'}];
+  }
+  return '<div class="d-week-lbl">Prochaines séances</div>'+Object.keys(jours).sort().map(j=>{
+    const l=jours[j].sort((a,b)=>(a.h||'').localeCompare(b.h||''));
+    return `<div class="d-day"><div class="d-day-lbl">${long(j)}</div><div class="d-chips">${l.map(s=>s.h
+      ?`<span class="d-chip${s.ev?' is-ev':''}">${s.h}</span>`:'<span class="avenir">Séance à venir</span>').join('')}</div>${apresJour?apresJour(j):''}</div>`;
+  }).join('');
+}
+const fiche=(c,{tete='',milieu='',bas})=>`<div class="fiche"><div class="hero" style="background-image:url('${P[c.titre]||''}')"></div><div class="d-body">
+  <div class="d-title">${c.titre}</div><div class="meta">${c.meta}</div>${tete}<p class="syn">${c.syn}</p>${milieu}${bas}</div></div>`;
+
+const V=[
+ {nom:'A · Le billet',why:'Un encart par évènement, entre le synopsis et les séances. Le plus lisible et le plus « cadeau » ; prend de la hauteur dès qu’il y en a deux.',
+  html:c=>fiche(c,{milieu:`<div class="billets">${c.ev.map(e=>`<div class="billet"><div class="talon"><span class="j">${date(e.jour).getDate()}</span><span class="m">${date(e.jour).toLocaleDateString('fr-FR',{month:'short'})}</span><span class="h">${e.h||'à venir'}</span></div>
+    <div class="corps"><span class="badge">${e.type}</span><p class="invite">${e.invite}</p><div class="salle">${e.salle}</div>${e.texte?`<details class="more"><summary>En savoir plus</summary><p>${e.texte}</p></details>`:''}</div></div>`).join('')}</div>`,bas:seances(c)})},
+ {nom:'B · Dans les séances',why:'L’information est accrochée à l’horaire concerné, sous le jour. Sobre et sans ambiguïté ; moins visible si la fiche est longue.',
+  html:c=>fiche(c,{bas:seances(c,j=>c.ev.filter(e=>e.jour===j).map(e=>{const l=`<span class="badge">${e.type} · ${hr(e)}</span><span class="l">${e.invite}${e.texte?'<small>lire la suite</small>':''}</span>`;
+    return e.texte?`<details class="note"><summary>${l}</summary><p class="txt">${e.texte}</p></details>`:`<div class="note"><span class="badge">${e.type} · ${hr(e)}</span><div class="l">${e.invite}</div></div>`;}).join(''))})},
+ {nom:'C · Le bandeau',why:'Une ligne repliée sous le titre, visible dès l’ouverture ; le détail se déplie. L’horaire reste marqué plus bas.',
+  html:c=>fiche(c,{tete:`<div class="bandeaux">${c.ev.map(e=>`<details class="bandeau"><summary><span class="t"><span class="badge">${e.type}</span><span class="q">${long(e.jour)} · ${hr(e)} · ${court(e.salle)}</span></span><span class="chev" aria-hidden="true">›</span></summary>
+    <div class="in"><p class="txt"><strong>${e.invite}</strong>${e.texte?'<br>'+e.texte:''}</p></div></details>`).join('')}</div>`,bas:seances(c)})},
+];
+let cur='avp';
+function render(){
+  document.getElementById('bar').innerHTML=Object.entries(CAS).map(([k,c])=>`<button type="button" aria-pressed="${k===cur}" data-k="${k}">${c.nom}</button>`).join('');
+  document.getElementById('cols').innerHTML=V.map(v=>`<section class="col"><h2>${v.nom}</h2><p class="why">${v.why}</p>${v.html(CAS[cur])}</section>`).join('');
+  history.replaceState(null,'','#'+cur);
+}
+document.getElementById('bar').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;render();}});
+if(CAS[location.hash.slice(1)])cur=location.hash.slice(1);
+render();
+</script>
+</body>
+</html>

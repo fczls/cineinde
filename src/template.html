@@ -429,8 +429,8 @@ function cardSlotHtml(s, cls, ver, film, cinema) {
 // Composant 1 — pastille de la fiche « Séances de la semaine ». Lien valide →
 // <a> réservable (survol : la version bascule en billet) ; sinon → pastille
 // informative (span) inchangée.
-function detailChipHtml(s, past, soon) {
-  const cls = (past ? ' past' : '');
+function detailChipHtml(s, past, soon, deLEvenement) {
+  const cls = (past ? ' past' : '') + (deLEvenement ? ' is-ev' : '');
   const url = (ENABLE_RESA_LINKS && !past) ? safeResaUrl(s.resa_url) : null;
   const timeH = escHtml(s.h), verH = escHtml(s.v);
   if (url) {
@@ -1771,12 +1771,42 @@ function visualFallback(img) {
   }
 }
 
+// Bandeau d'un évènement dans la fiche : replié, il dit quoi et quand ; déplié,
+// ce qui distingue la séance. Sans rien à déplier, ce n'est qu'une ligne.
+function evEncartHtml({ ev, creneaux }, titreFilm) {
+  const quand = c => [
+    new Date(c.date + 'T00:00:00').toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'short' }),
+    c.heure && c.heure !== '00:00' ? c.heure : 'horaire à venir',
+    SHORT_CINEMA[c.cinema] || c.cinema,
+  ].filter(Boolean).join(' · ');
+  // Un festival ou un cycle se nomme ; sinon le type suffit.
+  const nom = normalizeTitle(ev.titre) !== normalizeTitle(titreFilm) ? ev.titre : EV_TYPE_LABEL[ev.type];
+  const texte = evTexteSeance(ev);
+  const invites = [...new Set(creneaux.map(c => (c.invite || c.description || '').trim()).filter(Boolean))]
+    .filter(t => !texte.includes(t));
+  const autres = creneaux.slice(1).map(quand);
+  const detail = invites.map(t => `<p><strong>${escHtml(t)}</strong></p>`).join('')
+    + (texte ? `<p>${escHtml(texte)}</p>` : '')
+    + (autres.length ? `<p>Aussi : ${autres.map(escHtml).join(' ; ')}</p>` : '');
+  const tete = `<span class="d-ev-tete"><span class="d-ev-type">${escHtml(nom)}</span><span>${escHtml(quand(creneaux[0]))}</span></span>`;
+  return detail
+    ? `<details class="d-ev"><summary>${tete}<svg class="d-ev-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="d-ev-detail">${detail}</div></details>`
+    : `<div class="d-ev"><div class="d-ev-ligne">${tete}</div></div>`;
+}
+
 function renderDetail(film) {
   const poster = film._poster || null;
   const note   = film.note ? film.note.toFixed(1) : null;
   const cast   = film._cast    || '';
   const synop  = film._synopsis || film.synopsis;
   const today  = new Date(); today.setHours(0,0,0,0);
+
+  // Évènements du film : le bandeau les annonce, leurs horaires sont marqués.
+  let encarts = evEncarts(evData, film.titre, filtreCinema, dKey(today));
+  if (!encarts.length && film.seancesHtml) encarts = evEncarts(evData, film.titre, filtreCinema, '');
+  const creneauxEv = new Set(encarts.flatMap(e =>
+    e.creneaux.map(c => `${c.cinema}|${c.date}|${c.heure}`)));
+  const estEv = s => creneauxEv.has(`${s.cinema}|${dKey(s.date)}|${s.h}`);
 
   // Grouper par jour puis par cinéma (si plusieurs cinémas)
   const byDay = {};
@@ -1806,14 +1836,14 @@ function renderDetail(film) {
             const short = SHORT_CINEMA[cinema] || cinema;
             const chips = sess.sort((a,b)=>a.h.localeCompare(b.h)).map(s => {
               const past=isTod&&isPast(s.h), soon=isTod&&isSoon(s.h);
-              return detailChipHtml(s, past, soon);
+              return detailChipHtml(s, past, soon, estEv(s));
             }).join('');
             return `<div class="d-day-row"><span class="d-cine-tag">${short}</span><span class="d-chips">${chips}</span></div>`;
           }).join('');
       } else {
         const chips = seances.sort((a,b)=>a.h.localeCompare(b.h)).map(s => {
           const past=isTod&&isPast(s.h), soon=isTod&&isSoon(s.h);
-          return detailChipHtml(s, past, soon);
+          return detailChipHtml(s, past, soon, estEv(s));
         }).join('');
         content = `<div class="d-chips">${chips}</div>`;
       }
@@ -1847,6 +1877,7 @@ function renderDetail(film) {
         ${note ? `<div class="d-score"><span class="d-score-num">${note}</span><span class="d-score-lbl">IMDb</span></div>` : ''}
       </div>
       ${film.titreOriginal && film.titreOriginal !== film.titre ? `<div class="d-orig">${film.titreOriginal}</div>` : ''}
+      ${encarts.length ? `<div class="d-evs">${encarts.map(e => evEncartHtml(e, film.titre)).join('')}</div>` : ''}
       <div class="d-crew">
         <div class="d-ci"><span class="lbl">Réalisation</span><span class="val">${film.realisateur ? escHtml(film.realisateur) : '—'}</span></div>
         <div class="d-ci"><span class="lbl">Année</span><span class="val">${film.annee || '—'}</span></div>
@@ -2223,6 +2254,35 @@ function evFilmSeul(ev) {
   const films = ev.films || [];
   return films.length === 1 && normalizeTitle(films[0].titre) === normalizeTitle(ev.titre)
     ? films[0] : null;
+}
+
+// Les évènements qui concernent un film, avec ses seuls créneaux à venir dans le
+// périmètre (`aujourdhui` vide : tous, passés compris). Un créneau sans
+// `titre_film` ne vaut que si l'évènement n'a qu'un film.
+// @test-export:evEncarts
+function evEncarts(events, titre, cinema, aujourdhui) {
+  const k = normalizeTitle(titre);
+  const quand = c => `${c.date} ${c.heure || ''}`;
+  return (events || []).map(ev => {
+    const films = ev.films || [];
+    const mono = films.length === 1 && normalizeTitle(films[0].titre) === k;
+    const creneaux = (ev.creneaux || []).filter(c => c.date
+      && (c.titre_film ? normalizeTitle(c.titre_film) === k : mono)
+      && (!cinema || cinema === 'tous' || c.cinema === cinema)
+      && (!aujourdhui || c.date >= aujourdhui))
+      .sort((a, b) => quand(a).localeCompare(quand(b)));
+    return { ev, creneaux };
+  }).filter(e => e.creneaux.length)
+    .sort((a, b) => quand(a.creneaux[0]).localeCompare(quand(b.creneaux[0])));
+}
+
+// La description d'un évènement à un film est souvent le synopsis recopié par la
+// salle : on ne la montre que si elle parle de la séance elle-même.
+// @test-export:evTexteSeance
+function evTexteSeance(ev) {
+  const t = (ev.description || '').trim();
+  if ((ev.films || []).length !== 1) return t;
+  return /séance|en présence|présentée?(?![a-zà-ÿ])|rencontre|débat|projection|festival|club|cycle|hommage|animée?(?![a-zà-ÿ])|suivie? d|à l.occasion|découvrez|avant-première|ciné-/i.test(t) ? t : '';
 }
 
 // Mois qui portent au moins un évènement du périmètre : c'est cette liste qui
@@ -3442,7 +3502,10 @@ function evFicheSansSeance(titre) {
     poster: meta.poster || films.find(f => f.affiche)?.affiche
          || evs.find(ev => ev.affiche_url)?.affiche_url || null,
   });
-  if (!film._synopsis) film._synopsis = escHtml(evs.find(ev => ev.description)?.description || '');
+  // Un texte qui parle de la séance va dans le bandeau, pas à la place du synopsis.
+  if (!film._synopsis) {
+    film._synopsis = escHtml(evs.find(ev => ev.description && !evTexteSeance(ev))?.description || '');
+  }
   const creneaux = evs.flatMap(ev => ev.creneaux || [])
     .filter(c => c.date && (filtreCinema === 'tous' || c.cinema === filtreCinema));
   const dates = creneaux.length ? [] : evs.flatMap(ev => evFilmToutesDates(ev, ev.films[0]));

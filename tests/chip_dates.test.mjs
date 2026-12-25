@@ -32,10 +32,10 @@ const deps = {
                                 .toLowerCase().replace(/\s+/g, ' ').trim(),
 };
 const api = new Function(...Object.keys(deps),
-  `${bloc}\n return { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse, evFilmSeul };`
+  `${bloc}\n return { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse, evFilmSeul, evEncarts, evTexteSeance };`
 )(...Object.values(deps));
 
-const { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse, evFilmSeul } = api;
+const { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse, evFilmSeul, evEncarts, evTexteSeance } = api;
 
 let vert = 0;
 const test = (nom, fn) => {
@@ -338,6 +338,22 @@ test('un seul film sous le titre de l’évènement', () => {
 test('un cycle à un seul film connu garde son détail', () => {
   assert.equal(evFilmSeul({ titre: 'Cycle Koreeda', films: [{ titre: 'Monster' }] }), null);
   assert.equal(evFilmSeul({ titre: 'A', films: [{ titre: 'A' }, { titre: 'B' }] }), null);
+});
+
+console.log('bandeau de la fiche film');
+
+test('seuls les créneaux du film, à venir et dans la salle', () => {
+  const fest = { titre: 'Festival', films: [{ titre: 'A' }, { titre: 'B' }], creneaux: [
+    { date: '2026-08-01', titre_film: 'A', cinema: 'X' }, { date: '2026-08-20', titre_film: 'A', cinema: 'Y' },
+    { date: '2026-08-21', titre_film: 'B', cinema: 'X' }, { date: '2026-08-22', cinema: 'X' }] };
+  assert.deepEqual(evEncarts([fest], 'a', 'tous', '2026-08-15')[0].creneaux.map(c => c.date), ['2026-08-20']);
+  assert.equal(evEncarts([fest], 'A', 'X', '2026-08-15').length, 0);
+});
+
+test('une description qui n’est que le synopsis est écartée', () => {
+  const films = [{ titre: 'A' }];
+  assert.equal(evTexteSeance({ films, description: 'Un homme retourne dans sa ville natale.' }), '');
+  assert.ok(evTexteSeance({ films, description: 'En présence du réalisateur.' }));
 });
 
 console.log(`\n${vert} tests OK`);

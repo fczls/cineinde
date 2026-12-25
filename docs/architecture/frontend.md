@@ -106,6 +106,10 @@ Trois états d'affordance (`evFilmEtat`) : « Détails et séances » + `+` (fil
 
 `renderDetail` rend la fiche comme avant, puis `ajouterCoulisses` charge `fiches.json` (une fois, à la première fiche ouverte) et, si le film y a du contenu, pose les onglets « Séances / Coulisses » autour de `.d-seances`. La jointure se fait par **identifiant IMDb**. Fichier absent ou film inconnu : la fiche reste sans onglets. Les textes viennent de tiers (Wikipédia, TMDB, Wikidata) : **tout passe par `escHtml`**. La barre est collante : sur mobile dans `.d-body` (`top:-16px`, sa marge), sur desktop dans `.detail-wrap`.
 
+### Bandeau évènement dans la fiche film
+
+`renderDetail` affiche un bandeau par évènement à venir du film (`evEncarts` : créneaux au même `titre_film`, ou évènement à un seul film ; filtre cinéma appliqué) et marque les horaires correspondants. `evTexteSeance` écarte, par mots-clés, la description qui n'est que le synopsis recopié. Le bandeau peut annoncer une séance absente de « Prochaines séances » : le créneau d'évènement vient plus loin que la semaine scrapée, ou n'y figure pas.
+
 ---
 
 ## Routing par URL (2026-07-29)
