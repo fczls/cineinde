@@ -1,7 +1,9 @@
 """Source Comoedia principale (interface du site) et identité d'un film."""
 import importlib.util
+import json
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -42,6 +44,49 @@ class TestMemeTitreEtRealisateur(unittest.TestCase):
         self.assertFalse(S._meme_titre_et_realisateur(
             "Mysterious Skin", "Jean Boyer", self.CAND))
         self.assertFalse(S._meme_titre_et_realisateur("Mysterious Skin", "", self.CAND))
+
+
+class TestRechercheTmdbParRealisateur(unittest.TestCase):
+    REPONSES = {
+        "search": {"results": [{"id": 1}, {"id": 2}]},
+        "movie/1/": {"crew": [{"job": "Director", "name": "Orson Welles"}]},
+        "movie/2/": {"crew": [{"job": "Director", "name": "Kai Stänicke"}]},
+    }
+
+    def cherche(self, realisateur):
+        def faux(url, timeout=15):
+            return json.dumps(next(v for k, v in self.REPONSES.items() if k in url))
+        with mock.patch.object(S, "fetch", faux):
+            return S._tmdb_search("Le Procès", None, realisateur)
+
+    def test_le_bon_homonyme(self):
+        self.assertEqual(self.cherche("Kai Stanicke")["id"], 2)
+
+    def test_aucun_concordant_aucune_fiche(self):
+        self.assertIsNone(self.cherche("Jean Boyer"))
+
+    def test_sans_realisateur_premier_resultat(self):
+        self.assertEqual(self.cherche(None)["id"], 1)
+
+    def test_translitteration_et_ordre(self):
+        self.assertTrue(S._realisateur_concorde("Andreï Zviaguintsev", ["Andrey Zvyagintsev"]))
+        self.assertTrue(S._realisateur_concorde("Go Riju", ["Riju Go"]))
+        self.assertFalse(S._realisateur_concorde("Jean Boyer", ["Jean Renoir"]))
+
+
+class TestGroupesParFilm(unittest.TestCase):
+    def test_homonymes_separes(self):
+        films = [{"titre": "Le Procès", "realisateur": "Kai Stänicke"},
+                 {"titre": "Le Procès", "realisateur": "Orson Welles"},
+                 {"titre": "Le Procès", "realisateur": None}]
+        self.assertEqual([len(g) for g in S.groupes_par_film(films)], [1, 1, 1])
+
+    def test_copie_sans_realisateur_rattachee(self):
+        films = [{"titre": "Tiger", "realisateur": None},
+                 {"titre": "Tiger", "realisateur": "Anshul Chauhan"}]
+        groupes = S.groupes_par_film(films)
+        self.assertEqual(len(groupes), 1)
+        self.assertEqual(groupes[0][0]["realisateur"], "Anshul Chauhan")
 
 
 if __name__ == "__main__":

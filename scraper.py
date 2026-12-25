@@ -16,6 +16,7 @@ import argparse
 import sys
 import time
 import csv
+import difflib
 import unicodedata
 import hashlib
 from datetime import datetime, date, timedelta
@@ -1258,8 +1259,34 @@ def _years_close(a, b, tol: int = 1) -> bool:
 
 
 def _name_tokens(s: str) -> set[str]:
-    """Tokens significatifs (≥ 3 lettres) d'un nom, insensibles à la casse."""
-    return {w for w in re.split(r"\W+", (s or "").lower()) if len(w) >= 3}
+    """Tokens significatifs (≥ 3 lettres) d'un nom, sans casse ni accents."""
+    return set(_name_words(s))
+
+
+def _name_words(s: str) -> list:
+    base = unicodedata.normalize("NFD", (s or "").lower())
+    base = "".join(c for c in base if not unicodedata.combining(c))
+    return [w for w in re.split(r"\W+", base) if len(w) >= 3]
+
+
+def _realisateur_concorde(source: str, noms: list) -> bool:
+    """
+    Vrai si l'un des `noms` (TMDB/OMDb) désigne l'un des réalisateurs de la
+    source : même nom de famille (l'ordre nom/prénom peut s'inverser), ou nom
+    presque identique (translittérations : « Andreï Zviaguintsev » / « Andrey
+    Zvyagintsev »). Un simple prénom commun ne suffit pas.
+    """
+    attendus = [_name_words(n) for n in re.split(r",|&| et ", source or "")]
+    for nom in noms:
+        mots = _name_words(nom)
+        for att in attendus:
+            if not mots or not att:
+                continue
+            if mots[-1] in att or att[-1] in mots:
+                return True
+            if difflib.SequenceMatcher(None, " ".join(att), " ".join(mots)).ratio() >= 0.8:
+                return True
+    return False
 
 
 def _reals_compatible(a: str, b: str) -> bool:
@@ -4264,6 +4291,41 @@ def applique_corrections(films: list, regles: "list | None" = None) -> list:
     return sortie
 
 
+def groupes_par_film(films: list) -> list:
+    """
+    Regroupe les copies d'un même film entre salles : même titre ET réalisateurs
+    concordants. Une copie sans réalisateur rejoint le groupe du titre s'il est
+    seul ; face à deux homonymes, elle reste à part.
+    """
+    par_titre: dict[str, list] = {}
+    for film in films:
+        raw = (film.get("titreOriginal") or film.get("titre", "")).strip()
+        if raw:
+            par_titre.setdefault(_normalize_title_key(raw), []).append(film)
+
+    groupes: list = []
+    for copies in par_titre.values():
+        signes: list = []
+        sans = []
+        for film in copies:
+            real = film.get("realisateur")
+            if not real:
+                sans.append(film)
+                continue
+            for g in signes:
+                if _realisateur_concorde(g[0]["realisateur"], real.split(",")):
+                    g.append(film)
+                    break
+            else:
+                signes.append([film])
+        if len(signes) == 1:
+            signes[0].extend(sans)
+        elif sans:
+            signes.append(sans)
+        groupes.extend(signes)
+    return groupes
+
+
 def enrich_omdb(films: list[dict]) -> list[dict]:
     """
     TMDB en première source, OMDb en fallback.
@@ -4291,24 +4353,39 @@ def enrich_omdb(films: list[dict]) -> list[dict]:
     return films
 
 
-def _tmdb_search(query: str, annee: int | None) -> dict | None:
-    """Cherche un film sur TMDB par titre. Retry sans année si pas de résultat."""
-    params = f"api_key={TMDB_API_KEY}&language=fr-FR&query={_urlencode(query)}"
-    if annee:
-        params += f"&year={annee}"
-    url = f"{URL_TMDB_BASE}search/movie?{params}"
+def _tmdb_directors(tmdb_id: int) -> list:
+    """Noms des réalisateurs d'un film TMDB (nom affiché et nom d'origine)."""
+    url = f"{URL_TMDB_BASE}movie/{tmdb_id}/credits?api_key={TMDB_API_KEY}&language=fr-FR"
+    crew = json.loads(fetch(url, timeout=8)).get("crew") or []
+    return [n for p in crew if p.get("job") == "Director"
+            for n in (p.get("name"), p.get("original_name")) if n]
+
+
+def _tmdb_search(query: str, annee: int | None, realisateur: str | None = None) -> dict | None:
+    """
+    Cherche un film sur TMDB par titre, avec puis sans année.
+
+    Si la source donne un réalisateur, seul un candidat qui le porte est retenu :
+    le titre seul tombait sur l'homonyme le plus populaire (« Le Procès » de
+    Welles pour celui de Kai Stänicke). Aucun candidat concordant → None : une
+    fiche vide vaut mieux qu'une fausse.
+    """
+    base = f"{URL_TMDB_BASE}search/movie?api_key={TMDB_API_KEY}&language=fr-FR&query={_urlencode(query)}"
+    urls = ([f"{base}&year={annee}"] if annee else []) + [base]
+    vus: set = set()
     try:
-        data = json.loads(fetch(url, timeout=8))
-        results = data.get("results") or []
-        if results:
-            return results[0]
-        # Retry sans filtre d'année
-        if annee:
-            url_no_year = f"{URL_TMDB_BASE}search/movie?api_key={TMDB_API_KEY}&language=fr-FR&query={_urlencode(query)}"
-            data2 = json.loads(fetch(url_no_year, timeout=8))
-            results2 = data2.get("results") or []
-            if results2:
-                return results2[0]
+        for url in urls:
+            results = json.loads(fetch(url, timeout=8)).get("results") or []
+            if not realisateur:
+                if results:
+                    return results[0]
+                continue
+            for m in results[:8]:
+                if m.get("id") in vus:
+                    continue
+                vus.add(m.get("id"))
+                if _realisateur_concorde(realisateur, _tmdb_directors(m["id"])):
+                    return m
     except Exception as e:
         log.warning(f"  ✗ TMDB search erreur pour «{query}»: {e}")
     return None
@@ -4349,6 +4426,7 @@ def _strip_trailing_footnote(title: str) -> "str | None":
 def _enrich_tmdb_first(film: dict, titre: str) -> None:
     """TMDB : find par imdb_id si dispo, sinon search par titre (avec fallback titre FR)."""
     annee = film.get("annee")
+    realisateur = film.get("realisateur")
     tmdb_id = None
 
     # A. Find par imdb_id (le plus fiable)
@@ -4368,10 +4446,10 @@ def _enrich_tmdb_first(film: dict, titre: str) -> None:
     if not tmdb_id:
         titre_fr = film.get("titre", "")
         # Essai 1 : titre transmis (peut être titreOriginal)
-        m = _tmdb_search(titre, annee)
+        m = _tmdb_search(titre, annee, realisateur)
         # Essai 2 : titre français si différent
         if not m and titre_fr and titre_fr != titre:
-            m = _tmdb_search(titre_fr, annee)
+            m = _tmdb_search(titre_fr, annee, realisateur)
         # Essai 3 (aller-retour note de bas de page) : l'entrée PDF porte peut-être
         # un renvoi de note final (chiffre isolé / « * »), ex. « Memento 1 ». On
         # réessaie sans ; si ça matche, on adopte le titre propre de TMDB. Sûr pour
@@ -4381,7 +4459,7 @@ def _enrich_tmdb_first(film: dict, titre: str) -> None:
             cleaned = _strip_trailing_footnote(titre) or (
                 _strip_trailing_footnote(titre_fr) if titre_fr else None)
             if cleaned:
-                m = _tmdb_search(cleaned, annee)
+                m = _tmdb_search(cleaned, annee, realisateur)
                 adopt_clean = bool(m)
         if m:
             tmdb_id = m.get("id")
@@ -4460,6 +4538,12 @@ def _enrich_omdb_fallback(film: dict, titre: str) -> None:
     try:
         data = json.loads(fetch(url, timeout=8))
         if data.get("Response") != "True":
+            return
+        realisateur = film.get("realisateur")
+        if (not film.get("imdbId") and realisateur and data.get("Director") != "N/A"
+                and not _realisateur_concorde(realisateur, (data.get("Director") or "").split(","))):
+            log.warning(f"  ✗ OMDb : homonyme écarté pour «{titre}» "
+                        f"({data.get('Director')} ≠ {realisateur})")
             return
         if not film.get("imdbId") and data.get("imdbID"):
             film["imdbId"] = data["imdbID"]
@@ -4661,15 +4745,15 @@ def main():
 
     # 4. Enrichissement TMDB/OMDb avec cache inter-cinémas (un seul appel par titre)
     if not args.no_omdb:
-        # Dédupliquer : n'enrichir chaque titre qu'une seule fois (clé normalisée)
-        seen_keys: dict[str, dict] = {}
-        for film in all_films:
-            raw = (film.get("titreOriginal") or film.get("titre", "")).strip()
-            key = _normalize_title_key(raw) if raw else ""
-            if key and key not in seen_keys:
-                seen_keys[key] = film
-
-        unique_films = list(seen_keys.values())
+        # Un seul appel par film : la première copie de chaque groupe, qui porte
+        # le réalisateur quand une source le donne (cf. groupes_par_film).
+        groupes = groupes_par_film(all_films)
+        unique_films = [g[0] for g in groupes]
+        for g in groupes:
+            if not g[0].get("annee"):
+                annee = next((f["annee"] for f in g if f.get("annee")), None)
+                if annee:
+                    g[0]["annee"] = annee
         log.info(
             f"Enrichissement TMDB/OMDb pour {len(unique_films)} titres uniques "
             f"({len(all_films)} films au total)…"
@@ -4683,14 +4767,7 @@ def main():
             "imdbId", "poster", "backdrop", "trailer", "imdbRating", "cast", "synopsis",
             "genres", "realisateur", "annee", "duree", "titreOriginal",
         ]
-        title_groups: dict[str, list[dict]] = {}
-        for film in all_films:
-            raw = (film.get("titreOriginal") or film.get("titre", "")).strip()
-            key = _normalize_title_key(raw) if raw else ""
-            if key:
-                title_groups.setdefault(key, []).append(film)
-
-        for group in title_groups.values():
+        for group in groupes:
             # Collecter la meilleure valeur pour chaque champ dans tout le groupe
             best: dict = {}
             for film in group:
