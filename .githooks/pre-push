@@ -25,22 +25,32 @@ done
 # 2. Clone superficiel : l'historique n'est pas reconstructible, on ne juge pas.
 [ "$(git rev-parse --is-shallow-repository)" = "true" ] && exit 0
 
-# 3. Sans python3, on prévient sans bloquer — un hook ne doit pas rendre un
-#    dépôt impossible à pousser sur une machine mal outillée.
-if ! command -v python3 >/dev/null 2>&1; then
-	echo "pre-push : python3 introuvable — changelog des tokens non vérifié." >&2
+# 3. Choisir un python3 qui DÉMARRE, pas seulement présent : sous un git x86_64
+#    (Homebrew Intel), /usr/bin/python3 plante au chargement de libxcrun.
+#    Sans aucun, on prévient sans bloquer — un hook ne doit pas rendre un dépôt
+#    impossible à pousser sur une machine mal outillée.
+python=""
+for candidat in python3 /opt/homebrew/bin/python3 /usr/local/bin/python3; do
+	if "$candidat" -c '' >/dev/null 2>&1; then
+		python="$candidat"
+		break
+	fi
+done
+if [ -z "$python" ]; then
+	echo "pre-push : aucun python3 utilisable — changelog des tokens non vérifié." >&2
 	exit 0
 fi
 
 root="$(git rev-parse --show-toplevel)"
 [ -f "$root/design/build_tokens_changelog.py" ] || exit 0
 
-if ! python3 "$root/design/build_tokens_changelog.py" --check >/dev/null 2>&1; then
+if ! erreur="$("$python" "$root/design/build_tokens_changelog.py" --check 2>&1)"; then
+	printf '\n%s\n' "$erreur" >&2
 	cat >&2 <<'MSG'
 
-✗ pre-push : design/tokens-changelog.json est en retard sur l'historique git.
-
-  Un commit à pousser touche design/tokens.json ; la galerie (design.html,
+✗ pre-push : la vérification du changelog des tokens a échoué (détail ci-dessus).
+  S'il est en retard sur l'historique git :
+  un commit à pousser touche design/tokens.json et la galerie (design.html,
   vue Changelog) ne le refléterait pas. Régénérer et committer :
 
       python3 design/build_tokens_changelog.py && python3 build_ui.py
