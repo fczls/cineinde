@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T13:24:45.923507",
+  "generated_at": "2026-12-25T14:07:18.263699",
   "sources": [
     "https://www.cinema-comoedia.com/programme-semaine/",
     "https://www.cinemas-lumiere.com/calendrier-general",
@@ -541,16 +541,12 @@
     {
       "titre": "Le Procès",
       "titreOriginal": null,
-      "annee": 1962,
+      "annee": null,
       "realisateur": "Kai Stänicke",
       "duree": 122,
-      "genres": [
-        "Drama",
-        "Mystery",
-        "Thriller"
-      ],
-      "synopsis": "Joseph K, petit fonctionnaire besogneux et sûr de son bon droit, suit sans se poser de questions une vie dont les lignes sont déjà toutes tracées. Un matin, il est mis en « état d'arrestation », selon la formule consacrée, et ce sans raison apparente. Cherchant à comprendre, Joseph K, plongé dans le labyrinthe de l'appareil judiciaire, se heurte à la bureaucratie, où l'absurde le guette à chaque instant. Peu à peu, il entrevoit la terrible vérité : on lui reproche simplement sa qualité d'homme. …",
-      "imdbId": "tt0057427",
+      "genres": [],
+      "synopsis": null,
+      "imdbId": null,
       "seances": [
         {
           "date": "2026-12-25",
@@ -579,12 +575,7 @@
         }
       ],
       "source": "comoedia",
-      "cinema": "Le Comoedia",
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/7a5d2d506176f15e.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/yhfHeIsR5Ki02b5SqBuLqAsLDCk.jpg",
-      "imdbRating": 7.413,
-      "cast": "Anthony Perkins, Romy Schneider, Orson Welles",
-      "trailer": "https://www.youtube.com/watch?v=ae3-01zSQOs"
+      "cinema": "Le Comoedia"
     },
     {
       "titre": "Les Carnets d'Ozu",
@@ -769,7 +760,7 @@
       "cinema": "Le Comoedia",
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/caa3d7c1f6303a5d.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
-      "imdbRating": 7.1,
+      "imdbRating": 7.062,
       "cast": "Adam Driver, Miles Teller, Scarlett Johansson",
       "trailer": "https://www.youtube.com/watch?v=IXWOWVBUfko"
     },
@@ -1077,7 +1068,7 @@
       "cinema": "Le Comoedia",
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/19e4493c48e348a0.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/wM4LLukeBIfhjn7LcVP6VIced4p.jpg",
-      "imdbRating": 7.8,
+      "imdbRating": 7.768,
       "cast": "Guitarricadelafuente, Miguel Bernardeau, Carlos González",
       "trailer": "https://www.youtube.com/watch?v=FyqKNUmEjj0"
     },
@@ -1721,7 +1712,7 @@
       "cast": "P. Cruz, Guitarricadelafuente, M. Bernardeau",
       "backdrop": "https://image.tmdb.org/t/p/w1280/wM4LLukeBIfhjn7LcVP6VIced4p.jpg",
       "trailer": "https://www.youtube.com/watch?v=FyqKNUmEjj0",
-      "imdbRating": 7.8
+      "imdbRating": 7.768
     },
     {
       "titre": "Dune : Troisième partie",
@@ -2310,12 +2301,9 @@
       "annee": 2026,
       "realisateur": "Anthony Chen",
       "duree": 157,
-      "genres": [
-        "Drama",
-        "Family"
-      ],
+      "genres": [],
       "synopsis": "Singapour, aujourd'hui. Junyang, 21 ans, est amoureux d'une jeune fille timide et rêve sa vie sans accomplir grand-chose. Son père, un veuf qui travaille dur pour les faire vivre, courtise une femme exubérante. Ensemble, les deux générations devront cohabiter et réinventer une famille.",
-      "imdbId": "tt13848364",
+      "imdbId": null,
       "source": "lumiere",
       "cinema": "Lumière Bellecour",
       "seances": [
@@ -2375,10 +2363,7 @@
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/cfbc7ed268d2d682.jpg",
-      "cast": "Yann Yann Yeo, Koh Jia Ler, Andi Lim, Regene Lim, Alaric Tay",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/9xGnS3dtcSUm5YTbxXAqqeLMcp2.jpg",
-      "imdbRating": 7.5,
-      "trailer": "https://www.youtube.com/watch?v=yxF3y92E9l8"
+      "cast": "Yann Yann Yeo, Koh Jia Ler, Andi Lim, Regene Lim, Alaric Tay"
     },
     {
       "titre": "Mysterious Skin",
@@ -2594,7 +2579,7 @@
       "cast": "Jordan Firstman, Reggie Absolom, Diego Calva, Cara Delevingne, Miss Benny",
       "backdrop": "https://image.tmdb.org/t/p/w1280/4gOsPyhL50VaSpmHXffquJsbYQB.jpg",
       "trailer": "https://www.youtube.com/watch?v=uD5JAfk0o1Q",
-      "imdbRating": 7.911
+      "imdbRating": 7.9
     },
     {
       "titre": "Du fioul dans les artères",
@@ -2766,12 +2751,10 @@
       "realisateur": "Alexandre Smia",
       "duree": 87,
       "genres": [
-        "Action",
-        "Adventure",
-        "Romance"
+        "Thriller"
       ],
       "synopsis": "Fraîchement élu, le président Paul Archambault doit affronter une crise sans précédent : son homologue russe, cible d'un attentat, brandit un ultimatum nucléaire menaçant un allié de la France. Face au risque d'escalade militaire, le président réunit son état-major dans le bunker de l'Elysée. Dans le secret du Poste de Commandement Jupiter, Paul va devoir prendre une décision vertigineuse.",
-      "imdbId": "tt1617661",
+      "imdbId": "tt37424290",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
@@ -2808,9 +2791,9 @@
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/fe61802be17fe950.jpg",
       "cast": "Denis Menochet, André Dussollier, Reda Kateb, Ella Rumpf, Dominique Blanc",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/w4hk4QG05nDuSgimpa7XAM6OyPX.jpg",
-      "imdbRating": 5.474,
-      "trailer": "https://www.youtube.com/watch?v=uvYX7bFHEu8"
+      "backdrop": "https://image.tmdb.org/t/p/w1280/k19Er3Uy5q2ZXocJ0IXSbDvjdBA.jpg",
+      "imdbRating": 6.922,
+      "trailer": "https://www.youtube.com/watch?v=lunrN01NukI"
     },
     {
       "titre": "Route Algéricaine",
@@ -2965,7 +2948,7 @@
       "cast": "Adam Driver, Scarlett Johansson, Miles Teller, Rosslyn Luke, Michael Alix",
       "backdrop": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
       "trailer": "https://www.youtube.com/watch?v=IXWOWVBUfko",
-      "imdbRating": 7.1
+      "imdbRating": 7.062
     },
     {
       "titre": "Un bon petit soldat",
@@ -3037,8 +3020,7 @@
         {
           "date": "2026-12-25",
           "heure": "15:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238932/"
+          "version": "VF"
         },
         {
           "date": "2026-12-26",
@@ -3089,8 +3071,7 @@
         {
           "date": "2026-12-25",
           "heure": "14:40",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238936/"
+          "version": "VF"
         },
         {
           "date": "2026-12-26",
@@ -3342,8 +3323,7 @@
         {
           "date": "2026-12-25",
           "heure": "14:50",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238940/"
+          "version": "VF"
         },
         {
           "date": "2026-12-26",
@@ -3384,12 +3364,12 @@
       "realisateur": "Fred Cavayé",
       "duree": 176,
       "genres": [
+        "Action",
         "Drama",
-        "Musical",
-        "Romance"
+        "History"
       ],
       "synopsis": "Libéré après 19 ans de bagne pour le vol d'un pain, Jean Valjean décide de changer de vie et de faire le bien autour de lui. Sous une fausse identité, il devient avec le temps un notable respecté de tous. Venant en aide à Fantine, une ouvrière mourante, il promet de sauver sa fille, Cosette, des griffes des cruels Thénardier. Mais son passé le rattrape : l'inspecteur Javert, un policier implacable au passé lui aussi tourmenté, le traque sans relâche afin de le renvoyer au bagne. Dans un Paris en…",
-      "imdbId": "tt1707386",
+      "imdbId": "tt35518109",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
@@ -3414,9 +3394,9 @@
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/b8970f4e86d03f3a.jpg",
       "cast": "Vincent Lindon, Tahar Rahim, Camille Cottin, Benjamin Lavernhe, Noémie Merlant",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/bsG8LkZx1ijrcf3fP6AvBlGTxkX.jpg",
-      "imdbRating": 7.292,
-      "trailer": "https://www.youtube.com/watch?v=n694aKtoPu8"
+      "backdrop": "https://image.tmdb.org/t/p/w1280/2IAY24dGrbGnafJ3ENXmCDTDvxg.jpg",
+      "imdbRating": 7.0,
+      "trailer": "https://www.youtube.com/watch?v=ZZRo2fIbomE"
     },
     {
       "titre": "Le Père Noël est une ordure",
@@ -3475,6 +3455,411 @@
       "imdbRating": 7.152,
       "cast": "Moka Kamishiraishi, Haru Kuroki, Gen Hoshino",
       "trailer": "https://www.youtube.com/watch?v=oDC24qkGJ94"
+    },
+    {
+      "titre": "Les Braves (Coward)",
+      "slug": "les-braves-coward",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Lukas Dhont",
+      "duree": 120,
+      "genres": [
+        "Drama",
+        "Romance",
+        "War"
+      ],
+      "synopsis": "Le jeune soldat Pierre veut faire ses preuves sur le front pendant la Première Guerre mondiale. Derrière les lignes, il rencontre Francis, chargé de remonter le moral des troupes.",
+      "imdbId": "tt39328391",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "17:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009490&ps=EMS1217",
+          "date": "2026-12-25"
+        },
+        {
+          "heure": "20:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009491&ps=EMS1217",
+          "date": "2026-12-26"
+        },
+        {
+          "heure": "20:20",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009492&ps=EMS1217",
+          "date": "2026-12-27"
+        },
+        {
+          "heure": "17:50",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009493&ps=EMS1217",
+          "date": "2026-12-28"
+        },
+        {
+          "heure": "16:15",
+          "version": "VFST",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009494&ps=EMS1217",
+          "date": "2026-12-29"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/fc86db615e1e5829.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/m8s442rSiRc6tXxmxeqs7UWTP2D.jpg",
+      "trailer": "https://www.youtube.com/watch?v=vyRlBGfVlvQ",
+      "imdbRating": 7.352,
+      "cast": "Emmanuel Macchia, Valentin Campagne, Jonas Wertz, Jef Jacobs, Willem De Schryver"
+    },
+    {
+      "titre": "BARCA ZOU",
+      "slug": "barca-zou",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Paul Nouhet",
+      "duree": 86,
+      "genres": [],
+      "synopsis": "L’été de leurs dix-huit ans, Emile, Paul, Hascoët et Léo partent à Barcelone, la Mecque du skateboard, pour leurs premières vacances entre potes. Dix ans plus tard, ils s’appellent et se refont le film.",
+      "imdbId": "tt42575848",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "19:30",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009497&ps=EMS1217",
+          "date": "2026-12-25"
+        },
+        {
+          "heure": "18:25",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009498&ps=EMS1217",
+          "date": "2026-12-26"
+        },
+        {
+          "heure": "16:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009499&ps=EMS1217",
+          "date": "2026-12-27"
+        },
+        {
+          "heure": "16:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009500&ps=EMS1217",
+          "date": "2026-12-28"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/664dc3534a31f9f7.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/dRtgP0SUHcIQNZuzU4PzUlYmzOd.jpg",
+      "imdbRating": 5.8,
+      "cast": "Gaspar Bellegarde, Noah Harray, Lukas Larrue"
+    },
+    {
+      "titre": "Astérix : Le Royaume de Nubie",
+      "slug": "asterix-le-royaume-de-nubie",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Alexandre Heboyan",
+      "duree": 86,
+      "genres": [
+        "Animation"
+      ],
+      "synopsis": "Quand un élixir de jouvence tombe par erreur dans leur potion magique, les irréductibles gaulois sont transformés en enfants et Astérix et Obélix doivent rejoindre le lointain royaume de Nubie pour trouver l'antidote et sauver le village.",
+      "imdbId": "tt32243339",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "15:00",
+          "version": "VF",
+          "resa_url": null,
+          "date": "2026-12-25"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009477&ps=EMS1217",
+          "date": "2026-12-26"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009478&ps=EMS1217",
+          "date": "2026-12-27"
+        },
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009479&ps=EMS1217",
+          "date": "2026-12-28"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009505&ps=EMS1217",
+          "date": "2026-12-31"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d46843ffd7679a77.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/sXkqpLj3Ew146Qxuq7SSodKW0xv.jpg",
+      "imdbRating": 6.0,
+      "cast": "Christian Clavier, François-Xavier Demaison, Bernard Alane",
+      "trailer": "https://www.youtube.com/watch?v=aLascH50G9E"
+    },
+    {
+      "titre": "Billie, à la croisée des mondes",
+      "slug": "billie-a-la-croisee-des-mondes",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Jason Hand, Josie Trinidad",
+      "duree": 103,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "synopsis": "Une adolescente maladroite et sa mère supra-organisée découvrent que ce qui la rend unique pourrait bien provenir de pouvoirs magiques capables non seulement de chambouler leur vie mais aussi le monde secret des sortilèges…",
+      "imdbId": "tt38077943",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009530&ps=EMS1217",
+          "date": "2026-12-26"
+        },
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009529&ps=EMS1217",
+          "date": "2026-12-27"
+        },
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009528&ps=EMS1217",
+          "date": "2026-12-29"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009510&ps=EMS1217",
+          "date": "2026-12-30"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/f5c34a1fcdb0403f.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg",
+      "imdbRating": 6.5,
+      "cast": "Hailee Steinfeld, Rashida Jones, Jodie Foster",
+      "trailer": "https://www.youtube.com/watch?v=6GNIXIzfv94"
+    },
+    {
+      "titre": "Gabin",
+      "slug": "gabin",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Maxence Voiseux",
+      "duree": 105,
+      "genres": [
+        "Documentary"
+      ],
+      "synopsis": "Dans le nord de la France, Gabin, le petit dernier de la famille Jourdel, est destiné à reprendre la boucherie de son père. Tiraillé entre loyauté familiale et envies d’échappées, il a d’autres rêves : dresser une vache de concours, devenir éleveur canin, sauver la ferme de sa mère de la faillite. GABIN nous plonge dans la vie de ce jeune garçon, de ses 8 à ses 18 ans.",
+      "imdbId": "tt41829787",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "16:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009501&ps=EMS1217",
+          "date": "2026-12-26"
+        },
+        {
+          "heure": "18:10",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009502&ps=EMS1217",
+          "date": "2026-12-27"
+        },
+        {
+          "heure": "20:20",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009503&ps=EMS1217",
+          "date": "2026-12-28"
+        },
+        {
+          "heure": "19:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009504&ps=EMS1217",
+          "date": "2026-12-29"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/4ddf8f311985f003.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ofuOuq4xd8oF5Q3v5Kg69jfoFhj.jpg",
+      "imdbRating": 7.3,
+      "cast": "Gabin Jourdel, Patricia Jourdel, Dominique Jourdel",
+      "trailer": "https://www.youtube.com/watch?v=e5-OCne8jRs"
+    },
+    {
+      "titre": "À la poursuite de l’Affreunard",
+      "slug": "a-la-poursuite-de-laffreunard",
+      "titreOriginal": null,
+      "annee": 2022,
+      "realisateur": "Benjamin Botella",
+      "duree": 44,
+      "genres": [
+        "Animation"
+      ],
+      "synopsis": "Un programme de 3 courts-métrages d’animation : Marmottons en délire dans la montagne, au pied d’un grand sapin, Papa marmotte accueille la naissance de ses triplés. Débordé mais volontaire, il s’occupe des biberons, des couches et des petites catastrophes, tout ça pour laisser Maman se reposer. Armé de son manuel du Super-papa, il croit avoir tout prévu. Mais les trois bébés ont d’autres idées en tête… La Fête de l’automne, c’est la fête de l’automne! Les marmottons Mo, Yaya et Pic se réveillen…",
+      "imdbId": "tt32991524",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR8BXW4#showsession?id=emsx121700009482&ps=EMS1217",
+          "date": "2026-12-28"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR8BXW4#showsession?id=emsx121700009483&ps=EMS1217",
+          "date": "2026-12-29"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/eab5a234190fd8c7.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/abhidDOdrKxz1XkV1QHiM28SDHQ.jpg",
+      "imdbRating": 0.0,
+      "cast": "Amine Gaye, Djiby Gaye, Cléo Dauvillier",
+      "trailer": "https://www.youtube.com/watch?v=7fdC3Wwj-Og"
+    },
+    {
+      "titre": "Un peu avant minuit",
+      "slug": "un-peu-avant-minuit",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Nicolas Pariser",
+      "duree": 107,
+      "genres": [
+        "Drama"
+      ],
+      "synopsis": "Sur le point de se séparer de sa compagne avec qui il vit à Nancy, Léo, 49 ans, apprend la mort de son père biologique qu’il n’a jamais connu. Dans l’attente d’un rendez-vous avec un notaire en Italie, il passe quelques jours à Paris où il a vécu plus jeune. De discussions avec sa fille activiste en retrouvailles avec des fantômes de son passé, il interroge son rapport au monde et surtout sa relation aux femmes. A-t-il été droit, respectueux, aimant ?",
+      "imdbId": "tt38807757",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "14:00",
+          "version": "VFST",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRHVBEV#showsession?id=emsx121700009532&ps=EMS1217",
+          "date": "2026-12-30"
+        },
+        {
+          "heure": "16:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRHVBEV#showsession?id=emsx121700009514&ps=EMS1217",
+          "date": "2026-12-31"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/03632c59e814b582.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/focIzK3CnbgAe6SmpQxH0Gj68Nn.jpg",
+      "imdbRating": 6.9,
+      "cast": "Melvil Poupaud, Chiara Mastroianni, Golshifteh Farahani",
+      "trailer": "https://www.youtube.com/watch?v=SmTFQexauwI"
+    },
+    {
+      "titre": "Carmen, l’oiseau rebelle",
+      "slug": "carmen-loiseau-rebelle",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Sébastien Laudenbach",
+      "duree": 90,
+      "genres": [
+        "Animation",
+        "Drama",
+        "Family"
+      ],
+      "synopsis": "Dans les ruelles de Séville, Salva, Belén et leur bande de gamins des rues vont affronter tous les dangers pour éloigner la menace qui plane sur Carmen, jeune femme libre et flamboyante. Le destin de Carmen, oiseau rebelle, est entre leurs mains.",
+      "imdbId": "tt29034109",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "16:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRPQB4Y#showsession?id=emsx121700009506&ps=EMS1217",
+          "date": "2026-12-30"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/95c03232e32695b6.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ouMmBgmmKOBmUrg710D785ZWCGG.jpg",
+      "trailer": "https://www.youtube.com/watch?v=ESeCaB0FtT0",
+      "imdbRating": 7.5,
+      "cast": "Camélia Jordana, Milo Machado-Graner, Soumaye Bocoum"
+    },
+    {
+      "titre": "The Baltimorons – Noël à Baltimore",
+      "slug": "the-baltimorons-noel-a-baltimore",
+      "titreOriginal": null,
+      "annee": 2025,
+      "realisateur": "Jay Duplass",
+      "duree": 100,
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "synopsis": "La veille de Noël, Cliff, humoriste qui se relève doucement d’une grosse dépression, se casse une dent. Il se rend chez Didi, dentiste de garde et fraîchement divorcée. Par un concours de circonstances, leur rencontre se transforme en odyssée urbaine dans les rues glacées de Baltimore. Entre rencontres improbables et aveux désarmants, Didi et Cliff font durer leur virée jusqu’au bout de la nuit.",
+      "imdbId": "tt35520290",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "18:15",
+          "version": "VOSTFR",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRNMJ5S#showsession?id=emsx121700009522&ps=EMS1217",
+          "date": "2026-12-30"
+        },
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRNMJ5S#showsession?id=emsx121700009533&ps=EMS1217",
+          "date": "2026-12-31"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/e0e2b389f6c9a958.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/coon7luAq01HIUr4qWvujZ04EDX.jpg",
+      "imdbRating": 6.437,
+      "cast": "Michael Strassner, Liz Larsen, Olivia Luccardi",
+      "trailer": "https://www.youtube.com/watch?v=F6t-h68UuhI"
+    },
+    {
+      "titre": "Changer l’eau des fleurs",
+      "slug": "changer-leau-des-fleurs",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Jean-Pierre Jeunet",
+      "duree": 138,
+      "genres": [
+        "Drama"
+      ],
+      "synopsis": "Violette, la quarantaine, est garde-cimetière dans une petite ville de Bourgogne. Son quotidien est rythmé par les confidences des personnes de passage ou habitués du lieu, qui viennent trouver un peu de réconfort dans sa loge. Un jour, elle reçoit la visite d'un policier, Julien Seul, venu déposer les cendres de sa mère sur la tombe de l'homme qu'elle aimait. Intrigué par l’histoire de Violette, dont le mari a disparu mystérieusement, peu de temps après leur arrivée au cimetière, il décide d’en…",
+      "imdbId": "tt29122074",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "20:20",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRSR6ZF#showsession?id=emsx121700009517&ps=EMS1217",
+          "date": "2026-12-30"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/f80dc8e7ae29283a.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/oRUgzet7d766zTfYZBSjrI3Op59.jpg",
+      "imdbRating": 7.1,
+      "cast": "Leïla Bekhti, Matthias Schoenaerts, Melvil Poupaud",
+      "trailer": "https://www.youtube.com/watch?v=NR7YRY_gQbQ"
     }
   ],
   "evenements": [
