@@ -1315,6 +1315,27 @@ def _meme_titre_et_realisateur(titre: str, realisateur: str, cand: dict) -> bool
     )
 
 
+# colonne en base → clé du film dict
+CHAMPS_COMPLETABLES = {
+    "poster": "poster", "synopsis": "synopsis", "imdb_rating": "imdbRating",
+    "cast": "cast", "genres": "genres",
+}
+
+
+def _champs_a_completer(ligne: dict, entry: dict, imdb: "str | None") -> dict:
+    """
+    Colonnes vides d'une ligne existante que ce scrape sait remplir. Rien si les
+    deux portent des imdb_id différents : ce seraient les données d'un autre film.
+    """
+    if imdb and ligne.get("imdb_id") and imdb != ligne["imdb_id"]:
+        return {}
+    return {
+        col: entry[cle] for col, cle in CHAMPS_COMPLETABLES.items()
+        # `col in ligne` : une ligne créée pendant ce run n'est pas relue.
+        if col in ligne and not ligne[col] and entry.get(cle)
+    }
+
+
 def upsert_all_to_supabase(films: list[dict]) -> None:
     """
     Upsert tous les films (Comoedia + Lumière) et leurs séances dans Supabase.
@@ -1354,7 +1375,8 @@ def upsert_all_to_supabase(films: list[dict]) -> None:
     existing_by_title: "dict[str, list[dict]]" = {}
     try:
         _all_films = client.table("films").select(
-            "id,titre,annee,realisateur,imdb_id").execute().data or []
+            "id,titre,annee,realisateur,imdb_id,poster,synopsis,imdb_rating,cast,genres"
+        ).execute().data or []
         for _f in _all_films:
             existing_by_title.setdefault(
                 _normalize_title_key(_f.get("titre") or ""), []).append(_f)
@@ -1528,15 +1550,20 @@ def upsert_all_to_supabase(films: list[dict]) -> None:
             a_completer = [("backdrop", entry.get("backdrop")),
                            ("trailer", entry.get("trailer"))]
             if entry.get("tmdbId"):
-                a_completer += [(col, entry.get(cle)) for col, cle in (
-                    ("annee", "annee"), ("poster", "poster"), ("synopsis", "synopsis"),
-                    ("imdb_rating", "imdbRating"), ("cast", "cast"))]
-                if entry.get("genres"):
-                    try:
-                        client.table("films").update({"genres": entry["genres"]}) \
-                            .eq("id", film_id).eq("genres", "{}").execute()
-                    except Exception as e:
-                        log.warning(f"Backfill genres échoué (« {titre} ») : {e}")
+                a_completer.append(("annee", entry.get("annee")))
+            # Une fiche créée vide (source muette, API en panne) le restait : le
+            # reste des champs est complété dès qu'un scrape sait les fournir.
+            ligne = next((f for lst in existing_by_title.values() for f in lst
+                          if f["id"] == film_id), {})
+            for col, val in _champs_a_completer(ligne, entry, store_imdb).items():
+                try:
+                    requete = client.table("films").update({col: val}).eq("id", film_id)
+                    # Filtre « encore vide » côté base : jamais d'écrasement.
+                    (requete.eq(col, "{}") if col == "genres"
+                     else requete.is_(col, "null")).execute()
+                    ligne[col] = val
+                except Exception as e:
+                    log.warning(f"Backfill {col} échoué (« {titre} ») : {e}")
             for col, val in a_completer:
                 if val:
                     try:

@@ -41,6 +41,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Corrigé
 
+- **Fiches restées vides** (`scraper.py` : `_champs_a_completer`) : une fiche existante reçoit désormais affiche, synopsis, note, casting et genres manquants (« Le Dîner de cons », « Hugo Cabret »). Rien n'est écrasé, et rien n'est copié si les `imdb_id` diffèrent.
 - **PDF Comoedia : colonne vide entre les titres et les jours** (`scraper.py` : `clean_pdf_table`) : la colonne des titres était supposée juste avant le premier jour, d'où 0 film extrait et un run en échec (sortie 4) le 23 déc. C'est désormais la colonne la plus remplie avant les jours. PDF du 23 déc. : 18 films, 293 séances.
 - **Versions VF/VOST d'un même film** (`scraper.py` : `clean_pdf_table`) : les libellés écrits dans les cases horaires sont lus, au lieu de tout classer VF.
 - **Test des dates dépendant du jour d'exécution** (`tests/test_comoedia_pdf.py`) : la date du jour est figée.

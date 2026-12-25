@@ -147,5 +147,19 @@ class TestCorrespondanceManuelle(unittest.TestCase):
                          ("tt1", 2025, "Résumé", ["Drame"]))
 
 
+class TestChampsACompleter(unittest.TestCase):
+    ENTRY = {"poster": "p", "synopsis": "s", "imdbRating": 7.0, "genres": ["Drame"]}
+
+    def test_seuls_les_vides_sont_remplis(self):
+        ligne = {"imdb_id": "tt1", "poster": None, "synopsis": "déjà là",
+                 "imdb_rating": None, "cast": None, "genres": []}
+        self.assertEqual(S._champs_a_completer(ligne, self.ENTRY, "tt1"),
+                         {"poster": "p", "imdb_rating": 7.0, "genres": ["Drame"]})
+
+    def test_autre_film_rien(self):
+        self.assertEqual(S._champs_a_completer(
+            {"imdb_id": "tt1", "poster": None}, self.ENTRY, "tt2"), {})
+
+
 if __name__ == "__main__":
     unittest.main()
