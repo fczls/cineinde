@@ -1,7 +1,7 @@
 # Architecture — Frontend (index.html)
 
 > Le front est **servi** comme un fichier autonome (`index.html`, ~126 Ko : markup + CSS + JS inline) — mais il est **généré** : depuis 2026-07-22 il est assemblé par `build_ui.py` à partir de `src/` (`template.html` + `components.css` + `tokens.css` généré depuis `design/tokens.json`). **Ne pas éditer `index.html` à la main** — éditer `src/`/`design/` puis `python3 build_ui.py`. Le runtime reste mono-fichier (bon pour GitHub Pages) ; seule la *source* est découpée. Rôle inchangé : chargement des données, dédup d'affichage, filtres, rendu semaine, deep-link réservation. Les invariants/contrats transverses vivent dans [Vue d'ensemble](README.md).
-> Dernière mise à jour : 2026-08-12
+> Dernière mise à jour : 2026-12-25
 
 ---
 
@@ -79,6 +79,8 @@ Alimenté par Supabase (`loadEventsFromSupabase`, 4 tables jointes) avec repli s
 | `sortEvents(events, mois)` | Bloc large (couvre tout le mois, ou `saison`/`mois`/`en_cours`) trié par durée décroissante, puis bloc daté par `date_debut` (repli `date_fin`) |
 | `monthsWithEvents(events, …)` | Alimente **les trois** chemins de navigation (flèches, sélecteur, « Mois suivant ») : un mois vide n'est atteignable par aucun |
 | `pickSelection(events, seed, scope)` | Tirage stable (hash FNV-1a de `seed|scope|clé`), paliers 1⇒1, 2–3⇒1, 4–6⇒3, ≥7⇒5, appliqués **au périmètre filtré** — filtrer a posteriori un tirage global donnerait 0, 1 ou 2 cartes au hasard |
+| `evPasse(ev, cinema, aujourdhui)` | Passé = dernière date connue **dans le périmètre** antérieure à aujourd'hui (date locale). La liste les masque jusqu'au bouton « Voir les passés » (remis à zéro au changement de mois ou d'onglet) ; la sélection ne tire que dans l'à-venir |
+| `evFilmSeul(ev)` | Évènement qui **n'est qu'un film** : un seul film, sous le titre de l'évènement. Il n'a pas de niveau 2 (voir plus bas) |
 
 Ces fonctions sont délimitées par `// @test-block` dans `src/template.html` et testées par `node tests/chip_dates.test.mjs`, qui extrait le bloc et l'évalue (aucune dépendance npm, la contrainte mono-fichier reste intacte).
 
@@ -86,7 +88,11 @@ Ces fonctions sont délimitées par `// @test-block` dans `src/template.html` et
 
 **Éventail** : trois niveaux de profondeur en CSS pur (`transform`/`opacity`), décalages et rotations en variables, `prefers-reduced-motion` respecté. Une affiche qui casse retombe sur le visuel local **sans** faire disparaître la carte (le nombre de cartes suit une règle, il ne doit pas dépendre d'un 403).
 
+Au survol d'une ligne (pointeur fin seulement), l'affiche apparaît : même composant que la vue Liste des séances.
+
 ### Niveau 2 — détail d'un événement
+
+**Évènement réduit à un film** : `openEvent` ouvre directement la fiche film (`openFilm`). Si le film n'est pas dans `allFilms`, `evFicheSansSeance` construit la fiche depuis la ligne `films` liée (jointure de `loadEventsFromSupabase`), à défaut depuis l'affiche et le texte de l'évènement ; les horaires viennent des créneaux, avec « Séance à venir » (horaire non publié) ou « Séance passée ». Les autres évènements gardent le détail ci-dessous.
 
 `openEvent(cle)` rend dans le **panneau existant** (`.d-hero` + `.d-body`) : même grammaire deux blocs, même fermeture, même backdrop que la fiche film. Les dates de chaque film viennent des **créneaux** (`evFilmToutesDates`) — Supabase ne renvoie aucune date sur `evenement_films`, les lire là mettrait tous les films en « Séances non encore annoncées ».
 
