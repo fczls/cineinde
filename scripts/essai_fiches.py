@@ -24,9 +24,11 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -128,15 +130,16 @@ def wikidata(imdb_ids):
     return out
 
 
-# P166 mêle aux prix les décorations et titres, qui ne disent rien d'un film.
-RX_DECORATION = re.compile(
-    r"\b(officier|chevalier|commandeur|compagnon|ordre|l[ée]gion|m[ée]daille|docteur|bourse|fellow)", re.I)
-
-
 def prix_passes(prix, film_qid):
-    """Prix d'une personne pour d'AUTRES films, les plus récents d'abord."""
-    autres = [p for p in prix if (not film_qid or p["oeuvre_qid"] != film_qid)
-              and not RX_DECORATION.search(p["nom"])]
+    """Prix d'une personne pour d'AUTRES films, les plus récents d'abord.
+
+    Sans œuvre citée, P166 mêle décorations, doctorats et prix littéraires, et on
+    ne sait pas si le prix va au film affiché : on écarte, quitte à perdre
+    quelques distinctions de carrière.
+    """
+    autres = [p for p in prix
+              if p["oeuvre"] and not re.fullmatch(r"Q\d+", p["oeuvre"])
+              and (not film_qid or p["oeuvre_qid"] != film_qid)]
     vus, out = set(), []
     for p in sorted(autres, key=lambda p: (p["annee"], p["nom"]), reverse=True):
         cle = (p["nom"], p["oeuvre"])
@@ -156,6 +159,10 @@ def cle_tmdb():
             if ligne.startswith("TMDB_API_KEY="):
                 return ligne.split("=", 1)[1].strip().strip("\"'") or None
     return None
+
+
+def latin(texte):
+    return all("LATIN" in unicodedata.name(c, "") for c in texte if c.isalpha())
 
 
 class Tmdb:
@@ -186,14 +193,28 @@ class Tmdb:
             gens = [c for c in credits.get("crew", []) if c.get("job") == poste]
             for c in gens[:MAX_PAR_ROLE]:
                 out.setdefault(role, []).append(
-                    {"nom": c["name"], "autres_films": self.autres_films(c["id"], poste, int(tmdb_id))})
+                    {"nom": self.nom_latin(c), "autres_films": self.autres_films(c["id"], poste, int(tmdb_id))})
         return out
+
+    def nom_latin(self, c):
+        """« 近藤龍人 » → son alias en alphabet latin, s'il en existe un."""
+        if latin(c["name"]):
+            return c["name"]
+        alias = (self.get(f"person/{c['id']}") or {}).get("also_known_as", [])
+        return next((a for a in alias if latin(a)), c["name"])
 
     def autres_films(self, personne_id, poste, sauf):
         r = self.get(f"person/{personne_id}/movie_credits", language="fr-FR") or {}
         films = {f["id"]: f for f in r.get("crew", [])
-                 if f.get("job") == poste and f["id"] != sauf and f.get("release_date")}
-        tri = sorted(films.values(), key=lambda f: -f.get("vote_count", 0))
+                 if f.get("job") == poste and f["id"] != sauf
+                 and f.get("release_date") and f["release_date"] <= date.today().isoformat()}
+        if any(not latin(f["title"]) for f in films.values()):
+            en = self.get(f"person/{personne_id}/movie_credits", language="en-US") or {}
+            titres = {f["id"]: f.get("title", "") for f in en.get("crew", [])}
+            for i, f in films.items():
+                if not latin(f["title"]):
+                    films[i] = {**f, "title": titres.get(i, f["title"])}
+        tri = sorted((f for f in films.values() if latin(f["title"])), key=lambda f: -f.get("vote_count", 0))
         return [f"{f['title']} ({f['release_date'][:4]})" for f in tri[:MAX_AUTRES_FILMS]]
 
 
@@ -224,19 +245,37 @@ def rubrique(wikitexte, rx):
 
 def _modele(m):
     """Un modèle SANS modèle imbriqué → le texte qu'il affiche (ou rien)."""
-    nom, *args = m.group(1).split("|")
+    nom, *brut = m.group(1).split("|")
     nom = nom.strip().lower()
-    args = [a.strip() for a in args if "=" not in a]
+    args, nommes = [], {}
+    for a in (x.strip() for x in brut):
+        cle = re.match(r"([a-zé_ 0-9-]{1,20}?)\s*=\s*(.*)", a, re.S)
+        if cle:
+            nommes[cle.group(1)] = cle.group(2)
+        else:
+            args.append(a)
     if re.fullmatch(r"(1er|1re|\d+e)", nom):
         return nom
+    if nom.startswith("formatnum:"):
+        return nom.split(":", 1)[1]
+    if nom in ("...", "…"):
+        return "[…]"
+    if nom == "'":
+        return "’"
+    if nom in ("lien", "ill"):
+        return nommes.get("texte") or (args[0] if args else nommes.get("fr") or nommes.get("trad", ""))
+    if nom in ("citation étrangère", "citation bloc", "citation"):
+        return args[-1] if args else nommes.get("1", "")
     if not args:
         return ""
-    if nom in ("lien", "ill", "citation", "nobr", "nowrap", "lnobr"):
+    if nom == "incise":
+        return f"— {args[0]} —"
+    if nom in ("nobr", "nowrap", "lnobr", "center", "anglais") or nom.startswith("en "):
         return args[0]
     if nom in ("langue", "lang", "en", "es", "de", "it"):
         return args[-1]
-    if nom.startswith("date"):
-        return " ".join(args)
+    if nom.startswith("date") or nom in ("unité", "nombre", "tmp", "s-"):
+        return ("" if nom == "s-" else " ").join(a for a in args if a)
     return ""
 
 
@@ -381,6 +420,10 @@ def temoins(textes):
     return alertes
 
 
+# Un mot avalé laisse une trace : espace avant un point, parenthèses vides…
+RX_TROU = re.compile(r"\s[.,](?=\s|$)|\(\s*\)|«\s*»|\bde (est|a été)\b")
+
+
 def illisible(ligne):
     """Reste de balise, intitulé sans suite, ou prix coupé de sa cérémonie."""
     return bool(RX_RESTE.search(ligne) or ligne.rstrip().endswith(":")
@@ -392,7 +435,7 @@ def nb_prix(f):
     return sum(len(f["palmares"][k]) for k in ("recompenses", "nominations", "selections", "autres"))
 
 
-def controler(nouvelle, ancienne):
+def controler(nouvelle, ancienne, accepte=False):
     """(fiche à publier, alertes). Le repli se fait RUBRIQUE par rubrique."""
     f, alertes = dict(nouvelle), []
     pal = dict(f["palmares"])
@@ -408,6 +451,11 @@ def controler(nouvelle, ancienne):
     if f["tournage"] and RX_RESTE.search(f["tournage"]):
         f["tournage"] = None
         alertes.append(f"{f['titre']} : balises restantes dans le texte de tournage.")
+    # --accepter laisse passer un trou : la faute peut être dans l'article même.
+    if f["tournage"] and not accepte and (trou := RX_TROU.search(f["tournage"])):
+        extrait = f["tournage"][max(0, trou.start() - 40):trou.end() + 20]
+        alertes.append(f"{f['titre']} : mot manquant dans le texte de tournage, « …{extrait}… »")
+        f["tournage"] = None
 
     if not ancienne or "palmares" not in ancienne:
         return f, alertes  # premier passage : on retire l'illisible, rien à restaurer
@@ -554,7 +602,7 @@ def main(argv=None):
     alertes = temoins(textes) if args.wikipedia else []
     for n, f in enumerate(fiches):
         accepte = any(x == "tout" or x.casefold() in f["titre"].casefold() for x in args.accepter)
-        fiches[n], a_dire = controler(f, None if accepte else anciennes.get(f["imdbId"]))
+        fiches[n], a_dire = controler(f, None if accepte else anciennes.get(f["imdbId"]), accepte)
         alertes += a_dire
     # Les films hors de ce passage (--film, --limit, sortis de l'affiche) sont conservés.
     gardees = {**anciennes, **{f["imdbId"]: f for f in fiches}}

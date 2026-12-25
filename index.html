@@ -1211,6 +1211,39 @@ body.detail-open #detailBackdrop{opacity:1;pointer-events:auto;}
   .day-nav-btn{width:32px;height:40px;}
 }
 
+/* ── Fiche · onglets Séances / Coulisses ──
+   Coulisses réunit équipe, palmarès et « genèse et tournage » (fiches.json).
+   Sans contenu pour le film, ni onglets ni panneau : la fiche reste inchangée. */
+.co-tabs{position:sticky;top:0;z-index:4;background:var(--bg);display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:20px;}
+.co-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:14px 8px 12px;font:inherit;font-size:var(--fs-md);color:var(--text-3);cursor:pointer;}
+.co-tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--gold);}
+/* Mobile : .d-body défile avec 16px de marge ; la barre colle à son bord. */
+@media(max-width:820px){ .co-tabs{top:-16px;} }
+.co-bloc + .co-bloc{margin-top:40px;}
+.co-h{font-size:var(--fs-sm);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;}
+.co-person{padding:12px 0;border-bottom:1px solid var(--border);}
+.co-person small{display:block;font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px;}
+.co-person b{font-weight:500;font-size:var(--fs-lg);color:var(--text);}
+.co-person p{margin-top:6px;font-size:var(--fs-md);line-height:1.6;color:var(--text-2);}
+.co-totaux{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:8px;font-size:var(--fs-md);color:var(--gold);}
+.co-totaux b{font-family:var(--font-display);font-weight:normal;font-size:var(--fs-2xl);margin-right:6px;}
+.co-award{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.co-award[hidden]{display:none;}
+.co-award strong{font-weight:500;font-size:var(--fs-lg);color:var(--text);}
+.co-award span{grid-column:1;font-size:var(--fs-md);color:var(--text-2);line-height:1.6;}
+.co-award em{grid-column:2;grid-row:1;font-style:normal;font-size:var(--fs-sm);color:var(--gold);white-space:nowrap;}
+/* Récompense en or ; nominations et sélections en gris, totaux compris. */
+.co-award em.nom,.co-totaux .nom{color:var(--text-3);}
+.co-all{margin-top:16px;width:100%;background:none;border:1px solid var(--border2);border-radius:var(--radius-pill);padding:12px;font:inherit;font-size:var(--fs-md);color:var(--text-2);cursor:pointer;}
+.co-rail{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+.co-rail.solo{grid-auto-columns:100%;}
+.co-rail article{scroll-snap-align:start;border:1px solid var(--border2);border-radius:var(--radius-xl);padding:20px;font-size:var(--fs-lg);line-height:1.7;color:var(--text);}
+.co-rail small{display:block;color:var(--gold);font-size:var(--fs-sm);margin-bottom:8px;}
+.co-rail-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;}
+.co-rail-nav button{width:44px;height:44px;border-radius:var(--radius-pill);background:none;border:1px solid var(--border2);color:var(--text);cursor:pointer;}
+.co-src{margin-top:28px;font-size:var(--fs-sm);color:var(--text-3);}
+.co-src a{color:var(--text-2);}
+
 .hidden{display:none!important;}
 .fade{animation:fadeUp .28s ease both;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -3189,12 +3222,140 @@ function renderDetail(film) {
       </div>
       <div class="d-genres">${(film.genres||[]).map(g=>`<span class="d-genre">${g}</span>`).join('')}</div>
       ${synop ? `<p class="d-synopsis">${synop}</p>` : ''}
+      <div class="d-seances">
       <div class="d-week-head">
         <div class="d-week-lbl">${film.seancesHtml ? 'Séances' : 'Prochaines séances'}</div>
         ${ENABLE_RESA_LINKS && film._sd.some(s => safeResaUrl(s.resa_url)) ? `<div class="d-resa-info"><span class="d-resa-ico">${TICKET_SVG_HINT}</span><span class="d-resa-txt">Pour réserver une séance, cliquer sur l'horaire<span class="d-resa-note">Ne fonctionne pas sur Comoedia.</span></span></div>` : ''}
       </div>
       ${film.seancesHtml || weekHtml}
+      </div>
     </div>`;
+  ajouterCoulisses(film, el.querySelector('.d-body'));
+}
+
+// ═══════════════════════════════════════════════════════════
+// COULISSES — équipe, palmarès, genèse et tournage d'un film.
+// Données : fiches.json (scripts/essai_fiches.py, lancé par le scraper), joint
+// par identifiant IMDb, chargé à la première fiche ouverte. Textes tiers
+// (Wikipédia, TMDB, Wikidata) : tout passe par escHtml.
+// ═══════════════════════════════════════════════════════════
+let fichesPromise = null;
+const loadFiches = () => fichesPromise ||= fetch('./fiches.json')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(l => new Map(l.map(f => [f.imdbId, f])))
+  .catch(() => { fichesPromise = null; return new Map(); });   // réessaie à la fiche suivante
+
+// Une personne = une ligne, même à deux postes.
+function coPersonnes(f) {
+  const m = new Map();
+  (f.equipe || []).forEach(p => {
+    if (!m.has(p.nom)) m.set(p.nom, { ...p, roles: [] });
+    m.get(p.nom).roles.push(p.role);
+  });
+  return [...m.values()];
+}
+const coEquipe = f => coPersonnes(f).map(p => `<div class="co-person"><small>${escHtml(p.roles.join(' · '))}</small><b>${escHtml(p.nom)}</b>
+  ${p.autres_films?.length ? `<p>Aussi : ${p.autres_films.map(escHtml).join(', ')}</p>` : ''}
+  ${p.prix_passes?.length ? `<p>Primé : ${p.prix_passes.map(x => `${escHtml(x.nom)}${x.annee ? ' ' + escHtml(x.annee) : ''}, pour <i>${escHtml(x.oeuvre)}</i>`).join(' ; ')}</p>` : ''}</div>`).join('');
+
+const CO_TYPES = [['recompenses','Lauréat',''], ['nominations','Nomination','nom'], ['selections','Sélection','nom'], ['autres','Prix / sélection','nom']];
+const CO_VISIBLES = 10;
+const coLignes = f => CO_TYPES.flatMap(([k, tag, cls]) => (f.palmares?.[k] || []).map(t => ({ t, tag, cls })));
+const coPluriel = (n, mot) => `<b>${n}</b>${mot}${n > 1 ? 's' : ''}`;
+function coPalmares(f) {
+  const all = coLignes(f), p = f.palmares;
+  const totaux = [
+    p.total_recompenses ? `<span>${coPluriel(p.total_recompenses, 'récompense')}</span>` : '',
+    p.total_nominations ? `<span class="nom">${coPluriel(p.total_nominations, 'nomination')}</span>` : '',
+    p.selections?.length ? `<span class="nom">${coPluriel(p.selections.length, 'sélection')}</span>` : '',
+  ].join('');
+  const ligne = ({ t, tag, cls }, n) => {
+    const i = t.indexOf(' : ');
+    const [titre, detail] = i > 0 ? [t.slice(0, i), t.slice(i + 3)] : [t, ''];
+    return `<div class="co-award" ${n >= CO_VISIBLES ? 'data-co-extra hidden' : ''}><strong>${escHtml(titre)}</strong><em class="${cls}">${tag}</em>${detail ? `<span>${escHtml(detail)}</span>` : ''}</div>`;
+  };
+  return `<div class="co-totaux">${totaux}</div>${all.map(ligne).join('')}
+    ${all.length > CO_VISIBLES ? `<button type="button" class="co-all" data-co-all aria-expanded="false">Voir les ${all.length} lignes</button>` : ''}`;
+}
+
+// Le texte est découpé en cartes d'environ 230 signes, sur des fins de phrase.
+function coTournage(f) {
+  const cartes = [];
+  f.tournage.split(/(?<=[.!?…])\s+(?=[A-ZÀ-Ý«])/).forEach(p => {
+    const der = cartes[cartes.length - 1];
+    if (der && (der + p).length < 230) cartes[cartes.length - 1] = der + ' ' + p; else cartes.push(p);
+  });
+  const n = cartes.length;
+  return `<div class="co-rail ${n === 1 ? 'solo' : ''}">${cartes.map((t, i) => `<article><small>${i + 1} / ${n}</small>${escHtml(t)}</article>`).join('')}</div>
+    ${n > 1 ? `<div class="co-rail-nav"><button type="button" data-co-rail="-1" aria-label="Carte précédente">←</button><button type="button" data-co-rail="1" aria-label="Carte suivante">→</button></div>` : ''}`;
+}
+
+function coSources(f) {
+  const l = [];
+  if (f.equipe?.some(p => p.source === 'TMDB')) l.push('<a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDB</a>');
+  l.push('Wikidata');
+  if (/^https:\/\/fr\.wikipedia\.org\//.test(f.wikipedia || '') && (f.tournage || f.palmares?.source === 'Wikipédia'))
+    l.push(`<a href="${escHtml(f.wikipedia)}" target="_blank" rel="noopener noreferrer">Wikipédia</a> (CC BY-SA)`);
+  return `<div class="co-src">Sources : ${l.join(', ')}.</div>`;
+}
+
+// Une rubrique vide est omise ; un film sans aucune rubrique n'a pas d'onglets.
+function coulissesHtml(f) {
+  const blocs = [
+    ['Équipe', f.equipe?.length, coEquipe],
+    ['Palmarès', coLignes(f).length, coPalmares],
+    ['Genèse et tournage', f.tournage, coTournage],
+  ].filter(([, plein]) => plein)
+   .map(([titre, , rendu]) => `<section class="co-bloc"><h3 class="co-h">${titre}</h3>${rendu(f)}</section>`);
+  return blocs.length ? blocs.join('') + coSources(f) : '';
+}
+
+async function ajouterCoulisses(film, body) {
+  if (!film.imdbId || !body) return;
+  const fiche = (await loadFiches()).get(film.imdbId);
+  if (!fiche || !body.isConnected) return;   // une autre fiche a été ouverte entre-temps
+  const html = coulissesHtml(fiche);
+  if (!html) return;
+  const seances = body.querySelector('.d-seances');
+  seances.id = 'dSeances';
+  seances.setAttribute('role', 'tabpanel');
+  if (!film.seancesHtml) seances.querySelector('.d-week-lbl').classList.add('hidden');   // l'onglet le dit déjà
+  seances.insertAdjacentHTML('beforebegin', `<div class="co-tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" aria-controls="dSeances">Séances</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="dCoulisses">Coulisses</button></div>`);
+  seances.insertAdjacentHTML('afterend', `<div id="dCoulisses" role="tabpanel" class="hidden">${html}</div>`);
+
+  const barre = body.querySelector('.co-tabs');
+  const onglets = [...barre.children];
+  barre.addEventListener('click', e => {
+    const tab = e.target.closest('[role="tab"]');
+    if (!tab) return;
+    // Sur mobile c'est .d-body qui défile, sur desktop son parent.
+    const scroller = getComputedStyle(body).overflowY === 'auto' ? body : body.closest('.detail-wrap');
+    const colle = scroller && barre.getBoundingClientRect().top <= scroller.getBoundingClientRect().top + 1;
+    onglets.forEach(o => {
+      o.setAttribute('aria-selected', o === tab);
+      body.querySelector('#' + o.getAttribute('aria-controls')).classList.toggle('hidden', o !== tab);
+    });
+    // Barre collée : revenir en tête du panneau qu'on ouvre.
+    if (colle) scroller.scrollTop += body.querySelector('#' + tab.getAttribute('aria-controls')).getBoundingClientRect().top - barre.getBoundingClientRect().bottom - 20;
+  });
+  const coulisses = body.querySelector('#dCoulisses');
+  coulisses.addEventListener('click', e => {
+    const all = e.target.closest('[data-co-all]');
+    if (all) {
+      const ouvrir = all.getAttribute('aria-expanded') === 'false';
+      coulisses.querySelectorAll('[data-co-extra]').forEach(x => x.hidden = !ouvrir);
+      all.setAttribute('aria-expanded', ouvrir);
+      all.textContent = ouvrir ? 'Replier' : `Voir les ${coLignes(fiche).length} lignes`;
+    }
+    const fleche = e.target.closest('[data-co-rail]');
+    if (fleche) {
+      const rail = coulisses.querySelector('.co-rail');
+      rail.scrollBy({ left: fleche.dataset.coRail * (rail.firstElementChild.offsetWidth + 10),
+                      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  });
 }
 
 // ═══════════════════════════════════════════════════════════
