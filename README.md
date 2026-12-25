@@ -139,6 +139,8 @@ Pour activer Supabase : renseigner `SUPABASE_URL` et `SUPABASE_ANON_KEY` dans la
 
 Le scraper enrichit les films via **OMDb** et **TMDB** (posters, synopsis, notes). Optionnel : sans clés API, les champs restent vides.
 
+Quand le cinéma donne un réalisateur, seule une fiche qui le porte est retenue. Si un film reste sans fiche, renseigner le nombre de son URL TMDB dans la colonne `tmdb_id` de `data/corrections-films.csv` (qui sert aussi à corriger un titre ou à écarter une entrée).
+
 Le **résumé du mois** de l'onglet Évènements est produit par l'API Claude (`ANTHROPIC_API_KEY`, optionnel) : sans clé, le bloc est simplement absent du site.
 
 ---
