@@ -2,7 +2,7 @@
 
 CinéInde : agrégateur de programmes des cinémas indépendants de Lyon. Avant de travailler,
 lire `README.md` (vue d'ensemble), `ARCHITECTURE.md` → `docs/architecture/` (invariants I1–I8,
-contrats C1–C4) et `CHANGELOG.md` (chronologie).
+contrats C1–C6) et `CHANGELOG.md` (chronologie).
 
 ## Frontend : `index.html` est GÉNÉRÉ — ne jamais l'éditer à la main
 

@@ -16,7 +16,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 > ⚠️ **Doc d'architecture** ([`docs/architecture/`](docs/architecture/) — voir [`ARCHITECTURE.md`](ARCHITECTURE.md)) :
 > ne la mettre à jour **que si** un changement touche l'un des **invariants (I1–I8)** ou
-> **contrats (C1–C4)** listés dans le hub. Dans ce cas, mettre à jour la note concernée dans
+> **contrats (C1–C6)** listés dans le hub. Dans ce cas, mettre à jour la note concernée dans
 > la même PR. Un `fix:` de parsing/sélecteur/casse qui ne touche aucun de ces points ne
 > demande rien. Le CHANGELOG garde la *chronologie* ; l'architecture garde l'*état stable*.
 

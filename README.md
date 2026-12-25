@@ -31,6 +31,7 @@ cineinde/
 │   └── DSDS.md             # Conventions (nommage, etc.)
 ├── programme.json          # Données scrapées (committées par CI)
 ├── pdf_state.json          # État du scraper (committé par CI)
+├── fiches.json             # ⚙️ Onglet Coulisses : équipe, palmarès, tournage (committé par CI)
 ├── scraper.py              # Scraper principal (Comoedia + Lumière)
 ├── tests/                  # Tests (stdlib unittest + node, aucune dépendance)
 │   ├── test_events.py      # Pipeline évènements : catégorisation, dédup, jointure
@@ -218,8 +219,8 @@ bash tools/setup_cron.ai.sh [chemin_scraper] [chemin_sortie_json]
 ## CI (GitHub Actions)
 
 - **Déclenchement** : un jour sur deux à 20h00 UTC (`cron: '0 20 */2 * *'`) + manuel (`workflow_dispatch`)
-- **Actions** : lance le scraper, commit et push `programme.json`
-- **Secrets** : `OMDB_API_KEY`, `TMDB_API_KEY` (optionnels)
+- **Actions** : lance le scraper, régénère `fiches.json`, commit et push avec `programme.json`
+- **Secrets** : `OMDB_API_KEY`, `TMDB_API_KEY` (optionnels ; sans clé TMDB, les « autres films » de l’équipe manquent)
 
 ---
 

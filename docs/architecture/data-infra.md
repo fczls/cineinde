@@ -71,12 +71,13 @@ Pour chaque film : upsert `cinemas` (par nom) → upsert `films` (clé I1) → u
 
 ---
 
-## CI — 3 workflows (`.github/workflows/`)
+## CI — 4 workflows (`.github/workflows/`)
 
 | Workflow | Cron | Rôle | Notes |
 |---|---|---|---|
 | **scraper.yml** | `0 20 */2 * *` (un jour sur deux, 20h UTC) | run scraper → `fiches.json` (onglet Coulisses) → commit `chore: mise à jour programme` sur `main` | Cadence J/2 choisie pour reprendre toute maj sous ≤48h sans angle mort (CHANGELOG 2026-07-08). Secrets : OMDB/TMDB/SUPABASE + **ANTHROPIC_API_KEY (optionnel**, résumé du mois de l'onglet Événements : absent ⇒ warning et bloc absent, rien d'autre ne change). Peut `exit 4` (garde-fou I6). |
 | **cleanup.yml** | `0 3 * * 4` (jeudi 3h UTC) | purge séances anciennes + films orphelins | `scripts/cleanup_old_seances.py --days 10`. Garde la table sous le plafond REST (invariant I8). Dispatch manuel avec `dry_run`. |
+| **essai-fiches.yml** | manuel | génère les fiches Coulisses sans rien publier (artefact) | Entrée `accepter` pour passer outre un repli. Ouvre une issue en cas d’anomalie. |
 | **pages.yml** | sur push `main` | déploie `index.html` sur GitHub Pages | Pages ne déploie que `main` → pas d'URL de preview PR (cf. *Workflow* (vault Obsidian)) |
 
 ⚠️ **Un bot commit sur `main` en continu** (scraper) → on ne peut pas verrouiller `main` derrière des PR obligatoires. Convention : préfixes `chore:` = data (bruit bot), `feat:`/`fix:` = vrai code. Détails process : *Workflow* (vault Obsidian).
