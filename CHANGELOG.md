@@ -24,6 +24,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Ajouté
 
+- **Évènement réduit à un film** (`src/template.html` : `evFilmSeul`, `evFicheSansSeance`, `evSeancesHtml`) : le clic ouvre directement la fiche du film, l'affiche n'apparaît plus trois fois. Un film absent du programme a aussi sa fiche, construite depuis la base (ou l'affiche et le texte de l'évènement), avec les horaires annoncés, « Séance à venir » ou « Séance passée ».
+- **Fiche film sous filtre cinéma** : elle montre la salle filtrée, et non la première salle trouvée (`openFilm`).
 - **Évènements passés masqués** (`src/template.html` : `evPasse`, `evTogglePasses` ; `src/components.css`) : la liste et la sélection du mois ne montrent plus que l'à-venir. Un bouton « Voir les passés (n) » à côté du titre de la liste les rappelle, grisés. Passé = dernière date connue (dans la salle filtrée) antérieure à aujourd'hui, heure locale.
 - **Affiche au survol de la liste des évènements** : même effet qu'en vue Liste des séances. Désactivé sur écran tactile ; transitions coupées en mouvement réduit (aux deux endroits).
 - **Essai « équipe, palmarès, tournage »** (`scripts/essai_fiches.py`, `.github/workflows/essai-fiches.yml`) : Wikidata, TMDB et Wikipédia FR, sans appel à un modèle et sans écriture en base. Contrôles de lisibilité, repli sur la version précédente, films témoins, issue GitHub en cas d'échec. Lancement manuel seulement ; le site ne change pas.

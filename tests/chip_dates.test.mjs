@@ -32,10 +32,10 @@ const deps = {
                                 .toLowerCase().replace(/\s+/g, ' ').trim(),
 };
 const api = new Function(...Object.keys(deps),
-  `${bloc}\n return { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse };`
+  `${bloc}\n return { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse, evFilmSeul };`
 )(...Object.values(deps));
 
-const { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse } = api;
+const { eventDateChip, evChipDates, sortEvents, monthsWithEvents, pickSelection, dedupeEvents, evPasse, evFilmSeul } = api;
 
 let vert = 0;
 const test = (nom, fn) => {
@@ -327,6 +327,17 @@ test('sous filtre cinéma, seules les séances de la salle comptent', () => {
 
 test('sans aucune date, jamais passé', () => {
   assert.equal(evPasse({ precision: 'saison', creneaux: [] }, 'tous', '2026-08-15'), false);
+});
+
+console.log('évènement réduit à un film');
+
+test('un seul film sous le titre de l’évènement', () => {
+  assert.ok(evFilmSeul({ titre: 'Le Fils idéal', films: [{ titre: 'LE FILS IDÉAL' }] }));
+});
+
+test('un cycle à un seul film connu garde son détail', () => {
+  assert.equal(evFilmSeul({ titre: 'Cycle Koreeda', films: [{ titre: 'Monster' }] }), null);
+  assert.equal(evFilmSeul({ titre: 'A', films: [{ titre: 'A' }, { titre: 'B' }] }), null);
 });
 
 console.log(`\n${vert} tests OK`);

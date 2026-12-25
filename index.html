@@ -2980,8 +2980,7 @@ function openFilm(titre) {
     const clicked = allFilms.find(f => normalizeTitle(f.titre) === normalizeTitle(titre));
     const gk = clicked ? filmGroupKey(clicked) : 'titre:'+normalizeTitle(titre);
     const matches = allFilms.filter(f => filmGroupKey(f) === gk);
-    if (!matches.length) return;
-    film = { ...matches[0], _sd: matches.flatMap(f => f._sd) };
+    if (matches.length) film = { ...matches[0], _sd: matches.flatMap(f => f._sd) };
     for (const m of matches) {
       if (!film._poster   && m._poster)   film._poster   = m._poster;
       if (!film._backdrop && m._backdrop) film._backdrop = m._backdrop;
@@ -2992,8 +2991,10 @@ function openFilm(titre) {
       if (!film.genres?.length && m.genres?.length) film.genres = m.genres;
     }
   } else {
-    film = allFilms.find(f => f.titre === titre);
+    film = allFilms.find(f => f.titre === titre && f.cinema === filtreCinema)
+        || allFilms.find(f => f.titre === titre);
   }
+  film = film || evFicheSansSeance(titre);
   if (!film) return;
 
   _openFilmTitre = titre;
@@ -3183,16 +3184,16 @@ function renderDetail(film) {
       <div class="d-crew">
         <div class="d-ci"><span class="lbl">Réalisation</span><span class="val">${film.realisateur ? escHtml(film.realisateur) : '—'}</span></div>
         <div class="d-ci"><span class="lbl">Année</span><span class="val">${film.annee || '—'}</span></div>
-        <div class="d-ci"><span class="lbl">Durée</span><span class="val">${film.duree} min</span></div>
+        <div class="d-ci"><span class="lbl">Durée</span><span class="val">${film.duree ? film.duree + ' min' : '—'}</span></div>
         ${cast ? `<div class="d-ci d-ci-cast"><span class="lbl">Avec</span><span class="val">${cast}</span></div>` : ''}
       </div>
       <div class="d-genres">${(film.genres||[]).map(g=>`<span class="d-genre">${g}</span>`).join('')}</div>
-      <p class="d-synopsis">${synop}</p>
+      ${synop ? `<p class="d-synopsis">${synop}</p>` : ''}
       <div class="d-week-head">
-        <div class="d-week-lbl">Prochaines séances</div>
+        <div class="d-week-lbl">${film.seancesHtml ? 'Séances' : 'Prochaines séances'}</div>
         ${ENABLE_RESA_LINKS && film._sd.some(s => safeResaUrl(s.resa_url)) ? `<div class="d-resa-info"><span class="d-resa-ico">${TICKET_SVG_HINT}</span><span class="d-resa-txt">Pour réserver une séance, cliquer sur l'horaire<span class="d-resa-note">Ne fonctionne pas sur Comoedia.</span></span></div>` : ''}
       </div>
-      ${weekHtml}
+      ${film.seancesHtml || weekHtml}
     </div>`;
 }
 
@@ -3256,7 +3257,9 @@ function evFromSupabaseRows(rows) {
     precision: r.precision, affiche_url: r.affiche_url,
     films: (r.evenement_films || [])
       .sort((a,b) => (a.ordre||0) - (b.ordre||0))
-      .map(f => ({ titre: f.films?.titre || f.titre, affiche: f.films?.poster || f.affiche_url || null, dates: [] })),
+      .map(f => ({ titre: f.films?.titre || f.titre, affiche: f.films?.poster || f.affiche_url || null, dates: [],
+        fiche: f.films ? { ...f.films, titreOriginal: f.films.titre_original,
+                           imdbRating: f.films.imdb_rating } : null })),
     creneaux: (r.evenement_seances || []).map(c => ({
       cinema: c.cinemas?.name || null, date: c.date, heure: toHeure(c.heure),
       titre_film: c.titre_film, invite: c.invite, description: c.description,
@@ -3272,7 +3275,9 @@ async function loadEventsFromSupabase() {
     .from('evenements')
     .select(`
       cle, type, forme, titre, description, date_debut, date_fin, precision, affiche_url,
-      evenement_films ( titre, ordre, affiche_url, films (titre, poster) ),
+      evenement_films ( titre, ordre, affiche_url,
+        films (titre, titre_original, annee, realisateur, duree, genres, synopsis,
+               poster, backdrop, trailer, imdb_rating, cast) ),
       evenement_seances ( date, heure, titre_film, invite, description, cinemas (name) )
     `)
     .order('date_debut');
@@ -3415,6 +3420,15 @@ function evPasse(ev, cinema, aujourdhui) {
   const { dates } = evChipDates(ev, cinema);
   const fin = dates.length ? [...dates].sort().pop() : ev.date_fin;
   return !!fin && fin < aujourdhui;
+}
+
+// L'évènement qui N'EST qu'un film : un seul film, sous son propre titre. Un
+// cycle dont on ne connaît encore qu'un film garde son détail.
+// @test-export:evFilmSeul
+function evFilmSeul(ev) {
+  const films = ev.films || [];
+  return films.length === 1 && normalizeTitle(films[0].titre) === normalizeTitle(ev.titre)
+    ? films[0] : null;
 }
 
 // Mois qui portent au moins un évènement du périmètre : c'est cette liste qui
@@ -4587,9 +4601,72 @@ function evFilmAffiche(f) {
   return connu?._poster || null;
 }
 
+// Horaires d'un film qui n'a encore aucune séance au programme : on ne connaît
+// que ce qu'annoncent ses évènements. `00:00` est la valeur de repli de
+// `toHeure` : horaire non publié.
+function evSeancesHtml(creneaux, datesConnues) {
+  const jours = [...new Set([...creneaux.map(c => c.date), ...datesConnues])].sort();
+  const today = dKey(new Date());
+  const mention = passe => `<div class="ev-film-etat is-inactif">${passe ? 'Séance passée' : 'Séance à venir'}</div>`;
+  const multiCinema = new Set(creneaux.map(c => c.cinema).filter(Boolean)).size > 1;
+
+  return jours.map(jour => {
+    const duJour = creneaux.filter(c => c.date === jour);
+    const salles = [...new Set(duJour.map(c => c.cinema || ''))].sort();
+    const lignes = salles.map(salle => {
+      const heures = [...new Set(duJour.filter(c => (c.cinema || '') === salle)
+        .map(c => (c.heure || '').slice(0, 5))
+        .filter(h => h && h !== '00:00'))].sort();
+      if (!heures.length) return '';
+      const chips = `<span class="d-chips">${heures.map(h =>
+        `<span class="d-chip${jour < today ? ' past' : ''}">${escHtml(h)}</span>`).join('')}</span>`;
+      return multiCinema
+        ? `<div class="d-day-row"><span class="d-cine-tag">${escHtml(SHORT_CINEMA[salle] || salle)}</span>${chips}</div>`
+        : chips;
+    }).join('');
+    const libelle = new Date(jour + 'T00:00:00')
+      .toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'short' });
+    return `<div class="d-day"><div class="d-day-lbl">${escHtml(libelle)}</div>${lignes || mention(jour < today)}</div>`;
+  }).join('') || mention(false);
+}
+
+// Fiche d'un film absent du programme, mais annoncé par un évènement qui n'est
+// que lui. Les métadonnées viennent de la base quand le film y est lié ; en
+// repli, l'affiche et le texte de l'évènement.
+function evFicheSansSeance(titre) {
+  const k = normalizeTitle(titre);
+  const evs = evData.filter(ev => {
+    const seul = evFilmSeul(ev);
+    return seul && normalizeTitle(seul.titre) === k;
+  });
+  if (!evs.length) return null;
+  const films = evs.map(ev => ev.films[0]);
+  const meta = films.find(f => f.fiche)?.fiche || {};
+  const film = toFrontendFilm({
+    ...meta,
+    titre: films[0].titre,
+    poster: meta.poster || films.find(f => f.affiche)?.affiche
+         || evs.find(ev => ev.affiche_url)?.affiche_url || null,
+  });
+  if (!film._synopsis) film._synopsis = escHtml(evs.find(ev => ev.description)?.description || '');
+  const creneaux = evs.flatMap(ev => ev.creneaux || [])
+    .filter(c => c.date && (filtreCinema === 'tous' || c.cinema === filtreCinema));
+  const dates = creneaux.length ? [] : evs.flatMap(ev => evFilmToutesDates(ev, ev.films[0]));
+  film.seancesHtml = evSeancesHtml(creneaux, dates);
+  return film;
+}
+
 function openEvent(cle) {
   const ev = evData.find(e => e.cle === cle);
   if (!ev) return;
+  // Un évènement qui n'est qu'un film : on va droit à sa fiche.
+  const seul = evFilmSeul(ev);
+  if (seul) {
+    const connu = allFilms.find(f => normalizeTitle(f.titre) === normalizeTitle(seul.titre));
+    _openEventCle = null;
+    openFilm(connu?.titre || seul.titre);
+    return;
+  }
   if (!document.body.classList.contains('detail-open') && !_restoring) _listScrollY = window.scrollY;
   _openEventCle = cle;
   _openFilmTitre = null;
