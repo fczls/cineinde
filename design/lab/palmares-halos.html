@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labo · Palmarès en halos</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../src/tokens.css">
+<style>
+/* Maquette : N'EST PAS de la production, non lintée par check_tokens.py. */
+@font-face{font-family:'Riegraf';src:url('../../assets/fonts/Riegraf-Bold.otf') format('opentype');font-display:swap;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;padding:20px;--halo:var(--gold);}
+body.rose{--halo:#d65bd6;}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.bar button{background:none;border:1px solid var(--border2);border-radius:var(--radius-pill);padding:6px 14px;font:inherit;font-size:var(--fs-sm);color:var(--text-2);cursor:pointer;}
+.bar button[aria-pressed="true"]{border-color:var(--gold);color:var(--text);}
+.panels{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;align-items:flex-start;}
+.panel{width:100%;max-width:420px;border:1px solid var(--border2);border-radius:var(--radius-xl);padding:20px;overflow:hidden;}
+h2{font-family:Riegraf,serif;font-weight:normal;font-size:var(--fs-title);color:var(--gold-light);}
+.note{font-size:var(--fs-sm);color:var(--text-3);margin:2px 0 18px;line-height:1.5;}
+
+.halo{position:absolute;border-radius:50%;background:radial-gradient(circle closest-side,
+  color-mix(in srgb,var(--halo) 68%,transparent) 0 34%,
+  color-mix(in srgb,var(--halo) 50%,transparent) 34% 46%,
+  color-mix(in srgb,var(--halo) 36%,transparent) 46% 58%,
+  color-mix(in srgb,var(--halo) 25%,transparent) 58% 70%,
+  color-mix(in srgb,var(--halo) 17%,transparent) 70% 80%,
+  color-mix(in srgb,var(--halo) 11%,transparent) 80% 90%,
+  color-mix(in srgb,var(--halo) 7%,transparent) 90% 99.5%,
+  transparent 100%);}
+.halo.doux{filter:saturate(.55) brightness(.8);background:radial-gradient(circle closest-side,
+  color-mix(in srgb,var(--halo) 55%,transparent) 0 68%,
+  color-mix(in srgb,var(--halo) 25%,transparent) 68% 99%,
+  transparent 100%);}
+.halo.pale{filter:saturate(.15) brightness(.75);background:radial-gradient(circle closest-side,
+  color-mix(in srgb,var(--halo) 40%,transparent) 0 99%,
+  transparent 100%);}
+.num{position:absolute;transform:translate(-50%,-50%);font-family:Riegraf,serif;line-height:1;white-space:nowrap;text-shadow:0 1px 14px var(--scrim-xl);}
+.lbl{font-size:var(--fs-md);color:var(--text-2);white-space:nowrap;}
+.scene{position:relative;width:320px;margin:0 auto;}
+.podium{display:flex;align-items:flex-end;justify-content:center;}
+.marche{flex:1;max-width:108px;display:flex;flex-direction:column;align-items:center;--teinte:var(--text);}
+.marche.or{--teinte:var(--halo);}
+.bloc{width:100%;position:relative;}
+/* dessus en perspective, puis face avant en léger dégradé */
+.dessus{height:18px;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);background:linear-gradient(color-mix(in srgb,var(--teinte) 32%,transparent),color-mix(in srgb,var(--teinte) 15%,transparent));}
+.marche.pale{--teinte:color-mix(in srgb,var(--text) 60%,transparent);}
+.marche + .marche .dessus{clip-path:polygon(0 0,91% 0,100% 100%,0 100%);}
+.face{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:calc((72px - var(--fs-figure) * 1.2) / 2);background:
+  linear-gradient(transparent 45%,color-mix(in srgb,var(--bg) 50%,transparent)),
+  linear-gradient(90deg,color-mix(in srgb,var(--teinte) 4%,transparent),transparent 22% 78%,color-mix(in srgb,var(--teinte) 4%,transparent)),
+  linear-gradient(color-mix(in srgb,var(--teinte) 11%,transparent),color-mix(in srgb,var(--teinte) 7%,transparent));}
+.face b{font-family:Riegraf,serif;font-weight:normal;font-size:var(--fs-figure);line-height:1.2;height:fit-content;background:linear-gradient(var(--text) 30%,color-mix(in srgb,var(--text) 45%,transparent));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.75;}
+.marche.or .face b{background-image:linear-gradient(color-mix(in srgb,var(--halo) 55%,var(--text)) 15%,var(--halo) 55%,color-mix(in srgb,var(--halo) 55%,transparent));opacity:1;}
+.marche .lbl{margin-top:8px;font-size:var(--fs-sm);}
+.marche.or .lbl{color:color-mix(in srgb,var(--halo) 75%,var(--text-3));}
+.grave{margin-bottom:12px;filter:drop-shadow(0 1px 0 color-mix(in srgb,var(--halo) 16%,transparent));animation:graver .9s ease-out .15s both;}
+@keyframes graver{from{opacity:0;transform:translateY(4px) scale(.94);filter:blur(4px);}}
+@media(prefers-reduced-motion:reduce){.grave{animation:none;}}
+</style>
+</head>
+<body>
+<div class="bar" id="films" role="group" aria-label="Film d'exemple"></div>
+<div class="bar" role="group" aria-label="Couleur"><button data-c="or" aria-pressed="true">Or du site</button><button data-c="rose" aria-pressed="false">Rose de l'image</button></div>
+<div class="panels">
+<section class="panel"><h2>Podium</h2><p class="note">La marche dit le rang, pas la quantité : récompenses, puis nominations, puis sélections.</p><div id="p" class="scene"></div></section>
+<section class="panel"><h2>Alignés</h2><p class="note">Une rangée sur la même base. Le nombre de cercles dit le rang : halo complet pour les récompenses, deux pour les nominations, un pour les sélections.</p><div id="b" class="scene"></div></section>
+</div>
+<script>
+const TITRES = ["La Marche de l'Empereur", "Hugo Cabret", "La Bola Negra", "Fatherland", "Miraï, ma petite soeur", "Les Misérables"];
+const chiffres = f => [
+  ['récompense', f.palmares.total_recompenses, ''],
+  ['nomination', f.palmares.total_nominations, 'doux'],
+  ['sélection', f.palmares.selections.length, 'pale'],
+].filter(([, n]) => n).map(([mot, n, ton]) => ({ n, ton, mot: mot + (n > 1 ? 's' : '') }));
+// Surface proportionnelle au nombre, avec un plancher lisible.
+const taille = (n, max, petit, grand) => Math.round(petit + (grand - petit) * Math.sqrt(n / max));
+const halo = (x, y, d, ton) => `<span class="halo ${ton}" style="left:${x - d / 2}px;top:${y - d / 2}px;width:${d}px;height:${d}px" aria-hidden="true"></span>`;
+const num = (x, y, d, n) => `<span class="num" style="left:${x}px;top:${y}px;font-size:${Math.max(30, Math.round(d * .27))}px">${n}</span>`;
+
+function alignes(l, max) {
+  const ds = l.map(c => Math.round(taille(c.n, max, 96, 176) * ({ doux: .82, pale: .66 }[c.ton] || 1)));
+  const pas = ds.map((d, i) => i ? (ds[i - 1] + d) / 2 * .98 : 0);
+  const large = ds[0] / 2 + pas.reduce((a, b) => a + b, 0) + ds.at(-1) / 2;
+  const echelle = Math.min(1, 320 / large), base = Math.max(...ds) * echelle;
+  let x = (320 - large * echelle) / 2 + ds[0] * echelle / 2, html = '', txt = '';
+  l.forEach((c, i) => {
+    x += pas[i] * echelle;
+    const d = ds[i] * echelle, y = base - d / 2;
+    html += halo(x, y, d, c.ton);
+    txt += num(x, y, d, c.n) + `<span class="lbl" style="position:absolute;left:${x}px;top:${base + 10}px;transform:translateX(-50%)">${c.mot}</span>`;
+  });
+  return [html + txt, base + 34];
+}
+// Coupe en silhouette pleine : une seule masse, même peinture partout, pour
+// qu'aucun trait ne se lise. Dorée en haut, elle s'éteint vers le bas.
+// Le contour est pris DANS la forme : la silhouette moins sa version érodée,
+// donc aucun trait là où les pièces se recouvrent. 20 % tout en haut, éteint dès le premier quart.
+const MASSE = '<path d="M6 2h12v7a6 6 0 0 1-12 0z M10.75 14h2.5v6h-2.5z M6.5 19.5h11V22h-11z"/>';
+const ANSES = 'M7 4H5a2 2 0 0 0-2 2c0 2.5 1.8 4.5 4.5 5M17 4h2a2 2 0 0 1 2 2c0 2.5-1.8 4.5-4.5 5';
+const forme = (encre, plus) => `<g fill="${encre}" stroke="${encre}" stroke-width="${plus}">${MASSE}</g><path d="${ANSES}" fill="none" stroke="${encre}" stroke-width="${2 + plus}"/>`;
+const GRAVURE = `<svg class="grave" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><defs>
+  <linearGradient id="creux" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" style="stop-color:color-mix(in srgb,var(--halo) 45%,var(--bg))"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--halo) 12%,var(--bg))"/></linearGradient>
+  <linearGradient id="lisere" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="22"><stop offset="0" style="stop-color:var(--halo);stop-opacity:.2"/><stop offset=".25" style="stop-color:var(--halo);stop-opacity:0"/></linearGradient>
+  <filter id="dedans" filterUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><feMorphology in="SourceAlpha" operator="erode" radius=".6" result="coeur"/><feComposite in="SourceGraphic" in2="coeur" operator="out"/></filter>
+  <mask id="tour" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><g filter="url(#dedans)">${forme('white', 0)}</g></mask></defs>
+  <g opacity=".195">${forme('url(#creux)', 0)}</g>
+  <rect width="24" height="24" fill="url(#lisere)" mask="url(#tour)"/></svg>`;
+// Hauteur fixée par le type : une rubrique absente ne fait pas monter les suivantes.
+function podium(l) {
+  return [`<div class="podium">${l.map(c => {
+    const [h, or] = c.ton === '' ? [130, 'or'] : c.ton === 'doux' ? [98, ''] : [72, ''];
+    return `<div class="marche ${or} ${c.ton}"><div class="bloc"><div class="dessus"></div><div class="face" style="height:${h}px">${or ? GRAVURE : ''}<b>${c.n}</b></div></div><span class="lbl">${c.mot}</span></div>`;
+  }).join('')}</div>`, null];
+}
+
+fetch('../../fiches.json').then(r => r.json()).then(fiches => {
+  const films = TITRES.map(t => fiches.find(f => f.titre === t)).filter(Boolean);
+  const barre = document.getElementById('films');
+  barre.innerHTML = films.map((f, i) => `<button data-i="${i}">${f.titre} (${chiffres(f).map(c => c.n).join(' / ')})</button>`).join('');
+  const montrer = i => {
+    const l = chiffres(films[i]), max = Math.max(...l.map(c => c.n));
+    [['p', podium], ['b', alignes]].forEach(([id, rendu]) => {
+      const [html, h] = rendu(l, max), el = document.getElementById(id);
+      el.innerHTML = html; el.style.height = h ? h + 'px' : 'auto';
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', l.map(c => `${c.n} ${c.mot}`).join(', '));
+    });
+    [...barre.children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+  };
+  barre.onclick = e => e.target.dataset.i && montrer(+e.target.dataset.i);
+  montrer(0);
+});
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+  document.body.classList.toggle('rose', b.dataset.c === 'rose');
+  document.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+</script>
+</body>
+</html>

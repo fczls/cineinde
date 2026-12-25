@@ -128,7 +128,8 @@ Liste produite par `scripts/essai_fiches.py`, lue par `ajouterCoulisses` (templa
 {
   "imdbId": str, "titre": str, "wikipedia": str|None,
   "equipe": [ {"role": str, "nom": str, "source": str, "autres_films": [str],
-               "prix_passes": [ {"nom": str, "annee": str|None, "oeuvre": str} ]} ],
+               "prix_passes": [ {"oeuvre": str, "type": "recompenses"|"nominations", "total": int,
+                                 "top": [ {"nom": str, "annee": str} ]} ]} ],   # toutes les œuvres, 3 prix montrés chacune
   "palmares": {"source": str|None, "recompenses": [str], "nominations": [str], "selections": [str], "autres": [str],
                "total_recompenses": int, "total_nominations": int},
   "tournage": str|None,

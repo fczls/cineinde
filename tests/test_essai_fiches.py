@@ -141,7 +141,23 @@ class TestEquipe(unittest.TestCase):
     def test_prix_du_film_courant_exclus_des_prix_passes(self):
         prix = [{"nom": "Oscar", "annee": "2012", "oeuvre": "Ce film", "oeuvre_qid": "Q1"},
                 {"nom": "Oscar", "annee": "2005", "oeuvre": "Aviator", "oeuvre_qid": "Q2"}]
-        self.assertEqual(E.prix_passes(prix, "Q1"), [{"nom": "Oscar", "annee": "2005", "oeuvre": "Aviator"}])
+        self.assertEqual(E.prix_passes(prix, "Q1"), [
+            {"oeuvre": "Aviator", "type": "recompenses", "total": 1, "top": [{"nom": "Oscar", "annee": "2005"}]}])
+
+    def test_nominations_seulement_sans_recompense_et_top_trois(self):
+        # toutes les œuvres sont gardées : la fiche en additionne le total
+        quatre = [{"nom": "Prix", "annee": "2000", "oeuvre": o, "oeuvre_qid": o} for o in "ABCD"]
+        self.assertEqual(len(E.prix_passes(quatre, "Q1")), 4)
+        def p(nom, oeuvre, type_="Prix"):
+            return {"type": type_, "nom": nom, "annee": "2000", "oeuvre": oeuvre, "oeuvre_qid": oeuvre}
+        prix = [p("Prix A", "Gagnant"), p("Prix B", "Gagnant"), p("César du meilleur film", "Gagnant"),
+                p("Oscar du meilleur film", "Gagnant"), p("Golden Globe", "Gagnant", "Nomination"),
+                p("Oscar du meilleur son", "Nommé", "Nomination")]
+        gagnant, nomme = E.prix_passes(prix, "Q1")
+        self.assertEqual((gagnant["type"], gagnant["total"]), ("recompenses", 4))
+        self.assertEqual([x["nom"] for x in gagnant["top"]],
+                         ["Oscar du meilleur film", "César du meilleur film", "Prix A"])
+        self.assertEqual((nomme["oeuvre"], nomme["type"], nomme["total"]), ("Nommé", "nominations", 1))
 
     def test_prix_sans_film_exclus(self):
         sans = {"nom": "doctorat honoris causa", "annee": "2020", "oeuvre": None, "oeuvre_qid": None}

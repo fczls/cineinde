@@ -38,7 +38,41 @@
      "Kubo et l'armure magique (2016)",
      "Les Maîtres de l'univers (2026)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "Monsieur Link",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur film d'animation",
+        "annee": "2020"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Kubo et l'Épée magique",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur film d'animation",
+        "annee": "2017"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Les Boxtrolls",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur film d'animation",
+        "annee": "2015"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    },
    {
@@ -49,7 +83,74 @@
      "Jack Reacher (2012)",
      "Benjamin Gates et le Trésor des Templiers (2004)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "L'Œuvre sans auteur",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "2019"
+       }
+      ]
+     },
+     {
+      "oeuvre": "La Passion du Christ",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "2005"
+       }
+      ]
+     },
+     {
+      "oeuvre": "The Patriot : Le Chemin de la liberté",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "2001"
+       }
+      ]
+     },
+     {
+      "oeuvre": "L'Envolée sauvage",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "1997"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Le Meilleur",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "1985"
+       }
+      ]
+     },
+     {
+      "oeuvre": "L'Étoffe des héros",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "1984"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    },
    {
@@ -62,14 +163,49 @@
     ],
     "prix_passes": [
      {
-      "nom": "Oscar de la meilleure musique de film",
-      "annee": "2008",
-      "oeuvre": "Reviens-moi"
+      "oeuvre": "Reviens-moi",
+      "type": "recompenses",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2008"
+       },
+       {
+        "nom": "Golden Globe de la meilleure musique de film",
+        "annee": "2007"
+       }
+      ]
      },
      {
-      "nom": "Golden Globe de la meilleure musique de film",
-      "annee": "2007",
-      "oeuvre": "Reviens-moi"
+      "oeuvre": "Anna Karénine",
+      "type": "nominations",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2013"
+       },
+       {
+        "nom": "British Academy Film Award de la meilleure musique de film",
+        "annee": "2013"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Orgueil et Préjugés",
+      "type": "nominations",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2006"
+       },
+       {
+        "nom": "prix du cinéma européen du meilleur compositeur",
+        "annee": "2006"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -127,14 +263,107 @@
     ],
     "prix_passes": [
      {
-      "nom": "Golden Globe du meilleur scénario",
-      "annee": "2023",
-      "oeuvre": "Les Banshees d'Inisherin"
+      "oeuvre": "Six Shooter",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur court métrage de fiction",
+        "annee": "2006"
+       }
+      ]
      },
      {
-      "nom": "Oscar du meilleur court métrage de fiction",
-      "annee": "2006",
-      "oeuvre": "Six Shooter"
+      "oeuvre": "Les Banshees d'Inisherin",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Golden Globe du meilleur scénario",
+        "annee": "2023"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Trois Billboards : Les Panneaux de la vengeance",
+      "type": "nominations",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar du meilleur film",
+        "annee": "2018"
+       },
+       {
+        "nom": "Oscar du meilleur scénario original",
+        "annee": "2018"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Bons Baisers de Bruges",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur scénario original",
+        "annee": "2009"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Hangmen",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Tony Award de la meilleure pièce",
+        "annee": "2022"
+       }
+      ]
+     },
+     {
+      "oeuvre": "The Lieutenant of Inishmore",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Tony Award de la meilleure pièce",
+        "annee": "2006"
+       }
+      ]
+     },
+     {
+      "oeuvre": "The Pillowman",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Tony Award de la meilleure pièce",
+        "annee": "2005"
+       }
+      ]
+     },
+     {
+      "oeuvre": "The Lonesome West",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Tony Award de la meilleure pièce",
+        "annee": "1999"
+       }
+      ]
+     },
+     {
+      "oeuvre": "The Beauty Queen of Leenane",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Tony Award de la meilleure pièce",
+        "annee": "1998"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -158,7 +387,45 @@
      "No Country for Old Men (2007)",
      "The Big Lebowski (1998)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "Les Banshees d'Inisherin",
+      "type": "nominations",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2023"
+       },
+       {
+        "nom": "Golden Globe de la meilleure musique de film",
+        "annee": "2023"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Trois Billboards : Les Panneaux de la vengeance",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2018"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Carol",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2016"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    },
    {
@@ -171,19 +438,45 @@
     ],
     "prix_passes": [
      {
-      "nom": "Oscar du meilleur montage",
-      "annee": "2021",
-      "oeuvre": "Sound of Metal"
+      "oeuvre": "Sound of Metal",
+      "type": "recompenses",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "2021"
+       },
+       {
+        "nom": "British Academy Film Award du meilleur montage",
+        "annee": "2021"
+       }
+      ]
      },
      {
-      "nom": "British Academy Film Award du meilleur montage",
-      "annee": "2021",
-      "oeuvre": "Sound of Metal"
+      "oeuvre": "Kongekabale",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Robert Award for Best Editing",
+        "annee": "2005"
+       }
+      ]
      },
      {
-      "nom": "Robert Award for Best Editing",
-      "annee": "2005",
-      "oeuvre": "Kongekabale"
+      "oeuvre": "Les Banshees d'Inisherin",
+      "type": "nominations",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "2023"
+       },
+       {
+        "nom": "British Academy Film Award du meilleur montage",
+        "annee": "2023"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -437,7 +730,19 @@
      "Astérix : Le Secret de la potion magique (2018)",
      "À quoi ça sert l’amour ? (2003)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "Astérix : Le Secret de la potion magique",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "César du meilleur film d'animation",
+        "annee": "2019"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    },
    {
@@ -538,7 +843,45 @@
      "Dune (2021)",
      "Blade Runner 2049 (2017)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "Dune",
+      "type": "nominations",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar du meilleur film",
+        "annee": "2022"
+       },
+       {
+        "nom": "Oscar du meilleur scénario adapté",
+        "annee": "2022"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Dune : Deuxième partie",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur film",
+        "annee": "2025"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Premier Contact",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur réalisateur",
+        "annee": "2017"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    },
    {
@@ -551,19 +894,30 @@
     ],
     "prix_passes": [
      {
-      "nom": "Oscar de la meilleure photographie",
-      "annee": "2017",
-      "oeuvre": "La La Land"
+      "oeuvre": "La La Land",
+      "type": "recompenses",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "2017"
+       },
+       {
+        "nom": "British Academy Film Award de la meilleure photographie",
+        "annee": "2017"
+       }
+      ]
      },
      {
-      "nom": "British Academy Film Award de la meilleure photographie",
-      "annee": "2017",
-      "oeuvre": "La La Land"
-     },
-     {
-      "nom": "prix Guldbagge de la meilleure photographie",
-      "annee": "2006",
-      "oeuvre": "Storm"
+      "oeuvre": "Storm",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "prix Guldbagge de la meilleure photographie",
+        "annee": "2006"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -578,19 +932,162 @@
     ],
     "prix_passes": [
      {
-      "nom": "Oscar de la meilleure musique de film",
-      "annee": "2022",
-      "oeuvre": "Dune"
+      "oeuvre": "Dune",
+      "type": "recompenses",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2022"
+       },
+       {
+        "nom": "Golden Globe de la meilleure musique de film",
+        "annee": "2021"
+       }
+      ]
      },
      {
-      "nom": "Golden Globe de la meilleure musique de film",
-      "annee": "2021",
-      "oeuvre": "Dune"
+      "oeuvre": "Le Roi lion",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "1995"
+       }
+      ]
      },
      {
-      "nom": "Oscar de la meilleure musique de film",
-      "annee": "1995",
-      "oeuvre": "Le Roi lion"
+      "oeuvre": "Circle of Life",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Grammy Award du meilleur arrangement instrumental accompagnant un ou des chanteurs",
+        "annee": "1995"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Dunkerque",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2018"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Interstellar",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2015"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Inception",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2011"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Sherlock Holmes",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2010"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Gladiator",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2001"
+       }
+      ]
+     },
+     {
+      "oeuvre": "La Ligne rouge",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure partition originale pour un film dramatique",
+        "annee": "1999"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Rain Man",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "1989"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Le Prince d'Égypte",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Meilleure partition originale pour un film musical ou une comédie",
+        "annee": "1999"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Le Roi lion",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Tony Award de la meilleure partition originale",
+        "annee": "1998"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Pour le pire et pour le meilleur",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Meilleure partition originale pour un film musical ou une comédie",
+        "annee": "1998"
+       }
+      ]
+     },
+     {
+      "oeuvre": "La Femme du pasteur",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Meilleure partition originale pour un film musical ou une comédie",
+        "annee": "1997"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -605,14 +1102,48 @@
     ],
     "prix_passes": [
      {
-      "nom": "Oscar du meilleur montage",
-      "annee": "2022",
-      "oeuvre": "Dune"
+      "oeuvre": "Dune",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "2022"
+       }
+      ]
      },
      {
-      "nom": "prix du cinéma européen du meilleur monteur",
-      "annee": "2012",
-      "oeuvre": "Shame"
+      "oeuvre": "Shame",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "prix du cinéma européen du meilleur monteur",
+        "annee": "2012"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Premier Contact",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "2017"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Twelve Years a Slave",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "2014"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -707,7 +1238,19 @@
      "The Man on Lincoln's Nose (2000)",
      "Image Makers: The Adventures of America's Pioneer Cinematographers (2019)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "The Man on Lincoln's Nose",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur court métrage documentaire",
+        "annee": "2001"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    },
    {
@@ -1012,7 +1555,23 @@
      "Dark River (2017)",
      "Ali & Ava (2022)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "Le Géant égoïste",
+      "type": "nominations",
+      "total": 2,
+      "top": [
+       {
+        "nom": "British Academy Film Award du meilleur film britannique",
+        "annee": "2014"
+       },
+       {
+        "nom": "British Independent Film Award pour le meilleur film indépendant britannique",
+        "annee": "2013"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    },
    {
@@ -1129,14 +1688,26 @@
     ],
     "prix_passes": [
      {
-      "nom": "Prix Gaudí de la meilleure musique originale",
-      "annee": "2023",
-      "oeuvre": "Un an, une nuit"
+      "oeuvre": "Un an, une nuit",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Prix Gaudí de la meilleure musique originale",
+        "annee": "2023"
+       }
+      ]
      },
      {
-      "nom": "Prix Gaudí de la meilleure musique originale",
-      "annee": "2019",
-      "oeuvre": "Entre dos aguas"
+      "oeuvre": "Entre dos aguas",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Prix Gaudí de la meilleure musique originale",
+        "annee": "2019"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -1349,19 +1920,79 @@
     ],
     "prix_passes": [
      {
-      "nom": "People's Choice Award des Prix du cinéma européen",
-      "annee": "2019",
-      "oeuvre": "Cold War"
+      "oeuvre": "Cold War",
+      "type": "recompenses",
+      "total": 4,
+      "top": [
+       {
+        "nom": "prix du cinéma européen du meilleur film",
+        "annee": "2018"
+       },
+       {
+        "nom": "prix du cinéma européen du meilleur réalisateur",
+        "annee": "2018"
+       },
+       {
+        "nom": "prix du cinéma européen du meilleur scénariste",
+        "annee": "2018"
+       }
+      ]
      },
      {
-      "nom": "prix du cinéma européen du meilleur scénariste",
-      "annee": "2018",
-      "oeuvre": "Cold War"
+      "oeuvre": "Ida",
+      "type": "recompenses",
+      "total": 4,
+      "top": [
+       {
+        "nom": "prix du cinéma européen du meilleur film",
+        "annee": "2014"
+       },
+       {
+        "nom": "prix du cinéma européen du meilleur réalisateur",
+        "annee": "2014"
+       },
+       {
+        "nom": "prix du cinéma européen du meilleur scénariste",
+        "annee": "2014"
+       }
+      ]
      },
      {
-      "nom": "prix du cinéma européen du meilleur réalisateur",
-      "annee": "2018",
-      "oeuvre": "Cold War"
+      "oeuvre": "Dostoevsky's Travels",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "European Film Award Special Mention",
+        "annee": "1992"
+       }
+      ]
+     },
+     {
+      "oeuvre": "My Summer of Love",
+      "type": "nominations",
+      "total": 2,
+      "top": [
+       {
+        "nom": "prix du cinéma européen du meilleur film",
+        "annee": "2005"
+       },
+       {
+        "nom": "prix du cinéma européen du meilleur réalisateur",
+        "annee": "2005"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Transit Palace",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Discovery of the Year",
+        "annee": "2001"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -1376,9 +2007,26 @@
     ],
     "prix_passes": [
      {
-      "nom": "prix du cinéma européen du meilleur directeur de la photographie",
-      "annee": "2014",
-      "oeuvre": "Ida"
+      "oeuvre": "Ida",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "prix du cinéma européen du meilleur directeur de la photographie",
+        "annee": "2014"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Cold War",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "2019"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -1572,19 +2220,45 @@
     ],
     "prix_passes": [
      {
-      "nom": "Palme d'or",
-      "annee": "2018",
-      "oeuvre": "Une affaire de famille"
+      "oeuvre": "Une affaire de famille",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Palme d'or",
+        "annee": "2018"
+       }
+      ]
      },
      {
-      "nom": "Blue Ribbon Awards for Best Director",
-      "annee": "2009",
-      "oeuvre": "Still Walking"
+      "oeuvre": "Still Walking",
+      "type": "recompenses",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Asian Film Award du meilleur réalisateur",
+        "annee": "2009"
+       },
+       {
+        "nom": "Blue Ribbon Awards for Best Director",
+        "annee": "2009"
+       }
+      ]
      },
      {
-      "nom": "Asian Film Award du meilleur réalisateur",
-      "annee": "2009",
-      "oeuvre": "Still Walking"
+      "oeuvre": "Nobody Knows",
+      "type": "recompenses",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Blue Ribbon Awards for Best Director",
+        "annee": "2004"
+       },
+       {
+        "nom": "Blue Ribbon Awards for Best Director",
+        "annee": "2005"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -1621,19 +2295,45 @@
     ],
     "prix_passes": [
      {
-      "nom": "Palme d'or",
-      "annee": "2018",
-      "oeuvre": "Une affaire de famille"
+      "oeuvre": "Une affaire de famille",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Palme d'or",
+        "annee": "2018"
+       }
+      ]
      },
      {
-      "nom": "Blue Ribbon Awards for Best Director",
-      "annee": "2009",
-      "oeuvre": "Still Walking"
+      "oeuvre": "Still Walking",
+      "type": "recompenses",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Asian Film Award du meilleur réalisateur",
+        "annee": "2009"
+       },
+       {
+        "nom": "Blue Ribbon Awards for Best Director",
+        "annee": "2009"
+       }
+      ]
      },
      {
-      "nom": "Asian Film Award du meilleur réalisateur",
-      "annee": "2009",
-      "oeuvre": "Still Walking"
+      "oeuvre": "Nobody Knows",
+      "type": "recompenses",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Blue Ribbon Awards for Best Director",
+        "annee": "2004"
+       },
+       {
+        "nom": "Blue Ribbon Awards for Best Director",
+        "annee": "2005"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -1763,7 +2463,19 @@
      "Samsara (2002)",
      "Lara Jenkins (2019)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "Female Pleasure",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Swiss Film Award for Best Film Editing",
+        "annee": "2019"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    }
   ],
@@ -1916,19 +2628,48 @@
     ],
     "prix_passes": [
      {
-      "nom": "grand prix Sacem",
-      "annee": "2011",
-      "oeuvre": "Franky Knight"
+      "oeuvre": "Franky Knight",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "grand prix Sacem",
+        "annee": "2011"
+       }
+      ]
      },
      {
-      "nom": "Victoire de l'album de musiques électroniques, groove, dance",
-      "annee": "2007",
-      "oeuvre": "Végétal"
+      "oeuvre": "Végétal",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Victoire de l'album de musiques électroniques, groove, dance",
+        "annee": "2007"
+       }
+      ]
      },
      {
-      "nom": "Victoire de l'album de musique originale de cinéma ou de télévision",
-      "annee": "2006",
-      "oeuvre": "La Marche de l'empereur"
+      "oeuvre": "La Marche de l'empereur",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Victoire de l'album de musique originale de cinéma ou de télévision",
+        "annee": "2006"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Émilie Simon",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Victoire de l'album de musiques électroniques, groove, dance",
+        "annee": "2004"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -2715,7 +3456,19 @@
      "Dossier 137 (2025)",
      "Onoda, 10 000 nuits dans la jungle (2021)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "La Nuit du 12",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "César de la meilleure musique originale",
+        "annee": "2023"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    },
    {
@@ -2726,7 +3479,19 @@
      "L'Innocent (2022)",
      "Ava (2017)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "L'Innocent",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "César du meilleur montage",
+        "annee": "2023"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    }
   ],
@@ -2769,7 +3534,19 @@
      "Le Gang des bois du temple (2022)",
      "Wesh wesh, qu'est-ce qui se passe? (2001)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "Wesh wesh, qu'est-ce qui se passe ?",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Discovery of the Year",
+        "annee": "2002"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    },
    {
@@ -2809,19 +3586,182 @@
     ],
     "prix_passes": [
      {
-      "nom": "Primetime Emmy Award de la meilleure réalisation pour une série télévisée dramatique",
-      "annee": "2011",
-      "oeuvre": "Boardwalk Empire"
+      "oeuvre": "Les Infiltrés",
+      "type": "recompenses",
+      "total": 3,
+      "top": [
+       {
+        "nom": "Oscar du meilleur réalisateur",
+        "annee": "2007"
+       },
+       {
+        "nom": "Golden Globe du meilleur réalisateur",
+        "annee": "2006"
+       },
+       {
+        "nom": "Dallas-Fort Worth Film Critics Association Award du meilleur réalisateur",
+        "annee": "2006"
+       }
+      ]
      },
      {
-      "nom": "Oscar du meilleur réalisateur",
-      "annee": "2007",
-      "oeuvre": "Les Infiltrés"
+      "oeuvre": "After Hours",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "prix de la mise en scène du Festival de Cannes",
+        "annee": "1986"
+       }
+      ]
      },
      {
-      "nom": "Golden Globe du meilleur réalisateur",
-      "annee": "2006",
-      "oeuvre": "Les Infiltrés"
+      "oeuvre": "Taxi Driver",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Palme d'or",
+        "annee": "1976"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Les Affranchis",
+      "type": "recompenses",
+      "total": 4,
+      "top": [
+       {
+        "nom": "British Academy Film Award du meilleur film",
+        "annee": "1991"
+       },
+       {
+        "nom": "British Academy Film Award du meilleur réalisateur",
+        "annee": "1991"
+       },
+       {
+        "nom": "British Academy Film Award du meilleur scénario adapté",
+        "annee": "1991"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Gangs of New York",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Golden Globes",
+        "annee": "2003"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Boardwalk Empire",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Primetime Emmy Award de la meilleure réalisation pour une série télévisée dramatique",
+        "annee": "2011"
+       }
+      ]
+     },
+     {
+      "oeuvre": "No Direction Home",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Grammy Award du meilleur film musical",
+        "annee": "2005"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Aviator",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Dallas-Fort Worth Film Critics Association Award du meilleur réalisateur",
+        "annee": "2004"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Killers of the Flower Moon",
+      "type": "nominations",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar du meilleur film",
+        "annee": "2024"
+       },
+       {
+        "nom": "Oscar du meilleur réalisateur",
+        "annee": "2024"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Le Loup de Wall Street",
+      "type": "nominations",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Oscar du meilleur film",
+        "annee": "2014"
+       },
+       {
+        "nom": "Oscar du meilleur réalisateur",
+        "annee": "2014"
+       }
+      ]
+     },
+     {
+      "oeuvre": "The Irishman",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur réalisateur",
+        "annee": "2020"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Le Temps de l'innocence",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur scénario adapté",
+        "annee": "1994"
+       }
+      ]
+     },
+     {
+      "oeuvre": "La Dernière Tentation du Christ",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur réalisateur",
+        "annee": "1989"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Raging Bull",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur réalisateur",
+        "annee": "1981"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -2836,14 +3776,103 @@
     ],
     "prix_passes": [
      {
-      "nom": "Oscar de la meilleure photographie",
-      "annee": "2005",
-      "oeuvre": "Aviator"
+      "oeuvre": "Aviator",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "2005"
+       }
+      ]
      },
      {
-      "nom": "Oscar de la meilleure photographie",
-      "annee": "1992",
-      "oeuvre": "JFK"
+      "oeuvre": "JFK",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "1992"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Once Upon a Time in... Hollywood",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "2020"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Les Huit Salopards",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "2016"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Django Unchained",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "2013"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Inglourious Basterds",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "2010"
+       }
+      ]
+     },
+     {
+      "oeuvre": "La neige tombait sur les cèdres",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "2000"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Né un 4 juillet",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "1990"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Platoon",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure photographie",
+        "annee": "1987"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -2858,19 +3887,108 @@
     ],
     "prix_passes": [
      {
-      "nom": "Cannes Soundtrack",
-      "annee": "2014",
-      "oeuvre": "Maps to the Stars"
+      "oeuvre": "Le Seigneur des anneaux : Le Retour du roi",
+      "type": "recompenses",
+      "total": 4,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2004"
+       },
+       {
+        "nom": "Golden Globe de la meilleure musique de film",
+        "annee": "2004"
+       },
+       {
+        "nom": "Grammy Award for Best Score Soundtrack for Visual Media",
+        "annee": "2005"
+       }
+      ]
      },
      {
-      "nom": "Grammy Award for Best Score Soundtrack for Visual Media",
-      "annee": "2005",
-      "oeuvre": "Le Seigneur des anneaux : Le Retour du roi"
+      "oeuvre": "Into the West",
+      "type": "recompenses",
+      "total": 3,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure chanson originale",
+        "annee": "2004"
+       },
+       {
+        "nom": "Golden Globe de la meilleure chanson originale",
+        "annee": "2004"
+       },
+       {
+        "nom": "Grammy Award de la meilleure chanson écrite pour un média visuel",
+        "annee": "2005"
+       }
+      ]
      },
      {
-      "nom": "Grammy Award de la meilleure chanson écrite pour un média visuel",
-      "annee": "2005",
-      "oeuvre": "Into the West"
+      "oeuvre": "Le Seigneur des anneaux : La Communauté de l'anneau",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2002"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Aviator",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Golden Globe de la meilleure musique de film",
+        "annee": "2005"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Le Seigneur des anneaux : Les Deux Tours",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Grammy Award for Best Score Soundtrack for Visual Media",
+        "annee": "2004"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Le Seigneur des anneaux : La Communauté de l'anneau",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Grammy Award for Best Score Soundtrack for Visual Media",
+        "annee": "2003"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Maps to the Stars",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Cannes Soundtrack",
+        "annee": "2014"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Ed Wood",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Saturn Award",
+        "annee": "1994"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -2885,19 +4003,92 @@
     ],
     "prix_passes": [
      {
-      "nom": "Oscar du meilleur montage",
-      "annee": "2007",
-      "oeuvre": "Les Infiltrés"
+      "oeuvre": "Les Infiltrés",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "2007"
+       }
+      ]
      },
      {
-      "nom": "Oscar du meilleur montage",
-      "annee": "2005",
-      "oeuvre": "Aviator"
+      "oeuvre": "Aviator",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "2005"
+       }
+      ]
      },
      {
-      "nom": "Oscar du meilleur montage",
-      "annee": "1981",
-      "oeuvre": "Raging Bull"
+      "oeuvre": "Raging Bull",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "1981"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Killers of the Flower Moon",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "2024"
+       }
+      ]
+     },
+     {
+      "oeuvre": "The Irishman",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "2020"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Gangs of New York",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "2003"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Les Affranchis",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "1991"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Woodstock",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur montage",
+        "annee": "1971"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -3395,19 +4586,42 @@
     ],
     "prix_passes": [
      {
-      "nom": "prix FIPRESCI du Festival de Cannes",
-      "annee": "2018",
-      "oeuvre": "Girl"
+      "oeuvre": "Girl",
+      "type": "recompenses",
+      "total": 4,
+      "top": [
+       {
+        "nom": "prix FIPRESCI du Festival de Cannes",
+        "annee": "2018"
+       },
+       {
+        "nom": "Caméra d'or",
+        "annee": "2018"
+       },
+       {
+        "nom": "Discovery of the Year",
+        "annee": "2018"
+       }
+      ]
      },
      {
-      "nom": "Queer Palm",
-      "annee": "2018",
-      "oeuvre": "Girl"
-     },
-     {
-      "nom": "Discovery of the Year",
-      "annee": "2018",
-      "oeuvre": "Girl"
+      "oeuvre": "Close",
+      "type": "nominations",
+      "total": 3,
+      "top": [
+       {
+        "nom": "prix du cinéma européen du meilleur film",
+        "annee": "2022"
+       },
+       {
+        "nom": "prix du cinéma européen du meilleur réalisateur",
+        "annee": "2022"
+       },
+       {
+        "nom": "prix du cinéma européen du meilleur scénariste",
+        "annee": "2022"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -3420,7 +4634,19 @@
      "Girl (2018)",
      "Tu ne mentiras point (2024)"
     ],
-    "prix_passes": [],
+    "prix_passes": [
+     {
+      "oeuvre": "It's All So Quiet",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Golden Calf for Best Camera",
+        "annee": "2013"
+       }
+      ]
+     }
+    ],
     "source": "TMDB"
    },
    {
@@ -3579,19 +4805,89 @@
     ],
     "prix_passes": [
      {
-      "nom": "César du meilleur scénario original",
-      "annee": "2021",
-      "oeuvre": "Adieu les cons"
+      "oeuvre": "Adieu les cons",
+      "type": "recompenses",
+      "total": 2,
+      "top": [
+       {
+        "nom": "César de la meilleure réalisation",
+        "annee": "2021"
+       },
+       {
+        "nom": "César du meilleur scénario original",
+        "annee": "2021"
+       }
+      ]
      },
      {
-      "nom": "César de la meilleure réalisation",
-      "annee": "2021",
-      "oeuvre": "Adieu les cons"
+      "oeuvre": "Au revoir là-haut",
+      "type": "recompenses",
+      "total": 2,
+      "top": [
+       {
+        "nom": "César de la meilleure adaptation",
+        "annee": "2018"
+       },
+       {
+        "nom": "César de la meilleure réalisation",
+        "annee": "2018"
+       }
+      ]
      },
      {
-      "nom": "César de la meilleure réalisation",
-      "annee": "2018",
-      "oeuvre": "Au revoir là-haut"
+      "oeuvre": "9 Mois ferme",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "César du meilleur scénario original",
+        "annee": "2014"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Deux Jours à tuer",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "César du meilleur acteur",
+        "annee": "2009"
+       }
+      ]
+     },
+     {
+      "oeuvre": "La Maladie de Sachs",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "César du meilleur acteur",
+        "annee": "2000"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Bernie",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "César du meilleur premier film",
+        "annee": "1997"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Un héros très discret",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "César du meilleur acteur dans un second rôle",
+        "annee": "1997"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -3779,19 +5075,41 @@
     ],
     "prix_passes": [
      {
-      "nom": "prix de l'Académie japonaise de l'animation de l'année",
-      "annee": "2013",
-      "oeuvre": "Les Enfants loups, Ame et Yuki"
+      "oeuvre": "La Traversée du temps",
+      "type": "recompenses",
+      "total": 2,
+      "top": [
+       {
+        "nom": "Tokyo Anime Award Best Director",
+        "annee": "2007"
+       },
+       {
+        "nom": "prix de l'Académie japonaise de l'animation de l'année",
+        "annee": "2007"
+       }
+      ]
      },
      {
-      "nom": "prix de l'Académie japonaise de l'animation de l'année",
-      "annee": "2010",
-      "oeuvre": "Summer Wars"
+      "oeuvre": "Les Enfants loups, Ame et Yuki",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "prix de l'Académie japonaise de l'animation de l'année",
+        "annee": "2013"
+       }
+      ]
      },
      {
-      "nom": "prix de l'Académie japonaise de l'animation de l'année",
-      "annee": "2007",
-      "oeuvre": "La Traversée du temps"
+      "oeuvre": "Summer Wars",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "prix de l'Académie japonaise de l'animation de l'année",
+        "annee": "2010"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -4057,9 +5375,37 @@
     ],
     "prix_passes": [
      {
-      "nom": "Oscar du meilleur court métrage documentaire",
-      "annee": "2024",
-      "oeuvre": "The Last Repair Shop"
+      "oeuvre": "The Last Repair Shop",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur court métrage documentaire",
+        "annee": "2024"
+       }
+      ]
+     },
+     {
+      "oeuvre": "Le Robot sauvage",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar de la meilleure musique de film",
+        "annee": "2025"
+       }
+      ]
+     },
+     {
+      "oeuvre": "A Concerto Is a Conversation",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "Oscar du meilleur court métrage documentaire",
+        "annee": "2021"
+       }
+      ]
      }
     ],
     "source": "TMDB"
@@ -4271,19 +5617,45 @@
     ],
     "prix_passes": [
      {
-      "nom": "prix Lumières du meilleur scénario",
-      "annee": "2002",
-      "oeuvre": "Le Fabuleux Destin d'Amélie Poulain"
+      "oeuvre": "Le Fabuleux Destin d'Amélie Poulain",
+      "type": "recompenses",
+      "total": 5,
+      "top": [
+       {
+        "nom": "César de la meilleure réalisation",
+        "annee": "2002"
+       },
+       {
+        "nom": "prix du cinéma européen du meilleur film",
+        "annee": "2001"
+       },
+       {
+        "nom": "prix du cinéma européen du meilleur réalisateur",
+        "annee": "2001"
+       }
+      ]
      },
      {
-      "nom": "César de la meilleure réalisation",
-      "annee": "2002",
-      "oeuvre": "Le Fabuleux Destin d'Amélie Poulain"
+      "oeuvre": "Delicatessen",
+      "type": "recompenses",
+      "total": 1,
+      "top": [
+       {
+        "nom": "prix du meilleur réalisateur du Festival de Sitges",
+        "annee": "1991"
+       }
+      ]
      },
      {
-      "nom": "prix du cinéma européen du meilleur réalisateur",
-      "annee": "2001",
-      "oeuvre": "Le Fabuleux Destin d'Amélie Poulain"
+      "oeuvre": "Un long dimanche de fiançailles",
+      "type": "nominations",
+      "total": 1,
+      "top": [
+       {
+        "nom": "European Film Award - People's Choice Award for Best Director",
+        "annee": "2005"
+       }
+      ]
      }
     ],
     "source": "TMDB"

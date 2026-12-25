@@ -45,7 +45,7 @@ ROLES = {
 }
 MAX_PAR_ROLE = 2
 MAX_AUTRES_FILMS = 3
-MAX_PRIX_PASSES = 3
+MAX_TOP_PRIX = 3
 MAX_TOURNAGE = 700  # caractères
 
 
@@ -121,32 +121,57 @@ def wikidata(imdb_ids):
     if personnes:
         qs = " ".join(f"wd:{q}" for q in personnes)
         # ?w : l'œuvre primée. On écarte plus bas les prix obtenus pour CE film.
-        for r in sparql(f"SELECT ?p ?aLabel ?d ?w ?wLabel WHERE {{ VALUES ?p {{ {qs} }} "
-                        "?p p:P166 ?s . ?s ps:P166 ?a . OPTIONAL { ?s pq:P585 ?d } "
+        for r in sparql(f"SELECT ?p ?type ?aLabel ?d ?w ?wLabel WHERE {{ VALUES ?p {{ {qs} }} "
+                        'VALUES (?prop ?ps ?type) { (p:P166 ps:P166 "Prix") (p:P1411 ps:P1411 "Nomination") } '
+                        "?p ?prop ?s . ?s ?ps ?a . OPTIONAL { ?s pq:P585 ?d } "
                         f"OPTIONAL {{ ?s pq:P1686 ?w }} {LABELS} }}"):
             personnes[qid(r["p"])]["prix"].append(
-                {"nom": r["aLabel"], "annee": r.get("d", "")[:4],
+                {"type": r["type"], "nom": r["aLabel"], "annee": r.get("d", "")[:4],
                  "oeuvre": r.get("wLabel"), "oeuvre_qid": qid(r["w"]) if "w" in r else None})
     return out
 
 
-def prix_passes(prix, film_qid):
-    """Prix d'une personne pour d'AUTRES films, les plus récents d'abord.
+# Du plus prestigieux au moins : sert à choisir les prix montrés en tête.
+RANGS_PRIX = [re.compile(rx, re.I) for rx in (
+    r"^oscar|(?<!british )academy award",
+    r"palme d.or|lion d.or|ours d.or|festival de cannes|mostra|berlinale",
+    r"c[ée]sar",
+    r"british academy|bafta",
+    r"golden globe",
+    r"cin[ée]ma europ[ée]en|european film",
+    r"emmy|grammy",
+)]
 
-    Sans œuvre citée, P166 mêle décorations, doctorats et prix littéraires, et on
-    ne sait pas si le prix va au film affiché : on écarte, quitte à perdre
-    quelques distinctions de carrière.
+
+def rang(nom):
+    return next((i for i, rx in enumerate(RANGS_PRIX) if rx.search(nom)), len(RANGS_PRIX))
+
+
+def prix_passes(prix, film_qid):
+    """Ce qu'une personne a obtenu sur d'AUTRES films, œuvre par œuvre.
+
+    [{oeuvre, type, total, top}] : les récompenses de l'œuvre, ou ses nominations
+    si elle n'a rien gagné. Sans œuvre citée, P166 mêle décorations, doctorats et
+    prix littéraires, et on ne sait pas si le prix va au film affiché : on
+    écarte, quitte à perdre quelques distinctions de carrière.
     """
-    autres = [p for p in prix
-              if p["oeuvre"] and not re.fullmatch(r"Q\d+", p["oeuvre"])
-              and (not film_qid or p["oeuvre_qid"] != film_qid)]
-    vus, out = set(), []
-    for p in sorted(autres, key=lambda p: (p["annee"], p["nom"]), reverse=True):
-        cle = (p["nom"], p["oeuvre"])
-        if cle not in vus:
-            vus.add(cle)
-            out.append({k: p[k] for k in ("nom", "annee", "oeuvre")})
-    return out[:MAX_PRIX_PASSES]
+    oeuvres = {}
+    for p in prix:
+        if not p["oeuvre"] or re.fullmatch(r"Q\d+", p["oeuvre"]) or (film_qid and p["oeuvre_qid"] == film_qid):
+            continue
+        o = oeuvres.setdefault(p["oeuvre_qid"], {"oeuvre": p["oeuvre"], "Prix": {}, "Nomination": {}})
+        o[p.get("type", "Prix")][(p["nom"], p["annee"])] = {"nom": p["nom"], "annee": p["annee"]}
+    out = []
+    for o in oeuvres.values():
+        cle = "recompenses" if o["Prix"] else "nominations"
+        liste = sorted(o["Prix" if o["Prix"] else "Nomination"].values(),
+                       key=lambda p: (rang(p["nom"]), bool(re.search(r"public|people", p["nom"], re.I)),
+                                      p["nom"], p["annee"]))
+        out.append({"oeuvre": o["oeuvre"], "type": cle, "total": len(liste), "top": liste[:MAX_TOP_PRIX]})
+    # Les films primés d'abord, puis le prix le plus prestigieux, le nombre, la date.
+    out.sort(key=lambda o: (o["type"] != "recompenses", rang(o["top"][0]["nom"]), -o["total"],
+                            -int(max((p["annee"] for p in o["top"]), default="") or 0), o["oeuvre"]))
+    return out   # toutes : la fiche en donne le total, le détail est replié
 
 
 # ── TMDB ────────────────────────────────────────────────────────────────────
@@ -520,7 +545,7 @@ def rapport(fiches, avec_wikipedia, note_tmdb):
     lignes += [
         f"| Au moins un « autre film » d'un membre | {c(lambda f: any(p['autres_films'] for p in f['equipe']))} | {avec('idem')} |",
         f"| Prix ou nomination de ce film | {c(sans)} | {avec(c(lambda f: sans(f) or nb_prix(f)))} |",
-        f"| Prix passés de l'équipe | {c(lambda f: any(p['prix_passes'] for p in f['equipe']))} | {avec('idem')} |",
+        f"| Palmarès passé de l'équipe | {c(lambda f: any(p['prix_passes'] for p in f['equipe']))} | {avec('idem')} |",
         f"| Texte sur le tournage | 0 | {avec(c(lambda f: f['tournage']))} |", ""]
     for f in fiches:
         lignes += [f"## {f['titre']}", "", "**Équipe**"]
@@ -529,8 +554,9 @@ def rapport(fiches, avec_wikipedia, note_tmdb):
             if p["autres_films"]:
                 detail.append("aussi : " + ", ".join(p["autres_films"]))
             if p["prix_passes"]:
-                detail.append("primé : " + " ; ".join(
-                    x["nom"] + (f" ({x['oeuvre']})" if x["oeuvre"] else "") for x in p["prix_passes"]))
+                detail.append("palmarès : " + " ; ".join(
+                    f"{x['total']} {x['type']} sur {x['oeuvre']} ({', '.join(y['nom'] for y in x['top'])})"
+                    for x in p["prix_passes"] if "top" in x))
             lignes.append(f"- {p['role']} : {p['nom']} [{p['source']}]" + (" — " + " · ".join(detail) if detail else ""))
         if not f["equipe"]:
             lignes.append("- rien trouvé")
