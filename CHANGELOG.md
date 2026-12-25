@@ -20,6 +20,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 > la même PR. Un `fix:` de parsing/sélecteur/casse qui ne touche aucun de ces points ne
 > demande rien. Le CHANGELOG garde la *chronologie* ; l'architecture garde l'*état stable*.
 
+## 2026-12-25
+
+### Corrigé
+
+- **PDF Comoedia : colonne vide entre les titres et les jours** (`scraper.py` : `clean_pdf_table`) : la colonne des titres était supposée juste avant le premier jour, d'où 0 film extrait et un run en échec (sortie 4) le 23 déc. C'est désormais la colonne la plus remplie avant les jours. PDF du 23 déc. : 18 films, 293 séances.
+- **Versions VF/VOST d'un même film** (`scraper.py` : `clean_pdf_table`) : les libellés écrits dans les cases horaires sont lus, au lieu de tout classer VF.
+- **Test des dates dépendant du jour d'exécution** (`tests/test_comoedia_pdf.py`) : la date du jour est figée.
+
 ## 2026-12-07
 
 ### Corrigé

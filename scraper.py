@@ -1117,9 +1117,14 @@ def clean_pdf_table(
         log.warning("Impossible de déterminer les dates des colonnes")
         return []
 
-    # Le titre occupe la colonne juste avant la première colonne de jour : vrai
-    # avec ou sans la colonne de garde « rubrique » du PDF de septembre 2026.
-    title_col = max(min(col_dates) - 1, 0)
+    # La colonne des titres est la plus remplie avant le premier jour. Sa place
+    # varie : colonne de garde « rubrique » (septembre 2026), puis colonne vide
+    # entre le titre et les jours (décembre 2026). À égalité, la plus à droite.
+    title_col = max(
+        range(max(min(col_dates), 1)),
+        key=lambda j: (sum(1 for r in rows[header_idx + 1:]
+                           if j < len(r) and (r[j] or "").strip()), j),
+    )
 
     # 2. Parcourir les lignes de données (à partir de la ligne après l'entête)
     for row in rows[header_idx + 1:]:
@@ -1175,12 +1180,19 @@ def clean_pdf_table(
             # Retirer les chiffres de note de bas de page collés aux heures
             # Ex : '20h001' → '20h00', '20:301' → '20:30'
             cell_clean = re.sub(r"(\d{1,2}[h:]\d{2})(\d)", r"\1", cell)
-            for h, mn in re.findall(r"\b(\d{1,2})[h:](\d{2})\b", cell_clean):
-                seances.append({
-                    "date": col_date.isoformat(),
-                    "heure": f"{int(h):02d}:{mn}",
-                    "version": version,
-                })
+            # Un film proposé en deux versions porte le libellé dans la case :
+            # « VF\n10:45 / 13:30\nVOST\n16:10 » — il vaut pour les heures qui suivent.
+            version_case = version
+            for ligne in cell_clean.splitlines():
+                if re.fullmatch(r"\s*(VF|VO|VOST(?:FR)?|VFST)\s*", ligne, re.I):
+                    version_case = detect_version(ligne)
+                    continue
+                for h, mn in re.findall(r"\b(\d{1,2})[h:](\d{2})\b", ligne):
+                    seances.append({
+                        "date": col_date.isoformat(),
+                        "heure": f"{int(h):02d}:{mn}",
+                        "version": version_case,
+                    })
 
         if not seances:
             continue

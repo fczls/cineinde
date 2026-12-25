@@ -11,6 +11,7 @@ reste du pipeline bronche.
 import importlib.util
 import sys
 import unittest
+from unittest import mock
 from datetime import date
 from pathlib import Path
 
@@ -34,7 +35,14 @@ class TestFormatSeptembre2026(unittest.TestCase):
         self.assertTrue(S._is_day_header_row(self.ROWS[0]))
 
     def test_dates_inferees_depuis_les_numeros(self):
-        cols = S._infer_col_dates(self.ROWS[0], None)
+        # L'inférence cherche autour d'aujourd'hui : on fige la date.
+        class DateFigee(date):
+            @classmethod
+            def today(cls):
+                return date(2026, 9, 17)
+
+        with mock.patch.object(S, "date", DateFigee):
+            cols = S._infer_col_dates(self.ROWS[0], None)
         self.assertEqual(cols[2], date(2026, 9, 16))
         self.assertEqual(cols[8], date(2026, 9, 22))
 
@@ -70,6 +78,27 @@ class TestFormatMars2026(unittest.TestCase):
         self.assertEqual(films[0]["titre"], "Notre Salut")
         self.assertEqual(films[0]["seances"],
                          [{"date": "2026-08-28", "heure": "20:00", "version": "VF"}])
+
+
+class TestColonneVideEtDoubleVersion(unittest.TestCase):
+    """Décembre 2026 : colonne vide entre titre et jours, versions dans la case."""
+
+    ROWS = [
+        [None, "", None, "MER 23", "JEU 24", "VEN 25", "SAM 26", "DIM 27", "LUN 28", "MAR 29"],
+        ["SÉTUAEVUON\nSEL", "ROMA ELASTICA\nVOST / AVERTISSEMENT", None,
+         "13:20", "-", "-", "-", "-", "-", "-"],
+        [None, "WILDWOOD\nVF / VOST / ANIMATION", None,
+         "VF\n10:45\nVOST\n16:10", "-", "-", "-", "-", "-", "-"],
+    ]
+
+    def test_titres_lus_malgre_la_colonne_vide(self):
+        films = S.clean_pdf_table(self.ROWS, date(2026, 12, 23))
+        self.assertEqual([f["titre"] for f in films], ["Roma Elastica", "Wildwood"])
+
+    def test_version_suit_le_libelle_de_la_case(self):
+        films = S.clean_pdf_table(self.ROWS, date(2026, 12, 23))
+        self.assertEqual([(s["heure"], s["version"]) for s in films[1]["seances"]],
+                         [("10:45", "VF"), ("16:10", "VOSTFR")])
 
 
 class TestLigneSansJour(unittest.TestCase):
