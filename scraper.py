@@ -1605,7 +1605,12 @@ def comoedia_films_from_api(schedule: dict, movies: list) -> list[dict]:
             for n in ((fiche.get("directors") or {}).get("nodes") or []) if n.get("person")
         ]
         duree = fiche.get("runtime")
+        original = (fiche.get("originalTitle") or "").strip()
+        sortie = str(fiche.get("release") or "")[:4]
         films.append({
+            # Indices pour TMDB seulement, retirés après l'enrichissement.
+            "titreRecherche": original if original.lower() != titre.lower() else None,
+            "anneeSortie": int(sortie) if sortie.isdigit() else None,
             "titre": titre,
             "titreOriginal": None,
             "annee": None,
@@ -4391,6 +4396,34 @@ def _tmdb_search(query: str, annee: int | None, realisateur: str | None = None) 
     return None
 
 
+def _tmdb_par_realisateur(realisateur: str, annee: int) -> dict | None:
+    """
+    Dernier recours quand aucun titre ne répond : le seul film que ce
+    réalisateur a signé autour de `annee`. La fenêtre va de deux ans avant (un
+    film sort en France après ses festivals) à un an après. Deux candidats ou
+    plus → None : on ne devine pas.
+    """
+    trouves: dict = {}
+    try:
+        for nom in filter(None, (n.strip() for n in re.split(r",|&| et ", realisateur))):
+            url = (f"{URL_TMDB_BASE}search/person?api_key={TMDB_API_KEY}"
+                   f"&language=fr-FR&query={_urlencode(nom)}")
+            personnes = json.loads(fetch(url, timeout=8)).get("results") or []
+            for p in personnes[:3]:
+                if not _realisateur_concorde(nom, [p.get("name"), p.get("original_name")]):
+                    continue
+                url = (f"{URL_TMDB_BASE}person/{p['id']}/movie_credits?"
+                       f"api_key={TMDB_API_KEY}&language=fr-FR")
+                for m in json.loads(fetch(url, timeout=8)).get("crew") or []:
+                    an = (m.get("release_date") or "")[:4]
+                    if m.get("job") == "Director" and an.isdigit() and -2 <= int(an) - annee <= 1:
+                        trouves[m["id"]] = m
+    except Exception as e:
+        log.warning(f"  ✗ TMDB filmographie erreur pour «{realisateur}»: {e}")
+        return None
+    return next(iter(trouves.values())) if len(trouves) == 1 else None
+
+
 def _tmdb_trailer(tmdb_id: int) -> str | None:
     """URL YouTube de la bande-annonce TMDB : trailer officiel FR en priorité,
     puis trailer FR, puis EN, puis teaser. None si aucune vidéo YouTube."""
@@ -4461,6 +4494,15 @@ def _enrich_tmdb_first(film: dict, titre: str) -> None:
             if cleaned:
                 m = _tmdb_search(cleaned, annee, realisateur)
                 adopt_clean = bool(m)
+        # Essai 4 : le titre original publié par la source (« Der Heimatlose »)
+        if not m and film.get("titreRecherche"):
+            m = _tmdb_search(film["titreRecherche"], annee, realisateur)
+        # Essai 5 : la filmographie du réalisateur
+        annee_repere = annee or film.get("anneeSortie")
+        if not m and realisateur and annee_repere:
+            m = _tmdb_par_realisateur(realisateur, int(annee_repere))
+            if m:
+                log.info(f"  ✓ TMDB par réalisateur : {titre} → «{m.get('title')}»")
         if m:
             tmdb_id = m.get("id")
             _apply_tmdb_movie(film, m)
@@ -4750,6 +4792,10 @@ def main():
         groupes = groupes_par_film(all_films)
         unique_films = [g[0] for g in groupes]
         for g in groupes:
+            for indice in ("titreRecherche", "anneeSortie"):
+                valeur = next((f[indice] for f in g if f.get(indice)), None)
+                if valeur:
+                    g[0][indice] = valeur
             if not g[0].get("annee"):
                 annee = next((f["annee"] for f in g if f.get("annee")), None)
                 if annee:
@@ -4779,6 +4825,10 @@ def main():
                 for field in enrich_fields:
                     if best.get(field) and not film.get(field):
                         film[field] = best[field]
+
+    for film in all_films:
+        film.pop("titreRecherche", None)
+        film.pop("anneeSortie", None)
 
     # 4bis. Affiches de films rapatriées AVANT l'upsert, en mutant `all_films` :
     # Supabase (juste dessous) et le repli programme.json (écrit plus bas) lisent

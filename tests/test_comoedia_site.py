@@ -89,5 +89,35 @@ class TestGroupesParFilm(unittest.TestCase):
         self.assertEqual(groupes[0][0]["realisateur"], "Anshul Chauhan")
 
 
+class TestRecoursTmdb(unittest.TestCase):
+    def cherche(self, filmographie, annee=2027):
+        def faux(url, timeout=15):
+            if "search/person" in url:
+                return json.dumps({"results": [{"id": 7, "name": "Sho Miyake"}]})
+            return json.dumps({"crew": filmographie})
+        with mock.patch.object(S, "fetch", faux):
+            return S._tmdb_par_realisateur("Sho Miyake", annee)
+
+    @staticmethod
+    def film(i, date, job="Director"):
+        return {"id": i, "release_date": date, "job": job}
+
+    def test_seul_film_de_la_periode(self):
+        films = [self.film(1, "2025-11-07"), self.film(2, "2022-12-16"),
+                 self.film(3, "2026-01-01", job="Writer")]
+        self.assertEqual(self.cherche(films)["id"], 1)
+
+    def test_deux_candidats_on_ne_devine_pas(self):
+        self.assertIsNone(self.cherche(
+            [self.film(1, "2025-11-07"), self.film(2, "2026-05-01")]))
+
+    def test_indices_fournis_par_le_comoedia(self):
+        movies = [dict(MOVIES[0], originalTitle="I See Buildings Fall Like Lightning",
+                       release="2026-12-16T00:00:00.000Z")]
+        f = S.comoedia_films_from_api(SCHEDULE, movies)[0]
+        self.assertEqual((f["titreRecherche"], f["anneeSortie"], f["titreOriginal"]),
+                         ("I See Buildings Fall Like Lightning", 2026, None))
+
+
 if __name__ == "__main__":
     unittest.main()
