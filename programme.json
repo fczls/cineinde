@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T23:42:58.012448",
+  "generated_at": "2026-12-27T23:30:20.693259",
   "sources": [
     "https://www.cinema-comoedia.com/programme-semaine/",
     "https://www.cinemas-lumiere.com/calendrier-general",
@@ -9,28 +9,16 @@
     {
       "titre": "Pirouette et le sapin de Noël",
       "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
+      "annee": 2018,
+      "realisateur": "Katerina Vykhodtseva",
       "duree": 44,
-      "genres": [],
+      "genres": [
+        "Animation",
+        "Short"
+      ],
       "synopsis": "Décembre est arrivé et a apporté la neige. Le paysage s’est paré de son manteau blanc et depuis tout le monde est à la fête ! Tout le monde ? Non… Pirouette et ses amis doivent encore trouver un sapin et ce ne sera pas une mince affaire! Et puis, il y a quelques solitaires qui voient arriver le réveillon avec un petit pincement au coeur… jusqu’à ce que la magie de Noël opère !",
       "imdbId": "tt9379380",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "15:40",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "10:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "15:40",
-          "version": "VF"
-        },
         {
           "date": "2026-12-27",
           "heure": "10:50",
@@ -72,48 +60,17 @@
     {
       "titre": "Wildwood : La Prophétie de la forêt",
       "titreOriginal": null,
-      "annee": null,
+      "annee": 2026,
       "realisateur": "Travis Knight",
       "duree": 132,
-      "genres": [],
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Fantasy"
+      ],
       "synopsis": "Prue, une jeune fille courageuse, part à la recherche de son petit frère, enlevé et retenu dans la forêt interdite peuplée de créatures enchantées, d’alliés inattendus et d’adversaires redoutables. Ce qui débute comme une quête intime se transforme rapidement en une aventure spectaculaire aux enjeux colossaux, et c’est le destin de tout un monde caché qui dépend désormais de ses choix.",
       "imdbId": "tt2056785",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "16:10",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "21:10",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "10:45",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "16:10",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "21:10",
-          "version": "VOSTFR"
-        },
         {
           "date": "2026-12-27",
           "heure": "10:45",
@@ -179,7 +136,7 @@
       "cinema": "Le Comoedia",
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/b6c7c2b89cc36f13.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
-      "imdbRating": 8.265,
+      "imdbRating": 8.2,
       "cast": "Peyton Elizabeth Lee, Jacob Tremblay, Carey Mulligan",
       "trailer": "https://www.youtube.com/watch?v=qJJNr9EIiwQ"
     },
@@ -189,20 +146,14 @@
       "annee": 2026,
       "realisateur": "Martin McDonagh",
       "duree": 118,
-      "genres": [],
+      "genres": [
+        "Comedy",
+        "Crime",
+        "Drama"
+      ],
       "synopsis": "Peu avant le coup d'État chilien de 1973, deux agents de la CIA, Chris et Lee, sont envoyés de Santiago vers l'île de Pâques par leur supérieur, MJ. Au milieu des statues emblématiques de l'île, tandis que ces partenaires de longue date sont confrontés à leur sombre passé et aux complots en cours, Chris noue une relation avec deux étudiantes rebelles qui menace de faire basculer dans le chaos leur séjour dans ce paradis isolé…",
       "imdbId": "tt15799564",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "18:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "11:15",
-          "version": "VOSTFR"
-        },
         {
           "date": "2026-12-27",
           "heure": "18:45",
@@ -224,7 +175,7 @@
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/1734e2c19d6c52e2.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/3uLA0ujne91bkzFStZICCYeqhnt.jpg",
       "imdbRating": 7.91,
-      "cast": "Sam Rockwell, John Malkovich, Steve Buscemi",
+      "cast": "John Malkovich, Sam Rockwell, Steve Buscemi",
       "trailer": "https://www.youtube.com/watch?v=UuSVHYjtkcs"
     },
     {
@@ -233,30 +184,12 @@
       "annee": 2026,
       "realisateur": "Pierre Le Gall",
       "duree": 91,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Étienne est un chauffeur routier dévoué et passionné. Chevillé à la route chaque semaine, au détriment de sa vie affective, Étienne se contente de brèves entrevues sur des parkings avec des anonymes. Mais lorsqu'il rencontre Bartosz, un routier polonais, son cœur chavire. Malgré des itinéraires incompatibles, Étienne est prêt à tout pour donner à cette histoire le temps d'exister.",
       "imdbId": "tt35495082",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "16:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "16:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:55",
-          "version": "VF"
-        },
         {
           "date": "2026-12-27",
           "heure": "16:15",
@@ -302,25 +235,14 @@
       "annee": 2026,
       "realisateur": "Sébastien Laudenbach",
       "duree": 90,
-      "genres": [],
+      "genres": [
+        "Animation",
+        "Drama",
+        "Family"
+      ],
       "synopsis": "Dans les ruelles de Séville, Salva, Belén et leur bande de gamins des rues vont affronter tous les dangers pour éloigner la menace qui plane sur Carmen, jeune femme libre et flamboyante. Le destin de Carmen, oiseau rebelle, est entre leurs mains.",
       "imdbId": "tt29034109",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "13:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "11:15",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "13:50",
-          "version": "VF"
-        },
         {
           "date": "2026-12-27",
           "heure": "11:15",
@@ -356,7 +278,7 @@
       "cinema": "Le Comoedia",
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/78f4ddc62dc61830.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/ouMmBgmmKOBmUrg710D785ZWCGG.jpg",
-      "imdbRating": 7.5,
+      "imdbRating": 6.75,
       "cast": "Camélia Jordana, Milo Machado-Graner, Soumaye Bocoum",
       "trailer": "https://www.youtube.com/watch?v=ESeCaB0FtT0"
     },
@@ -366,15 +288,14 @@
       "annee": 2026,
       "realisateur": "Louis Clichy",
       "duree": 91,
-      "genres": [],
+      "genres": [
+        "Animation",
+        "Drama",
+        "Family"
+      ],
       "synopsis": "Dans une ferme au cœur de la Beauce, Christophe, 11 ans, règle ses pas sur ceux de son père. Mais à l’école, à la maison, sur le tracteur, Christophe penche… et tombe. Il est obligé de porter un corset pour filer droit. Tandis que la ferme traverse des moments difficiles, Christophe grandit comme il peut. Il découvre la musique et fait la rencontre de Clara, avec qui tout semble devenir possible.",
       "imdbId": "tt36639956",
       "seances": [
-        {
-          "date": "2026-12-26",
-          "heure": "11:15",
-          "version": "VF"
-        },
         {
           "date": "2026-12-27",
           "heure": "11:15",
@@ -405,45 +326,14 @@
       "annee": 2026,
       "realisateur": "Denis Villeneuve",
       "duree": 151,
-      "genres": [],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
       "synopsis": "L'empereur Paul Atreides fait face aux retombées de son ascensions au pouvoir alors que des complots politiques et une guerre sainte à l'échelle de la galaxie mettent en danger l'avenir que lui seul peut voir.",
       "imdbId": "tt31378509",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "14:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "17:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "20:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "10:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "14:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "17:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:30",
-          "version": "VOSTFR"
-        },
         {
           "date": "2026-12-27",
           "heure": "10:50",
@@ -509,30 +399,22 @@
       "cinema": "Le Comoedia",
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/bf3a07e4dd8c35d9.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg",
-      "imdbRating": 7.447,
+      "imdbRating": 7.431,
       "cast": "Timothée Chalamet, Zendaya, Jason Momoa",
       "trailer": "https://www.youtube.com/watch?v=-Gbb_JIht8k"
     },
     {
       "titre": "Le Procès",
       "titreOriginal": null,
-      "annee": null,
+      "annee": 2026,
       "realisateur": "Kai Stänicke",
       "duree": 122,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Après 14 ans, Hein revient dans son village insulaire, mais la communauté ne le reconnaît pas et exige un procès pour prouver son identité.",
       "imdbId": "tt33522697",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "18:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:15",
-          "version": "VOSTFR"
-        },
         {
           "date": "2026-12-27",
           "heure": "18:15",
@@ -560,23 +442,15 @@
     {
       "titre": "Les Carnets d'Ozu",
       "titreOriginal": null,
-      "annee": null,
+      "annee": 2025,
       "realisateur": "Daniel Raim",
       "duree": 137,
-      "genres": [],
+      "genres": [
+        "Documentary"
+      ],
       "synopsis": null,
       "imdbId": "tt18259698",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "18:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:15",
-          "version": "VOSTFR"
-        },
         {
           "date": "2026-12-27",
           "heure": "18:15",
@@ -597,25 +471,24 @@
       "cinema": "Le Comoedia",
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/10c7cce8c24c5671.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/h2LsSToMcLDRwc4cxuLl9TPRX7Q.jpg",
-      "imdbRating": 0.0,
+      "imdbRating": 8.3,
       "cast": "Yasujirō Ozu, Wim Wenders, Kyōko Kagawa",
       "trailer": "https://www.youtube.com/watch?v=Mrzlapj07mY"
     },
     {
       "titre": "Everybody Digs Bill Evans",
       "titreOriginal": null,
-      "annee": null,
+      "annee": 2026,
       "realisateur": "Grant Gee",
       "duree": 102,
-      "genres": [],
-      "synopsis": null,
+      "genres": [
+        "Biography",
+        "Drama",
+        "Music"
+      ],
+      "synopsis": "Legendary jazz pianist Bill Evans forms his perfect trio, recording two groundbreaking albums. When his brilliant young bassist dies tragically, Evans is devastated. The story follows Evans' journey to overcome grief and return to...",
       "imdbId": "tt34347792",
       "seances": [
-        {
-          "date": "2026-12-26",
-          "heure": "18:45",
-          "version": "VOSTFR"
-        },
         {
           "date": "2026-12-27",
           "heure": "11:15",
@@ -646,40 +519,14 @@
       "annee": 2026,
       "realisateur": "James Gray",
       "duree": 114,
-      "genres": [],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
       "synopsis": "New York, 1986. Irwin et Hester Pearl mènent une existence tranquille dans le quartier de Queens, avec leurs deux garçons adolescents, Scott et Ben. Un soir, Gary, le frère d'Irwin, réapparaît après une longue absence et lui propose de s'associer.",
       "imdbId": "tt34385689",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "15:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "18:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "20:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "15:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:50",
-          "version": "VOSTFR"
-        },
         {
           "date": "2026-12-27",
           "heure": "15:45",
@@ -730,7 +577,7 @@
       "cinema": "Le Comoedia",
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/caa3d7c1f6303a5d.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
-      "imdbRating": 7.05,
+      "imdbRating": 7.064,
       "cast": "Adam Driver, Miles Teller, Scarlett Johansson",
       "trailer": "https://www.youtube.com/watch?v=IXWOWVBUfko"
     },
@@ -744,46 +591,6 @@
       "synopsis": "1982. Eddie est une actrice qui a eu son heure de gloire américaine. Accompagnée de Valentina, sa fidèle maquilleuse, elle accepte le rôle principal d’un film de science-fiction tourné à Rome, qui pourrait bien être son ultime film...",
       "imdbId": "tt32596720",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "16:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "19:05",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "21:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "16:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "19:05",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "21:15",
-          "version": "VOSTFR"
-        },
         {
           "date": "2026-12-27",
           "heure": "13:20",
@@ -859,30 +666,12 @@
       "annee": 2026,
       "realisateur": "Clio Barnard",
       "duree": 109,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Cinq amis. Cinq vies. D'innombrables espoirs. Patrick, Shiv, Rian, Oli et Conor ont grandi à Birmingham. Ils jouaient ensemble, séchaient les cours ensemble et rêvaient ensemble du futur. Aujourd'hui, ils ont trente ans et sont rattrapés par le quotidien. Seul Rian a quitté la ville et fait fortune à Londres. Quand il revient s’installer à Birmingham, les secrets enfouis refont surface.",
       "imdbId": "tt38991615",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "15:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "21:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "15:50",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "21:00",
-          "version": "VOSTFR"
-        },
         {
           "date": "2026-12-27",
           "heure": "15:50",
@@ -918,7 +707,7 @@
       "cinema": "Le Comoedia",
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/370da69cb5c7b3b7.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/hpeJZsjwcySRYOxveHZlETVBwE3.jpg",
-      "imdbRating": 6.286,
+      "imdbRating": 6.111,
       "cast": "Anthony Boyle, Lola Petticrew, Joe Cole",
       "trailer": "https://www.youtube.com/watch?v=zykVRYgvDiU"
     },
@@ -928,45 +717,14 @@
       "annee": 2026,
       "realisateur": "Javier Calvo, Javier Ambrossi",
       "duree": 160,
-      "genres": [],
+      "genres": [
+        "Drama",
+        "History",
+        "Musical"
+      ],
       "synopsis": "Espagne 1932, 1937, 2017. Trois hommes. Trois époques. Un même fil invisible de désir, de douleur et d'héritage. LA BOLA NEGRA traverse le temps pour révéler ce qui les unit.",
       "imdbId": "tt35511966",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "16:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "20:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "10:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "13:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "16:40",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:45",
-          "version": "VOSTFR"
-        },
         {
           "date": "2026-12-27",
           "heure": "10:45",
@@ -1032,7 +790,7 @@
       "cinema": "Le Comoedia",
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/19e4493c48e348a0.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/wM4LLukeBIfhjn7LcVP6VIced4p.jpg",
-      "imdbRating": 7.76,
+      "imdbRating": 7.787,
       "cast": "Guitarricadelafuente, Miguel Bernardeau, Carlos González",
       "trailer": "https://www.youtube.com/watch?v=FyqKNUmEjj0"
     },
@@ -1042,20 +800,12 @@
       "annee": 2026,
       "realisateur": "Stéphane Brizé",
       "duree": 102,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Nouvellement embauchée dans le département des Ressources Humaines d’une grande compagnie d’assurances, Carla Moretti doit travailler à réconcilier le bien-être des salariés avec les objectifs de performance de l’entreprise. Jusqu’à ce qu’elle découvre un cas de management toxique dans un des services dont elle a la responsabilité. Entre compromis et compromissions, la ligne de crête sur laquelle elle évolue devient de plus en plus étroite.",
       "imdbId": "tt41802342",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "14:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "14:00",
-          "version": "VF"
-        },
         {
           "date": "2026-12-27",
           "heure": "14:00",
@@ -1086,50 +836,14 @@
       "annee": 2026,
       "realisateur": "Pawel Pawlikowski",
       "duree": 82,
-      "genres": [],
+      "genres": [
+        "Biography",
+        "Drama",
+        "History"
+      ],
       "synopsis": "En 1949, Thomas Mann, lauréat du prix Nobel de littérature, retourne pour la première fois en Allemagne depuis la fin de la guerre, accompagné de sa fille Erika, actrice, écrivain et pilote de rallye. Au volant d'une Buick noire, ils entreprennent un voyage éprouvant dans un pays qu’ils ont fui, seize ans plus tôt, lors de la prise de pouvoir du parti nazi. De Francfort, sous domination américaine, jusqu’à Weimar, contrôlée par les Soviétiques, père et fille traversent une Allemagne en ruines, c…",
       "imdbId": "tt37304295",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "13:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "16:10",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "18:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "20:25",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "13:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "16:10",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:25",
-          "version": "VOSTFR"
-        },
         {
           "date": "2026-12-27",
           "heure": "13:55",
@@ -1195,7 +909,7 @@
       "cinema": "Le Comoedia",
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/09f2cce4eaaed128.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/zKoBjLggS4v22a9ZiCvmLaZrht7.jpg",
-      "imdbRating": 7.0,
+      "imdbRating": 7.1,
       "cast": "Sandra Hüller, Hanns Zischler, August Diehl",
       "trailer": "https://www.youtube.com/watch?v=SKpy8vPKG1Y"
     },
@@ -1205,55 +919,12 @@
       "annee": 2026,
       "realisateur": "Christophe Honoré",
       "duree": 115,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "La fratrie Puig comprend sept enfants. Et c’est aujourd’hui qu’on marie le petit dernier : Jacques. Nous sommes en mars 1978 dans les faubourgs de Nantes. Le père n’assiste pas aux noces, il a été banni de la famille. Les frères et les sœurs eux sont tous là, heureux de se retrouver. Jacques va épouser Martine. Entre eux deux, c’est un mariage d’amour. Mais est-ce que l’amour peut sauver des blessures de l’enfance ? Il s'agit d'une libre adaptation de sa pièce \"Le Ciel de Nantes\" sortie en 2022.",
       "imdbId": "tt42007277",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "15:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "18:25",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "20:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "10:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "13:30",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "15:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:25",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:50",
-          "version": "VF"
-        },
         {
           "date": "2026-12-27",
           "heure": "10:55",
@@ -1334,7 +1005,7 @@
       "cinema": "Le Comoedia",
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/6fc24934879a450f.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/6OOdXEQEMsOgcL71MDr84xfdc9M.jpg",
-      "imdbRating": 6.7,
+      "imdbRating": 6.712,
       "cast": "Adèle Exarchopoulos, Vincent Lacoste, Paul Kircher",
       "trailer": "https://www.youtube.com/watch?v=6ENzbJy2qPE"
     },
@@ -1344,25 +1015,12 @@
       "annee": 2026,
       "realisateur": "Aurélie Raphaël",
       "duree": 71,
-      "genres": [],
+      "genres": [
+        "Animation"
+      ],
       "synopsis": "La vie d’Ernest et Célestine est toujours pleine de surprises et de fantaisie : cuisiner de délicieuses charabiettes au miel, chercher le cadeau parfait ou encore préparer un spectacle de patinage… les deux complices ne s’ennuient jamais. Et au moment de préparer Noël, tout devient encore plus palpitant ! Avec Ernest et Célestine, Noël est une célébration pleine de poésie, de douceur et de tendresse !",
       "imdbId": "tt52071006",
       "seances": [
-        {
-          "date": "2026-12-25",
-          "heure": "14:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "11:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "14:00",
-          "version": "VF"
-        },
         {
           "date": "2026-12-27",
           "heure": "11:00",
@@ -1407,7 +1065,9 @@
       "annee": 2027,
       "realisateur": "Hirokazu Kore-eda",
       "duree": 126,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Dans un futur proche, Otone et son mari Kensuke, qui ont perdu leur enfant, se voient proposer un robot humanoïde totalement identique à leur fils.",
       "imdbId": "tt38551209",
       "source": "lumiere",
@@ -1423,7 +1083,7 @@
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/0afb08fed292ffea.jpg",
       "cast": "Haruka Ayase, Daigo Yamamoto, Rimu Kuwaki, Nana Seino, Kan'ichirô",
       "backdrop": "https://image.tmdb.org/t/p/w1280/amb1K8scReOvlUjRAyntKoZ7MLJ.jpg",
-      "imdbRating": 6.5,
+      "imdbRating": 6.424,
       "trailer": "https://www.youtube.com/watch?v=sLGEri6Kvlw"
     },
     {
@@ -1440,50 +1100,19 @@
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-25",
+          "date": "2026-12-27",
+          "heure": "10:20",
+          "version": "VOSTFR"
+        },
+        {
+          "date": "2026-12-27",
           "heure": "18:50",
           "version": "VOSTFR"
         },
         {
-          "date": "2026-12-25",
+          "date": "2026-12-27",
           "heure": "21:00",
           "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "10:20",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266605/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266604/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "21:00",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266603/"
-        },
-        {
-          "date": "2026-12-27",
-          "heure": "10:20",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266602/"
-        },
-        {
-          "date": "2026-12-27",
-          "heure": "18:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266600/"
-        },
-        {
-          "date": "2026-12-27",
-          "heure": "21:00",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266601/"
         },
         {
           "date": "2026-12-28",
@@ -1535,74 +1164,35 @@
       "annee": 2026,
       "realisateur": "Javier Calvo & Javier Ambrossi",
       "duree": 155,
-      "genres": [],
+      "genres": [
+        "Drama",
+        "History",
+        "Musical"
+      ],
       "synopsis": "Espagne 1932, 1937, 2017. Trois hommes. Trois époques. Un même fil invisible de désir, de douleur et d'héritage. La bola negra traverse le temps pour révéler ce qui les unit.",
       "imdbId": "tt35511966",
       "source": "lumiere",
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "14:00",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "17:15",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "20:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "10:15",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266681/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "14:00",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266682/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "17:15",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266683/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:20",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266684/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "10:15",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266685/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-27",
           "heure": "14:00",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266686/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-27",
           "heure": "17:15",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266687/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-27",
           "heure": "20:20",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266688/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-28",
@@ -1657,7 +1247,7 @@
       "cast": "P. Cruz, Guitarricadelafuente, M. Bernardeau",
       "backdrop": "https://image.tmdb.org/t/p/w1280/wM4LLukeBIfhjn7LcVP6VIced4p.jpg",
       "trailer": "https://www.youtube.com/watch?v=FyqKNUmEjj0",
-      "imdbRating": 7.76
+      "imdbRating": 7.787
     },
     {
       "titre": "Dune : Troisième partie",
@@ -1666,74 +1256,35 @@
       "annee": 2026,
       "realisateur": "Denis Villeneuve",
       "duree": 151,
-      "genres": [],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
       "synopsis": "Près de vingt ans après avoir pris le contrôle de l'Empire, Paul Atréides règne désormais en empereur impitoyable. Alors que d'anciens alliés refont surface, que de nouvelles menaces émergent et que la trahison rôde à chaque instant, Paul doit affronter les conséquences de la brutalité de son règne. Hanté par des visions annonçant la chute de l'Empire et le retour de celle qu'il croyait perdue à jamais, Paul se retrouve entraîné dans une vaste et mystérieuse conspiration dont Chani pourrait déte…",
       "imdbId": "tt31378509",
       "source": "lumiere",
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "14:10",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "17:20",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "20:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "10:15",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266705/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "14:10",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266706/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "17:20",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266707/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:30",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266708/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "10:15",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266701/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-27",
           "heure": "14:10",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266702/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-27",
           "heure": "17:20",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266703/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-27",
           "heure": "20:30",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266704/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-28",
@@ -1788,7 +1339,7 @@
       "cast": "Timothée Chalamet, Zendaya, Jason Momoa, Anya Taylor-Joy, Florence Pugh",
       "backdrop": "https://image.tmdb.org/t/p/w1280/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg",
       "trailer": "https://www.youtube.com/watch?v=-Gbb_JIht8k",
-      "imdbRating": 7.447
+      "imdbRating": 7.431
     },
     {
       "titre": "Mariage au goût d'orange",
@@ -1797,91 +1348,38 @@
       "annee": 2026,
       "realisateur": "Christophe Honoré",
       "duree": 115,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "La fratrie Puig comprend sept enfants. Et c'est aujourd'hui qu'on marie le petit dernier : Jacques. Nous sommes en mars 1978 dans les faubourgs de Nantes. Le père n'assiste pas aux noces, il a été banni de la famille. Les frères et les soeurs eux sont tous là, heureux de se retrouver. Jacques va épouser Martine. Entre eux deux, c'est un mariage d'amour. Mais est-ce que l'amour peut sauver des blessures de l'enfance ?",
       "imdbId": "tt42007277",
       "source": "lumiere",
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "14:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "16:20",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "18:40",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-25",
-          "heure": "20:55",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "10:15",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266652/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266651/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "16:20",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266650/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:40",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266649/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:55",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266648/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "10:15",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266653/"
+          "version": "VF"
         },
         {
           "date": "2026-12-27",
           "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266654/"
+          "version": "VF"
         },
         {
           "date": "2026-12-27",
           "heure": "16:20",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266655/"
+          "version": "VF"
         },
         {
           "date": "2026-12-27",
           "heure": "18:40",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266656/"
+          "version": "VF"
         },
         {
           "date": "2026-12-27",
           "heure": "20:55",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266657/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -1942,7 +1440,7 @@
       "cast": "Adèle Exarchopoulos, Vincent Lacoste, Paul Kircher",
       "backdrop": "https://image.tmdb.org/t/p/w1280/6OOdXEQEMsOgcL71MDr84xfdc9M.jpg",
       "trailer": "https://www.youtube.com/watch?v=6ENzbJy2qPE",
-      "imdbRating": 6.7
+      "imdbRating": 6.712
     },
     {
       "titre": "Fatherland",
@@ -1951,45 +1449,25 @@
       "annee": 2026,
       "realisateur": "Pawel Pawlikowski",
       "duree": 82,
-      "genres": [],
+      "genres": [
+        "Biography",
+        "Drama",
+        "History"
+      ],
       "synopsis": "En 1949, Thomas Mann, lauréat du prix Nobel de littérature, retourne pour la première fois en Allemagne depuis la fin de la guerre, accompagné de sa fille Erika, actrice, écrivain et pilote de rallye. Au volant d'une Buick noire, ils entreprennent un voyage éprouvant dans un pays qu'ils ont fui, seize ans plus tôt, lors de la prise de pouvoir du parti nazi. De Francfort, sous domination américaine, jusqu'à Weimar, contrôlée par les Soviétiques, père et fille traversent une Allemagne en ruines, c…",
       "imdbId": "tt37304295",
       "source": "lumiere",
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-25",
+          "date": "2026-12-27",
           "heure": "13:30",
           "version": "VOSTFR"
         },
         {
-          "date": "2026-12-25",
+          "date": "2026-12-27",
           "heure": "15:15",
           "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "13:30",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266620/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "15:15",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266621/"
-        },
-        {
-          "date": "2026-12-27",
-          "heure": "13:30",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266622/"
-        },
-        {
-          "date": "2026-12-27",
-          "heure": "15:15",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266623/"
         },
         {
           "date": "2026-12-28",
@@ -2020,7 +1498,7 @@
       "cast": "H. Zischler, S. Hüller, A. Diehl",
       "backdrop": "https://image.tmdb.org/t/p/w1280/zKoBjLggS4v22a9ZiCvmLaZrht7.jpg",
       "trailer": "https://www.youtube.com/watch?v=SKpy8vPKG1Y",
-      "imdbRating": 7.0
+      "imdbRating": 7.1
     },
     {
       "titre": "Carmen, l'oiseau rebelle",
@@ -2029,28 +1507,20 @@
       "annee": 2026,
       "realisateur": "SEBASTIEN LAUDENBACH",
       "duree": 90,
-      "genres": [],
+      "genres": [
+        "Animation",
+        "Drama",
+        "Family"
+      ],
       "synopsis": "Dans les ruelles de Séville, Salva, Belén et leur bande de gamins des rues vont affronter tous les dangers pour éloigner la menace qui plane sur Carmen, jeune femme libre et flamboyante. Le destin de Carmen, oiseau rebelle, est entre leurs mains.",
       "imdbId": "tt29034109",
       "source": "lumiere",
       "cinema": "Lumière Terreaux",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "17:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "17:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266631/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "17:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-terreaux-vad.cotecine.fr/reserver/r/266630/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -2068,7 +1538,7 @@
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/3cd0cc93f9f1fae8.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/ouMmBgmmKOBmUrg710D785ZWCGG.jpg",
       "trailer": "https://www.youtube.com/watch?v=ESeCaB0FtT0",
-      "imdbRating": 7.5,
+      "imdbRating": 6.75,
       "cast": "Camélia Jordana, Milo Machado-Graner, Soumaye Bocoum"
     },
     {
@@ -2078,40 +1548,25 @@
       "annee": 2026,
       "realisateur": "Jay Duplass",
       "duree": 100,
-      "genres": [],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
       "synopsis": "Le veille de Noël, Cliff, humoriste qui se relève doucement d'une grosse dépression, se casse une dent. Il se rend chez Didi, dentiste de garde et fraîchement divorcée. Par un concours de circonstances, leur rencontre se transforme en odyssée urbaine dans les rues glacées de Baltimore. Entre rencontres improbables et aveux désarmants, Didi et Cliff font durer leur virée jusqu'au bout de la nuit.",
       "imdbId": "tt35520290",
       "source": "lumiere",
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "18:35",
+          "date": "2026-12-27",
+          "heure": "14:00",
           "version": "VOSTFR"
         },
         {
-          "date": "2026-12-26",
-          "heure": "16:20",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42855/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42856/"
-        },
-        {
-          "date": "2026-12-27",
-          "heure": "14:00",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42832/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "18:35",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42833/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-28",
@@ -2145,40 +1600,23 @@
       "annee": 2026,
       "realisateur": "Sophie Heldman",
       "duree": 114,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Édimbourg, 1810. Jane Pirie et Marianne Woods, deux enseignantes, se lancent dans l'aventure d'une vie indépendante à deux et ouvrent un pensionnat pour jeunes filles. L'arrivée de Jane Cumming, adolescente métisse venue des Indes, bouleverse leur fragile équilibre. Tiré d'une histoire vraie, THE EDUCATION OF JANE CUMMING est un drame historique qui aborde, avec élégance et sensibilité,  des questions universelles : la différence, l'émancipation des femmes et le poids des conventions.",
       "imdbId": "tt27811182",
       "source": "lumiere",
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "18:30",
+          "date": "2026-12-27",
+          "heure": "13:40",
           "version": "VOSTFR"
         },
         {
-          "date": "2026-12-26",
-          "heure": "13:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42869/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:30",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42864/"
-        },
-        {
-          "date": "2026-12-27",
-          "heure": "13:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42836/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "18:30",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42880/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-28",
@@ -2224,33 +1662,14 @@
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "20:45",
+          "date": "2026-12-27",
+          "heure": "13:40",
           "version": "VOSTFR"
         },
         {
-          "date": "2026-12-26",
-          "heure": "13:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42861/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:45",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42862/"
-        },
-        {
-          "date": "2026-12-27",
-          "heure": "13:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42877/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "20:45",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42878/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-28",
@@ -2287,28 +1706,18 @@
       "annee": 2026,
       "realisateur": "Gregg Araki",
       "duree": 105,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "À huit ans, Brian se réveille dans la cave de sa maison, le nez en sang, sans souvenir de ce qui lui est arrivé. Dix ans plus tard, convaincu d'avoir été enlevé par des extraterrestres, il tente de retrouver Neil, un garçon de son ancienne équipe de baseball devenu un jeune homme magnétique et insaisissable. Avec lui, Brian cherche à dénouer le mystère de leur enfance, qui les empêche encore de vivre.",
       "imdbId": "tt0370986",
       "source": "lumiere",
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "20:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:55",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42872/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "20:55",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42839/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-28",
@@ -2326,7 +1735,7 @@
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/9a5963349d22ae40.jpg",
       "cast": "Brady Corbet, JOSEPH GORDON-LEVITT, Elisabeth Shue, Michelle Trachtenberg, Chase Ellison",
       "backdrop": "https://image.tmdb.org/t/p/w1280/fg7n4tQTPnUV5JLjlkI0daeLbbn.jpg",
-      "imdbRating": 7.715,
+      "imdbRating": 7.719,
       "trailer": "https://www.youtube.com/watch?v=Ql147MSr0f0"
     },
     {
@@ -2336,7 +1745,10 @@
       "annee": 2005,
       "realisateur": "Luc Jacquet",
       "duree": 85,
-      "genres": [],
+      "genres": [
+        "Documentary",
+        "Family"
+      ],
       "synopsis": "L'histoire des manchots empereurs et de leur cycle de reproduction est unique au monde. Elle mêle amour, drame, courage et aventure au coeur de l'Antarctique, région la plus isolée et inhospitalière de la planète.Un scénario offert par la nature, qui se perpétue depuis des millénaires et que les hommes n'ont découvert qu'au début du XXème siècle.La Marche de l'empereur raconte cette histoire extraordinaire...",
       "imdbId": "tt0428803",
       "source": "lumiere",
@@ -2351,7 +1763,7 @@
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/40a392d286db4e14.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/lPsKI7VR1FJY3w8iEOBZEhWAESc.jpg",
-      "imdbRating": 7.08,
+      "imdbRating": 7.076,
       "cast": "Charles Berling, Romane Bohringer, Jules Sitruk",
       "trailer": "https://www.youtube.com/watch?v=ptVk8zE0ucc"
     },
@@ -2362,28 +1774,18 @@
       "annee": 2026,
       "realisateur": "Clio Barnard",
       "duree": 109,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Cinq amis. Cinq vies. D'innombrables espoirs. Patrick, Shiv, Rian, Oli et Conor ont grandi à Birmingham. Ils jouaient ensemble, séchaient les cours ensemble et rêvaient ensemble du futur. Aujourd'hui, ils ont trente ans et sont rattrapés par le quotidien. Seul Rian a quitté la ville et fait fortune à Londres. Quand il revient s'installer à Birmingham, les secrets enfouis refont surface.",
       "imdbId": "tt38991615",
       "source": "lumiere",
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "15:55",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "15:55",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42870/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "15:55",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42837/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-28",
@@ -2402,7 +1804,7 @@
       "cast": "Anthony Boyle, Joe Cole, Jay Lycurgo, Daryl McCormack, Lola Petticrew",
       "backdrop": "https://image.tmdb.org/t/p/w1280/hpeJZsjwcySRYOxveHZlETVBwE3.jpg",
       "trailer": "https://www.youtube.com/watch?v=zykVRYgvDiU",
-      "imdbRating": 6.286
+      "imdbRating": 6.111
     },
     {
       "titre": "Club Kid",
@@ -2411,45 +1813,24 @@
       "annee": 2026,
       "realisateur": "Jordan Firstman",
       "duree": 122,
-      "genres": [],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
       "synopsis": "Peter (Jordan Firstman), organisateur de soirées branchées à New York, mène une existence aussi effrénée qu'insouciante, rythmée par les nuits festives et les excès. Sa vie bascule lorsqu'Arlo, le fils de 10 ans dont il ignorait l'existence, frappe à sa porte. Dépassé par ce rôle de père qu'il n'avait jamais envisagé, il est rapidement conquis par le charme et la spontanéité de l'enfant. Au fil du temps, un lien aussi inattendu que profond se tisse entre eux, et Peter découvre enfin qu'il existe…",
       "imdbId": "tt38058097",
       "source": "lumiere",
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-25",
+          "date": "2026-12-27",
           "heure": "16:05",
           "version": "VOSTFR"
         },
         {
-          "date": "2026-12-25",
+          "date": "2026-12-27",
           "heure": "20:40",
           "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "13:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42853/"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:25",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42854/"
-        },
-        {
-          "date": "2026-12-27",
-          "heure": "16:05",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42834/"
-        },
-        {
-          "date": "2026-12-27",
-          "heure": "20:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42835/"
         },
         {
           "date": "2026-12-28",
@@ -2478,9 +1859,9 @@
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/5df60d82359a38f4.jpg",
       "cast": "Jordan Firstman, Reggie Absolom, Diego Calva, Cara Delevingne, Miss Benny",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/4gOsPyhL50VaSpmHXffquJsbYQB.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/4qs6r9Qg1OuwUcoapD1hsEx7MPz.jpg",
       "trailer": "https://www.youtube.com/watch?v=uD5JAfk0o1Q",
-      "imdbRating": 7.9
+      "imdbRating": 7.827
     },
     {
       "titre": "Du fioul dans les artères",
@@ -2489,28 +1870,18 @@
       "annee": 2026,
       "realisateur": "Pierre Le Gall",
       "duree": 91,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Étienne est routier. Accroché à la route, il réduit sa vie affective à des rencontres anonymes et éphémères sur des parkings. Quand il croise Bartosz, un camionneur polonais, sa solitude est bouleversée.",
       "imdbId": "tt35495082",
       "source": "lumiere",
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "16:40",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "16:40",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42863/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "16:40",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42879/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -2538,28 +1909,18 @@
       "annee": 2026,
       "realisateur": "Marine Atlan",
       "duree": 145,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Un groupe de lycéens français part en voyage scolaire à Naples pour découvrir les ruines de Pompéi et ses corps pétrifiés par le Vésuve. C'est là que le vertige les saisit brutalement. L'un après l'autre, ils se laissent submerger par le désir et la colère jusqu'à s'y abandonner complètement.",
       "imdbId": "tt36107185",
       "source": "lumiere",
       "cinema": "Lumière Bellecour",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "18:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:10",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42871/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "18:10",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-bellecour-vad.cotecine.fr/reserver/r/42838/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -2578,7 +1939,7 @@
       "cast": "A. Buresi, C. Quignard, S. Gerin",
       "backdrop": "https://image.tmdb.org/t/p/w1280/afIh0heLLZ9Yne6zaxP8haQ9CRl.jpg",
       "trailer": "https://www.youtube.com/watch?v=qC9Keq5biXw",
-      "imdbRating": 7.2
+      "imdbRating": 7.216
     },
     {
       "titre": "Camembert",
@@ -2587,28 +1948,18 @@
       "annee": 2026,
       "realisateur": "Matthieu Rumani, Nicolas Slomka",
       "duree": 91,
-      "genres": [],
+      "genres": [
+        "Comedy"
+      ],
       "synopsis": "Stan, trentenaire d'origine modeste, rencontre pour la première fois la famille de sa petite amie Cléo. Il découvre alors la tradition familiale : à chaque anniversaire de France, l'impressionnante maîtresse de maison, on lance une partie de Trivial Pursuit ©. Il sait qu'il n'a aucune chance face à ces amoureux de la culture, mais il n'a pas le choix : toute la famille doit participer, sans exception. Qu'est-ce qui pourrait mal tourner ? Après tout ce n'est qu'un jeu de société...",
       "imdbId": "tt39314834",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "16:35",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "17:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238945/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "19:10",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238960/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -2632,7 +1983,7 @@
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/021da6d77de72c21.jpg",
       "cast": "Kristin Scott Thomas, Alex Lutz, Pascale Arbillot, Bernard Le Coq, Panayotis Pascot",
       "backdrop": "https://image.tmdb.org/t/p/w1280/s81ElK32D29xS9B6U44NNYl4qbx.jpg",
-      "imdbRating": 6.641,
+      "imdbRating": 6.653,
       "trailer": "https://www.youtube.com/watch?v=KemlQpBeiJM"
     },
     {
@@ -2642,28 +1993,18 @@
       "annee": 2026,
       "realisateur": "Alexandre Smia",
       "duree": 87,
-      "genres": [],
+      "genres": [
+        "Thriller"
+      ],
       "synopsis": "Fraîchement élu, le président Paul Archambault doit affronter une crise sans précédent : son homologue russe, cible d'un attentat, brandit un ultimatum nucléaire menaçant un allié de la France. Face au risque d'escalade militaire, le président réunit son état-major dans le bunker de l'Elysée. Dans le secret du Poste de Commandement Jupiter, Paul va devoir prendre une décision vertigineuse.",
       "imdbId": "tt37424290",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "20:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:55",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238946/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "21:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238961/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -2681,7 +2022,7 @@
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/fe61802be17fe950.jpg",
       "cast": "Denis Menochet, André Dussollier, Reda Kateb, Ella Rumpf, Dominique Blanc",
       "backdrop": "https://image.tmdb.org/t/p/w1280/k19Er3Uy5q2ZXocJ0IXSbDvjdBA.jpg",
-      "imdbRating": 6.922,
+      "imdbRating": 6.915,
       "trailer": "https://www.youtube.com/watch?v=lunrN01NukI"
     },
     {
@@ -2691,23 +2032,19 @@
       "annee": 2026,
       "realisateur": "Rabah Ameur-zaïmeche",
       "duree": 108,
-      "genres": [],
+      "genres": [
+        "Drama",
+        "Western"
+      ],
       "synopsis": "Slimane, un vieux routier fatigué et malade, et Smaïn, son rippeur, ont pour mission de convoyer une cargaison au fin fond du Sahara algérien. En route, ils se font violemment agresser et dérober leur camion. Anna, une jeune chercheuse universitaire, et Sofiane, son compagnon de voyage, découvrent bientôt les deux hommes agonisants et leur portent secours...",
       "imdbId": "tt43459267",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-26",
-          "heure": "20:50",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238956/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "12:50",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238967/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -2735,28 +2072,20 @@
       "annee": 2026,
       "realisateur": "Martin Mcdonagh",
       "duree": 118,
-      "genres": [],
+      "genres": [
+        "Comedy",
+        "Crime",
+        "Drama"
+      ],
       "synopsis": "Peu avant le coup d'État chilien de 1973, deux agents de la CIA, Chris et Lee, sont envoyés de Santiago vers l'île de Pâques par leur supérieur, MJ. Au milieu des statues emblématiques de l'île, tandis que ces partenaires de longue date sont confrontés à leur sombre passé et aux complots en cours, Chris noue une relation avec deux étudiantes rebelles qui menace de faire basculer dans le chaos leur séjour dans ce paradis isolé...",
       "imdbId": "tt15799564",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "18:30",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238947/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "16:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238959/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-28",
@@ -2784,28 +2113,20 @@
       "annee": 2026,
       "realisateur": "James Gray",
       "duree": 114,
-      "genres": [],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
       "synopsis": "Deux frères que tout oppose s'unissent pour une affaire douteuse liée à la mafia russe. Mais ce qui devait être une opportunité devient un cauchemar, mettant en péril leur famille, leur intégrité, et leur lien fraternel.",
       "imdbId": "tt34385689",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "21:05",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:25",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238951/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "20:50",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238966/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-28",
@@ -2824,7 +2145,7 @@
       "cast": "Adam Driver, Scarlett Johansson, Miles Teller, Rosslyn Luke, Michael Alix",
       "backdrop": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
       "trailer": "https://www.youtube.com/watch?v=IXWOWVBUfko",
-      "imdbRating": 7.05
+      "imdbRating": 7.064
     },
     {
       "titre": "Un bon petit soldat",
@@ -2833,28 +2154,18 @@
       "annee": 2026,
       "realisateur": "Stéphane Brizé",
       "duree": 102,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Nouvellement embauchée dans le département des Ressources Humaines d'une grande compagnie d'assurances, Carla Moretti doit travailler à réconcilier le bien-être des salariés avec les objectifs de performance de l'entreprise. Jusqu'à ce qu'elle découvre un cas de management toxique dans un des services dont elle a la responsabilité. Entre compromis et compromissions, la ligne de crête sur laquelle elle évolue devient de plus en plus étroite.",
       "imdbId": "tt41802342",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "19:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "12:40",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238948/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "15:10",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238963/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -2882,28 +2193,18 @@
       "annee": 2026,
       "realisateur": "Aurélie Raphaël",
       "duree": 71,
-      "genres": [],
+      "genres": [
+        "Animation"
+      ],
       "synopsis": "La vie d'Ernest et Célestine est toujours pleine de surprises et de fantaisie : cuisiner de délicieuses charabiettes au miel, chercher le cadeau parfait ou encore préparer un spectacle de patinage... les deux complices ne s'ennuient jamais. Et au moment de préparer Noël, tout devient encore plus palpitant ! Avec Ernest et Célestine, Noël est une célébration pleine de poésie, de douceur et de tendresse !",
       "imdbId": "tt52071006",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "15:00",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "12:30",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238944/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "15:15",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238958/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -2929,28 +2230,20 @@
       "annee": 2011,
       "realisateur": "Martin Scorsese",
       "duree": 128,
-      "genres": [],
+      "genres": [
+        "Adventure",
+        "Drama",
+        "Family"
+      ],
       "synopsis": "Dans le Paris des années 30, le jeune Hugo est un orphelin de douze ans qui vit dans une gare. Son passé est un mystère et son destin une énigme. De son père, il ne lui reste qu'un étrange automate dont il cherche la clé - en forme de coeur - qui pourrait le faire fonctionner. En rencontrant Isabelle, il a peut-être trouvé la clé, mais ce n'est que le début de l'aventure...",
       "imdbId": "tt0970179",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "14:40",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238483/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "12:40",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238957/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -2978,28 +2271,19 @@
       "annee": 2026,
       "realisateur": "Martin Provost",
       "duree": 107,
-      "genres": [],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
       "synopsis": "Le jour de son départ à la retraite, Émile, professeur de lettres à Dieppe, donne à ses jeunes élèves un dernier cours sur la littérature et l'amour, les encourageant à devenir les poètes de leurs propres existences. Une fois rentré chez lui, Émile découvre que sa femme l'a quitté. Le voilà contraint d'appliquer à lui-même ses propres préceptes. Trois rencontres vont alors l'aider à se réinventer.",
       "imdbId": "tt38970702",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "16:30",
-          "version": "VFST"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "13:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238953/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "18:20",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238969/"
+          "version": "VF"
         },
         {
           "date": "2026-12-29",
@@ -3021,28 +2305,20 @@
       "annee": 2026,
       "realisateur": "Lukas Dhont",
       "duree": 127,
-      "genres": [],
+      "genres": [
+        "Drama",
+        "Romance",
+        "War"
+      ],
       "synopsis": "Le jeune soldat Pierre veut faire ses preuves sur le front pendant la Première Guerre mondiale. Derrière les lignes, il rencontre Francis, chargé de remonter le moral des troupes.",
       "imdbId": "tt39328391",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "20:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "20:40",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238952/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "12:40",
-          "version": "VFST",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238962/"
+          "version": "VFST"
         },
         {
           "date": "2026-12-28",
@@ -3054,7 +2330,7 @@
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/a4651485a1768c06.jpg",
       "cast": "Emmanuel Macchia, Valentin Campagne, Jonas Wertz, Jef Jacobs, Willem De Schryver",
       "backdrop": "https://image.tmdb.org/t/p/w1280/m8s442rSiRc6tXxmxeqs7UWTP2D.jpg",
-      "imdbRating": 7.352,
+      "imdbRating": 7.447,
       "trailer": "https://www.youtube.com/watch?v=vyRlBGfVlvQ"
     },
     {
@@ -3064,28 +2340,20 @@
       "annee": 2026,
       "realisateur": "Louis Clichy",
       "duree": 90,
-      "genres": [],
+      "genres": [
+        "Animation",
+        "Drama",
+        "Family"
+      ],
       "synopsis": "Dans une ferme au coeur de la Beauce, Christophe, 11 ans, règle ses pas sur ceux de son père. Mais à l'école, à la maison, sur le tracteur, Christophe penche... et tombe. Il est obligé de porter un corset pour filer droit. Tandis que la ferme traverse des moments difficiles, Christophe grandit comme il peut. Il découvre la musique et fait la rencontre de Clara, avec qui tout semble devenir possible.",
       "imdbId": "tt36639956",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "17:10",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "16:30",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238950/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "17:20",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238964/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -3113,28 +2381,18 @@
       "annee": 2026,
       "realisateur": "PEGAH AHANGARANI",
       "duree": 102,
-      "genres": [],
+      "genres": [
+        "Documentary"
+      ],
       "synopsis": "À travers cinq portraits de ses proches, autant de figures de résistance, Pegah Ahangarani trace le récit intime de sa vie. Puisant dans ses archives personnelles, vidéos familiales, images de manifestations, articles de presse et enregistrements sonores, elle traverse plus de quarante années d'histoire de l'Iran. Des premiers élans de 1979 jusqu'à la guerre déclenchée en 2026, elle tisse un dialogue entre mémoire individuelle et histoire collective, dressant le portrait d'un pays marqué par la …",
       "imdbId": "tt41593500",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "18:45",
-          "version": "VOSTFR"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "18:40",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238955/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "20:35",
-          "version": "VOSTFR",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238970/"
+          "version": "VOSTFR"
         },
         {
           "date": "2026-12-28",
@@ -3153,7 +2411,7 @@
       "cast": "Manijeh Hekmat",
       "backdrop": "https://image.tmdb.org/t/p/w1280/vMZSG9ppXdHHSW7zXoThi4EvU6o.jpg",
       "trailer": "https://www.youtube.com/watch?v=Y8pq8JeAUws",
-      "imdbRating": 7.8
+      "imdbRating": 8.5
     },
     {
       "titre": "Il faut brûler Maman",
@@ -3162,28 +2420,18 @@
       "annee": 2026,
       "realisateur": "Albert Dupontel",
       "duree": 81,
-      "genres": [],
+      "genres": [
+        "Comedy"
+      ],
       "synopsis": "Dans une famille de croque-morts, deux soeurs et un frère se retrouvent pour les funérailles de leur mère. Le personnel étant en grève, ils doivent accomplir le protocole funéraire par eux-mêmes. Comment s'accorder pour brûler Maman ?",
       "imdbId": "tt39562962",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-25",
-          "heure": "14:50",
-          "version": "VF"
-        },
-        {
-          "date": "2026-12-26",
-          "heure": "14:45",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238949/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "19:10",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238965/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -3201,7 +2449,7 @@
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/c0885a966a9df317.jpg",
       "cast": "Louise Coldefy, Julia Piaton, Artus, Albert Dupontel, Johann Dionnet",
       "backdrop": "https://image.tmdb.org/t/p/w1280/h5sUWuxdA1PkPK7p3Y5jFy0eqQa.jpg",
-      "imdbRating": 5.563,
+      "imdbRating": 5.49,
       "trailer": "https://www.youtube.com/watch?v=deJSWzIU1H0"
     },
     {
@@ -3211,23 +2459,20 @@
       "annee": 2026,
       "realisateur": "Fred Cavayé",
       "duree": 176,
-      "genres": [],
+      "genres": [
+        "Action",
+        "Drama",
+        "History"
+      ],
       "synopsis": "Libéré après 19 ans de bagne pour le vol d'un pain, Jean Valjean décide de changer de vie et de faire le bien autour de lui. Sous une fausse identité, il devient avec le temps un notable respecté de tous. Venant en aide à Fantine, une ouvrière mourante, il promet de sauver sa fille, Cosette, des griffes des cruels Thénardier. Mais son passé le rattrape : l'inspecteur Javert, un policier implacable au passé lui aussi tourmenté, le traque sans relâche afin de le renvoyer au bagne. Dans un Paris en…",
       "imdbId": "tt35518109",
       "source": "lumiere",
       "cinema": "Lumière Fourmi",
       "seances": [
         {
-          "date": "2026-12-26",
-          "heure": "15:15",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238954/"
-        },
-        {
           "date": "2026-12-27",
           "heure": "15:00",
-          "version": "VF",
-          "resa_url": "https://cinema-lumiere-fourmi-vad.cotecine.fr/reserver/r/238968/"
+          "version": "VF"
         },
         {
           "date": "2026-12-28",
@@ -3249,7 +2494,9 @@
       "annee": 2026,
       "realisateur": "JEAN-MARIE POIRE",
       "duree": 91,
-      "genres": [],
+      "genres": [
+        "Comedy"
+      ],
       "synopsis": "La permanence téléphonique parisienne SOS détresse-amitié est perturbée le soir de Noël par l'arrivée de personnages marginaux farfelus qui provoquent des catastrophes en chaîne.",
       "imdbId": "tt0084555",
       "source": "lumiere",
@@ -3265,7 +2512,7 @@
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d2a3fb5b1ca8b5ca.jpg",
       "cast": "Anémone, Josiane Balasko, MARIE-ANNE CHAZEL, Christian Clavier, Thierry Lhermitte",
       "backdrop": "https://image.tmdb.org/t/p/w1280/wqDy23S6NJaPbUyVecv1WyCuMmy.jpg",
-      "imdbRating": 7.315,
+      "imdbRating": 7.314,
       "trailer": "https://www.youtube.com/watch?v=oZoEtpKy5NA"
     },
     {
@@ -3275,7 +2522,11 @@
       "annee": 2018,
       "realisateur": "Mamoru Hosoda",
       "duree": 98,
-      "genres": [],
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Drama"
+      ],
       "synopsis": "Kun est un petit garçon à l'enfance heureuse jusqu'à l'arrivée de Miraï, sa petite soeur. Jaloux de ce bébé qui monopolise l'attention de ses parents, il se replie peu à peu sur lui-même. Au fond de son jardin, où il se réfugie souvent, se trouve un arbre généalo-ma-gique. Soudain, Kun est propulsé dans un monde fantastique où vont se mêler passé et futur. Il rencontrera tour à tour ses proches à divers âges de leur vie : sa mère petite fille, son arrière grand-père dans sa trépidante jeunesse e…",
       "imdbId": "tt6900448",
       "source": "lumiere",
@@ -3295,226 +2546,15 @@
       "trailer": "https://www.youtube.com/watch?v=oDC24qkGJ94"
     },
     {
-      "titre": "Astérix : Le Royaume de Nubie",
-      "slug": "asterix-le-royaume-de-nubie",
-      "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
-      "duree": 86,
-      "genres": [],
-      "synopsis": "Quand un élixir de jouvence tombe par erreur dans leur potion magique, les irréductibles gaulois sont transformés en enfants et Astérix et Obélix doivent rejoindre le lointain royaume de Nubie pour trouver l'antidote et sauver le village.",
-      "imdbId": "tt32243339",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "11:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009477&ps=EMS1217",
-          "date": "2026-12-26"
-        },
-        {
-          "heure": "11:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009478&ps=EMS1217",
-          "date": "2026-12-27"
-        },
-        {
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009479&ps=EMS1217",
-          "date": "2026-12-28"
-        },
-        {
-          "heure": "11:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009505&ps=EMS1217",
-          "date": "2026-12-31"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d46843ffd7679a77.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/sXkqpLj3Ew146Qxuq7SSodKW0xv.jpg",
-      "imdbRating": 6.0,
-      "cast": "Christian Clavier, François-Xavier Demaison, Bernard Alane",
-      "trailer": "https://www.youtube.com/watch?v=aLascH50G9E"
-    },
-    {
-      "titre": "Billie, à la croisée des mondes",
-      "slug": "billie-a-la-croisee-des-mondes",
-      "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
-      "duree": 103,
-      "genres": [],
-      "synopsis": "Une adolescente maladroite et sa mère supra-organisée découvrent que ce qui la rend unique pourrait bien provenir de pouvoirs magiques capables non seulement de chambouler leur vie mais aussi le monde secret des sortilèges…",
-      "imdbId": "tt38077943",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009530&ps=EMS1217",
-          "date": "2026-12-26"
-        },
-        {
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009529&ps=EMS1217",
-          "date": "2026-12-27"
-        },
-        {
-          "heure": "14:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009528&ps=EMS1217",
-          "date": "2026-12-29"
-        },
-        {
-          "heure": "11:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009510&ps=EMS1217",
-          "date": "2026-12-30"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/f5c34a1fcdb0403f.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg",
-      "imdbRating": 6.5,
-      "cast": "Hailee Steinfeld, Rashida Jones, Jodie Foster",
-      "trailer": "https://www.youtube.com/watch?v=6GNIXIzfv94"
-    },
-    {
-      "titre": "Gabin",
-      "slug": "gabin",
-      "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
-      "duree": 105,
-      "genres": [],
-      "synopsis": "Dans le nord de la France, Gabin, le petit dernier de la famille Jourdel, est destiné à reprendre la boucherie de son père. Tiraillé entre loyauté familiale et envies d’échappées, il a d’autres rêves : dresser une vache de concours, devenir éleveur canin, sauver la ferme de sa mère de la faillite. GABIN nous plonge dans la vie de ce jeune garçon, de ses 8 à ses 18 ans.",
-      "imdbId": "tt41829787",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "16:15",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009501&ps=EMS1217",
-          "date": "2026-12-26"
-        },
-        {
-          "heure": "18:10",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009502&ps=EMS1217",
-          "date": "2026-12-27"
-        },
-        {
-          "heure": "20:20",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009503&ps=EMS1217",
-          "date": "2026-12-28"
-        },
-        {
-          "heure": "19:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009504&ps=EMS1217",
-          "date": "2026-12-29"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/4ddf8f311985f003.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/ofuOuq4xd8oF5Q3v5Kg69jfoFhj.jpg",
-      "imdbRating": 7.3,
-      "cast": "Gabin Jourdel, Patricia Jourdel, Dominique Jourdel",
-      "trailer": "https://www.youtube.com/watch?v=e5-OCne8jRs"
-    },
-    {
-      "titre": "BARCA ZOU",
-      "slug": "barca-zou",
-      "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
-      "duree": 86,
-      "genres": [],
-      "synopsis": "L’été de leurs dix-huit ans, Emile, Paul, Hascoët et Léo partent à Barcelone, la Mecque du skateboard, pour leurs premières vacances entre potes. Dix ans plus tard, ils s’appellent et se refont le film.",
-      "imdbId": "tt42575848",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "18:25",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009498&ps=EMS1217",
-          "date": "2026-12-26"
-        },
-        {
-          "heure": "16:15",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009499&ps=EMS1217",
-          "date": "2026-12-27"
-        },
-        {
-          "heure": "16:00",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009500&ps=EMS1217",
-          "date": "2026-12-28"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/664dc3534a31f9f7.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/dRtgP0SUHcIQNZuzU4PzUlYmzOd.jpg",
-      "imdbRating": 5.8,
-      "cast": "Gaspar Bellegarde, Noah Harray, Lukas Larrue"
-    },
-    {
-      "titre": "Les Braves (Coward)",
-      "slug": "les-braves-coward",
-      "titreOriginal": null,
-      "annee": 2026,
-      "realisateur": "Lukas Dhont",
-      "duree": 120,
-      "genres": [],
-      "synopsis": "Le jeune soldat Pierre veut faire ses preuves sur le front pendant la Première Guerre mondiale. Derrière les lignes, il rencontre Francis, chargé de remonter le moral des troupes.",
-      "imdbId": "tt39328391",
-      "source": "zola",
-      "cinema": "Le Zola",
-      "seances": [
-        {
-          "heure": "20:15",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009491&ps=EMS1217",
-          "date": "2026-12-26"
-        },
-        {
-          "heure": "20:20",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009492&ps=EMS1217",
-          "date": "2026-12-27"
-        },
-        {
-          "heure": "17:50",
-          "version": "VF",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009493&ps=EMS1217",
-          "date": "2026-12-28"
-        },
-        {
-          "heure": "16:15",
-          "version": "VFST",
-          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009494&ps=EMS1217",
-          "date": "2026-12-29"
-        }
-      ],
-      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/fc86db615e1e5829.jpg",
-      "backdrop": "https://image.tmdb.org/t/p/w1280/m8s442rSiRc6tXxmxeqs7UWTP2D.jpg",
-      "trailer": "https://www.youtube.com/watch?v=vyRlBGfVlvQ",
-      "imdbRating": 7.352,
-      "cast": "Emmanuel Macchia, Valentin Campagne, Jonas Wertz, Jef Jacobs, Willem De Schryver"
-    },
-    {
       "titre": "À la poursuite de l’Affreunard",
       "slug": "a-la-poursuite-de-laffreunard",
       "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
+      "annee": 2022,
+      "realisateur": "Benjamin Botella",
       "duree": 44,
-      "genres": [],
+      "genres": [
+        "Animation"
+      ],
       "synopsis": "Un programme de 3 courts-métrages d’animation : Marmottons en délire dans la montagne, au pied d’un grand sapin, Papa marmotte accueille la naissance de ses triplés. Débordé mais volontaire, il s’occupe des biberons, des couches et des petites catastrophes, tout ça pour laisser Maman se reposer. Armé de son manuel du Super-papa, il croit avoir tout prévu. Mais les trois bébés ont d’autres idées en tête… La Fête de l’automne, c’est la fête de l’automne! Les marmottons Mo, Yaya et Pic se réveillen…",
       "imdbId": "tt32991524",
       "source": "zola",
@@ -3540,13 +2580,192 @@
       "trailer": "https://www.youtube.com/watch?v=7fdC3Wwj-Og"
     },
     {
+      "titre": "Astérix : Le Royaume de Nubie",
+      "slug": "asterix-le-royaume-de-nubie",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Alexandre Heboyan",
+      "duree": 86,
+      "genres": [
+        "Animation"
+      ],
+      "synopsis": "Quand un élixir de jouvence tombe par erreur dans leur potion magique, les irréductibles gaulois sont transformés en enfants et Astérix et Obélix doivent rejoindre le lointain royaume de Nubie pour trouver l'antidote et sauver le village.",
+      "imdbId": "tt32243339",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009479&ps=EMS1217",
+          "date": "2026-12-28"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FR7NOYS#showsession?id=emsx121700009505&ps=EMS1217",
+          "date": "2026-12-31"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/d46843ffd7679a77.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/sXkqpLj3Ew146Qxuq7SSodKW0xv.jpg",
+      "imdbRating": 6.0,
+      "cast": "Christian Clavier, François-Xavier Demaison, Bernard Alane",
+      "trailer": "https://www.youtube.com/watch?v=aLascH50G9E"
+    },
+    {
+      "titre": "BARCA ZOU",
+      "slug": "barca-zou",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Paul Nouhet",
+      "duree": 86,
+      "genres": [],
+      "synopsis": "L’été de leurs dix-huit ans, Emile, Paul, Hascoët et Léo partent à Barcelone, la Mecque du skateboard, pour leurs premières vacances entre potes. Dix ans plus tard, ils s’appellent et se refont le film.",
+      "imdbId": "tt42575848",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "16:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRAAAFR#showsession?id=emsx121700009500&ps=EMS1217",
+          "date": "2026-12-28"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/664dc3534a31f9f7.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/dRtgP0SUHcIQNZuzU4PzUlYmzOd.jpg",
+      "imdbRating": 5.8,
+      "cast": "Gaspar Bellegarde, Noah Harray, Lukas Larrue"
+    },
+    {
+      "titre": "Les Braves (Coward)",
+      "slug": "les-braves-coward",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Lukas Dhont",
+      "duree": 120,
+      "genres": [
+        "Drama",
+        "Romance",
+        "War"
+      ],
+      "synopsis": "Le jeune soldat Pierre veut faire ses preuves sur le front pendant la Première Guerre mondiale. Derrière les lignes, il rencontre Francis, chargé de remonter le moral des troupes.",
+      "imdbId": "tt39328391",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "17:50",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009493&ps=EMS1217",
+          "date": "2026-12-28"
+        },
+        {
+          "heure": "16:15",
+          "version": "VFST",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRU24LR#showsession?id=emsx121700009494&ps=EMS1217",
+          "date": "2026-12-29"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/fc86db615e1e5829.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/m8s442rSiRc6tXxmxeqs7UWTP2D.jpg",
+      "trailer": "https://www.youtube.com/watch?v=vyRlBGfVlvQ",
+      "imdbRating": 7.447,
+      "cast": "Emmanuel Macchia, Valentin Campagne, Jonas Wertz, Jef Jacobs, Willem De Schryver"
+    },
+    {
+      "titre": "Gabin",
+      "slug": "gabin",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Maxence Voiseux",
+      "duree": 105,
+      "genres": [
+        "Documentary"
+      ],
+      "synopsis": "Dans le nord de la France, Gabin, le petit dernier de la famille Jourdel, est destiné à reprendre la boucherie de son père. Tiraillé entre loyauté familiale et envies d’échappées, il a d’autres rêves : dresser une vache de concours, devenir éleveur canin, sauver la ferme de sa mère de la faillite. GABIN nous plonge dans la vie de ce jeune garçon, de ses 8 à ses 18 ans.",
+      "imdbId": "tt41829787",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "20:20",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009503&ps=EMS1217",
+          "date": "2026-12-28"
+        },
+        {
+          "heure": "19:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRC8QWG#showsession?id=emsx121700009504&ps=EMS1217",
+          "date": "2026-12-29"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/4ddf8f311985f003.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/ofuOuq4xd8oF5Q3v5Kg69jfoFhj.jpg",
+      "imdbRating": 7.3,
+      "cast": "Gabin Jourdel, Patricia Jourdel, Dominique Jourdel",
+      "trailer": "https://www.youtube.com/watch?v=e5-OCne8jRs"
+    },
+    {
+      "titre": "Billie, à la croisée des mondes",
+      "slug": "billie-a-la-croisee-des-mondes",
+      "titreOriginal": null,
+      "annee": 2026,
+      "realisateur": "Jason Hand, Josie Trinidad",
+      "duree": 103,
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Comedy"
+      ],
+      "synopsis": "Une adolescente maladroite et sa mère supra-organisée découvrent que ce qui la rend unique pourrait bien provenir de pouvoirs magiques capables non seulement de chambouler leur vie mais aussi le monde secret des sortilèges…",
+      "imdbId": "tt38077943",
+      "source": "zola",
+      "cinema": "Le Zola",
+      "seances": [
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009528&ps=EMS1217",
+          "date": "2026-12-29"
+        },
+        {
+          "heure": "11:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009510&ps=EMS1217",
+          "date": "2026-12-30"
+        },
+        {
+          "heure": "16:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009511&ps=EMS1217",
+          "date": "2027-01-01"
+        },
+        {
+          "heure": "14:00",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRYZMGE#showsession?id=emsx121700009512&ps=EMS1217",
+          "date": "2027-01-02"
+        }
+      ],
+      "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/f5c34a1fcdb0403f.jpg",
+      "backdrop": "https://image.tmdb.org/t/p/w1280/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg",
+      "imdbRating": 6.485,
+      "cast": "Hailee Steinfeld, Rashida Jones, Jodie Foster",
+      "trailer": "https://www.youtube.com/watch?v=6GNIXIzfv94"
+    },
+    {
       "titre": "Un peu avant minuit",
       "slug": "un-peu-avant-minuit",
       "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
+      "annee": 2026,
+      "realisateur": "Nicolas Pariser",
       "duree": 107,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Sur le point de se séparer de sa compagne avec qui il vit à Nancy, Léo, 49 ans, apprend la mort de son père biologique qu’il n’a jamais connu. Dans l’attente d’un rendez-vous avec un notaire en Italie, il passe quelques jours à Paris où il a vécu plus jeune. De discussions avec sa fille activiste en retrouvailles avec des fantômes de son passé, il interroge son rapport au monde et surtout sa relation aux femmes. A-t-il été droit, respectueux, aimant ?",
       "imdbId": "tt38807757",
       "source": "zola",
@@ -3563,11 +2782,17 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRHVBEV#showsession?id=emsx121700009514&ps=EMS1217",
           "date": "2026-12-31"
+        },
+        {
+          "heure": "18:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRHVBEV#showsession?id=emsx121700009515&ps=EMS1217",
+          "date": "2027-01-02"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/03632c59e814b582.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/focIzK3CnbgAe6SmpQxH0Gj68Nn.jpg",
-      "imdbRating": 6.9,
+      "imdbRating": 7.125,
       "cast": "Melvil Poupaud, Chiara Mastroianni, Golshifteh Farahani",
       "trailer": "https://www.youtube.com/watch?v=SmTFQexauwI"
     },
@@ -3578,7 +2803,11 @@
       "annee": 2026,
       "realisateur": "Sébastien Laudenbach",
       "duree": 90,
-      "genres": [],
+      "genres": [
+        "Animation",
+        "Drama",
+        "Family"
+      ],
       "synopsis": "Dans les ruelles de Séville, Salva, Belén et leur bande de gamins des rues vont affronter tous les dangers pour éloigner la menace qui plane sur Carmen, jeune femme libre et flamboyante. Le destin de Carmen, oiseau rebelle, est entre leurs mains.",
       "imdbId": "tt29034109",
       "source": "zola",
@@ -3589,22 +2818,32 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRPQB4Y#showsession?id=emsx121700009506&ps=EMS1217",
           "date": "2026-12-30"
+        },
+        {
+          "heure": "16:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRPQB4Y#showsession?id=emsx121700009507&ps=EMS1217",
+          "date": "2027-01-02"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/95c03232e32695b6.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/ouMmBgmmKOBmUrg710D785ZWCGG.jpg",
       "trailer": "https://www.youtube.com/watch?v=ESeCaB0FtT0",
-      "imdbRating": 7.5,
+      "imdbRating": 6.75,
       "cast": "Camélia Jordana, Milo Machado-Graner, Soumaye Bocoum"
     },
     {
       "titre": "The Baltimorons – Noël à Baltimore",
       "slug": "the-baltimorons-noel-a-baltimore",
       "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
+      "annee": 2025,
+      "realisateur": "Jay Duplass",
       "duree": 100,
-      "genres": [],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
       "synopsis": "La veille de Noël, Cliff, humoriste qui se relève doucement d’une grosse dépression, se casse une dent. Il se rend chez Didi, dentiste de garde et fraîchement divorcée. Par un concours de circonstances, leur rencontre se transforme en odyssée urbaine dans les rues glacées de Baltimore. Entre rencontres improbables et aveux désarmants, Didi et Cliff font durer leur virée jusqu’au bout de la nuit.",
       "imdbId": "tt35520290",
       "source": "zola",
@@ -3621,6 +2860,12 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRNMJ5S#showsession?id=emsx121700009533&ps=EMS1217",
           "date": "2026-12-31"
+        },
+        {
+          "heure": "20:30",
+          "version": "VOSTFR",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRNMJ5S#showsession?id=emsx121700009523&ps=EMS1217",
+          "date": "2027-01-02"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/e0e2b389f6c9a958.jpg",
@@ -3633,10 +2878,12 @@
       "titre": "Changer l’eau des fleurs",
       "slug": "changer-leau-des-fleurs",
       "titreOriginal": null,
-      "annee": null,
-      "realisateur": null,
+      "annee": 2026,
+      "realisateur": "Jean-Pierre Jeunet",
       "duree": 138,
-      "genres": [],
+      "genres": [
+        "Drama"
+      ],
       "synopsis": "Violette, la quarantaine, est garde-cimetière dans une petite ville de Bourgogne. Son quotidien est rythmé par les confidences des personnes de passage ou habitués du lieu, qui viennent trouver un peu de réconfort dans sa loge. Un jour, elle reçoit la visite d'un policier, Julien Seul, venu déposer les cendres de sa mère sur la tombe de l'homme qu'elle aimait. Intrigué par l’histoire de Violette, dont le mari a disparu mystérieusement, peu de temps après leur arrivée au cimetière, il décide d’en…",
       "imdbId": "tt29122074",
       "source": "zola",
@@ -3647,11 +2894,17 @@
           "version": "VF",
           "resa_url": "https://www.ticketingcine.com/EMS1217/FRSR6ZF#showsession?id=emsx121700009517&ps=EMS1217",
           "date": "2026-12-30"
+        },
+        {
+          "heure": "18:15",
+          "version": "VF",
+          "resa_url": "https://www.ticketingcine.com/EMS1217/FRSR6ZF#showsession?id=emsx121700009518&ps=EMS1217",
+          "date": "2027-01-01"
         }
       ],
       "poster": "https://aaquwublsnfvpklxwxzz.supabase.co/storage/v1/object/public/affiches/f80dc8e7ae29283a.jpg",
       "backdrop": "https://image.tmdb.org/t/p/w1280/oRUgzet7d766zTfYZBSjrI3Op59.jpg",
-      "imdbRating": 6.913,
+      "imdbRating": 6.806,
       "cast": "Leïla Bekhti, Matthias Schoenaerts, Melvil Poupaud",
       "trailer": "https://www.youtube.com/watch?v=NR7YRY_gQbQ"
     }
@@ -3663,7 +2916,7 @@
       "forme": null,
       "titre": "Mysterious Skin",
       "description": "À huit ans, Brian se réveille dans la cave de sa maison, le nez en sang, sans souvenir de ce qui lui est arrivé. Dix ans plus tard, convaincu d’avoir été enlevé par des extraterrestres, il tente de retrouver Neil, un garçon de son ancienne équipe de baseball devenu un jeune homme magnétique et insaisissable. Avec lui, Brian cherche à dénouer le mystère de leur enfance, qui les empêche encore de vivre.",
-      "date_debut": "2026-12-25",
+      "date_debut": "2026-12-27",
       "date_fin": "2026-12-29",
       "precision": "en_cours",
       "affiche_url": "https://www.cinemas-lumiere.com/storage/file_manager_files/2026/12/aff-120-mysterious-skin-2026-scaled.jpg",
@@ -3671,8 +2924,6 @@
         {
           "titre": "Mysterious Skin",
           "dates": [
-            "2026-12-25",
-            "2026-12-26",
             "2026-12-27",
             "2026-12-28",
             "2026-12-29"
@@ -3681,22 +2932,6 @@
         }
       ],
       "creneaux": [
-        {
-          "cinema": "Lumière Bellecour",
-          "date": "2026-12-25",
-          "heure": "20:55",
-          "titre_film": "Mysterious Skin",
-          "invite": null,
-          "description": null
-        },
-        {
-          "cinema": "Lumière Bellecour",
-          "date": "2026-12-26",
-          "heure": "20:55",
-          "titre_film": "Mysterious Skin",
-          "invite": null,
-          "description": null
-        },
         {
           "cinema": "Lumière Bellecour",
           "date": "2026-12-27",
