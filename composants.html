@@ -52,6 +52,11 @@
   .num{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:24px;height:24px;border:1px solid var(--text-2);border-radius:var(--radius-pill);background:var(--bg2);color:var(--text);font-size:var(--fs-sm);}
   .legende{list-style:none;margin-top:var(--sp-md);}
   .legende li{display:flex;align-items:center;gap:var(--sp-md);padding:var(--sp-xs) 0;color:var(--text-2);}
+  .picto{display:inline-flex;flex-direction:column;align-items:center;gap:var(--sp-sm);min-width:72px;}
+  .picto small{color:var(--text-2);}
+  .pictos{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--sp-md);}
+  .pictos li{display:flex;flex-direction:column;align-items:center;gap:var(--sp-md);padding:var(--sp-lg) var(--sp-xs);border:1px solid var(--border2);border-radius:var(--radius-lg);text-align:center;}
+  .pictos code{font-size:var(--fs-sm);overflow-wrap:anywhere;}
   .image{display:inline-flex;padding:var(--sp-sm) var(--sp-md);background:linear-gradient(120deg,var(--gold-dim),var(--gold-light));border-radius:var(--radius-lg);}
   /* Anatomie et mesures : le vrai bouton, agrandi */
   .scene{position:relative;height:260px;}
@@ -77,14 +82,14 @@
   .repli summary{cursor:pointer;padding:var(--sp-lg) 0;}
   .repli summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
   .repli[open]{padding-bottom:var(--sp-lg);}
-  #regles h3{font-size:var(--fs-xl);color:var(--text);font-weight:500;margin:var(--sp-2xl) 0 var(--sp-sm);}
-  #regles ul{padding-left:var(--sp-lg);}
-  #regles li,#regles p{line-height:1.6;color:var(--text-2);}
-  #regles p{margin-top:var(--sp-md);}
-  #regles table{margin-top:var(--sp-md);}
-  #regles td{color:var(--text-2);vertical-align:top;}
-  #regles strong{color:var(--text);font-weight:500;}
-  #regles pre{margin-top:var(--sp-md);overflow-x:auto;font-size:var(--fs-sm);color:var(--text-2);}
+  .regles h3{font-size:var(--fs-xl);color:var(--text);font-weight:500;margin:var(--sp-2xl) 0 var(--sp-sm);}
+  .regles ul{padding-left:var(--sp-lg);}
+  .regles li,.regles p{line-height:1.6;color:var(--text-2);}
+  .regles p{margin-top:var(--sp-md);}
+  .regles table{margin-top:var(--sp-md);}
+  .regles td{color:var(--text-2);vertical-align:top;}
+  .regles strong{color:var(--text);font-weight:500;}
+  .regles pre{margin-top:var(--sp-md);overflow-x:auto;font-size:var(--fs-sm);color:var(--text-2);}
 </style>
 </head>
 <body>
@@ -95,7 +100,7 @@
     <ul>
         <li><a href="#" data-route="">Accueil</a></li>
         <li><a href="#button" data-route="button">Button</a></li>
-        <li class="a-faire"><span>Icon<span class="sr">, à faire</span></span></li>
+        <li><a href="#icon" data-route="icon">Icon</a></li>
         <li class="a-faire"><span>Tag<span class="sr">, à faire</span></span></li>
         <li class="a-faire"><span>Showtime<span class="sr">, à faire</span></span></li>
         <li class="a-faire"><span>EmptyState<span class="sr">, à faire</span></span></li>
@@ -115,7 +120,7 @@
     <p>La bibliothèque de CinéInde. Choisissez un composant pour voir ses configurations et ses règles.</p>
     <ul class="cartes">
       <li class="carte"><div class="apercu" id="apercu-button" inert></div><h2><a href="#button">Button</a></h2><p>disponible</p></li>
-      <li class="carte a-faire"><h2>Icon<span class="sr">, à faire</span></h2></li>
+      <li class="carte"><div class="apercu" id="apercu-icon" aria-hidden="true"></div><h2><a href="#icon">Icon</a></h2><p>disponible</p></li>
       <li class="carte a-faire"><h2>Tag<span class="sr">, à faire</span></h2></li>
       <li class="carte a-faire"><h2>Showtime<span class="sr">, à faire</span></h2></li>
       <li class="carte a-faire"><h2>EmptyState<span class="sr">, à faire</span></h2></li>
@@ -135,8 +140,8 @@
   <h2>Configurations</h2>
   <div class="panneau" id="configs"></div>
   <ol class="legende">
-    <li><span class="num">1</span><span>Taille : <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code> (icône seule)</span></li>
-    <li><span class="num">2</span><span>Couleur : <code>plein</code>, <code>contour</code>, <code>discret</code>, <code>image</code></span></li>
+    <li><span class="num">1</span><span>Taille : <code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code> (icône seule)</span></li>
+    <li><span class="num">2</span><span>Couleur : <code>plein</code>, <code>contour</code>, <code>discret</code>, <code>or</code>, <code>gris</code>, <code>verre</code>, <code>image</code></span></li>
     <li><span class="num">3</span><span>Icône : sans, avant, après, seule</span></li>
   </ol>
   <p>Une seule forme : en pilule. Il n'y a pas de version carrée.</p>
@@ -161,22 +166,31 @@
   </details>
 
   <h2 class="chapeau">Règles et contraintes</h2>
-  <section id="regles" aria-label="Règles d'usage"></section>
+  <section class="regles" data-md="src/ui/button.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-icon" hidden>
+    <h1>Icon</h1>
+    <p>Les pictogrammes du site, demandés par leur nom. Ils prennent la couleur du texte autour.</p>
+    <h2>Tailles</h2>
+    <div class="panneau" id="icon-tailles"></div>
+    <h2>Pictogrammes</h2>
+    <ul class="pictos" id="icon-liste"></ul>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/icon.md" aria-label="Règles d'usage"></section>
   </div>
 </main>
 </div>
+<script src="src/ui/icon.js"></script>
 <script src="src/ui/button.js"></script>
 <script>
 (function () {
-  const PLUS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>';
-  const GRAND_PLUS = PLUS.replace(/"16"/g, '"24"');
-  /** @type {Array<'plein'|'contour'|'discret'|'image'>} */
-  const variantes = ['plein', 'contour', 'discret', 'image'];
-  /** @type {Array<'sm'|'md'|'lg'>} */
-  const tailles = ['sm', 'md', 'lg'];
+  /** @type {Array<'plein'|'contour'|'discret'|'or'|'gris'|'verre'|'image'>} */
+  const variantes = ['plein', 'contour', 'discret', 'or', 'gris', 'verre', 'image'];
+  /** @type {Array<'xs'|'sm'|'md'|'lg'>} */
+  const tailles = ['xs', 'sm', 'md', 'lg'];
   const id = i => document.getElementById(i);
-  const surImage = (v, html) => v === 'image' ? `<span class="image">${html}</span>` : html;
-  const xl = () => Button({ label: 'Voir le détail', size: 'xl', icon: GRAND_PLUS, iconOnly: true, variant: 'plein' });
+  const surImage = (v, html) => v === 'image' || v === 'verre' ? `<span class="image">${html}</span>` : html;
+  const xl = () => Button({ label: 'Voir le détail', size: 'xl', icon: 'plus', iconOnly: true, variant: 'plein' });
 
   // ── Configurations ──
   const rang = (n, items) => `<div class="rang"><span class="num">${n}</span><div class="rang-items">${items.join('')}</div></div>`;
@@ -185,13 +199,22 @@
     + rang(2, variantes.map(v => surImage(v, Button({ label: v, variant: v }))))
     + rang(3, [
       Button({ label: 'Ajouter' }),
-      Button({ label: 'Ajouter', icon: PLUS }),
-      Button({ label: 'Ajouter', icon: PLUS, iconEnd: true }),
-      Button({ label: 'Ajouter', icon: PLUS, iconOnly: true }),
+      Button({ label: 'Ajouter', icon: 'plus' }),
+      Button({ label: 'Ajouter', icon: 'plus', iconEnd: true }),
+      Button({ label: 'Ajouter', icon: 'plus', iconOnly: true }),
     ]);
 
+  // ── Page Icon ──
+  /** @type {Array<'sm'|'md'|'lg'>} */
+  const formats = ['sm', 'md', 'lg'];
+  id('icon-tailles').innerHTML = `<div class="rang"><div class="rang-items">${formats.map((t, i) =>
+    `<span class="picto">${Icon({ name: 'calendar', size: t })}<code>${t}</code><small>${[16, 18, 24][i]} px</small></span>`).join('')}</div></div>`;
+  id('icon-liste').innerHTML = Object.keys(ICONS).map(n =>
+    `<li>${Icon({ name: /** @type {IconName} */ (n), size: 'lg' })}<code>${n}</code></li>`).join('');
+  id('apercu-icon').innerHTML = ['calendar', 'plus', 'festival'].map(n => Icon({ name: /** @type {IconName} */ (n), size: 'lg' })).join('');
+
   // ── Anatomie et mesures : positions relevées sur le bouton affiché ──
-  const exemple = () => `<div class="zoom">${Button({ label: 'Ajouter', variant: 'plein', size: 'lg', icon: PLUS })}</div>`;
+  const exemple = () => `<div class="zoom">${Button({ label: 'Ajouter', variant: 'plein', size: 'lg', icon: 'plus' })}</div>`;
   const releve = scene => {
     const o = scene.getBoundingClientRect();
     const de = sel => { const r = scene.querySelector(sel).getBoundingClientRect();
@@ -227,11 +250,11 @@
   // ── Tableau des mesures, relevé sur les boutons affichés ──
   function tableauTailles() {
     const d = document.createElement('div');
-    d.innerHTML = tailles.map(t => Button({ label: 'A', size: t, icon: PLUS })).join('') + xl();
+    d.innerHTML = tailles.map(t => Button({ label: 'A', size: t, icon: 'plus' })).join('') + xl();
     document.body.appendChild(d);
     const lignes = [...d.querySelectorAll('.ui-btn')].map((el, n) => {
       const s = getComputedStyle(el), c = el.querySelector('.ui-btn-content');
-      const seule = n === 3;
+      const seule = n === 4;
       return `<tr><th><code>${[...tailles, 'xl'][n]}</code></th><td>${el.offsetHeight} px</td><td>${seule ? '—' : s.paddingLeft}</td>
         <td>${seule ? '—' : getComputedStyle(c).columnGap}</td><td>${s.fontSize}</td><td>${s.borderTopLeftRadius}</td><td>${s.borderTopWidth}</td></tr>`;
     });
@@ -250,12 +273,13 @@
         '.ui-btn': 'Conteneur et libellé', '.ui-btn-content': 'Contenu (icône et libellé)',
         '.ui-btn[aria-pressed="true"]': 'État : activé', '.ui-btn:focus-visible': 'État : focus clavier',
         '.ui-btn-spinner': 'Roue de chargement',
+        '.ui-btn--image.ui-btn--md': 'image en md', '.ui-btn--or .ui-btn-content': 'or : contenu', '.ui-btn--or .ui-btn-icon': 'or : icône',
       };
       const nom = s => noms[s]
         || (s.includes(':disabled') ? 'État : désactivé'
           : s.includes('aria-busy') ? null
           : s.includes('--icon') ? null
-          : s.replace(/^\.ui-btn--(sm|md|lg|xl)$/, 'Taille $1').replace(/^\.ui-btn--(\w+):hover$/, '$1 : survol').replace(/^\.ui-btn--(\w+)$/, 'Variante $1'));
+          : s.replace(/^\.ui-btn--(xs|sm|md|lg|xl)$/, 'Taille $1').replace(/^\.ui-btn--(\w+):hover$/, '$1 : survol').replace(/^\.ui-btn--(\w+)$/, 'Variante $1'));
       const utiles = /^(height|width|padding|gap|border(-radius|-color)?|outline(-offset)?|background|color|font-size|font-weight|letter-spacing|opacity|box-shadow)$/;
       const racine = getComputedStyle(document.documentElement);
       zone.innerHTML = '<table><tr><th>Propriété</th><th>Token</th><th>Valeur</th></tr>' + regles.map(r => {
@@ -281,9 +305,10 @@
   id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
   let pret = false;
   const montrer = () => {
-    const route = location.hash === '#button' ? 'button' : '';
+    const route = ['#button', '#icon'].includes(location.hash) ? location.hash.slice(1) : '';
     id('v-accueil').hidden = route !== '';
     id('v-button').hidden = route !== 'button';
+    id('v-icon').hidden = route !== 'icon';
     document.querySelectorAll('nav a').forEach(a => a.dataset.route === route
       ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     // Les repères se mesurent sur un bouton affiché : on ne dessine qu'à ce moment-là.
@@ -308,9 +333,8 @@
 })();
 </script>
 <script>
-// Les règles affichées sont lues dans src/ui/button.md : un seul texte à tenir à jour.
-(async function () {
-  const zone = document.getElementById('regles');
+// Les règles affichées sont lues dans les fiches .md : un seul texte à tenir à jour.
+document.querySelectorAll('.regles').forEach(async zone => {
   const inline = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   // Markdown réduit à ce que button.md utilise : titres, listes, tableaux, bloc de code.
@@ -324,14 +348,14 @@
     return `<p>${inline(b)}</p>`;
   };
   try {
-    const r = await fetch('src/ui/button.md');
+    const r = await fetch(zone.dataset.md);
     if (!r.ok) throw new Error(String(r.status));
     const texte = await r.text();
     zone.innerHTML = texte.slice(texte.indexOf('\n## ')).trim().split(/\n\n+/).map(bloc).join('');
   } catch {
-    zone.innerHTML = '<p>Règles non chargées : ouvrez la page via un serveur local, ou lisez <a class="retour" href="src/ui/button.md">button.md</a>.</p>';
+    zone.innerHTML = '<p>Règles non chargées : ouvrez la page via un serveur local, ou lisez <a class="retour" href="' + zone.dataset.md + '">la fiche</a>.</p>';
   }
-})();
+});
 </script>
 </body>
 </html>

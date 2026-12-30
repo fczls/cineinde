@@ -5,8 +5,8 @@
 Button({ label: 'a' });
 Button({ label: 'a', variant: 'plein', loading: true });
 Button({ label: 'a', pressed: true });
-Button({ label: 'a', icon: '<svg/>', iconOnly: true, size: 'xl' });
-Button({ label: 'a', icon: '<svg/>', iconEnd: true });
+Button({ label: 'a', icon: 'plus', iconOnly: true, size: 'xl' });
+Button({ label: 'a', icon: 'plus', iconEnd: true });
 Button({ label: 'a', href: '/x', newTab: true, disabled: true });
 
 // Interdits
@@ -19,7 +19,7 @@ Button({ label: 'a', iconOnly: true });
 // @ts-expect-error « icône après » sans icône
 Button({ label: 'a', iconEnd: true });
 // @ts-expect-error « icône après » avec icône seule
-Button({ label: 'a', icon: '<svg/>', iconOnly: true, iconEnd: true });
+Button({ label: 'a', icon: 'plus', iconOnly: true, iconEnd: true });
 // @ts-expect-error nouvel onglet sans adresse
 Button({ label: 'a', newTab: true });
 // @ts-expect-error « Activé » sur un lien
@@ -28,3 +28,11 @@ Button({ label: 'a', href: '/x', pressed: true });
 Button({ label: 'a', href: '/x', loading: true });
 // @ts-expect-error xl avec du texte
 Button({ label: 'a', size: 'xl' });
+// @ts-expect-error dessin collé au lieu d'un nom
+Button({ label: 'a', icon: '<svg/>' });
+// @ts-expect-error « Activé » sur or
+Button({ label: 'a', variant: 'or', pressed: true });
+// @ts-expect-error « Activé » sur verre
+Button({ label: 'a', variant: 'verre', pressed: true });
+// @ts-expect-error taille d'icône sans icône
+Button({ label: 'a', iconSize: 'md' });

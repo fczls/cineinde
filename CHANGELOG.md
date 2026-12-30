@@ -23,7 +23,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2026-12-30
 
 ### Ajouté
-- **Button**, premier composant de la bibliothèque (`src/ui/button.js`, `button.css`) et sa page d'états (`composants.html`). Pas encore utilisé par la page. 4 tailles (dont `xl`, 72 px) ; combinaisons interdites refusées par les types (`tests/types/button_interdits.js`) ; consignes d'usage dans `src/ui/button.md`.
+- **Button**, premier composant de la bibliothèque (`src/ui/button.js`, `button.css`) et sa page d'états (`composants.html`). Pas encore utilisé par la page. 7 variantes (dont `or`, `gris`, `verre`, pour reproduire les boutons du site), 5 tailles (`xs` 32 à `xl` 72 px) ; combinaisons interdites refusées par les types (`tests/types/button_interdits.js`) ; consignes d'usage dans `src/ui/button.md`.
+- **Icon** (`src/ui/icon.js`, `icon.md`) : 23 pictogrammes du site demandés par leur nom ; `Button` prend désormais un nom d'icône. Pas encore utilisé par la page.
 - Vérification des types avec TypeScript 7.1.2, dépendance de développement (`npm run types`, `tools/check_types.mjs`).
 - Variables `--sp-*` générées depuis les tokens, pour le code neuf.
 

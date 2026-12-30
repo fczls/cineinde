@@ -11,20 +11,20 @@
  * @property {Record<`data-${string}` | `aria-${string}`, string>} [attrs]  Ni `class` ni `style`.
  */
 /**
- * Contenu et taille (36, 44, 48 ou 72 px ; défaut md). `icon` : SVG inline écrit par nous,
- * jamais une donnée externe. `iconEnd` : icône après le texte. `xl` : icône seule.
+ * Contenu et taille (32, 36, 44, 48 ou 72 px ; défaut md). `iconSize` : 16 (sm) ou 18 px (md). `icon` : un nom d'`Icon`,
+ * pas un dessin collé. `iconEnd` : icône après le texte. `xl` : icône seule.
  * @typedef {(
- *     {size?: 'sm'|'md'|'lg', icon: string, iconOnly: true, iconEnd?: never}
- *   | {size?: 'sm'|'md'|'lg', icon: string, iconOnly?: false, iconEnd?: boolean}
- *   | {size?: 'sm'|'md'|'lg', icon?: never, iconOnly?: false, iconEnd?: never}
- *   | {size: 'xl', icon: string, iconOnly: true, iconEnd?: never}
+ *     {size?: 'xs'|'sm'|'md'|'lg', icon: IconName, iconSize?: 'sm'|'md', iconOnly: true, iconEnd?: never}
+ *   | {size?: 'xs'|'sm'|'md'|'lg', icon: IconName, iconSize?: 'sm'|'md', iconOnly?: false, iconEnd?: boolean}
+ *   | {size?: 'xs'|'sm'|'md'|'lg', icon?: never, iconSize?: never, iconOnly?: false, iconEnd?: never}
+ *   | {size: 'xl', icon: IconName, iconSize?: never, iconOnly: true, iconEnd?: never}
  * )} ButtonContenu
  */
 /**
  * Variante (défaut : contour). `pressed` : bouton à deux états (filtre, vue active).
  * @typedef {(
  *     {variant?: 'contour'|'discret', pressed?: boolean}
- *   | {variant: 'plein'|'image', pressed?: never}
+ *   | {variant: 'plein'|'image'|'or'|'gris'|'verre', pressed?: never}
  * )} ButtonApparence
  */
 /**
@@ -39,8 +39,8 @@
 /** @param {ButtonProps} props  @returns {string} */
 function Button(props) {
   const {
-    label, variant = 'contour', size = 'md', icon = '', iconOnly = false, iconEnd = false,
-    pressed, disabled = false, loading = false, href, newTab = false, id, onclick, attrs = {},
+    label, variant = 'contour', size = 'md', icon, iconOnly = false, iconEnd = false,
+    iconSize = 'sm', pressed, disabled = false, loading = false, href, newTab = false, id, onclick, attrs = {},
   } = props;
   /** @param {string} s */
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -66,7 +66,7 @@ function Button(props) {
     if (/^(data|aria)-[\w-]+$/.test(nom)) a.push(`${nom}="${esc(valeur)}"`);
   }
 
-  const picto = icon ? `<span class="ui-btn-icon" aria-hidden="true">${icon}</span>` : '';
+  const picto = icon ? `<span class="ui-btn-icon" aria-hidden="true">${Icon({ name: icon, size: size === 'xl' ? 'lg' : iconSize })}</span>` : '';
   const texte = iconOnly ? '' : `<span>${esc(label)}</span>`;
   const contenu = iconEnd ? texte + picto : picto + texte;
   const roue = loading ? '<span class="ui-btn-spinner" aria-hidden="true"></span>' : '';

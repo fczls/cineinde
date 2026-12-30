@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const Button = new Function(`${readFileSync(new URL('../src/ui/button.js', import.meta.url), 'utf8')}; return Button;`)();
+const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
+const { Button, Icon } = new Function(`${lire('icon.js')}\n${lire('button.js')}; return { Button, Icon };`)();
 let vert = 0;
 const test = (nom, fn) => {
   try { fn(); vert++; console.log(`  ✓ ${nom}`); }
@@ -18,7 +19,7 @@ test('le libellé et les attributs sont échappés', () => {
   assert.ok(!h.includes('<img') && !h.includes('"><b>'));
 });
 test('icône seule : nom accessible obligatoire et rendu', () => {
-  const h = Button({ label: 'Fermer', icon: '<svg></svg>', iconOnly: true });
+  const h = Button({ label: 'Fermer', icon: 'close', iconOnly: true });
   assert.match(h, /aria-label="Fermer"/);
   assert.ok(!h.includes('<span>Fermer</span>'));
 });
@@ -40,5 +41,15 @@ test('class et style ne passent pas par attrs', () => {
   // @ts-expect-error : refusé par les types, et ignoré à l'exécution.
   const h = Button({ label: 'x', attrs: { style: 'color:red' } });
   assert.ok(!h.includes('style='));
+});
+test('icône : 16 px et muette par défaut, nommée si elle porte une information', () => {
+  assert.match(Icon({ name: 'close' }), /width="16" .*stroke-width="1\.8".*aria-hidden="true"/);
+  assert.match(Icon({ name: 'close', size: 'lg', label: 'a"b' }), /width="24" .*role="img" aria-label="a&quot;b"/);
+  // @ts-expect-error : nom inconnu, rien à dessiner.
+  assert.equal(Icon({ name: 'toString' }), '');
+});
+test('Button dessine son icône par le nom, en 24 px sur xl', () => {
+  assert.match(Button({ label: 'x', icon: 'plus' }), /<svg class="ui-icon" width="16"/);
+  assert.match(Button({ label: 'x', icon: 'plus', iconOnly: true, size: 'xl' }), /<svg class="ui-icon" width="24"/);
 });
 console.log(`\n${vert} tests OK`);

@@ -10,10 +10,53 @@ Le bouton de la bibliothèque. Aperçu : [`composants.html`](../../composants.ht
 
 | Variante | Quand | Exemple |
 |---|---|---|
-| `plein` | l'action principale, une seule par écran | Réserver |
-| `contour` | le choix par défaut | Voir plus |
-| `discret` | l'action secondaire | Fermer |
-| `image` | posé sur une affiche ou une photo, jamais sur le fond noir | Bande-annonce |
+| `plein` | l'action principale, une seule par écran | Voir demain |
+| `contour` | le choix par défaut, bordure visible | flèches des évènements |
+| `discret` | sans bordure : onglets, bascules, flèches de date | Séances / Évènements |
+| `or` | la valeur choisie qui ouvre une liste | la date, le mois |
+| `gris` | le grand bouton rond sous les évènements | le « + » |
+| `verre` | posé sur une affiche, pour une action secondaire | fermer une fiche |
+| `image` | posé sur une affiche, pour l'action principale | Bande-annonce |
+
+## Reproduire les boutons du site
+
+| Sur le site | Réglages |
+|---|---|
+| Onglets, bascule de vue | `variant: 'discret', pressed` — sans icône sur grand écran |
+| Flèches de date | `variant: 'discret', icon, iconOnly: true` |
+| Bouton de date | `variant: 'or', icon: 'calendar', iconEnd: true` |
+| Flèches des évènements | `variant: 'contour', icon, iconOnly: true, iconSize: 'md'` |
+| « + » des évènements | `variant: 'gris', size: 'xl', icon: 'plus', iconOnly: true` |
+| Voir demain | `variant: 'plein', size: 'xs', icon: 'clock'` |
+| Fermer une fiche | `variant: 'verre', size: 'lg', icon: 'close', iconOnly: true` |
+| Bande-annonce | `variant: 'image', icon: 'play', href, newTab: true` |
+
+## Réglages
+
+| Réglage | Valeurs | Défaut |
+|---|---|---|
+| `label` | texte, obligatoire ; nom lu si `iconOnly` | |
+| `variant` | voir le tableau des variantes | `contour` |
+| `size` | `xs` 32, `sm` 36, `md` 44, `lg` 48, `xl` 72 px (`image` en `md` : 38) | `md` |
+| `icon` | un nom d'`Icon` | |
+| `iconSize` | `sm` 16, `md` 18 px | `sm` |
+| `iconOnly`, `iconEnd` | oui ou non | non |
+| `pressed` | oui ou non (`contour`, `discret`) | |
+| `disabled`, `loading` | oui ou non | non |
+| `href`, `newTab` | adresse, nouvel onglet | |
+| `onclick`, `id` | texte | |
+| `attrs` | attributs `data-…` et `aria-…` | |
+
+## Installer
+
+Charger dans cet ordre : `tokens.css`, `button.css`, puis `icon.js`, `button.js`.
+
+## Changer un état après l'affichage
+
+- **Onglet ou filtre :** changer `aria-pressed` (`bouton.setAttribute('aria-pressed', 'true')`), pas de classe `active`.
+- **Masquer :** entourer le bouton d'un conteneur et masquer le conteneur. `class` est interdit sur `Button`.
+- **Placer** (coin d'une affiche) : positionner le conteneur, jamais le bouton.
+- **Libellé qui change :** redessiner le bouton dans son conteneur.
 
 ## Quand ne surtout pas m'appeler ?
 
@@ -41,11 +84,12 @@ Tant qu'un composant n'est pas dans la bibliothèque : garder ce qui existe sur 
 - Libellé court et jamais vide : « Voir les séances », pas « Cliquez ici ».
 - Icône seule uniquement si le symbole est évident (croix, flèche).
 - Désactivé : rare, avec la raison visible à côté.
-- `sm` (36 px) : éviter au tactile, 44 px sont recommandés.
+- `xs` et `sm` : sous les 44 px recommandés au tactile.
 
 ## Bloqué par les types (`npm run types`)
 
-- « Activé » (`pressed`) sur `plein` ou `image` : il efface la variante.
+- « Activé » (`pressed`) ailleurs que sur `contour` et `discret`.
+- `iconSize` sans icône, ou sur `xl`.
 - « Activé » ou « Chargement » sur un lien (`href`).
 - Icône seule sans icône ; « icône après » sans icône ou avec icône seule.
 - « Nouvel onglet » sans adresse.
@@ -56,6 +100,6 @@ Tant qu'un composant n'est pas dans la bibliothèque : garder ce qui existe sur 
 
 ```js
 Button({ label: 'Réserver', variant: 'plein', onclick: 'reserver()' })
-Button({ label: 'Bande-annonce', variant: 'image', icon: PLAY, href: url, newTab: true })
-Button({ label: 'Fermer', variant: 'discret', icon: CROIX, iconOnly: true })
+Button({ label: 'Bande-annonce', variant: 'image', icon: 'play', href: url, newTab: true })
+Button({ label: 'Fermer', variant: 'discret', icon: 'close', iconOnly: true })
 ```

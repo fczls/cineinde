@@ -1,12 +1,14 @@
-/* Button — 4 variantes, 4 tailles. Couleurs, rayons et espacements : tokens. */
-.ui-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid transparent;border-radius:var(--radius-pill);background:transparent;cursor:pointer;font-family:inherit;font-size:var(--fs-sm);font-weight:500;line-height:1;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;}
+/* Button — 7 variantes, 5 tailles. Couleurs, rayons et espacements : tokens. */
+.ui-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid transparent;border-radius:var(--radius-pill);background:transparent;cursor:pointer;font-family:inherit;font-size:var(--fs-sm);font-weight:500;line-height:1;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;}
 .ui-btn-content{display:inline-flex;align-items:center;gap:var(--sp-sm);}
 .ui-btn-icon{display:inline-flex;}
 
+.ui-btn--xs{height:32px;padding:0 18px;letter-spacing:.08em;}
 .ui-btn--sm{height:36px;padding:0 var(--sp-md);}
 .ui-btn--md{height:44px;padding:0 var(--sp-xl);}
 .ui-btn--lg{height:48px;padding:0 var(--sp-2xl);}
 .ui-btn--xl{height:72px;padding:0 var(--sp-2xl);}
+.ui-btn--icon.ui-btn--xs{width:32px;padding:0;}
 .ui-btn--icon.ui-btn--sm{width:36px;padding:0;}
 .ui-btn--icon.ui-btn--md{width:44px;padding:0;}
 .ui-btn--icon.ui-btn--lg{width:48px;padding:0;}
@@ -15,13 +17,27 @@
 .ui-btn--plein{background:var(--text);color:var(--bg2);}
 .ui-btn--contour{border-color:var(--border2);color:var(--text-2);}
 .ui-btn--discret{color:var(--text-3);}
-.ui-btn--image{background:var(--text);color:var(--bg3);box-shadow:0 6px 24px var(--scrim-md);}
+.ui-btn--image{background:var(--text);color:var(--bg3);box-shadow:0 6px 24px var(--scrim-md);text-transform:none;letter-spacing:normal;}
+.ui-btn--image.ui-btn--md{height:38px;padding:0 18px;}
+.ui-btn--image.ui-btn--md.ui-btn--icon{width:38px;padding:0;}
+.ui-btn--discret.ui-btn--icon.ui-btn--md{width:38px;}
+/* « or » : la valeur choisie, qui ouvre une liste (date, mois) */
+.ui-btn--or{color:var(--gold);border-color:var(--gold-dim);background:var(--bg3);font-size:var(--fs-md);font-weight:600;letter-spacing:.1em;}
+.ui-btn--or .ui-btn-content{gap:10px;}
+.ui-btn--or .ui-btn-icon{opacity:.85;}
+.ui-btn--gris{background:var(--bg3);color:var(--text);transition:transform .18s;}
+.ui-btn--verre{background:var(--scrim-md);border-color:var(--border);color:var(--text);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+@media(prefers-reduced-motion:reduce){.ui-btn--gris{transition:none;}}
 
 /* Survol */
 @media(hover:hover){
   .ui-btn--plein:hover{opacity:.85;}
   .ui-btn--contour:hover{border-color:var(--overlay-lg);color:var(--text);}
-  .ui-btn--discret:hover{background:var(--overlay-sm);color:var(--text);}
+  .ui-btn--discret:hover{color:var(--text);}
+  .ui-btn--discret.ui-btn--icon:hover{background:var(--overlay-sm);}
+  .ui-btn--or:hover{border-color:var(--overlay-lg);}
+  .ui-btn--gris:hover{background:var(--bg4);transform:scale(1.04);}
+  .ui-btn--verre:hover{background:var(--scrim-xl);}
   .ui-btn--image:hover{opacity:.85;}
 }
 /* Activé (aria-pressed) */
