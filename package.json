@@ -1,0 +1,12 @@
+{
+  "name": "cineinde",
+  "private": true,
+  "type": "module",
+  "description": "Outils de vérification du front. Aucun paquet n'est envoyé au visiteur.",
+  "scripts": {
+    "types": "node tools/check_types.mjs"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2"
+  }
+}

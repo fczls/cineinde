@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "strict": true },
+  "include": ["types/**/*.d.ts", "src/ui/**/*.js"]
+}
