@@ -154,11 +154,14 @@ Le **résumé du mois** de l'onglet Évènements est produit par l'API Claude (`
 
 ## Tests
 
-Aucune dépendance à installer — stdlib Python et node.
+Les tests n'ont besoin que de Python et node. La vérification des types demande `npm ci` une fois (TypeScript, jamais envoyé au visiteur).
+Les composants se voient sur `http://localhost:4173/composants.html` (`python3 tools/serve.py`).
 
 ```bash
 python3 -m unittest discover -s tests   # pipeline évènements (catégorisation, dédup, jointure)
 node tests/chip_dates.test.mjs          # fonctions pures du front (chip de date, tri, tirage)
+node tests/button.test.mjs              # composant Button
+npm run types                           # types (TypeScript)
 python3 design/check_tokens.py          # lint du design system
 ```
 

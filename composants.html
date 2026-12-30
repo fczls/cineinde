@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CinéInde — Composants</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- La page charge les vrais fichiers de la bibliothèque : ce qu'on voit est ce qui sera servi. -->
+<link rel="stylesheet" href="src/ui/tokens.css">
+<link rel="stylesheet" href="src/ui/button.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:var(--fs-md);padding:var(--sp-3xl) var(--sp-xl);}
+  main{max-width:960px;margin:0 auto;}
+  h1,h2{font-weight:500;}
+  h2{font-size:var(--fs-lg);margin:var(--sp-4xl) 0 var(--sp-md);}
+  p,th{color:var(--text-2);}
+  a.retour{color:var(--gold);}
+  .defile{overflow-x:auto;}
+  table{border-collapse:collapse;width:100%;}
+  th,td{padding:var(--sp-md);text-align:left;border-bottom:1px solid var(--border);font-weight:400;}
+  .image{background:linear-gradient(120deg,var(--gold-dim),var(--gold-light));border-radius:var(--radius-lg);}
+</style>
+</head>
+<body>
+<main>
+  <p><a class="retour" href="design.html">← Tokens</a></p>
+  <h1>Button</h1>
+  <p>Survol et focus se testent en direct : passez la souris, puis parcourez la page avec la touche Tab.</p>
+  <div id="galerie"></div>
+</main>
+<script src="src/ui/button.js"></script>
+<script>
+(function () {
+  const PLUS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>';
+  /** @type {Array<'plein'|'contour'|'discret'|'image'>} */
+  const variantes = ['plein', 'contour', 'discret', 'image'];
+  /** @type {Array<'sm'|'md'|'lg'>} */
+  const tailles = ['sm', 'md', 'lg'];
+  const etats = [
+    ['Repos', {}], ['Activé', { pressed: true }], ['Désactivé', { disabled: true }],
+    ['Chargement', { loading: true }], ['Lien', { href: '#' }],
+  ];
+  const tableau = (tetes, lignes) => `<div class="defile"><table><tr><th></th>${tetes.map(t => `<th>${t}</th>`).join('')}</tr>${lignes.join('')}</table></div>`;
+  const ligne = (nom, cases, variante) => `<tr><th>${nom}</th>${cases.map(c => `<td${variante === 'image' ? ' class="image"' : ''}>${c}</td>`).join('')}</tr>`;
+
+  document.getElementById('galerie').innerHTML =
+    '<h2>Variantes et états</h2>'
+    + tableau(etats.map(e => e[0]), variantes.map(v =>
+        ligne(v, etats.map(([, p]) => Button({ label: 'Séances', variant: v, ...p })), v)))
+    + '<h2>Tailles</h2>'
+    + tableau(['Texte', 'Icône et texte', 'Icône seule'], tailles.map(t => ligne(t, [
+        Button({ label: 'Réserver', size: t }),
+        Button({ label: 'Ajouter', size: t, icon: PLUS }),
+        Button({ label: 'Ajouter', size: t, icon: PLUS, iconOnly: true }),
+      ])));
+})();
+</script>
+</body>
+</html>

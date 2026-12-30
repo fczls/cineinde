@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 
-<!-- Les VALEURS de tokens viennent du vrai pipeline : on lie src/tokens.css (généré
-     depuis design/tokens.json) et on lit les valeurs en direct. La galerie ne redéfinit
+<!-- Les VALEURS de tokens viennent du vrai pipeline : on lie src/ui/tokens.css (généré
+     depuis src/ui/tokens.json) et on lit les valeurs en direct. La galerie ne redéfinit
      aucun token — elle n'a que sa propre mise en page. -->
-<link rel="stylesheet" href="src/tokens.css">
+<link rel="stylesheet" href="src/ui/tokens.css">
 
 <style>
 @font-face{ font-family:'Riegraf'; src:url('assets/fonts/Riegraf-Bold.otf') format('opentype'); font-weight:normal; font-style:normal; font-display:swap; }
@@ -113,7 +113,7 @@ footer code{ color:var(--text-2); }
 <div class="wrap">
   <header>
     <h1>CinéInde — Design System</h1>
-    <p>Référence vivante des tokens. Valeurs lues en direct depuis <code>src/tokens.css</code> (généré par <code>design/tokens.json</code>). Cette page ne redéfinit aucun token.</p>
+    <p>Référence vivante des tokens. Valeurs lues en direct depuis <code>src/ui/tokens.css</code> (généré par <code>src/ui/tokens.json</code>). Cette page ne redéfinit aucun token. <a href="composants.html" style="color:var(--gold)">Voir les composants →</a></p>
   </header>
 
   <div class="view-toggle" role="tablist" aria-label="Vue de la galerie">
@@ -171,7 +171,7 @@ footer code{ color:var(--text-2); }
   </section>
 
   <footer>
-    Valeurs &amp; notes d'usage synchronisées depuis <code>design/tokens.json</code> par <code>design/build_gallery.py</code>
+    Valeurs &amp; notes d'usage synchronisées depuis <code>src/ui/tokens.json</code> par <code>design/build_gallery.py</code>
     (relancé par <code>build_ui.py</code>) — inlinées dans la page, aucun <code>fetch</code>.
     Seul le regroupement des tokens (l'IA de cette page) reste écrit à la main.
     <br>Le changelog vient de <code>design/tokens-changelog.json</code>, dérivé de l'historique git par

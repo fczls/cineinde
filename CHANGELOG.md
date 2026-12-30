@@ -20,6 +20,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 > la même PR. Un `fix:` de parsing/sélecteur/casse qui ne touche aucun de ces points ne
 > demande rien. Le CHANGELOG garde la *chronologie* ; l'architecture garde l'*état stable*.
 
+## 2026-12-30
+
+### Ajouté
+- **Button**, premier composant de la bibliothèque (`src/ui/button.js`, `button.css`) et sa page d'états (`composants.html`). Pas encore utilisé par la page.
+- Vérification des types avec TypeScript 7.1.2, dépendance de développement (`npm run types`, `tools/check_types.mjs`).
+- Variables `--sp-*` générées depuis les tokens, pour le code neuf.
+
+### Modifié
+- JavaScript sorti de `src/template.html` vers `src/app/`, réinséré au build.
+- Tokens déplacés de `design/tokens.json` et `src/tokens.css` vers `src/ui/`.
+
 ## 2026-12-25
 
 ### Ajouté
