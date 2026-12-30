@@ -71,7 +71,7 @@ Charger dans cet ordre : `tokens.css`, `button.css`, puis `icon.js`, `button.js`
 | Besoin | À utiliser | État |
 |---|---|---|
 | Lien dans une phrase | un lien simple `<a>` | disponible |
-| Information non cliquable | `Tag` | pas encore dans la bibliothèque |
+| Information non cliquable | `Tag` | disponible |
 | Horaire de séance | `Showtime` | pas encore dans la bibliothèque |
 | Choix dans une liste | `Menu` | pas encore dans la bibliothèque |
 | Carte ou ligne cliquable | `FilmCard` ou `ListRow` | pas encore dans la bibliothèque |

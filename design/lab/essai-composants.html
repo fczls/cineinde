@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../src/ui/tokens.css">
 <link rel="stylesheet" href="../../src/components.css">
 <link rel="stylesheet" href="../../src/ui/button.css">
+<link rel="stylesheet" href="../../src/ui/tag.css">
 <style>
   html,body{height:auto;overflow:auto;}
   body{display:block;padding:var(--sp-2xl);background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
@@ -23,7 +24,7 @@
 </head>
 <body>
 <main>
-  <h1>Essai : reconstruire avec Button et Icon</h1>
+  <h1>Essai : reconstruire avec les composants</h1>
   <p><small>Page d'essai : le site n'est pas modifié.</small></p>
   <h2>Onglets Séances / Évènements</h2>
   <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><button type="button" class="tb-btn has-ico active" title="Séances">
@@ -67,9 +68,12 @@
     </button></div></div><div><small>Avec les composants</small><div class="rangee" id="n-fermer"></div></div></div>
   <h2>Fiche film : sur l’affiche</h2>
   <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><div class="affiche"><div class="d-back-btn-circle"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="white" stroke-width="1.75" stroke-linecap="round"/></svg></div><a class="d-trailer-btn" style="position:static;translate:none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3l9 5-9 5V3z" fill="#201f1d"/></svg>Bande-annonce</a></div></div></div><div><small>Avec les composants</small><div class="rangee" id="n-heros"></div></div></div>
+  <h2>Étiquettes d'un évènement</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><span class="ev-pill ev-pill-cine">Comoedia</span><span class="ev-pill">Festival</span><span class="ev-chip">12 → 18 janv.</span></div></div><div><small>Avec les composants</small><div class="rangee" id="n-etiquettes"></div></div></div>
 </main>
 <script src="../../src/ui/icon.js"></script>
 <script src="../../src/ui/button.js"></script>
+<script src="../../src/ui/tag.js"></script>
 <script>
 (function () {
   const poser = (zone, ...html) => { document.getElementById('n-' + zone).innerHTML = html.join(''); };
@@ -89,6 +93,7 @@
   poser('heros', '<div class="affiche">'
     + Button({ label: 'Fermer', variant: 'verre', size: 'lg', iconOnly: true, icon: 'close' })
     + Button({ label: 'Bande-annonce', variant: 'image', icon: 'play', href: '#' }) + '</div>');
+  poser('etiquettes', Tag({ label: 'Comoedia', variant: 'plein' }), Tag({ label: 'Festival' }), Tag({ label: '12 → 18 janv.', variant: 'gris' }));
   // Les onglets : le site bascule la classe « active » ; avec Button il faut changer aria-pressed.
   ['onglets', 'vues'].forEach(z => document.getElementById('n-' + z).addEventListener('click', e => {
     const b = e.target.closest('.ui-btn'); if (!b) return;

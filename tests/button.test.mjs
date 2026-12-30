@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
-const { Button, Icon } = new Function(`${lire('icon.js')}\n${lire('button.js')}; return { Button, Icon };`)();
+const { Button, Icon, Tag } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}; return { Button, Icon, Tag };`)();
 let vert = 0;
 const test = (nom, fn) => {
   try { fn(); vert++; console.log(`  ✓ ${nom}`); }
@@ -51,5 +51,9 @@ test('icône : 16 px et muette par défaut, nommée si elle porte une informatio
 test('Button dessine son icône par le nom, en 24 px sur xl', () => {
   assert.match(Button({ label: 'x', icon: 'plus' }), /<svg class="ui-icon" width="16"/);
   assert.match(Button({ label: 'x', icon: 'plus', iconOnly: true, size: 'xl' }), /<svg class="ui-icon" width="24"/);
+});
+test('étiquette : contour par défaut, texte échappé, jamais cliquable', () => {
+  assert.equal(Tag({ label: '<b>' }), '<span class="ui-tag ui-tag--contour">&lt;b&gt;</span>');
+  assert.match(Tag({ label: 'x', variant: 'gris' }), /ui-tag--gris/);
 });
 console.log(`\n${vert} tests OK`);

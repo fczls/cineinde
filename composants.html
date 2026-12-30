@@ -8,6 +8,7 @@
 <!-- La page charge les vrais fichiers de la bibliothèque : ce qu'on voit est ce qui sera servi. -->
 <link rel="stylesheet" href="src/ui/tokens.css">
 <link rel="stylesheet" href="src/ui/button.css">
+<link rel="stylesheet" href="src/ui/tag.css">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:var(--fs-md);padding:var(--sp-3xl) var(--sp-lg);}
@@ -101,7 +102,7 @@
         <li><a href="#" data-route="">Accueil</a></li>
         <li><a href="#button" data-route="button">Button</a></li>
         <li><a href="#icon" data-route="icon">Icon</a></li>
-        <li class="a-faire"><span>Tag<span class="sr">, à faire</span></span></li>
+        <li><a href="#tag" data-route="tag">Tag</a></li>
         <li class="a-faire"><span>Showtime<span class="sr">, à faire</span></span></li>
         <li class="a-faire"><span>EmptyState<span class="sr">, à faire</span></span></li>
         <li class="a-faire"><span>Menu<span class="sr">, à faire</span></span></li>
@@ -121,7 +122,7 @@
     <ul class="cartes">
       <li class="carte"><div class="apercu" id="apercu-button" inert></div><h2><a href="#button">Button</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-icon" aria-hidden="true"></div><h2><a href="#icon">Icon</a></h2><p>disponible</p></li>
-      <li class="carte a-faire"><h2>Tag<span class="sr">, à faire</span></h2></li>
+      <li class="carte"><div class="apercu" id="apercu-tag" aria-hidden="true"></div><h2><a href="#tag">Tag</a></h2><p>disponible</p></li>
       <li class="carte a-faire"><h2>Showtime<span class="sr">, à faire</span></h2></li>
       <li class="carte a-faire"><h2>EmptyState<span class="sr">, à faire</span></h2></li>
       <li class="carte a-faire"><h2>Menu<span class="sr">, à faire</span></h2></li>
@@ -178,10 +179,19 @@
     <h2 class="chapeau">Règles et contraintes</h2>
     <section class="regles" data-md="src/ui/icon.md" aria-label="Règles d'usage"></section>
   </div>
+  <div id="v-tag" hidden>
+    <h1>Tag</h1>
+    <p>Une étiquette qui informe et ne se clique pas.</p>
+    <h2>Variantes</h2>
+    <div class="panneau" id="tag-variantes"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/tag.md" aria-label="Règles d'usage"></section>
+  </div>
 </main>
 </div>
 <script src="src/ui/icon.js"></script>
 <script src="src/ui/button.js"></script>
+<script src="src/ui/tag.js"></script>
 <script>
 (function () {
   /** @type {Array<'plein'|'contour'|'discret'|'or'|'gris'|'verre'|'image'>} */
@@ -212,6 +222,13 @@
   id('icon-liste').innerHTML = Object.keys(ICONS).map(n =>
     `<li>${Icon({ name: /** @type {IconName} */ (n), size: 'lg' })}<code>${n}</code></li>`).join('');
   id('apercu-icon').innerHTML = ['calendar', 'plus', 'festival'].map(n => Icon({ name: /** @type {IconName} */ (n), size: 'lg' })).join('');
+
+  // ── Page Tag ──
+  /** @type {Array<'contour'|'plein'|'gris'>} */
+  const etiquettes = ['contour', 'plein', 'gris'];
+  id('tag-variantes').innerHTML = `<div class="rang"><div class="rang-items">${etiquettes.map(v =>
+    `<span class="picto">${Tag({ label: 'Comoedia', variant: v })}<code>${v}</code></span>`).join('')}</div></div>`;
+  id('apercu-tag').innerHTML = etiquettes.map(v => Tag({ label: 'Festival', variant: v })).join(' ');
 
   // ── Anatomie et mesures : positions relevées sur le bouton affiché ──
   const exemple = () => `<div class="zoom">${Button({ label: 'Ajouter', variant: 'plein', size: 'lg', icon: 'plus' })}</div>`;
@@ -305,10 +322,11 @@
   id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
   let pret = false;
   const montrer = () => {
-    const route = ['#button', '#icon'].includes(location.hash) ? location.hash.slice(1) : '';
+    const route = ['#button', '#icon', '#tag'].includes(location.hash) ? location.hash.slice(1) : '';
     id('v-accueil').hidden = route !== '';
     id('v-button').hidden = route !== 'button';
     id('v-icon').hidden = route !== 'icon';
+    id('v-tag').hidden = route !== 'tag';
     document.querySelectorAll('nav a').forEach(a => a.dataset.route === route
       ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     // Les repères se mesurent sur un bouton affiché : on ne dessine qu'à ce moment-là.
