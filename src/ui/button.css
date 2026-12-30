@@ -1,4 +1,4 @@
-/* Button — 4 variantes, 3 tailles. Couleurs, rayons et espacements : tokens. */
+/* Button — 4 variantes, 4 tailles. Couleurs, rayons et espacements : tokens. */
 .ui-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid transparent;border-radius:var(--radius-pill);background:transparent;cursor:pointer;font-family:inherit;font-size:var(--fs-sm);font-weight:500;line-height:1;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;}
 .ui-btn-content{display:inline-flex;align-items:center;gap:var(--sp-sm);}
 .ui-btn-icon{display:inline-flex;}
@@ -6,21 +6,23 @@
 .ui-btn--sm{height:36px;padding:0 var(--sp-md);}
 .ui-btn--md{height:44px;padding:0 var(--sp-xl);}
 .ui-btn--lg{height:48px;padding:0 var(--sp-2xl);}
+.ui-btn--xl{height:72px;padding:0 var(--sp-2xl);}
 .ui-btn--icon.ui-btn--sm{width:36px;padding:0;}
 .ui-btn--icon.ui-btn--md{width:44px;padding:0;}
 .ui-btn--icon.ui-btn--lg{width:48px;padding:0;}
+.ui-btn--icon.ui-btn--xl{width:72px;padding:0;}
 
 .ui-btn--plein{background:var(--text);color:var(--bg2);}
 .ui-btn--contour{border-color:var(--border2);color:var(--text-2);}
 .ui-btn--discret{color:var(--text-3);}
-.ui-btn--image{background:var(--scrim-md);border-color:var(--border);color:var(--text);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+.ui-btn--image{background:var(--text);color:var(--bg3);box-shadow:0 6px 24px var(--scrim-md);}
 
 /* Survol */
 @media(hover:hover){
   .ui-btn--plein:hover{opacity:.85;}
   .ui-btn--contour:hover{border-color:var(--overlay-lg);color:var(--text);}
   .ui-btn--discret:hover{background:var(--overlay-sm);color:var(--text);}
-  .ui-btn--image:hover{background:var(--scrim-xl);}
+  .ui-btn--image:hover{opacity:.85;}
 }
 /* Activé (aria-pressed) */
 .ui-btn[aria-pressed="true"]{color:var(--gold);border-color:var(--gold-dim);background:var(--bg3);}

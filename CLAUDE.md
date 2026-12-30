@@ -72,7 +72,8 @@ le lance après chaque édition et renvoie les violations — les corriger avant
 `design.html` = référence vivante des tokens (valeurs + notes d'usage), régénérée par `build_ui.py`.
 Voir via `python3 tools/serve.py` → `http://localhost:4173/design.html`.
 
-Deux vues, via la bascule en haut de page : **Tokens** (l'échelle actuelle) et **Changelog**
+Quatre vues, via la bascule en haut de page : **Styles** (l'échelle actuelle, en visuel), **Tokens**
+(`#tokens`, la liste à plat), **Composants** (`#composants`, `composants.html` affiché dans la page) et **Changelog**
 (`#changelog` — l'historique des tokens : ajouts, valeurs et notes d'usage modifiées, suppressions).
 
 Le changelog vient de `design/tokens-changelog.json`, **dérivé de l'historique git** de

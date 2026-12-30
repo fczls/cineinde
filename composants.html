@@ -10,50 +10,327 @@
 <link rel="stylesheet" href="src/ui/button.css">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:var(--fs-md);padding:var(--sp-3xl) var(--sp-xl);}
-  main{max-width:960px;margin:0 auto;}
-  h1,h2{font-weight:500;}
-  h2{font-size:var(--fs-lg);margin:var(--sp-4xl) 0 var(--sp-md);}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:var(--fs-md);padding:var(--sp-3xl) var(--sp-lg);}
+  .page{display:grid;grid-template-columns:200px minmax(0,960px);justify-content:center;gap:var(--sp-4xl);}
+  aside{position:sticky;top:var(--sp-3xl);align-self:start;max-height:calc(100vh - 64px);overflow-y:auto;padding:var(--sp-xs);}
+  nav ul{list-style:none;margin-top:var(--sp-2xl);}
+  nav li{display:flex;color:var(--text);}
+  nav li span,nav li a{padding:var(--sp-sm) var(--sp-md);}
+  nav a{flex:1;color:var(--text);text-decoration:none;border-radius:var(--radius-md);}
+  nav a[aria-current="page"]{background:var(--bg3);}
+  nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  nav .a-faire span,.a-faire h2{opacity:.4;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  [hidden]{display:none !important;}
+  .cartes{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--sp-lg);margin-top:var(--sp-3xl);}
+  .carte{position:relative;border:1px solid var(--border2);border-radius:var(--radius-lg);padding:var(--sp-lg);background:var(--bg2);}
+  .carte h2{font-size:var(--fs-lg);margin:0 0 var(--sp-xs);}
+  .carte a{color:var(--text);text-decoration:none;}
+  .carte a::after{content:'';position:absolute;inset:0;border-radius:var(--radius-lg);}
+  .carte a:focus-visible::after{outline:2px solid var(--gold);outline-offset:2px;}
+  .carte:not(.a-faire):hover{border-color:var(--overlay-lg);}
+  .apercu{display:flex;align-items:center;justify-content:center;height:96px;margin-bottom:var(--sp-md);}
+  .a-faire{display:flex;flex-direction:column;justify-content:flex-end;background:transparent;}
+    /* Affichée dans design.html : la page hôte a déjà son titre, ses marges et son retour. */
+  .integre body{padding:0;}
+  .integre aside{display:none;}
+  .integre .page{grid-template-columns:minmax(0,1fr);}
+  h1{font-size:var(--fs-3xl);font-weight:400;}
+  h1,h2,h3{font-weight:500;}
+  h2{font-size:var(--fs-2xl);margin:var(--sp-4xl) 0 var(--sp-lg);}
   p,th{color:var(--text-2);}
+  code{color:var(--text);}
   a.retour{color:var(--gold);}
   .defile{overflow-x:auto;}
   table{border-collapse:collapse;width:100%;}
   th,td{padding:var(--sp-md);text-align:left;border-bottom:1px solid var(--border);font-weight:400;}
-  .image{background:linear-gradient(120deg,var(--gold-dim),var(--gold-light));border-radius:var(--radius-lg);}
+  td{color:var(--text-2);}
+  /* Panneaux pointillés, à la manière des fiches Material */
+  .panneau{background:var(--bg2) radial-gradient(var(--border2) 1px,transparent 1px) 0 0/var(--sp-md) var(--sp-md);border-radius:var(--radius-xl);padding:var(--sp-3xl) var(--sp-xl);}
+  .rang{display:flex;align-items:center;gap:var(--sp-2xl);padding:var(--sp-xl) 0;}
+  .rang-items{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-lg);}
+  .num{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:24px;height:24px;border:1px solid var(--text-2);border-radius:var(--radius-pill);background:var(--bg2);color:var(--text);font-size:var(--fs-sm);}
+  .legende{list-style:none;margin-top:var(--sp-md);}
+  .legende li{display:flex;align-items:center;gap:var(--sp-md);padding:var(--sp-xs) 0;color:var(--text-2);}
+  .image{display:inline-flex;padding:var(--sp-sm) var(--sp-md);background:linear-gradient(120deg,var(--gold-dim),var(--gold-light));border-radius:var(--radius-lg);}
+  /* Anatomie et mesures : le vrai bouton, agrandi */
+  .scene{position:relative;height:260px;}
+  .zoom{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--echelle,2.5));}
+  .repere{position:absolute;transform:translate(-50%,-50%);}
+  .fil{position:absolute;background:var(--text-2);}
+  .zone{position:absolute;background:var(--overlay-gold-sm);border:1px dashed var(--gold);pointer-events:none;}
+  .cote{position:absolute;transform:translate(-50%,-50%);color:var(--gold);font-size:var(--fs-sm);white-space:nowrap;}
+  .groupe th{color:var(--text);font-weight:500;padding-top:var(--sp-2xl);}
+  .puce{display:inline-block;width:12px;height:12px;margin-right:var(--sp-sm);border:1px solid var(--border2);border-radius:var(--radius-sm);vertical-align:-1px;}
+  @media(max-width:820px){
+    .page{grid-template-columns:minmax(0,1fr);gap:var(--sp-lg);}
+    aside{position:static;max-height:none;}
+    nav ul{display:flex;gap:var(--sp-sm);overflow-x:auto;margin-top:var(--sp-md);white-space:nowrap;}
+    nav a{display:block;}
+  }
+  @media(max-width:560px){
+    .zoom{--echelle:1.8;}
+    .rang{flex-direction:column;align-items:flex-start;gap:var(--sp-md);}
+  }
+  h2.chapeau{font-size:var(--fs-3xl);font-weight:400;border-top:1px solid var(--border2);padding-top:var(--sp-3xl);}
+  .repli{border:1px solid var(--border2);border-radius:var(--radius-lg);padding:0 var(--sp-lg);}
+  .repli summary{cursor:pointer;padding:var(--sp-lg) 0;}
+  .repli summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .repli[open]{padding-bottom:var(--sp-lg);}
+  #regles h3{font-size:var(--fs-xl);color:var(--text);font-weight:500;margin:var(--sp-2xl) 0 var(--sp-sm);}
+  #regles ul{padding-left:var(--sp-lg);}
+  #regles li,#regles p{line-height:1.6;color:var(--text-2);}
+  #regles p{margin-top:var(--sp-md);}
+  #regles table{margin-top:var(--sp-md);}
+  #regles td{color:var(--text-2);vertical-align:top;}
+  #regles strong{color:var(--text);font-weight:500;}
+  #regles pre{margin-top:var(--sp-md);overflow-x:auto;font-size:var(--fs-sm);color:var(--text-2);}
 </style>
 </head>
 <body>
+<div class="page">
+<aside>
+  <p><a class="retour" href="design.html">← Retour</a></p>
+  <nav aria-label="Composants">
+    <ul>
+        <li><a href="#" data-route="">Accueil</a></li>
+        <li><a href="#button" data-route="button">Button</a></li>
+        <li class="a-faire"><span>Icon<span class="sr">, à faire</span></span></li>
+        <li class="a-faire"><span>Tag<span class="sr">, à faire</span></span></li>
+        <li class="a-faire"><span>Showtime<span class="sr">, à faire</span></span></li>
+        <li class="a-faire"><span>EmptyState<span class="sr">, à faire</span></span></li>
+        <li class="a-faire"><span>Menu<span class="sr">, à faire</span></span></li>
+        <li class="a-faire"><span>SegmentedControl<span class="sr">, à faire</span></span></li>
+        <li class="a-faire"><span>Stepper<span class="sr">, à faire</span></span></li>
+        <li class="a-faire"><span>SectionLabel<span class="sr">, à faire</span></span></li>
+        <li class="a-faire"><span>Skeleton<span class="sr">, à faire</span></span></li>
+        <li class="a-faire"><span>FilmCard<span class="sr">, à faire</span></span></li>
+        <li class="a-faire"><span>ListRow<span class="sr">, à faire</span></span></li>
+    </ul>
+  </nav>
+</aside>
 <main>
-  <p><a class="retour" href="design.html">← Tokens</a></p>
+  <div id="v-accueil">
+    <h1>Composants</h1>
+    <p>La bibliothèque de CinéInde. Choisissez un composant pour voir ses configurations et ses règles.</p>
+    <ul class="cartes">
+      <li class="carte"><div class="apercu" id="apercu-button" inert></div><h2><a href="#button">Button</a></h2><p>disponible</p></li>
+      <li class="carte a-faire"><h2>Icon<span class="sr">, à faire</span></h2></li>
+      <li class="carte a-faire"><h2>Tag<span class="sr">, à faire</span></h2></li>
+      <li class="carte a-faire"><h2>Showtime<span class="sr">, à faire</span></h2></li>
+      <li class="carte a-faire"><h2>EmptyState<span class="sr">, à faire</span></h2></li>
+      <li class="carte a-faire"><h2>Menu<span class="sr">, à faire</span></h2></li>
+      <li class="carte a-faire"><h2>SegmentedControl<span class="sr">, à faire</span></h2></li>
+      <li class="carte a-faire"><h2>Stepper<span class="sr">, à faire</span></h2></li>
+      <li class="carte a-faire"><h2>SectionLabel<span class="sr">, à faire</span></h2></li>
+      <li class="carte a-faire"><h2>Skeleton<span class="sr">, à faire</span></h2></li>
+      <li class="carte a-faire"><h2>FilmCard<span class="sr">, à faire</span></h2></li>
+      <li class="carte a-faire"><h2>ListRow<span class="sr">, à faire</span></h2></li>
+    </ul>
+  </div>
+  <div id="v-button" hidden>
   <h1>Button</h1>
   <p>Survol et focus se testent en direct : passez la souris, puis parcourez la page avec la touche Tab.</p>
-  <div id="galerie"></div>
+
+  <h2>Configurations</h2>
+  <div class="panneau" id="configs"></div>
+  <ol class="legende">
+    <li><span class="num">1</span><span>Taille : <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code> (icône seule)</span></li>
+    <li><span class="num">2</span><span>Couleur : <code>plein</code>, <code>contour</code>, <code>discret</code>, <code>image</code></span></li>
+    <li><span class="num">3</span><span>Icône : sans, avant, après, seule</span></li>
+  </ol>
+  <p>Une seule forme : en pilule. Il n'y a pas de version carrée.</p>
+
+  <h2>Anatomie</h2>
+  <div class="panneau"><div class="scene" id="anatomie"></div></div>
+  <ol class="legende">
+    <li><span class="num">1</span><span>Conteneur</span></li>
+    <li><span class="num">2</span><span>Libellé</span></li>
+    <li><span class="num">3</span><span>Icône (option)</span></li>
+  </ol>
+
+  <h2>Mesures</h2>
+  <div class="panneau"><div class="scene" id="mesures"></div></div>
+  <div class="defile" id="tailles"></div>
+
+  <h2>Tokens</h2>
+  <details class="repli">
+    <summary>Voir la liste des tokens</summary>
+    <p>Lus dans <code>button.css</code> au chargement. « Valeur directe » : écrite en dur, sans token.</p>
+    <div class="defile" id="tokens"></div>
+  </details>
+
+  <h2 class="chapeau">Règles et contraintes</h2>
+  <section id="regles" aria-label="Règles d'usage"></section>
+  </div>
 </main>
+</div>
 <script src="src/ui/button.js"></script>
 <script>
 (function () {
   const PLUS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>';
+  const GRAND_PLUS = PLUS.replace(/"16"/g, '"24"');
   /** @type {Array<'plein'|'contour'|'discret'|'image'>} */
   const variantes = ['plein', 'contour', 'discret', 'image'];
   /** @type {Array<'sm'|'md'|'lg'>} */
   const tailles = ['sm', 'md', 'lg'];
-  const etats = [
-    ['Repos', {}], ['Activé', { pressed: true }], ['Désactivé', { disabled: true }],
-    ['Chargement', { loading: true }], ['Lien', { href: '#' }],
-  ];
-  const tableau = (tetes, lignes) => `<div class="defile"><table><tr><th></th>${tetes.map(t => `<th>${t}</th>`).join('')}</tr>${lignes.join('')}</table></div>`;
-  const ligne = (nom, cases, variante) => `<tr><th>${nom}</th>${cases.map(c => `<td${variante === 'image' ? ' class="image"' : ''}>${c}</td>`).join('')}</tr>`;
+  const id = i => document.getElementById(i);
+  const surImage = (v, html) => v === 'image' ? `<span class="image">${html}</span>` : html;
+  const xl = () => Button({ label: 'Voir le détail', size: 'xl', icon: GRAND_PLUS, iconOnly: true, variant: 'plein' });
 
-  document.getElementById('galerie').innerHTML =
-    '<h2>Variantes et états</h2>'
-    + tableau(etats.map(e => e[0]), variantes.map(v =>
-        ligne(v, etats.map(([, p]) => Button({ label: 'Séances', variant: v, ...p })), v)))
-    + '<h2>Tailles</h2>'
-    + tableau(['Texte', 'Icône et texte', 'Icône seule'], tailles.map(t => ligne(t, [
-        Button({ label: 'Réserver', size: t }),
-        Button({ label: 'Ajouter', size: t, icon: PLUS }),
-        Button({ label: 'Ajouter', size: t, icon: PLUS, iconOnly: true }),
-      ])));
+  // ── Configurations ──
+  const rang = (n, items) => `<div class="rang"><span class="num">${n}</span><div class="rang-items">${items.join('')}</div></div>`;
+  id('configs').innerHTML =
+    rang(1, [...tailles.map(t => Button({ label: t, size: t, variant: 'plein' })), xl()])
+    + rang(2, variantes.map(v => surImage(v, Button({ label: v, variant: v }))))
+    + rang(3, [
+      Button({ label: 'Ajouter' }),
+      Button({ label: 'Ajouter', icon: PLUS }),
+      Button({ label: 'Ajouter', icon: PLUS, iconEnd: true }),
+      Button({ label: 'Ajouter', icon: PLUS, iconOnly: true }),
+    ]);
+
+  // ── Anatomie et mesures : positions relevées sur le bouton affiché ──
+  const exemple = () => `<div class="zoom">${Button({ label: 'Ajouter', variant: 'plein', size: 'lg', icon: PLUS })}</div>`;
+  const releve = scene => {
+    const o = scene.getBoundingClientRect();
+    const de = sel => { const r = scene.querySelector(sel).getBoundingClientRect();
+      return { x: r.left - o.left, y: r.top - o.top, l: r.width, h: r.height }; };
+    return { bouton: de('.ui-btn'), icone: de('.ui-btn-icon'), texte: de('.ui-btn-content > span:last-child') };
+  };
+  const bloc = (classe, x, y, l, h, contenu = '') =>
+    `<span class="${classe}" style="left:${x}px;top:${y}px;${l === undefined ? '' : `width:${l}px;height:${h}px`}">${contenu}</span>`;
+  function dessiner() {
+    const a = id('anatomie');
+    a.innerHTML = exemple();
+    let { bouton: b, icone: i, texte: t } = releve(a);
+    const milieu = b.y + b.h / 2, ix = i.x + i.l / 2, tx = t.x + t.l / 2;
+    a.insertAdjacentHTML('beforeend',
+      bloc('fil', b.x - 36, milieu, 36, 1) + bloc('repere num', b.x - 48, milieu, undefined, undefined, '1')
+      + bloc('fil', tx, b.y - 36, 1, t.y - b.y + 36) + bloc('repere num', tx, b.y - 48, undefined, undefined, '2')
+      + bloc('fil', ix, i.y + i.h, 1, b.y + b.h - i.y - i.h + 36) + bloc('repere num', ix, b.y + b.h + 48, undefined, undefined, '3'));
+
+    const m = id('mesures');
+    m.innerHTML = exemple();
+    ({ bouton: b, icone: i, texte: t } = releve(m));
+    const reel = m.querySelector('.ui-btn'), echelle = b.l / reel.offsetWidth;
+    const px = v => `${Math.round(v / echelle)}`;
+    // La bordure ne compte pas dans la marge intérieure.
+    const bord = parseFloat(getComputedStyle(reel).borderLeftWidth) * echelle;
+    const zones = [[b.x + bord, i.x - b.x - bord], [i.x + i.l, t.x - i.x - i.l], [t.x + t.l, b.x + b.l - bord - t.x - t.l]];
+    m.insertAdjacentHTML('beforeend',
+      zones.map(([x, l]) => bloc('zone', x, b.y, l, b.h) + bloc('cote', x + l / 2, b.y + b.h + 16, undefined, undefined, px(l))).join('')
+      + bloc('cote', b.x + b.l + 24, b.y + b.h / 2, undefined, undefined, px(b.h))
+      + bloc('cote', b.x + b.l / 2, b.y - 24, undefined, undefined, `rayon : ${getComputedStyle(reel).borderTopLeftRadius}`));
+  }
+
+  // ── Tableau des mesures, relevé sur les boutons affichés ──
+  function tableauTailles() {
+    const d = document.createElement('div');
+    d.innerHTML = tailles.map(t => Button({ label: 'A', size: t, icon: PLUS })).join('') + xl();
+    document.body.appendChild(d);
+    const lignes = [...d.querySelectorAll('.ui-btn')].map((el, n) => {
+      const s = getComputedStyle(el), c = el.querySelector('.ui-btn-content');
+      const seule = n === 3;
+      return `<tr><th><code>${[...tailles, 'xl'][n]}</code></th><td>${el.offsetHeight} px</td><td>${seule ? '—' : s.paddingLeft}</td>
+        <td>${seule ? '—' : getComputedStyle(c).columnGap}</td><td>${s.fontSize}</td><td>${s.borderTopLeftRadius}</td><td>${s.borderTopWidth}</td></tr>`;
+    });
+    d.remove();
+    id('tailles').innerHTML = `<table><tr>${['Taille', 'Hauteur', 'Marge latérale', 'Écart icône-texte', 'Texte', 'Rayon', 'Bordure']
+      .map(t => `<th>${t}</th>`).join('')}</tr>${lignes.join('')}</table>`;
+  }
+
+  // ── Tokens : lus dans la feuille button.css, pour ne rien recopier à la main ──
+  function tableauTokens() {
+    const zone = id('tokens');
+    try {
+      const feuille = [...document.styleSheets].find(f => f.href && f.href.endsWith('button.css'));
+      const regles = [...feuille.cssRules].flatMap(r => r.selectorText ? [r] : r.media ? [...r.cssRules] : []);
+      const noms = {
+        '.ui-btn': 'Conteneur et libellé', '.ui-btn-content': 'Contenu (icône et libellé)',
+        '.ui-btn[aria-pressed="true"]': 'État : activé', '.ui-btn:focus-visible': 'État : focus clavier',
+        '.ui-btn-spinner': 'Roue de chargement',
+      };
+      const nom = s => noms[s]
+        || (s.includes(':disabled') ? 'État : désactivé'
+          : s.includes('aria-busy') ? null
+          : s.includes('--icon') ? null
+          : s.replace(/^\.ui-btn--(sm|md|lg|xl)$/, 'Taille $1').replace(/^\.ui-btn--(\w+):hover$/, '$1 : survol').replace(/^\.ui-btn--(\w+)$/, 'Variante $1'));
+      const utiles = /^(height|width|padding|gap|border(-radius|-color)?|outline(-offset)?|background|color|font-size|font-weight|letter-spacing|opacity|box-shadow)$/;
+      const racine = getComputedStyle(document.documentElement);
+      zone.innerHTML = '<table><tr><th>Propriété</th><th>Token</th><th>Valeur</th></tr>' + regles.map(r => {
+        const titre = nom(r.selectorText);
+        if (!titre) return '';
+        const lignes = r.style.cssText.split(';').map(x => x.trim()).filter(Boolean).map(x => {
+          const p = x.slice(0, x.indexOf(':')), v = x.slice(x.indexOf(':') + 1).trim();
+          if (!utiles.test(p)) return '';
+          const tokens = [...v.matchAll(/var\((--[\w-]+)\)/g)].map(t => t[1]);
+          if (!tokens.length && /^(transparent|none)$|^1px solid transparent$/.test(v)) return '';
+          const valeur = v.replace(/var\((--[\w-]+)\)/g, (_, n) => racine.getPropertyValue(n).trim());
+          const couleur = /color|background/.test(p) ? `<span class="puce" style="background:${valeur}"></span>` : '';
+          return `<tr><td>${p}</td><td>${tokens.length ? tokens.map(n => `<code>${n}</code>`).join(' ') : 'valeur directe'}</td><td>${couleur}${valeur}</td></tr>`;
+        }).join('');
+        return lignes && `<tr class="groupe"><th colspan="3">${titre}</th></tr>${lignes}`;
+      }).join('') + '</table>';
+    } catch {
+      zone.innerHTML = '<p>Tokens non lisibles : ouvrez la page via un serveur local.</p>';
+    }
+  }
+
+  // ── Accueil ou composant, selon l'adresse (#button) ──
+  id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
+  let pret = false;
+  const montrer = () => {
+    const route = location.hash === '#button' ? 'button' : '';
+    id('v-accueil').hidden = route !== '';
+    id('v-button').hidden = route !== 'button';
+    document.querySelectorAll('nav a').forEach(a => a.dataset.route === route
+      ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    // Les repères se mesurent sur un bouton affiché : on ne dessine qu'à ce moment-là.
+    if (pret && route === 'button') { dessiner(); tableauTailles(); }
+    if (window.parent !== window) parent.postMessage({ routeComposants: route }, '*');
+  };
+  addEventListener('hashchange', montrer);
+  montrer();
+
+  // La police et les feuilles doivent être chargées avant de relever les positions.
+  addEventListener('load', () => document.fonts.ready.then(() => { pret = true; montrer(); tableauTokens(); }));
+  addEventListener('resize', () => { if (!id('v-button').hidden) dessiner(); });
+
+  // Dans design.html : la page hôte ajuste le cadre à la hauteur annoncée.
+  if (window.parent !== window) {
+    document.documentElement.classList.add('integre');
+    parent.postMessage({ menuComposants: document.querySelector('nav ul').innerHTML, routeComposants: location.hash.slice(1) }, '*');
+    addEventListener('message', e => { if (e.source === parent && typeof e.data?.allerA === 'string') location.hash = e.data.allerA; });
+    new ResizeObserver(() => parent.postMessage({ hauteurComposants: document.querySelector('.page').offsetHeight }, '*'))
+      .observe(document.querySelector('.page'));
+  }
+})();
+</script>
+<script>
+// Les règles affichées sont lues dans src/ui/button.md : un seul texte à tenir à jour.
+(async function () {
+  const zone = document.getElementById('regles');
+  const inline = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  // Markdown réduit à ce que button.md utilise : titres, listes, tableaux, bloc de code.
+  const bloc = b => {
+    const l = b.split('\n');
+    if (b.startsWith('## ')) return `<h3>${inline(l[0].slice(3))}</h3>` + (l.length > 1 ? bloc(l.slice(1).join('\n')) : '');
+    if (b.startsWith('```')) return `<pre>${l.slice(1, -1).join('\n').replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>`;
+    if (b.startsWith('- ')) return `<ul>${l.map(x => `<li>${inline(x.slice(2))}</li>`).join('')}</ul>`;
+    if (b.startsWith('|')) return `<div class="defile"><table>${l.filter(x => !/^\|[-| ]+\|$/.test(x)).map((x, i) =>
+      `<tr>${x.slice(1, -1).split('|').map(c => i ? `<td>${inline(c.trim())}</td>` : `<th>${inline(c.trim())}</th>`).join('')}</tr>`).join('')}</table></div>`;
+    return `<p>${inline(b)}</p>`;
+  };
+  try {
+    const r = await fetch('src/ui/button.md');
+    if (!r.ok) throw new Error(String(r.status));
+    const texte = await r.text();
+    zone.innerHTML = texte.slice(texte.indexOf('\n## ')).trim().split(/\n\n+/).map(bloc).join('');
+  } catch {
+    zone.innerHTML = '<p>Règles non chargées : ouvrez la page via un serveur local, ou lisez <a class="retour" href="src/ui/button.md">button.md</a>.</p>';
+  }
 })();
 </script>
 </body>

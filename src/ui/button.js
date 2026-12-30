@@ -1,23 +1,40 @@
 // Button — le bouton de la bibliothèque. Rend du HTML (comme le reste du front).
 // Les types ci-dessous sont vérifiés par `npm run types`.
 
+// Les combinaisons interdites sont refusées par les types : voir button.md.
 /**
- * @typedef {object} ButtonProps
+ * @typedef {object} ButtonCommun
  * @property {string} label  Toujours requis : texte visible, ou nom lu par les lecteurs d'écran si `iconOnly`.
- * @property {'plein'|'contour'|'discret'|'image'} [variant]  Défaut : contour.
- * @property {'sm'|'md'|'lg'} [size]  36, 44 ou 48 px. Défaut : md.
- * @property {string} [icon]  SVG inline écrit par nous, jamais une donnée externe.
- * @property {boolean} [iconOnly]
- * @property {boolean} [iconEnd]  Icône après le texte.
- * @property {boolean} [pressed]  Bouton à deux états (filtre, vue active).
  * @property {boolean} [disabled]
- * @property {boolean} [loading]
- * @property {string} [href]  Rend un lien. http(s), chemin relatif ou ancre.
- * @property {boolean} [newTab]
  * @property {string} [id]
  * @property {string} [onclick]
  * @property {Record<`data-${string}` | `aria-${string}`, string>} [attrs]  Ni `class` ni `style`.
  */
+/**
+ * Contenu et taille (36, 44, 48 ou 72 px ; défaut md). `icon` : SVG inline écrit par nous,
+ * jamais une donnée externe. `iconEnd` : icône après le texte. `xl` : icône seule.
+ * @typedef {(
+ *     {size?: 'sm'|'md'|'lg', icon: string, iconOnly: true, iconEnd?: never}
+ *   | {size?: 'sm'|'md'|'lg', icon: string, iconOnly?: false, iconEnd?: boolean}
+ *   | {size?: 'sm'|'md'|'lg', icon?: never, iconOnly?: false, iconEnd?: never}
+ *   | {size: 'xl', icon: string, iconOnly: true, iconEnd?: never}
+ * )} ButtonContenu
+ */
+/**
+ * Variante (défaut : contour). `pressed` : bouton à deux états (filtre, vue active).
+ * @typedef {(
+ *     {variant?: 'contour'|'discret', pressed?: boolean}
+ *   | {variant: 'plein'|'image', pressed?: never}
+ * )} ButtonApparence
+ */
+/**
+ * Lien (`href` : http(s), chemin relatif ou ancre) ou bouton.
+ * @typedef {(
+ *     {href: string, newTab?: boolean, loading?: never, pressed?: never}
+ *   | {href?: never, newTab?: never, loading?: boolean}
+ * )} ButtonCible
+ */
+/** @typedef {ButtonCommun & ButtonContenu & ButtonApparence & ButtonCible} ButtonProps */
 
 /** @param {ButtonProps} props  @returns {string} */
 function Button(props) {

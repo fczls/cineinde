@@ -23,13 +23,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2026-12-30
 
 ### Ajouté
-- **Button**, premier composant de la bibliothèque (`src/ui/button.js`, `button.css`) et sa page d'états (`composants.html`). Pas encore utilisé par la page.
+- **Button**, premier composant de la bibliothèque (`src/ui/button.js`, `button.css`) et sa page d'états (`composants.html`). Pas encore utilisé par la page. 4 tailles (dont `xl`, 72 px) ; combinaisons interdites refusées par les types (`tests/types/button_interdits.js`) ; consignes d'usage dans `src/ui/button.md`.
 - Vérification des types avec TypeScript 7.1.2, dépendance de développement (`npm run types`, `tools/check_types.mjs`).
 - Variables `--sp-*` générées depuis les tokens, pour le code neuf.
 
 ### Modifié
 - JavaScript sorti de `src/template.html` vers `src/app/`, réinséré au build.
 - Tokens déplacés de `design/tokens.json` et `src/tokens.css` vers `src/ui/`.
+- `design.html` : la vue « Tokens » devient « Styles » ; une nouvelle vue « Tokens » liste les tokens à plat, et une vue « Composants » affiche la bibliothèque, qui s'ouvre sur un accueil. Les sous-menus « Styles » et « Composants » sont des barres latérales collantes.
 
 ## 2026-12-25
 

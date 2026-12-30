@@ -1,5 +1,6 @@
 // Vérification des types, en deux régimes :
-//   - src/ui/ (bibliothèque) : mode strict, aucune erreur tolérée ;
+//   - src/ui/ (bibliothèque) et tests/types/ (combinaisons interdites) : mode strict,
+//     aucune erreur tolérée ;
 //   - le reste : les erreurs antérieures à TypeScript sont enregistrées dans
 //     tools/types-reference.json, seules les NOUVELLES font échouer.
 // Usage : npm run types            (vérifie)
@@ -30,7 +31,7 @@ function erreurs(projet) {
 const cle = l => l.replace(/\(\d+,\d+\)/, '');
 
 const strictes = existsSync(join(racine, 'src', 'ui')) ? erreurs('tsconfig.ui.json')
-  .filter(l => l.startsWith('src/ui/')) : [];
+  .filter(l => l.startsWith('src/ui/') || l.startsWith('tests/types/')) : [];
 const autres = erreurs('tsconfig.json').filter(l => !l.startsWith('src/ui/'));
 
 if (process.argv.includes('--ref')) {
