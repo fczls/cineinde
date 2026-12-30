@@ -38,7 +38,7 @@
 //
 // ⚠️ `prefers-reduced-motion` : le module ne le consulte PAS, comme cloth.js.
 // C'est l'appelant qui décide — il est le seul à savoir par quoi remplacer la
-// combustion (cf. `_tissuUtilisable()` dans src/template.html, qui refuse
+// combustion (cf. `_tissuUtilisable()` dans src/app/app.js, qui refuse
 // d'instancier le shader). Une disparition est d'ailleurs plus impérieuse
 // qu'une apparition : sous mouvement réduit, il faut toujours prévoir ce qui
 // fait sortir l'affiche, sans quoi elle reste à l'écran.

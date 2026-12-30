@@ -22,7 +22,8 @@ cineinde/
 ├── index.html              # Frontend — ⚙️ GÉNÉRÉ par build_ui.py, ne pas éditer à la main
 ├── build_ui.py             # Assemble src/ → index.html
 ├── src/                    # Sources du frontend (à éditer ici)
-│   ├── template.html       # Squelette : markup + JS + emplacements CSS
+│   ├── template.html       # Squelette : markup + emplacements CSS et JS
+│   ├── app/                # JavaScript de la page, réinséré au build
 │   ├── components.css      # Styles des composants (édition manuelle)
 │   └── tokens.css          # ⚙️ GÉNÉRÉ depuis design/tokens.json
 ├── design/                 # Design system
@@ -70,7 +71,7 @@ puis ouvrir `http://localhost:4173/design.html`.
 
 - **Changer une couleur / taille / rayon** → `design/tokens.json`, puis `python3 build_ui.py`.
 - **Changer un style de composant** → `src/components.css`.
-- **Changer le markup ou le JS** → `src/template.html`.
+- **Changer le markup** → `src/template.html` ; **le JavaScript** → `src/app/`.
 ```
 
 ---

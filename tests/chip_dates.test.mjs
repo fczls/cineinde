@@ -4,7 +4,7 @@
 //
 // Le front est un fichier unique assemblé par build_ui.py : plutôt que d'en
 // extraire un module (ce qui casserait la contrainte mono-fichier), on lit le
-// bloc de fonctions pures délimité par `@test-block` dans src/template.html et
+// bloc de fonctions pures délimité par `@test-block` dans src/app/app.js et
 // on l'évalue avec ses quelques dépendances injectées. Aucune dépendance npm.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -12,11 +12,11 @@ import { dirname, join } from 'node:path';
 import assert from 'node:assert/strict';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
-const source = readFileSync(join(racine, 'src', 'template.html'), 'utf8');
+const source = readFileSync(join(racine, 'src', 'app', 'app.js'), 'utf8');
 const bloc = source.split('// @test-block:start')[1]?.split('// @test-block:end')[0]
   // la ligne du marqueur porte un commentaire de fin de ligne : on la neutralise
   ?.replace(/^[^\n]*\n/, '\n');
-assert.ok(bloc, 'bloc @test-block introuvable dans src/template.html');
+assert.ok(bloc, 'bloc @test-block introuvable dans src/app/app.js');
 
 // Dépendances du bloc, injectées : le reste du fichier n'est pas chargé.
 const deps = {

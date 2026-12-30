@@ -13,12 +13,13 @@ Chaîne de build :
 ```
 design/tokens.json ──build_tokens.py──▶ src/tokens.css ─┐
 src/components.css ─────────────────────────────────────┤──build_ui.py──▶ index.html
-src/template.html  ─────────────────────────────────────┘   (+ design.html : galerie)
+src/app/*.js ───────────────────────────────────────────┤   (+ design.html : galerie)
+src/template.html  ─────────────────────────────────────┘
 ```
 
 - **Couleur / taille de police / rayon / spacing** → éditer `design/tokens.json`, puis `python3 build_ui.py`.
 - **Style d'un composant** → `src/components.css`.
-- **Markup ou JS** → `src/template.html`.
+- **Markup** → `src/template.html`. **JavaScript** → `src/app/*.js` (réinséré au build à la place des marqueurs `@@JS:…`).
 - Après toute modif de `src/` ou `design/tokens.json` : **`python3 build_ui.py`**, puis commit `index.html` avec les sources.
 
 Fichiers générés à ne pas éditer : `index.html`, `src/tokens.css`, le bloc `:root` (marqueurs `@tokens`).

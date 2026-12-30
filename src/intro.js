@@ -18,7 +18,7 @@
  * y restent ouvrables ; seule « la fenêtre » a été retenue).
  *
  * Le module est chargé en import DYNAMIQUE depuis index.html et ne s'exécute
- * que si l'amorce (dans src/template.html) a jugé que l'écran devait jouer.
+ * que si l'amorce (src/app/amorce-intro.js) a jugé que l'écran devait jouer.
  * ═══════════════════════════════════════════════════════════════════════════
  */
 import { creerBrulure, BRULURE_DEFAUTS } from './brulure.js';
