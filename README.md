@@ -25,10 +25,9 @@ cineinde/
 │   ├── template.html       # Squelette : markup + emplacements CSS et JS
 │   ├── app/                # JavaScript de la page, réinséré au build
 │   ├── components.css      # Styles des composants (édition manuelle)
-│   └── tokens.css          # ⚙️ GÉNÉRÉ depuis design/tokens.json
+│   └── ui/                 # Bibliothèque : tokens.json (source), tokens.css (⚙️ généré), composants
 ├── design/                 # Design system
-│   ├── tokens.json         # Source de vérité des tokens (DTCG)
-│   ├── build_tokens.py     # tokens.json → src/tokens.css
+│   ├── build_tokens.py     # tokens.json → src/ui/tokens.css
 │   └── DSDS.md             # Conventions (nommage, etc.)
 ├── programme.json          # Données scrapées (committées par CI)
 ├── pdf_state.json          # État du scraper (committé par CI)
@@ -69,7 +68,7 @@ python3 build_ui.py --check  # (CI) échoue si index.html n'est pas à jour avec
 `build_ui.py` régénère aussi la **galerie du design system** (`design.html`) : `python3 tools/serve.py`
 puis ouvrir `http://localhost:4173/design.html`.
 
-- **Changer une couleur / taille / rayon** → `design/tokens.json`, puis `python3 build_ui.py`.
+- **Changer une couleur / taille / rayon** → `src/ui/tokens.json`, puis `python3 build_ui.py`.
 - **Changer un style de composant** → `src/components.css`.
 - **Changer le markup** → `src/template.html` ; **le JavaScript** → `src/app/`.
 ```

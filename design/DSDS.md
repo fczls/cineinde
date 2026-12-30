@@ -70,7 +70,7 @@ Sans convention écrite, chaque nouveau composant — surtout quand c'est un age
 
 ## 2. Règles d'usage des tokens
 
-> **Deux sources, complémentaires.** L'usage *court* de chaque token (« quand l'utiliser ») vit dans `design/tokens.json` (champ `$description`) et s'affiche sur la galerie `design.html` — c'est la source unique, à jour automatiquement. Cette section couvre ce qui **ne tient pas en une ligne** : combinaisons, accessibilité, anti-patterns.
+> **Deux sources, complémentaires.** L'usage *court* de chaque token (« quand l'utiliser ») vit dans `src/ui/tokens.json` (champ `$description`) et s'affiche sur la galerie `design.html` — c'est la source unique, à jour automatiquement. Cette section couvre ce qui **ne tient pas en une ligne** : combinaisons, accessibilité, anti-patterns.
 
 ### Couleur
 
@@ -96,12 +96,12 @@ Sans convention écrite, chaque nouveau composant — surtout quand c'est un age
 
 ### Espacements
 
-- **Grille 2px, valeurs paires uniquement.** Se caler sur `--sp-*` (documentés dans `tokens.json`). Les impairs (3, 5, 7…) sont des accidents — le lint P3 les refusera. Exceptions assumées : positions précises d'animation et hairlines `1px`.
+- **Grille 2px, valeurs paires uniquement.** Se caler sur `--sp-*` (générés depuis `src/ui/tokens.json` ; `var(--sp-*)` pour tout code neuf). Les impairs (3, 5, 7…) sont des accidents — le lint P3 les refusera. Exceptions assumées : positions précises d'animation et hairlines `1px`.
 
 ### Anti-patterns (ce que le lint P3 bloquera)
 
 - ❌ Valeur brute (`#hex`, `rgba()`, `px` de police/rayon/spacing) au lieu d'un `var(--…)` — sauf les one-offs documentés (voir `color-mapping.md`).
-- ❌ Éditer `index.html` ou le bloc `:root` (générés). On édite `src/` / `design/tokens.json` puis `python3 build_ui.py`.
+- ❌ Éditer `index.html` ou le bloc `:root` (générés). On édite `src/` / `src/ui/tokens.json` puis `python3 build_ui.py`.
 - ❌ Créer un token pour une valeur utilisée une seule fois — d'abord se demander si un token existant convient (règle des deux).
 
 ## 3. Contrats de composants

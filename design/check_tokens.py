@@ -77,7 +77,7 @@ def main() -> None:
               file=sys.stderr)
         for n, msg in violations:
             print(f"  {TARGET.name}:{n} : {msg}", file=sys.stderr)
-        print("\nRègles : design/DSDS.md §2. Tokens : design/tokens.json.", file=sys.stderr)
+        print("\nRègles : design/DSDS.md §2. Tokens : src/ui/tokens.json.", file=sys.stderr)
         sys.exit(1)
     print("✓ check_tokens : aucune valeur brute hors tokens.")
 

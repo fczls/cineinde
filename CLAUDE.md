@@ -11,24 +11,24 @@ contrats C1–C6) et `CHANGELOG.md` (chronologie).
 Chaîne de build :
 
 ```
-design/tokens.json ──build_tokens.py──▶ src/tokens.css ─┐
+src/ui/tokens.json ──build_tokens.py──▶ src/ui/tokens.css ─┐
 src/components.css ─────────────────────────────────────┤──build_ui.py──▶ index.html
 src/app/*.js ───────────────────────────────────────────┤   (+ design.html : galerie)
 src/template.html  ─────────────────────────────────────┘
 ```
 
-- **Couleur / taille de police / rayon / spacing** → éditer `design/tokens.json`, puis `python3 build_ui.py`.
+- **Couleur / taille de police / rayon / spacing** → éditer `src/ui/tokens.json`, puis `python3 build_ui.py`.
 - **Style d'un composant** → `src/components.css`.
 - **Markup** → `src/template.html`. **JavaScript** → `src/app/*.js` (réinséré au build à la place des marqueurs `@@JS:…`).
-- Après toute modif de `src/` ou `design/tokens.json` : **`python3 build_ui.py`**, puis commit `index.html` avec les sources.
+- Après toute modif de `src/` ou `src/ui/tokens.json` : **`python3 build_ui.py`**, puis commit `index.html` avec les sources.
 
-Fichiers générés à ne pas éditer : `index.html`, `src/tokens.css`, le bloc `:root` (marqueurs `@tokens`).
+Fichiers générés à ne pas éditer : `index.html`, `src/ui/tokens.css`, le bloc `:root` (marqueurs `@tokens`).
 
 `fiches.json` (onglet Coulisses des fiches) est aussi généré, par `scripts/essai_fiches.py` à chaque run du scraper : ne pas l'éditer à la main.
 
 ### Avant de pousser : le changelog des tokens
 
-**Si un commit de la série à pousser touche `design/tokens.json`**, alors avant `git push` :
+**Si un commit de la série à pousser touche `src/ui/tokens.json`**, alors avant `git push` :
 
 ```
 python3 design/build_tokens_changelog.py && python3 build_ui.py
@@ -57,7 +57,7 @@ pure suppression. Contournement ponctuel : `git push --no-verify`.
 Lire `design/DSDS.md` avant d'écrire du CSS. Dans `src/components.css` :
 
 - **Couleurs, tailles de police, rayons** → toujours `var(--…)`, jamais `#hex` / `rgba()` / `Npx`.
-  Nouveau besoin → ajouter le token à `design/tokens.json`, pas une valeur en dur.
+  Nouveau besoin → ajouter le token à `src/ui/tokens.json`, pas une valeur en dur.
 - **Espacements** (`padding`/`margin`/`gap`) → grille 2px, valeurs paires (littéral px toléré, pas de var).
 - Exceptions couleur (one-offs) : allowlist dans `design/check_tokens.py` + `docs/design-system/color-mapping.md`.
 
@@ -73,7 +73,7 @@ Deux vues, via la bascule en haut de page : **Tokens** (l'échelle actuelle) et 
 (`#changelog` — l'historique des tokens : ajouts, valeurs et notes d'usage modifiées, suppressions).
 
 Le changelog vient de `design/tokens-changelog.json`, **dérivé de l'historique git** de
-`design/tokens.json` — la CI fait un checkout superficiel, d'où un fichier committé plutôt qu'un
+`src/ui/tokens.json` — la CI fait un checkout superficiel, d'où un fichier committé plutôt qu'un
 calcul à la volée. Le script refuse d'ailleurs de tourner sur un clone superficiel, qui produirait
 un historique tronqué. Procédure de mise à jour : § « Avant de pousser » ci-dessus.
 

@@ -1,5 +1,5 @@
 /* @tokens:start */
-/* ⚙️  GÉNÉRÉ depuis design/tokens.json — ne pas éditer à la main.
+/* ⚙️  GÉNÉRÉ depuis src/ui/tokens.json — ne pas éditer à la main.
    Régénérer : python3 design/build_tokens.py */
 :root {
   /* Couleurs */
@@ -54,5 +54,14 @@
   /* Seuils responsive (hors @media) */
   --breakpoint-sm: 480px;
   --breakpoint-md: 820px;
+  /* Espacements */
+  --sp-xs: 4px;
+  --sp-sm: 8px;
+  --sp-md: 12px;
+  --sp-lg: 16px;
+  --sp-xl: 20px;
+  --sp-2xl: 24px;
+  --sp-3xl: 32px;
+  --sp-4xl: 40px;
 }
 /* @tokens:end */
