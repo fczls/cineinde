@@ -68,7 +68,9 @@ pure suppression. Contournement ponctuel : `git push --no-verify`.
 - Ne jamais désactiver une règle, le lint ou un hook sans accord.
 
 Le lint `python3 design/check_tokens.py` fait foi. Un hook `PostToolUse` (`.claude/settings.json`)
-le lance après chaque édition et renvoie les violations — les corriger avant de continuer.
+le lance après chaque édition et renvoie les violations — les corriger avant de continuer. Il tourne aussi avant
+chaque commit (`.githooks/pre-commit`, même `core.hooksPath` que plus haut) et sur chaque pull request
+(`.github/workflows/controles.yml`). Pas de `git commit --no-verify` sans accord.
 
 ## Galerie
 

@@ -23,6 +23,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2026-12-30
 
 ### Ajouté
+- **Garde-fous** : le lint tourne avant chaque commit (`.githooks/pre-commit`, sur le contenu commité) et sur chaque pull request (`.github/workflows/controles.yml`).
 - **Lint** : `design/check_tokens.py` contrôle aussi `src/ui/` (couleurs et valeurs en dur, variables inconnues, variables locales non approuvées) ; tests dans `tests/test_check_tokens_ui.py`.
 - **Tokens** : échelles réduites. Opacité : 0,45 fondu dans 0,5. Interlettrage : trois valeurs (0,05, 0,08, 0,12 em). Interligne : 1,7 supprimé au profit de 1,5 (`src/ui/tokens.json`).
 - **Tokens** : `--sp-*` et `--size-*` fusionnés en une seule échelle `--size-*` (2 à 72 px) ; tailles 36 et 38 px supprimées, et avec elles la taille `sm` de `Button`. Les noms `--size-xs` à `--size-2xl` changent de valeur (`src/ui/tokens.json`, `design/DSDS.md`).

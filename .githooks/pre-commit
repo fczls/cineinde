@@ -1,0 +1,33 @@
+#!/bin/sh
+# Garde-fou : refuse le commit si une valeur brute hors tokens s'y trouve
+# (design/check_tokens.py, règles dans design/DSDS.md §2).
+#
+# Le contrôle porte sur ce qui va être commité (l'index), pas sur les fichiers
+# de travail : une correction non ajoutée avec `git add` ne compte pas.
+#
+# Activation (une fois par clone) :
+#     git config core.hooksPath .githooks
+
+set -e
+
+python=""
+for candidat in python3 /opt/homebrew/bin/python3 /usr/local/bin/python3; do
+	if "$candidat" -c '' >/dev/null 2>&1; then
+		python="$candidat"
+		break
+	fi
+done
+if [ -z "$python" ]; then
+	echo "pre-commit : aucun python3 utilisable — valeurs en dur non contrôlées." >&2
+	exit 0
+fi
+
+copie="$(mktemp -d)"
+trap 'rm -rf "$copie"' EXIT
+git checkout-index --all --prefix="$copie/"
+[ -f "$copie/design/check_tokens.py" ] || exit 0
+
+if ! "$python" -B "$copie/design/check_tokens.py"; then
+	echo "✗ pre-commit : commit refusé. Corriger, puis « git add » et recommencer." >&2
+	exit 1
+fi
