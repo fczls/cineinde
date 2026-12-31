@@ -759,6 +759,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   z-index:500;
 }
 #compactPosterTooltip.visible{opacity:1;transform:scale(1) rotate(-5deg);}
+#compactPosterTooltip.au-clic{transition:none;}
 #compactPosterTooltip .poster-layer{
   position:absolute;inset:0;opacity:0;
   transition:opacity .22s ease,transform .22s ease;
@@ -6401,6 +6402,7 @@ boot();
 
   function show(row, poster) {
     clearTimeout(hideTimer);
+    tooltip.classList.remove('au-clic');
     const src = poster || FALLBACK;
 
     // Position: align with the poster slot (middle column)
@@ -6458,6 +6460,13 @@ boot();
   // `mouseout` n'est garanti, on retire l'affiche nous-mêmes.
   document.addEventListener('click', function(e) {
     if (e.target.closest('.ev-row')) hide();
+    // Liste des séances : la liste disparaît aussitôt, l'affiche ne doit pas traîner seule.
+    if (/** @type {Element} */ (e.target).closest('.ui-row')) {
+      clearTimeout(hideTimer);
+      tooltip.classList.add('au-clic');
+      tooltip.classList.remove('visible');
+      lastRowY = null;
+    }
   });
 })();
 </script>

@@ -356,6 +356,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   z-index:500;
 }
 #compactPosterTooltip.visible{opacity:1;transform:scale(1) rotate(-5deg);}
+#compactPosterTooltip.au-clic{transition:none;}
 #compactPosterTooltip .poster-layer{
   position:absolute;inset:0;opacity:0;
   transition:opacity .22s ease,transform .22s ease;
