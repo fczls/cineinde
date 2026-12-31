@@ -47,7 +47,7 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
 
   test('jour : les flèches avancent et reviennent', async () => {
     await n.aller(PAGE);
-    assert.equal(await n.voit(JOUR, LISTE), true);
+    await n.attendreTexte(JOUR, LISTE);   // la liste arrive en fondu : on l'attend
     assert.equal(await n.voit(DEMAIN, LISTE), false);
     assert.equal(await n.voit('Jour précédent', BARRE), false, 'rien avant aujourd’hui');
     await n.cliquer('Jour suivant', BARRE);
@@ -82,7 +82,7 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
     await n.cliquer('Liste', BARRE);
     await n.cliquer('7J', BARRE);
     await n.attendreTexte(DEMAIN, LISTE);
-    assert.equal(await n.voit(JOUR, LISTE), true);
+    await n.attendreTexte(JOUR, LISTE);   // la liste arrive en fondu : on l'attend
     await n.cliquer('1J', BARRE);
     await n.attendre(`!document.querySelector('.main').innerText.toLowerCase().includes(${JSON.stringify(DEMAIN.toLowerCase())})`, 'le retour à un seul jour');
   });
