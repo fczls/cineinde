@@ -352,7 +352,7 @@ html:not(.motion-ready) .ui-show--pastille.ui-show--resa:is(:hover,:focus-visibl
   .ui-film-cinema{height:var(--size-5xl);}
 }
 @media(prefers-reduced-motion:reduce){.ui-film-halo{transition:none;}}
-/* ListRow — la ligne de la vue liste. La colonne du milieu reçoit l'affiche au survol : environ 192×288 dans 960 px. */
+/* ListRow — la ligne de la vue liste. La colonne du milieu laisse la place à l'affiche que la page montre au survol. */
 .ui-row{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr);align-items:center;box-sizing:border-box;width:100%;margin:0;padding:var(--size-md) 0;
   background:none;border:0;border-bottom:1px solid var(--border);font-family:var(--font-body);line-height:var(--lh-base);color:var(--text);text-align:left;cursor:pointer;transition:background .15s;}
 .ui-row:last-child{border-bottom-color:transparent;}
@@ -360,15 +360,11 @@ html:not(.motion-ready) .ui-show--pastille.ui-show--resa:is(:hover,:focus-visibl
 .ui-row:focus-visible{outline:2px solid var(--gold);}
 .ui-row-titre{padding-right:var(--size-md);font-size:var(--fs-md);font-weight:var(--fw-semibold);text-transform:uppercase;}
 .ui-row-horaires{padding-left:var(--size-md);font-size:var(--fs-sm);color:var(--neutral-hi);}
-.ui-row-place{position:relative;align-self:stretch;}
-.ui-row-affiche{position:absolute;left:0;top:50%;z-index:2;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:var(--radius-md);box-shadow:0 20px 60px var(--scrim-xl),0 0 0 1px var(--border);pointer-events:none;
-  opacity:0;transform:translate(-50%,-50%) scale(.95);transition:opacity .32s cubic-bezier(.25,.46,.45,.94),transform .32s cubic-bezier(.25,.46,.45,.94);}
-@media(hover:hover){.ui-row:hover .ui-row-affiche{opacity:1;transform:translate(-50%,-50%) rotate(-5deg);}}
+.ui-row-place{align-self:stretch;}
 @media(max-width:820px){
   .ui-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
   .ui-row-place{display:none;}
 }
-@media(prefers-reduced-motion:reduce){.ui-row-affiche{transition:none;}}
 /* Hint — bandeau en forme de gélule : pictogramme rond, puis la consigne. */
 .ui-hint{box-sizing:border-box;display:flex;align-items:center;gap:var(--size-md);padding:var(--size-xs);border:1px solid var(--border2);border-radius:var(--radius-pill);}
 .ui-hint-picto{box-sizing:border-box;flex:0 0 auto;width:var(--size-4xl);height:var(--size-4xl);display:flex;align-items:center;justify-content:center;border-radius:var(--radius-pill);border:1px solid var(--neutral-lo);background:var(--bg);color:var(--gold-light);}
@@ -664,22 +660,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 .compact-list{padding:12px 20px 40px;}
 .compact-section{margin-bottom:20px;}
 .compact-section:last-child{margin-bottom:0;}
-.compact-section-header{
-  font-size:var(--fs-sm);font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--compact-red);margin-bottom:10px;
-}
-.compact-section-header em{font-style:italic;font-weight:400;text-transform:lowercase;color:inherit;}
-.compact-row{
-  display:grid;grid-template-columns:1fr 110px 1fr;
-  padding:10px 0;border-bottom:1px solid var(--border);
-  align-items:center;gap:0;cursor:pointer;transition:background .15s;
-}
-.compact-row:hover{background:var(--overlay-sm);}
-.compact-row:last-child{border-bottom:none;}
-.compact-row.active{background:var(--overlay-gold-sm);}
-.compact-title{font-size:var(--fs-md);font-weight:700;text-transform:uppercase;color:var(--text);padding-right:12px;}
-.compact-poster-slot{width:110px;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;}
-.compact-times{font-size:var(--fs-sm);color:var(--neutral-hi);line-height:1.4;padding-left:12px;}
 .week-day-section{margin-bottom:28px;}
 .week-day-section:last-child{margin-bottom:0;}
 .week-day-header{
@@ -764,16 +744,9 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   .cw-day-head{padding:10px 6px;font-size:var(--fs-xs);}
 }
 .week-day-films{display:flex;flex-direction:column;gap:16px;}
-@media(max-width:820px){
-  .compact-row{grid-template-columns:1fr 1fr;}
-  .compact-poster-slot{display:none;}
-  .compact-times{margin-top:2px;}
-}
 @media(max-width:480px){
   #dayNavPrev,#dayNavNext{display:none!important;}
   .compact-list{padding:8px 12px 32px;}
-  .compact-title{font-size:var(--fs-md);}
-  .compact-times{font-size:var(--fs-xs);}
 }
 
 /* ── COMPACT POSTER TOOLTIP ── */
@@ -2272,28 +2245,18 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
  * @property {string} titre
  * @property {[string, ...string[]]} horaires  Ex. « 18:00 », affiché « 18h00 ».
  * @property {string} onclick  Ouvre la fiche du film.
- * @property {string} [affiche]  Montrée au survol, sur ordinateur.
+ * @property {string} [affiche]  Son adresse, pour l'affiche que la page montre au survol.
  */
 
 /** @param {ListRowProps} props  @returns {string} */
 function ListRow({ titre, horaires, onclick, affiche }) {
   /** @param {unknown} v */
   const txt = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const secours = 'assets/visual-fallback.webp';
-  return `<button type="button" class="ui-row" onclick="${txt(onclick)}">`
+  return `<button type="button" class="ui-row" onclick="${txt(onclick)}" data-poster="${txt(affiche || '')}">`
     + `<span class="ui-row-titre">${txt(titre)}</span>`
-    + `<span class="ui-row-place" aria-hidden="true"><img class="ui-row-affiche" data-src="${txt(affiche || secours)}" alt="" onerror="this.onerror=null;this.src='${secours}'"></span>`
+    + '<span class="ui-row-place" aria-hidden="true"></span>'
     + `<span class="ui-row-horaires">${txt(horaires.map(h => h.replace(':', 'h')).join(' · '))}</span></button>`;
 }
-
-// L'affiche n'est demandée qu'au premier survol (ou focus), là où elle se voit.
-if (typeof document !== 'undefined' && document.addEventListener) for (const type of ['mouseover', 'focusin']) document.addEventListener(type, e => {
-  const cible = /** @type {Element} */ (e.target);
-  const image = /** @type {HTMLImageElement|null} */ (cible.closest && cible.closest('.ui-row')?.querySelector('img[data-src]'));
-  if (!image || !window.matchMedia('(hover: hover) and (min-width: 821px)').matches) return;
-  image.src = image.dataset.src || '';
-  image.removeAttribute('data-src');
-});
 // Hint — une consigne courte, avec son pictogramme. Voir hint.md.
 // Il utilise Icon : charger icon.js avant.
 
@@ -3317,6 +3280,13 @@ function getCinemaSectionLabel(cinema) {
   return 'COMÉDIA';
 }
 
+/** Le même nom, en titre de section de la vue liste. */
+function cinemaSectionTitle(cinema) {
+  if (cinema.startsWith('Lumière'))
+    return SectionLabel({ variant: 'cinema', titre: 'Lumière', precision: SHORT_CINEMA[cinema] || cinema.replace('Lumière ', '') });
+  return SectionLabel({ variant: 'cinema', titre: cinema === 'Le Zola' ? 'Le Zola' : 'Comédia' });
+}
+
 function buildCinemaBar() {
   const el = document.getElementById('cinemaBar');
   if (!el) return;
@@ -3765,14 +3735,11 @@ function renderCompactList(films, displayDate) {
     const filmRows = Object.values(byFilm).map(({ film, times }) => {
       times.sort((a,b) => a.h.localeCompare(b.h));
       const timesStr = times.map(s => formatTimeCompact(s.h)).join(' · ');
-      return `<div class="compact-row" onclick="openFilm('${esc(film.titre)}')" data-t="${escAttr(film.titre)}" data-poster="${escAttr(film._poster||'')}">
-        <div class="compact-title">${escHtml(film.titre.toUpperCase())}</div>
-        <div class="compact-poster-slot"></div>
-        <div class="compact-times">${escHtml(timesStr)}</div>
-      </div>`;
+      return ListRow({ titre: film.titre, horaires: /** @type {[string, ...string[]]} */ (times.map(s => s.h)),
+        onclick: `openFilm('${esc(film.titre)}')`, affiche: film._poster || POSTER_FALLBACK });
     }).join('');
     html += `<div class="compact-section">
-      <div class="compact-section-header">${getCinemaSectionLabel(cinema)}</div>
+      ${cinemaSectionTitle(cinema)}
       ${filmRows}
     </div>`;
   });
@@ -4052,8 +4019,8 @@ function openFilm(titre) {
   _openFilmTitre = titre;
   pushRoute();
   const applyOpen = () => {
-    document.querySelectorAll('.film-card, .compact-row').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('.film-card, .compact-row').forEach(c => {
+    document.querySelectorAll('.film-card').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.film-card').forEach(c => {
       if (c.dataset.t && normalizeTitle(c.dataset.t) === normalizeTitle(titre)) c.classList.add('active');
     });
     renderDetail(film);
@@ -4103,7 +4070,7 @@ function closeDetail() {
     document.querySelector('.app')?.classList.remove('has-detail');
     document.body.classList.remove('detail-open');
     document.getElementById('sidePanel')?.classList.remove('open');
-    document.querySelectorAll('.film-card, .compact-row, .cw-film-label, .cw-times').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.film-card, .cw-film-label, .cw-times').forEach(c => c.classList.remove('active'));
     // .main redevient visible : forcer le reflow puis restaurer la position de
     // scroll de façon SYNCHRONE. La liste ne remonte pas, et la carte reprend sa
     // place à l'écran → cible correcte du FLIP de fermeture.
@@ -6382,7 +6349,7 @@ async function boot() {
   document.querySelector('.main').addEventListener('click', function(e) {
     if (!document.body.classList.contains('detail-open')) return;
     if (e.target.closest('#secEvents')) return;
-    if (!e.target.closest('.film-card, .compact-row, .cw-film-label, .cw-times')) closeDetail();
+    if (!e.target.closest('.film-card, .ui-row, .cw-film-label, .cw-times')) closeDetail();
   });
 }
 
@@ -6428,7 +6395,7 @@ boot();
   let lastSrc = '';
   let lastRowY = null;
 
-  const ROWS = '.compact-row, .ev-row';
+  const ROWS = '.ui-row, .ev-row';
   // Au doigt, le « survol » simulé resterait collé après l'ouverture du détail.
   const peutSurvoler = window.matchMedia('(hover: hover)');
 
@@ -6437,7 +6404,7 @@ boot();
     const src = poster || FALLBACK;
 
     // Position: align with the poster slot (middle column)
-    const slot = row.querySelector('.compact-poster-slot');
+    const slot = row.querySelector('.ui-row-place');
     const rect = slot ? slot.getBoundingClientRect() : row.getBoundingClientRect();
     const TW = 193, TH = 289;
     // Ligne d'évènement : pas de colonne réservée, et le titre est à gauche —

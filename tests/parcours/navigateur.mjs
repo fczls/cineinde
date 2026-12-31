@@ -55,6 +55,8 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
 
   const profil = mkdtempSync(join(tmpdir(), 'parcours-'));
   const chrome = spawn(executable, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profil}`, '--no-first-run',
+    // Une souris, sur toutes les machines : sous Linux sans écran, Chrome dit n'en avoir aucune et rien ne se survole.
+    '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4',
     '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', 'about:blank'], { env: { ...process.env, TZ: 'Europe/Paris' } });
   const port = await new Promise((ok, non) => {
     let sortie = '';
@@ -106,6 +108,12 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
     },
     voit: (nom, dans = 'body') => lire(`!!${trouver(nom, dans)}`),
     async attendreTexte(nom, dans = 'body') { await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » dans ${dans}`); },
+    /** La souris posée sur l'élément, sans cliquer. */
+    async survoler(nom, dans = 'body') {
+      await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » à survoler dans ${dans}`);
+      const { x, y } = await lire(`(() => { const r = ${trouver(nom, dans)}.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+      await envoyer('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    },
     /** Vrai clic de souris au centre de l'élément : ce qui le recouvre reçoit le clic, comme pour un visiteur. */
     async cliquer(nom, dans = 'body') {
       await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » à cliquer dans ${dans}`);

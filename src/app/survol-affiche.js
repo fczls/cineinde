@@ -11,7 +11,7 @@
   let lastSrc = '';
   let lastRowY = null;
 
-  const ROWS = '.compact-row, .ev-row';
+  const ROWS = '.ui-row, .ev-row';
   // Au doigt, le « survol » simulé resterait collé après l'ouverture du détail.
   const peutSurvoler = window.matchMedia('(hover: hover)');
 
@@ -20,7 +20,7 @@
     const src = poster || FALLBACK;
 
     // Position: align with the poster slot (middle column)
-    const slot = row.querySelector('.compact-poster-slot');
+    const slot = row.querySelector('.ui-row-place');
     const rect = slot ? slot.getBoundingClientRect() : row.getBoundingClientRect();
     const TW = 193, TH = 289;
     // Ligne d'évènement : pas de colonne réservée, et le titre est à gauche —

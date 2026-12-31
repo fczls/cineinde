@@ -650,6 +650,13 @@ function getCinemaSectionLabel(cinema) {
   return 'COMÉDIA';
 }
 
+/** Le même nom, en titre de section de la vue liste. */
+function cinemaSectionTitle(cinema) {
+  if (cinema.startsWith('Lumière'))
+    return SectionLabel({ variant: 'cinema', titre: 'Lumière', precision: SHORT_CINEMA[cinema] || cinema.replace('Lumière ', '') });
+  return SectionLabel({ variant: 'cinema', titre: cinema === 'Le Zola' ? 'Le Zola' : 'Comédia' });
+}
+
 function buildCinemaBar() {
   const el = document.getElementById('cinemaBar');
   if (!el) return;
@@ -1098,14 +1105,11 @@ function renderCompactList(films, displayDate) {
     const filmRows = Object.values(byFilm).map(({ film, times }) => {
       times.sort((a,b) => a.h.localeCompare(b.h));
       const timesStr = times.map(s => formatTimeCompact(s.h)).join(' · ');
-      return `<div class="compact-row" onclick="openFilm('${esc(film.titre)}')" data-t="${escAttr(film.titre)}" data-poster="${escAttr(film._poster||'')}">
-        <div class="compact-title">${escHtml(film.titre.toUpperCase())}</div>
-        <div class="compact-poster-slot"></div>
-        <div class="compact-times">${escHtml(timesStr)}</div>
-      </div>`;
+      return ListRow({ titre: film.titre, horaires: /** @type {[string, ...string[]]} */ (times.map(s => s.h)),
+        onclick: `openFilm('${esc(film.titre)}')`, affiche: film._poster || POSTER_FALLBACK });
     }).join('');
     html += `<div class="compact-section">
-      <div class="compact-section-header">${getCinemaSectionLabel(cinema)}</div>
+      ${cinemaSectionTitle(cinema)}
       ${filmRows}
     </div>`;
   });
@@ -1385,8 +1389,8 @@ function openFilm(titre) {
   _openFilmTitre = titre;
   pushRoute();
   const applyOpen = () => {
-    document.querySelectorAll('.film-card, .compact-row').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('.film-card, .compact-row').forEach(c => {
+    document.querySelectorAll('.film-card').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.film-card').forEach(c => {
       if (c.dataset.t && normalizeTitle(c.dataset.t) === normalizeTitle(titre)) c.classList.add('active');
     });
     renderDetail(film);
@@ -1436,7 +1440,7 @@ function closeDetail() {
     document.querySelector('.app')?.classList.remove('has-detail');
     document.body.classList.remove('detail-open');
     document.getElementById('sidePanel')?.classList.remove('open');
-    document.querySelectorAll('.film-card, .compact-row, .cw-film-label, .cw-times').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.film-card, .cw-film-label, .cw-times').forEach(c => c.classList.remove('active'));
     // .main redevient visible : forcer le reflow puis restaurer la position de
     // scroll de façon SYNCHRONE. La liste ne remonte pas, et la carte reprend sa
     // place à l'écran → cible correcte du FLIP de fermeture.
@@ -3715,7 +3719,7 @@ async function boot() {
   document.querySelector('.main').addEventListener('click', function(e) {
     if (!document.body.classList.contains('detail-open')) return;
     if (e.target.closest('#secEvents')) return;
-    if (!e.target.closest('.film-card, .compact-row, .cw-film-label, .cw-times')) closeDetail();
+    if (!e.target.closest('.film-card, .ui-row, .cw-film-label, .cw-times')) closeDetail();
   });
 }
 

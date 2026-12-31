@@ -22,7 +22,7 @@ Les nombres sont ceux de `components.css`, rangés d'après le nom des classes (
 |---|---|---|---|---|---|
 | 0 | **Socle** (fait) : `build_ui.py` inclut `src/ui/` depuis une liste unique ; comparaison visuelle automatique | 0 | tous | aucun | les 8 actuels suffisent |
 | 1 | **Messages et chargement** (fait ; les intitulés d'évènements passent à l'étape 6) | 7 | `Skeleton`, `EmptyState`, `SectionLabel`, `Tag` | aucun | jour sans séance, chargement en échec |
-| 2 | **Liste** | 27 | `ListRow`, `SectionLabel` | aucun | survol de l'affiche, filtre par cinéma |
+| 2 | **Liste** (fait ; l'affiche glissante du site est gardée) | 27 | `ListRow`, `SectionLabel` | aucun | survol de l'affiche, filtre par cinéma |
 | 3 | **Cartes** | 70 | `FilmCard`, `Showtime`, `Tag` | aucun | **lien de réservation**, séance passée |
 | 4 | **Barre et navigation** | 88 | `Button`, `SegmentedControl`, `Stepper`, `Menu`, `Icon` | barre des cinémas et menus mobiles (à définir) | cinémas, menus sur téléphone, clavier |
 | 5 | **Fiche d'un film** | 153 | `Button`, `Tag`, `SectionLabel`, `Showtime`, `Hint`, `InfoField` | `Tabs`, `EventBanner`, `Podium`, visuel de fiche | onglets, prix, évènement déplié, lien direct |
