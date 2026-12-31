@@ -1,0 +1,6 @@
+/* Stepper — la piste des sélecteurs de date et de mois du site ; flèches et valeur viennent de Button et Menu. */
+.ui-step{display:inline-flex;align-items:center;gap:var(--size-2xs);padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);}
+.ui-step-fleche{display:inline-flex;}
+.ui-step-fleche[hidden]{display:none;}
+/* sur téléphone, comme le site : la valeur sans son icône */
+@media(max-width:820px){.ui-step .ui-menu .ui-btn-icon{display:none;}}

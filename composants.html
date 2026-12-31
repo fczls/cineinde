@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="src/ui/emptyState.css">
 <link rel="stylesheet" href="src/ui/menu.css">
 <link rel="stylesheet" href="src/ui/segmentedControl.css">
+<link rel="stylesheet" href="src/ui/stepper.css">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:var(--fs-md);padding:var(--size-3xl) var(--size-lg);}
@@ -86,6 +87,7 @@
   .scene-libre .zoom{width:max-content;--echelle:1;}
   .zoom .ui-menu{display:flex;flex-direction:column;align-items:flex-start;gap:var(--size-sm);}
   .zoom .ui-menu-liste{display:block;position:static;}
+  .zoom .ui-step .ui-menu-liste{display:none;}
   .zoom .ui-vide{width:380px;margin:0;}
   .note{margin-top:var(--size-md);}
   h2.chapeau{font-size:var(--fs-3xl);font-weight:400;border-top:1px solid var(--border2);padding-top:var(--size-3xl);}
@@ -117,7 +119,7 @@
         <li><a href="#emptystate" data-route="emptystate">EmptyState</a></li>
         <li><a href="#menu" data-route="menu">Menu</a></li>
         <li><a href="#segmentedcontrol" data-route="segmentedcontrol">SegmentedControl</a></li>
-        <li class="a-faire"><span>Stepper<span class="sr">, à faire</span></span></li>
+        <li><a href="#stepper" data-route="stepper">Stepper</a></li>
         <li class="a-faire"><span>SectionLabel<span class="sr">, à faire</span></span></li>
         <li class="a-faire"><span>Skeleton<span class="sr">, à faire</span></span></li>
         <li class="a-faire"><span>FilmCard<span class="sr">, à faire</span></span></li>
@@ -137,7 +139,7 @@
       <li class="carte"><div class="apercu" id="apercu-emptystate" inert aria-hidden="true"></div><h2><a href="#emptystate">EmptyState</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-menu" inert aria-hidden="true"></div><h2><a href="#menu">Menu</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-segmentedcontrol" inert aria-hidden="true"></div><h2><a href="#segmentedcontrol">SegmentedControl</a></h2><p>disponible</p></li>
-      <li class="carte a-faire"><h2>Stepper<span class="sr">, à faire</span></h2></li>
+      <li class="carte"><div class="apercu" id="apercu-stepper" inert aria-hidden="true"></div><h2><a href="#stepper">Stepper</a></h2><p>disponible</p></li>
       <li class="carte a-faire"><h2>SectionLabel<span class="sr">, à faire</span></h2></li>
       <li class="carte a-faire"><h2>Skeleton<span class="sr">, à faire</span></h2></li>
       <li class="carte a-faire"><h2>FilmCard<span class="sr">, à faire</span></h2></li>
@@ -225,6 +227,14 @@
     <h2 class="chapeau">Règles et contraintes</h2>
     <section class="regles" data-md="src/ui/segmentedControl.md" aria-label="Règles d'usage"></section>
   </div>
+  <div id="v-stepper" hidden>
+    <h1>Stepper</h1>
+    <p>Une valeur entre deux flèches. Avancez : la flèche « précédent » apparaît ; au bout, « suivant » disparaît.</p>
+    <h2>Cas d'usage</h2>
+    <div class="panneau" id="stepper-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/stepper.md" aria-label="Règles d'usage"></section>
+  </div>
   <div id="v-menu" hidden>
     <h1>Menu</h1>
     <p>Une liste de choix qui s'ouvre sous un bouton. Essayez à la souris et au clavier.</p>
@@ -242,6 +252,7 @@
 <script src="src/ui/emptyState.js"></script>
 <script src="src/ui/menu.js"></script>
 <script src="src/ui/segmentedControl.js"></script>
+<script src="src/ui/stepper.js"></script>
 <script>
 (function () {
   /** @type {Array<'plein'|'contour'|'discret'|'or'|'gris'|'verre'|'image'>} */
@@ -330,6 +341,23 @@
     + '</div></div>';
   demo('#demo-periode').hidden = true;
   id('apercu-segmentedcontrol').innerHTML = vues();
+
+  // ── Page Stepper ── quatre jours d'essai.
+  const jours = [['AUJ 31', "Aujourd'hui", 31], ['VEN 1', 'vendredi 1 janvier', 1], ['SAM 2', 'samedi 2 janvier', 2], ['DIM 3', 'dimanche 3 janvier', 3]];
+  let jour = 0;
+  const pas = (ident, attenue = false) => Stepper({ id: ident, label: 'Jour', valeur: 'AUJ 31', attenue,
+    precedent: { label: 'Jour précédent', onclick: 'demoJour(-1)', cache: true },
+    suivant: { label: 'Jour suivant', onclick: 'demoJour(1)' },
+    elements: /** @type {[MenuElement]} */ (jours.map(([, l, n], i) => ({ label: String(l), numero: Number(n), onclick: `demoAller(${i})` }))), choisi: 0 });
+  const aller = i => {
+    if (i < 0 || i >= jours.length || i === jour) return;
+    const sens = i > jour ? 1 : -1;
+    jour = i;
+    changerStepper(/** @type {HTMLElement} */ (document.getElementById('demo-jour')), { valeur: String(jours[i][0]), sens, choisi: i, precedent: i > 0, suivant: i < jours.length - 1 });
+  };
+  Object.assign(window, { demoJour: d => aller(jour + d), demoAller: aller });
+  id('stepper-cas').innerHTML = `<div class="rang"><div class="rang-items">` + pas('demo-jour') + pas('ex-attenue', true) + '</div></div>';
+  id('apercu-stepper').innerHTML = pas('apercu-pas');
 
   // ── Page Menu ──
   id('menu-cas').innerHTML = `<div class="rang"><div class="rang-items">` + Menu({ id: 'ex-jours', bouton: { label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true },
@@ -481,6 +509,13 @@
       noms: { '.ui-seg': 'Piste' },
       variantes: [['piste', '.ui-seg'], ['choix', '.ui-btn']],
     },
+    stepper: {
+      echelle: 2, exemple: () => pas('anat-pas').replace(' hidden>', '>'),
+      parties: [['[data-cote="precedent"]', 'Flèche (Button)', 'gauche'], ['.ui-menu > .ui-btn', 'Valeur : ouvre la liste (Menu)', 'haut'], ['[data-cote="suivant"]', 'Flèche, cachée si impossible', 'droite']],
+      cible: '.ui-step', css: 'stepper.css',
+      noms: { '.ui-step': 'Piste' },
+      variantes: [['piste', '.ui-step'], ['flèche', '.ui-step-fleche .ui-btn']],
+    },
     menu: {
       echelle: 1.5, exemple: () => Menu({ id: 'anat-menu', bouton: { label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true }, elements: /** @type {[MenuElement, MenuElement]} */ (dates), choisi: 0 }),
       parties: [['.ui-btn', 'Bouton d’ouverture (Button)', 'haut'], ['.ui-menu-liste', 'Liste', 'gauche'], ['[aria-current]', 'Choix actuel', 'droite'], ['.ui-menu-element:not([aria-current]) .ui-menu-numero', 'Numéro (option)', 'bas']],
@@ -576,7 +611,7 @@
   id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
   let pret = false;
   const montrer = () => {
-    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol'].includes(location.hash) ? location.hash.slice(1) : '';
+    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper'].includes(location.hash) ? location.hash.slice(1) : '';
     id('v-accueil').hidden = route !== '';
     id('v-button').hidden = route !== 'button';
     id('v-icon').hidden = route !== 'icon';
@@ -584,6 +619,7 @@
     id('v-showtime').hidden = route !== 'showtime';
     id('v-emptystate').hidden = route !== 'emptystate';
     id('v-menu').hidden = route !== 'menu';
+    id('v-stepper').hidden = route !== 'stepper';
     id('v-segmentedcontrol').hidden = route !== 'segmentedcontrol';
     document.querySelectorAll('nav a').forEach(a => a.dataset.route === route
       ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));

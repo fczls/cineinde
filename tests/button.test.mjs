@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
-const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}\n${lire('segmentedControl.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl };`)();
+const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}\n${lire('segmentedControl.js')}\n${lire('stepper.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper };`)();
 let vert = 0;
 const test = (nom, fn) => {
   try { fn(); vert++; console.log(`  ✓ ${nom}`); }
@@ -88,5 +88,13 @@ test('bascule : un groupe nommé, des Button, un seul actif', () => {
   assert.equal(h.match(/ui-btn--discret/g).length, 2);
   assert.equal(h.match(/aria-pressed="true"/g).length, 1);
   assert.match(h, /aria-pressed="true" onclick="b\(\)"/);
+});
+test('pas à pas : deux flèches nommées autour d’un Menu, la flèche impossible est cachée', () => {
+  const h = Stepper({ id: 's', label: 'Jour', valeur: 'AUJ 31', precedent: { label: 'Avant', onclick: 'a()', cache: true },
+    suivant: { label: 'Après', onclick: 'b()' }, elements: [{ label: 'x', onclick: 'c()' }] });
+  assert.match(h, /data-cote="precedent" hidden>/);
+  assert.match(h, /data-cote="suivant">/);
+  assert.match(h, /aria-label="Après"/);
+  assert.match(h, /class="ui-menu" id="s-menu"/);
 });
 console.log(`\n${vert} tests OK`);

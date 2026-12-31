@@ -20,7 +20,7 @@ Deux choix ou plus, toujours visibles, dont un seul est actif.
 |---|---|---|
 | Longue liste de choix | `Menu` | disponible |
 | Une action seule | `Button` | disponible |
-| Avancer ou reculer d'un jour | `Stepper` | pas encore dans la bibliothèque |
+| Avancer ou reculer d'un jour | `Stepper` | disponible |
 
 ## Réglages
 
