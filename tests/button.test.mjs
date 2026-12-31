@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
-const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}\n${lire('segmentedControl.js')}\n${lire('stepper.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper };`)();
+const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}\n${lire('segmentedControl.js')}\n${lire('stepper.js')}\n${lire('sectionLabel.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel };`)();
 let vert = 0;
 const test = (nom, fn) => {
   try { fn(); vert++; console.log(`  ✓ ${nom}`); }
@@ -96,5 +96,10 @@ test('pas à pas : deux flèches nommées autour d’un Menu, la flèche impossi
   assert.match(h, /data-cote="suivant">/);
   assert.match(h, /aria-label="Après"/);
   assert.match(h, /class="ui-menu" id="s-menu"/);
+});
+test('titre de section : un vrai titre, texte échappé, précision en italique', () => {
+  assert.equal(SectionLabel({ titre: '<b>' }), '<h2 class="ui-sec ui-sec--filet">&lt;b&gt;</h2>');
+  assert.equal(SectionLabel({ variant: 'cinema', titre: 'Lumière', precision: 'Terreaux', niveau: 3 }),
+    '<h3 class="ui-sec ui-sec--cinema">Lumière <em>Terreaux</em></h3>');
 });
 console.log(`\n${vert} tests OK`);

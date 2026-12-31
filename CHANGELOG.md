@@ -23,6 +23,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2026-12-30
 
 ### Ajouté
+- **SectionLabel** (`src/ui/sectionLabel.js`, `.css`, `.md`) : titres de section en trois formes (`filet`, `cinema`, `encart`). Pas encore utilisé par la page.
 - **Stepper** (`src/ui/stepper.js`, `.css`, `.md`) : les sélecteurs de date et de mois du site (flèches `Button`, valeur `Menu`), avec leurs mouvements. Pas encore utilisé par la page.
 - **SegmentedControl** (`src/ui/segmentedControl.js`, `.css`, `.md`) : les bascules du site (Séances/Évènements, Détaillée/Liste, 1J/7J), construites avec `Button`, avec fond qui glisse, repli texte/icône et apparition selon le contexte. Pas encore utilisé par la page.
 - **Garde-fous** : le lint tourne avant chaque commit (`.githooks/pre-commit`, sur le contenu commité) et sur chaque pull request (`.github/workflows/controles.yml`).

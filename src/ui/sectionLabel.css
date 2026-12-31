@@ -1,0 +1,11 @@
+/* SectionLabel — les titres de section du site, ramenés à trois formes. */
+.ui-sec{margin:0 0 var(--size-md);font-family:var(--font-body);font-size:var(--fs-sm);font-weight:var(--fw-medium);line-height:var(--lh-base);letter-spacing:var(--ls-md);text-transform:uppercase;}
+/* filet : un jour, une liste de séances */
+.ui-sec--filet{padding-bottom:var(--size-sm);border-bottom:1px solid var(--border);color:var(--text-3);}
+.ui-sec--filet.ui-sec--accent{color:var(--gold);}
+/* cinema : le nom d'un cinéma, sa salle en italique */
+.ui-sec--cinema{margin-bottom:var(--size-sm);font-weight:var(--fw-semibold);color:var(--compact-red);}
+.ui-sec--cinema em{font-weight:var(--fw-regular);text-transform:lowercase;}
+/* encart : une grande partie de la page Évènements */
+.ui-sec--encart{display:flex;align-items:center;box-sizing:border-box;width:fit-content;height:var(--size-4xl);margin:0 auto var(--size-2xl);padding:0 var(--size-xl);
+  border:1px solid var(--border2);border-radius:var(--radius-pill);font-family:var(--font-display-italic);font-style:italic;font-size:var(--fs-md);font-weight:var(--fw-regular);letter-spacing:normal;text-transform:none;color:var(--text-2);}

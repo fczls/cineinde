@@ -25,7 +25,7 @@ Une étiquette qui informe et ne se clique pas.
 |---|---|---|
 | Cliquer pour agir ou filtrer | `Button` | disponible |
 | Horaire de séance | `Showtime` | pas encore dans la bibliothèque |
-| Titre de section | `SectionLabel` | pas encore dans la bibliothèque |
+| Titre de section | `SectionLabel` | disponible |
 | Texte simple | du texte | disponible |
 
 ## Réglages
