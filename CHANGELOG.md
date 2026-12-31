@@ -23,6 +23,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2026-12-30
 
 ### Ajouté
+- **Vue liste** : au clic sur un film, l'affiche du survol disparaît immédiatement (environ 0,4 s auparavant).
 - **Vue liste sur la bibliothèque** : les lignes utilisent `ListRow` et les titres de cinéma `SectionLabel` (titres en 600, lignes un peu plus hautes, heures plus grandes sur téléphone). L'affiche glissante du survol est conservée ; `ListRow` ne porte plus sa propre image. L'ancien CSS est supprimé.
 - **Messages et chargement sur la bibliothèque** : les messages « rien à afficher » utilisent `EmptyState` (la bobine remplace l'emoji ; « Aucune séance programmée ce jour » passe dans un encart) et le chargement utilise `Skeleton`. L'ancien CSS est supprimé.
 - **Le site charge la bibliothèque** : `build_ui.py` inclut les composants listés dans `src/ui/composants.json` (affichage inchangé, page plus lourde d'environ 18 Ko compressés). `npm run visuel` compare 12 écrans à `origin/main`, pixel par pixel.

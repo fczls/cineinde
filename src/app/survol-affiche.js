@@ -17,6 +17,7 @@
 
   function show(row, poster) {
     clearTimeout(hideTimer);
+    tooltip.classList.remove('au-clic');
     const src = poster || FALLBACK;
 
     // Position: align with the poster slot (middle column)
@@ -74,5 +75,12 @@
   // `mouseout` n'est garanti, on retire l'affiche nous-mêmes.
   document.addEventListener('click', function(e) {
     if (e.target.closest('.ev-row')) hide();
+    // Liste des séances : la liste disparaît aussitôt, l'affiche ne doit pas traîner seule.
+    if (/** @type {Element} */ (e.target).closest('.ui-row')) {
+      clearTimeout(hideTimer);
+      tooltip.classList.add('au-clic');
+      tooltip.classList.remove('visible');
+      lastRowY = null;
+    }
   });
 })();
