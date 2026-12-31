@@ -11,20 +11,22 @@
  * @property {Record<`data-${string}` | `aria-${string}`, string>} [attrs]  Ni `class` ni `style`.
  */
 /**
- * Contenu et taille (32, 36, 44, 48 ou 72 px ; défaut md). `iconSize` : 16 (sm) ou 18 px (md). `icon` : un nom d'`Icon`,
+ * Contenu et taille (32, 40, 48 ou 72 px ; défaut md). `iconSize` : 16 (sm) ou 18 px (md). `icon` : un nom d'`Icon`,
  * pas un dessin collé. `iconEnd` : icône après le texte. `xl` : icône seule.
  * @typedef {(
- *     {size?: 'xs'|'sm'|'md'|'lg', icon: IconName, iconSize?: 'sm'|'md', iconOnly: true, iconEnd?: never}
- *   | {size?: 'xs'|'sm'|'md'|'lg', icon: IconName, iconSize?: 'sm'|'md', iconOnly?: false, iconEnd?: boolean}
- *   | {size?: 'xs'|'sm'|'md'|'lg', icon?: never, iconSize?: never, iconOnly?: false, iconEnd?: never}
- *   | {size: 'xl', icon: IconName, iconSize?: never, iconOnly: true, iconEnd?: never}
+ *     {size?: 'xs'|'md'|'lg', icon: IconName, iconSize?: 'sm'|'md', iconOnly: true, iconEnd?: never, compact?: never}
+ *   | {size?: 'md', icon: IconName, iconSize?: 'sm'|'md', iconOnly?: false, iconEnd?: never, compact: true}
+ *   | {size?: 'xs'|'md'|'lg', icon: IconName, iconSize?: 'sm'|'md', iconOnly?: false, iconEnd?: boolean, compact?: never}
+ *   | {size?: 'xs'|'md'|'lg', icon?: never, iconSize?: never, iconOnly?: false, iconEnd?: never, compact?: never}
+ *   | {size: 'xl', icon: IconName, iconSize?: never, iconOnly: true, iconEnd?: never, compact?: never}
  * )} ButtonContenu
  */
 /**
  * Variante (défaut : contour). `pressed` : bouton à deux états (filtre, vue active).
  * @typedef {(
- *     {variant?: 'contour'|'discret', pressed?: boolean}
- *   | {variant: 'plein'|'image'|'or'|'gris'|'verre', pressed?: never}
+ *     {variant?: 'contour', pressed?: boolean, pressedStyle?: 'plein', opaque?: boolean}
+ *   | {variant: 'discret', pressed?: boolean, pressedStyle?: never, opaque?: never}
+ *   | {variant: 'plein'|'image'|'or'|'gris'|'verre', pressed?: never, pressedStyle?: never, opaque?: never}
  * )} ButtonApparence
  */
 /**
@@ -40,14 +42,14 @@
 function Button(props) {
   const {
     label, variant = 'contour', size = 'md', icon, iconOnly = false, iconEnd = false,
-    iconSize = 'sm', pressed, disabled = false, loading = false, href, newTab = false, id, onclick, attrs = {},
+    iconSize = 'sm', compact = false, pressedStyle, opaque = false, pressed, disabled = false, loading = false, href, newTab = false, id, onclick, attrs = {},
   } = props;
   /** @param {string} s */
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const inactif = disabled || loading;
   const lien = href !== undefined;
 
-  const a = [`class="ui-btn ui-btn--${variant} ui-btn--${size}${iconOnly ? ' ui-btn--icon' : ''}"`];
+  const a = [`class="ui-btn ui-btn--${variant} ui-btn--${size}${iconOnly ? ' ui-btn--icon' : ''}${compact ? ' ui-btn--compact' : ''}${opaque ? ' ui-btn--opaque' : ''}${pressedStyle ? ' ui-btn--actif-plein' : ''}"`];
   if (id) a.push(`id="${esc(id)}"`);
   if (lien) {
     // Un lien inactif n'a pas de `href` : il ne se suit ni au clic ni au clavier.
@@ -67,7 +69,7 @@ function Button(props) {
   }
 
   const picto = icon ? `<span class="ui-btn-icon" aria-hidden="true">${Icon({ name: icon, size: size === 'xl' ? 'lg' : iconSize })}</span>` : '';
-  const texte = iconOnly ? '' : `<span>${esc(label)}</span>`;
+  const texte = iconOnly ? '' : `<span${compact ? ' class="ui-btn-label"' : ''}>${esc(label)}</span>`;
   const contenu = iconEnd ? texte + picto : picto + texte;
   const roue = loading ? '<span class="ui-btn-spinner" aria-hidden="true"></span>' : '';
   const balise = lien ? 'a' : 'button';

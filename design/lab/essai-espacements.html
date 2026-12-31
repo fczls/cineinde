@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CinéInde — Essai des espacements</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../src/ui/tokens.css">
+<link rel="stylesheet" href="../../src/ui/button.css">
+<link rel="stylesheet" href="../../src/ui/tag.css">
+<link rel="stylesheet" href="../../src/ui/showtime.css">
+<link rel="stylesheet" href="../../src/ui/emptyState.css">
+<link rel="stylesheet" href="../../src/ui/menu.css">
+<style>
+  /* Page d'essai jetable : les valeurs à comparer sont écrites ici, les composants ne sont pas modifiés. */
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:var(--fs-md);padding:32px 16px;max-width:1040px;margin:0 auto;}
+  h1{font-weight:400;font-size:var(--fs-3xl);}
+  h2{font-weight:500;font-size:var(--fs-2xl);margin-top:40px;border-top:1px solid var(--border2);padding-top:24px;}
+  h3{font-weight:500;font-size:var(--fs-lg);margin:24px 0 8px;}
+  p{color:var(--text-2);margin-top:8px;}
+  .choix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  figure{border:1px solid var(--border2);border-radius:var(--radius-lg);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:12px;}
+  figure.actuel{border-style:dashed;}
+  figcaption{color:var(--text-2);text-align:center;}
+  .objet{flex:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;width:100%;}
+  .objet .ui-vide{margin:0;width:100%;}
+  .objet .ui-menu-liste{display:block;position:static;}
+  @media(max-width:700px){.choix{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<h1>Essai des espacements</h1>
+<p>Chaque ligne change une seule valeur, à taille réelle. À gauche (pointillés) la valeur d'origine, à droite les deux valeurs déjà disponibles en token. Répondez par le numéro de la ligne et la valeur, par exemple « 1 : 8 ».</p>
+<main id="essais"></main>
+<script src="../../src/ui/icon.js"></script>
+<script src="../../src/ui/button.js"></script>
+<script src="../../src/ui/tag.js"></script>
+<script src="../../src/ui/showtime.js"></script>
+<script src="../../src/ui/emptyState.js"></script>
+<script src="../../src/ui/menu.js"></script>
+<script>
+const etiquettes = () => Tag({ label: 'Comoedia' }) + Tag({ label: 'Festival', variant: 'plein' });
+const pastilles = () => ['14:00', '18:00', '20:45'].map(h => Showtime({ variant: 'pastille', heure: h, version: 'VOSTFR' })).join('');
+let n = 0;
+const liste = () => Menu({ id: 'm' + (++n), bouton: { label: 'Dates' }, choisi: 0,
+  elements: [{ label: "Aujourd'hui", numero: 31, onclick: '' }, { label: 'vendredi 1 janvier', numero: 1, onclick: '' }, { label: 'samedi 2 janvier', numero: 2, onclick: '' }] });
+const vide = () => EmptyState({ titre: "Plus de séances aujourd'hui", message: 'Voici le programme de demain.', action: { label: 'Demain', onclick: '' } });
+const or = () => Button({ label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true });
+
+// [composant, [libellé, valeur actuelle, deux essais, règle CSS, exemple]]
+const essais = [
+  ['Tag', [
+    ['Marge haut et bas', 6, [4, 8], '.ui-tag{padding-block:$px}', etiquettes],
+    ['Marge sur les côtés', 14, [12, 16], '.ui-tag{padding-inline:$px}', etiquettes]]],
+  ['Showtime (pastille)', [
+    ['Marge haut et bas', 6, [4, 8], '.ui-show--pastille{padding-block:$px}', pastilles],
+    ['Marge sur les côtés', 10, [8, 12], '.ui-show--pastille{padding-inline:$px}', pastilles],
+    ['Écart entre heure et version', 6, [4, 8], '.ui-show--pastille{gap:$px}', pastilles]]],
+  ['Menu', [
+    ['Marge haut et bas d’une ligne', 10, [8, 12], '.ui-menu-element{padding-block:$px}', liste],
+    ['Écart entre numéro et libellé', 10, [8, 12], '.ui-menu-element{gap:$px}', liste]]],
+  ['EmptyState', [
+    ['Marge haut et bas de l’encart', 28, [24, 32], '.ui-vide{padding-block:$px}', vide],
+    ['Espace au-dessus du texte', 6, [4, 8], '.ui-vide-texte{margin-top:$px}', vide],
+    ['Espace au-dessus du bouton', 18, [16, 20], '.ui-vide-action{margin-top:$px}', vide]]],
+  ['Button', [
+    ['xs : marge sur les côtés', 18, [16, 20], '.ui-btn--xs{padding-inline:$px}', () => Button({ label: 'Demain', size: 'xs', variant: 'plein' }) + Button({ label: 'Voir plus', size: 'xs' })],
+    ['sur image : marge sur les côtés', 18, [16, 20], '.ui-btn--image.ui-btn--md{padding-inline:$px}', () => Button({ label: 'Voir le détail', variant: 'image' })],
+    ['or : écart entre libellé et icône', 10, [8, 12], '.ui-btn--or .ui-btn-content{gap:$px}', or]]],
+];
+
+let ligne = 0, styles = '', html = '';
+essais.forEach(([composant, lignes]) => {
+  html += `<h2>${composant}</h2>`;
+  lignes.forEach(([titre, actuel, autres, regle, exemple]) => {
+    const num = ++ligne;
+    html += `<h3>${num}. ${titre}</h3><div class="choix">` + [actuel, ...autres].map((v, i) => {
+      const classe = `e${num}-${i}`;
+      styles += `.${classe} ${regle.replace('$', v)}`;
+      return `<figure class="${i ? '' : 'actuel'}"><div class="objet ${classe}">${exemple()}</div><figcaption>${v} px${i ? '' : ' (avant essai)'}</figcaption></figure>`;
+    }).join('') + '</div>';
+  });
+});
+document.getElementById('essais').innerHTML = html;
+document.head.insertAdjacentHTML('beforeend', `<style>${styles}</style>`);
+// Les listes s'affichent ouvertes, sans leur bouton.
+document.querySelectorAll('.objet [popover]').forEach(l => { l.removeAttribute('popover'); l.previousElementSibling.remove(); });
+</script>
+</body>
+</html>

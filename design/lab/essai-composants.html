@@ -10,17 +10,18 @@
 <link rel="stylesheet" href="../../src/ui/button.css">
 <link rel="stylesheet" href="../../src/ui/tag.css">
 <link rel="stylesheet" href="../../src/ui/showtime.css">
+<link rel="stylesheet" href="../../src/ui/menu.css">
 <style>
   html,body{height:auto;overflow:auto;}
-  body{display:block;padding:var(--sp-2xl);background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
+  body{display:block;padding:var(--size-2xl);background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
   main{max-width:900px;margin:0 auto;}
-  h2{font-size:var(--fs-lg);font-weight:500;margin:var(--sp-3xl) 0 var(--sp-md);}
+  h2{font-size:var(--fs-lg);font-weight:500;margin:var(--size-3xl) 0 var(--size-md);}
   small{color:var(--text-2);}
-  .paire{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--sp-lg);}
-  .rangee{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-sm);padding:var(--sp-lg);margin-top:var(--sp-xs);border:1px solid var(--border2);border-radius:var(--radius-lg);min-height:104px;}
+  .paire{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--size-lg);}
+  .rangee{display:flex;flex-wrap:wrap;align-items:center;gap:var(--size-sm);padding:var(--size-lg);margin-top:var(--size-xs);border:1px solid var(--border2);border-radius:var(--radius-lg);min-height:104px;}
   .rangee .about-close{position:static;}
   .rangee .day-nav-btn{max-width:40px;opacity:1;}
-  .affiche{display:flex;align-items:center;gap:var(--sp-lg);width:100%;padding:var(--sp-lg);border-radius:var(--radius-lg);background:linear-gradient(120deg,var(--gold-dim),var(--gold-light));}
+  .affiche{display:flex;align-items:center;gap:var(--size-lg);width:100%;padding:var(--size-lg);border-radius:var(--radius-lg);background:linear-gradient(120deg,var(--gold-dim),var(--gold-light));}
 </style>
 </head>
 <body>
@@ -73,11 +74,14 @@
   <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><span class="ev-pill ev-pill-cine">Comoedia</span><span class="ev-pill">Festival</span><span class="ev-chip">12 → 18 janv.</span></div></div><div><small>Avec les composants</small><div class="rangee" id="n-etiquettes"></div></div></div>
   <h2>Horaires de séance</h2>
   <div class="paire"><div><small>Aujourd'hui</small><div class="rangee" id="o-horaires"></div></div><div><small>Avec les composants</small><div class="rangee" id="n-horaires"></div></div></div>
+  <h2>Liste des dates</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><div class="day-dropdown" id="o-liste" style="position:static"><div class="day-dropdown-item active"><span class="d-num">31</span><span>Aujourd'hui</span></div><div class="day-dropdown-item"><span class="d-num">1</span><span>vendredi 1 janvier</span></div><div class="day-dropdown-item"><span class="d-num">2</span><span>samedi 2 janvier</span></div></div></div></div><div><small>Avec les composants (cliquer)</small><div class="rangee" id="n-menu"></div></div></div>
 </main>
 <script src="../../src/ui/icon.js"></script>
 <script src="../../src/ui/button.js"></script>
 <script src="../../src/ui/tag.js"></script>
 <script src="../../src/ui/showtime.js"></script>
+<script src="../../src/ui/menu.js"></script>
 <!-- l'animation de survol du site, telle quelle -->
 <script type="module" src="../../src/app/demarrage.module.js"></script>
 <script type="module">
@@ -115,6 +119,8 @@
   const h = { heure: '18:00', version: 'VOSTFR' }, c = { ...h, film: 'Film', cinema: 'Comoedia' };
   poser('horaires', Showtime({ ...c, href: '#horaires' }), Showtime({ ...c, onclick: '' }), Showtime({ ...c, onclick: '', passee: true }),
     Showtime({ ...h, variant: 'pastille', href: '#horaires' }), Showtime({ ...h, variant: 'pastille' }), Showtime({ ...h, variant: 'pastille', passee: true }));
+  poser('menu', Menu({ id: 'essai-jours', bouton: { label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true },
+    elements: [{ label: "Aujourd'hui", numero: 31, onclick: '' }, { label: 'vendredi 1 janvier', numero: 1, onclick: '' }, { label: 'samedi 2 janvier', numero: 2, onclick: '' }], choisi: 0 }));
   // Les onglets : le site bascule la classe « active » ; avec Button il faut changer aria-pressed.
   ['onglets', 'vues'].forEach(z => document.getElementById('n-' + z).addEventListener('click', e => {
     const b = e.target.closest('.ui-btn'); if (!b) return;

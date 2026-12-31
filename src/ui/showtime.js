@@ -20,7 +20,7 @@ const BILLET_BORD = 'M1.93387 5.50741L18.4923 1.07059C18.8049 0.986825 19.1384 1
 
 // Dégradés du billet : une seule fois par page (le gabarit du site les a déjà).
 if (typeof document !== 'undefined' && !document.getElementById('tkGradFill')) {
-  document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="tkGradFill" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(23.1189 17.3318) rotate(-169.875) scale(31.6041 44.2457)"> <stop stop-color="#CFBFAF"/><stop offset="0.520136" stop-color="#A09080"/> </radialGradient> <linearGradient id="tkGradStroke" x1="10.1593" y1="3.08808" x2="13.8567" y2="16.887" gradientUnits="userSpaceOnUse"> <stop stop-color="white"/><stop offset="1" stop-color="#999999" stop-opacity="0"/> </linearGradient></defs></svg>');
+  document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="tkGradFill" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(23.1189 17.3318) rotate(-169.875) scale(31.6041 44.2457)"> <stop class="ui-billet-clair"/><stop offset="0.520136" class="ui-billet-sombre"/> </radialGradient> <linearGradient id="tkGradStroke" x1="10.1593" y1="3.08808" x2="13.8567" y2="16.887" gradientUnits="userSpaceOnUse"> <stop class="ui-billet-reflet"/><stop offset="1" class="ui-billet-reflet-fin" stop-opacity="0"/> </linearGradient></defs></svg>');
 }
 
 /** @param {ShowtimeProps} props  @returns {string} */

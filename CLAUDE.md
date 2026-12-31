@@ -17,7 +17,7 @@ src/app/*.js ──────────────────────�
 src/template.html  ─────────────────────────────────────┘
 ```
 
-- **Couleur / taille de police / rayon / spacing** → éditer `src/ui/tokens.json`, puis `python3 build_ui.py`.
+- **Couleur / taille de police / rayon / dimension** → éditer `src/ui/tokens.json`, puis `python3 build_ui.py`.
 - **Style d'un composant** → `src/components.css`.
 - **Markup** → `src/template.html`. **JavaScript** → `src/app/*.js` (réinséré au build à la place des marqueurs `@@JS:…`).
 - Après toute modif de `src/` ou `src/ui/tokens.json` : **`python3 build_ui.py`**, puis commit `index.html` avec les sources.
@@ -57,12 +57,15 @@ pure suppression. Contournement ponctuel : `git push --no-verify`.
 
 ## Design system : jamais de valeur brute
 
-Lire `design/DSDS.md` avant d'écrire du CSS. Dans `src/components.css` :
+**Avant d'utiliser, créer ou modifier un composant ou un token, et avant d'écrire du CSS : relire
+`design/DSDS.md`.** Les règles y sont ; ceci n'en est que le rappel.
 
-- **Couleurs, tailles de police, rayons** → toujours `var(--…)`, jamais `#hex` / `rgba()` / `Npx`.
-  Nouveau besoin → ajouter le token à `src/ui/tokens.json`, pas une valeur en dur.
-- **Espacements** (`padding`/`margin`/`gap`) → grille 2px, valeurs paires (littéral px toléré, pas de var).
-- Exceptions couleur (one-offs) : allowlist dans `design/check_tokens.py` + `docs/design-system/color-mapping.md`.
+- Chercher un composant existant dans `src/ui/` avant d'écrire de l'interface.
+- Demander avant de créer un composant, une variante ou un token.
+- Jamais de couleur, taille de police ou rayon en dur : `var(--…)`.
+- Dans `src/ui/`, toute marge, tout écart et toute hauteur fixe passe par un token `var(--size-*)`.
+- Demander avant de créer une variable locale dans `src/ui/`, ou d'ajouter une exception au lint.
+- Ne jamais désactiver une règle, le lint ou un hook sans accord.
 
 Le lint `python3 design/check_tokens.py` fait foi. Un hook `PostToolUse` (`.claude/settings.json`)
 le lance après chaque édition et renvoie les violations — les corriger avant de continuer.

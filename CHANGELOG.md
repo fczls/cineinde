@@ -23,11 +23,25 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2026-12-30
 
 ### Ajouté
+- **Lint** : `design/check_tokens.py` contrôle aussi `src/ui/` (couleurs et valeurs en dur, variables inconnues, variables locales non approuvées) ; tests dans `tests/test_check_tokens_ui.py`.
+- **Tokens** : échelles réduites. Opacité : 0,45 fondu dans 0,5. Interlettrage : trois valeurs (0,05, 0,08, 0,12 em). Interligne : 1,7 supprimé au profit de 1,5 (`src/ui/tokens.json`).
+- **Tokens** : `--sp-*` et `--size-*` fusionnés en une seule échelle `--size-*` (2 à 72 px) ; tailles 36 et 38 px supprimées, et avec elles la taille `sm` de `Button`. Les noms `--size-xs` à `--size-2xl` changent de valeur (`src/ui/tokens.json`, `design/DSDS.md`).
+- `Button` : taille `md` à 40 px (44 avant) ; options `compact` (icône seule sur téléphone), `opaque` (fond) et `pressedStyle: 'plein'` (fond doré) ; bouton doré au même texte que les onglets ; texte de `gris` en `--text-2` (`src/ui/button.*`, `src/ui/tokens.json`). Le site n'utilise pas encore le composant.
 - **Button**, premier composant de la bibliothèque (`src/ui/button.js`, `button.css`) et sa page d'états (`composants.html`). Pas encore utilisé par la page. 7 variantes (dont `or`, `gris`, `verre`, pour reproduire les boutons du site), 5 tailles (`xs` 32 à `xl` 72 px) ; combinaisons interdites refusées par les types (`tests/types/button_interdits.js`) ; consignes d'usage dans `src/ui/button.md`.
 - **Icon** (`src/ui/icon.js`, `icon.md`) : 23 pictogrammes du site demandés par leur nom ; `Button` prend désormais un nom d'icône. Pas encore utilisé par la page.
 - **Tag** (`src/ui/tag.js`, `tag.css`, `tag.md`) : étiquette non cliquable, 3 variantes reprises du site. Pas encore utilisé par la page.
 - **Showtime** (`src/ui/showtime.js`, `showtime.css`, `showtime.md`) : horaire de séance, variantes `carte` et `pastille`, reprises du site. Pas encore utilisé par la page.
 - **EmptyState** (`src/ui/emptyState.js`, `.css`, `.md`) : message quand il n'y a rien à afficher, un seul encart (pictogramme d'`Icon`, bouton facultatif). Pas encore utilisé par la page.
+- **Menu** (`src/ui/menu.js`, `.css`, `.md`) : liste de choix sous un bouton, un seul style (choix en doré), utilisable au clavier grâce au `popover` natif. Pas encore utilisé par la page.
+- **Pages des composants** : anatomie, mesures et tokens pour Icon, Tag, Showtime, EmptyState et Menu, comme pour Button.
+- Règles du design system regroupées dans `design/DSDS.md` (dont la bibliothèque `src/ui/` : tokens d'espacement obligatoires) ; `CLAUDE.md` n'en garde qu'un rappel.
+- Page d'essai `design/lab/essai-espacements.html` pour choisir les valeurs d'espacement.
+- Espacements de `Tag`, `Showtime`, `Menu`, `EmptyState` et `Button` `xs` passés aux tokens `--sp-*`, avec les valeurs validées sur la page d'essai (écarts de 2 à 4 px avec le site actuel). Restent à décider : `Button` `image` et `or`.
+- Nouveaux tokens `--font-body` (police de `Menu`) et `--sp-2xs`, 2 px (décalage du contour de focus de `Menu` et `Button`).
+- `Button` et `Showtime` n'ont plus de valeur de design en dur : nouveaux groupes de tokens (tailles, graisses, opacités, interlettrage, interlignes, positions de `Showtime`) et `--font-mono`, aux valeurs actuelles. `Button` sur image passe à 16 px de marge et `Button` doré à 8 px d'écart.
+- Même passage aux tokens pour `Menu`, `EmptyState` et les largeurs de `Showtime`, sans changement visuel. Les valeurs propres à `Showtime` et `Menu` sont des variables locales dans leur CSS, pas des tokens.
+- Style « billet » de `Showtime` : les quatre teintes de ses dégradés sont des tokens `--billet-*`.
+- Copie d'essai (`design/lab/build_apercu.py`) : les boutons du site y prennent l'apparence de `Button`, pour relever les écarts avant migration.
 - Vérification des types avec TypeScript 7.1.2, dépendance de développement (`npm run types`, `tools/check_types.mjs`).
 - Variables `--sp-*` générées depuis les tokens, pour le code neuf.
 

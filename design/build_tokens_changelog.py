@@ -37,7 +37,12 @@ GROUPS = {
     "fontSize":   ("Tailles de police", "fs-"),
     "radius":     ("Rayons", "radius-"),
     "breakpoint": ("Points de rupture", None),
-    "spacing":    ("Espacements", None),
+    "spacing":    ("Espacements", None),  # fusionné dans size : gardé pour l’historique
+    "size":       ("Dimensions", "size-"),
+    "fontWeight": ("Graisses", "fw-"),
+    "opacity":    ("Opacités", "opacity-"),
+    "letterSpacing": ("Interlettrage", "ls-"),
+    "lineHeight": ("Interlignes", "lh-"),
 }
 
 

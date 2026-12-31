@@ -1,55 +1,64 @@
-/* Button — 7 variantes, 5 tailles. Couleurs, rayons et espacements : tokens. */
-.ui-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid transparent;border-radius:var(--radius-pill);background:transparent;cursor:pointer;font-family:inherit;font-size:var(--fs-sm);font-weight:500;line-height:1;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;}
-.ui-btn-content{display:inline-flex;align-items:center;gap:var(--sp-sm);}
+/* Button — 7 variantes, 4 tailles. Couleurs, rayons et espacements : tokens. */
+.ui-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid transparent;border-radius:var(--radius-pill);background:transparent;cursor:pointer;font-family:var(--font-body);font-size:var(--fs-sm);font-weight:var(--fw-medium);line-height:var(--lh-tight);letter-spacing:var(--ls-lg);text-transform:uppercase;text-decoration:none;white-space:nowrap;}
+.ui-btn-content{display:inline-flex;align-items:center;gap:var(--size-sm);}
 .ui-btn-icon{display:inline-flex;}
 
-.ui-btn--xs{height:32px;padding:0 18px;letter-spacing:.08em;}
-.ui-btn--sm{height:36px;padding:0 var(--sp-md);}
-.ui-btn--md{height:44px;padding:0 var(--sp-xl);}
-.ui-btn--lg{height:48px;padding:0 var(--sp-2xl);}
-.ui-btn--xl{height:72px;padding:0 var(--sp-2xl);}
-.ui-btn--icon.ui-btn--xs{width:32px;padding:0;}
-.ui-btn--icon.ui-btn--sm{width:36px;padding:0;}
-.ui-btn--icon.ui-btn--md{width:44px;padding:0;}
-.ui-btn--icon.ui-btn--lg{width:48px;padding:0;}
-.ui-btn--icon.ui-btn--xl{width:72px;padding:0;}
+.ui-btn--xs{height:var(--size-3xl);padding:0 var(--size-lg);letter-spacing:var(--ls-md);}
+.ui-btn--md{height:var(--size-4xl);padding:0 var(--size-xl);}
+.ui-btn--lg{height:var(--size-5xl);padding:0 var(--size-2xl);}
+.ui-btn--xl{height:var(--size-7xl);padding:0 var(--size-2xl);}
+.ui-btn--icon.ui-btn--xs{width:var(--size-3xl);padding:0;}
+.ui-btn--icon.ui-btn--md{width:var(--size-4xl);padding:0;}
+.ui-btn--icon.ui-btn--lg{width:var(--size-5xl);padding:0;}
+.ui-btn--icon.ui-btn--xl{width:var(--size-7xl);padding:0;}
 
 .ui-btn--plein{background:var(--text);color:var(--bg2);}
 .ui-btn--contour{border-color:var(--border2);color:var(--text-2);}
 .ui-btn--discret{color:var(--text-3);}
 .ui-btn--image{background:var(--text);color:var(--bg3);box-shadow:0 6px 24px var(--scrim-md);text-transform:none;letter-spacing:normal;}
-.ui-btn--image.ui-btn--md{height:38px;padding:0 18px;}
-.ui-btn--image.ui-btn--md.ui-btn--icon{width:38px;padding:0;}
-.ui-btn--discret.ui-btn--icon.ui-btn--md{width:38px;}
+.ui-btn--image.ui-btn--md{padding:0 var(--size-lg);}
+.ui-btn--image.ui-btn--md.ui-btn--icon{padding:0;}
+/* Fond opaque : le bouton passe par-dessus un contenu qui défile */
+.ui-btn--opaque{background:var(--bg2);}
+/* Compact : libellé sur grand écran, icône seule sur téléphone (le libellé reste lu) */
+.ui-btn--compact .ui-btn-icon{display:none;}
+@media(max-width:820px){
+  .ui-btn--md{padding:0 var(--size-md);}
+  .ui-btn--md.ui-btn--compact{width:var(--size-4xl);padding:0;}
+  .ui-btn--compact .ui-btn-icon{display:inline-flex;}
+  .ui-btn--compact .ui-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+}
 /* « or » : la valeur choisie, qui ouvre une liste (date, mois) */
-.ui-btn--or{color:var(--gold);border-color:var(--gold-dim);background:var(--bg3);font-size:var(--fs-md);font-weight:600;letter-spacing:.1em;}
-.ui-btn--or .ui-btn-content{gap:10px;}
-.ui-btn--or .ui-btn-icon{opacity:.85;}
+.ui-btn--or{color:var(--gold);border-color:var(--gold-dim);background:var(--bg3);}
+.ui-btn--or .ui-btn-icon{opacity:var(--opacity-soft);}
 .ui-btn--gris{background:var(--bg3);color:var(--text);transition:transform .18s;}
+.ui-btn--gris:not(.ui-btn--icon){color:var(--text-2);}
 .ui-btn--verre{background:var(--scrim-md);border-color:var(--border);color:var(--text);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
 @media(prefers-reduced-motion:reduce){.ui-btn--gris{transition:none;}}
 
 /* Survol */
 @media(hover:hover){
-  .ui-btn--plein:hover{opacity:.85;}
+  .ui-btn--plein:hover{opacity:var(--opacity-soft);}
   .ui-btn--contour:hover{border-color:var(--overlay-lg);color:var(--text);}
   .ui-btn--discret:hover{color:var(--text);}
   .ui-btn--discret.ui-btn--icon:hover{background:var(--overlay-sm);}
   .ui-btn--or:hover{border-color:var(--overlay-lg);}
-  .ui-btn--gris:hover{background:var(--bg4);transform:scale(1.04);}
+  .ui-btn--gris:hover{background:var(--bg4);color:var(--text);transform:scale(1.04);}
   .ui-btn--verre:hover{background:var(--scrim-xl);}
-  .ui-btn--image:hover{opacity:.85;}
+  .ui-btn--image:hover{opacity:var(--opacity-soft);}
 }
 /* Activé (aria-pressed) */
 .ui-btn[aria-pressed="true"]{color:var(--gold);border-color:var(--gold-dim);background:var(--bg3);}
+/* Activé plein : la valeur filtrée doit se voir de loin */
+.ui-btn--actif-plein[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg2);font-weight:var(--fw-semibold);}
 /* Focus clavier */
-.ui-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.ui-btn:focus-visible{outline:2px solid var(--gold);outline-offset:var(--size-2xs);}
 /* Désactivé : ni survol ni curseur de clic */
-.ui-btn:disabled,.ui-btn[aria-disabled="true"]{cursor:default;pointer-events:none;opacity:.4;}
+.ui-btn:disabled,.ui-btn[aria-disabled="true"]{cursor:default;pointer-events:none;opacity:var(--opacity-disabled);}
 
 /* Chargement : le contenu reste lu et garde la largeur, la roue passe devant */
 .ui-btn[aria-busy="true"]{opacity:1;cursor:progress;}
 .ui-btn[aria-busy="true"] .ui-btn-content{opacity:0;}
-.ui-btn-spinner{position:absolute;top:50%;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border:2px solid currentColor;border-top-color:transparent;border-radius:var(--radius-pill);animation:ui-btn-tourne .8s linear infinite;}
+.ui-btn-spinner{position:absolute;top:50%;left:50%;width:var(--size-lg);height:var(--size-lg);margin:calc(-1 * var(--size-sm)) 0 0 calc(-1 * var(--size-sm));border:2px solid currentColor;border-top-color:transparent;border-radius:var(--radius-pill);animation:ui-btn-tourne .8s linear infinite;}
 @keyframes ui-btn-tourne{to{transform:rotate(360deg);}}
 @media(prefers-reduced-motion:reduce){.ui-btn-spinner{animation:none;}}

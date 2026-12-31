@@ -1,4 +1,4 @@
-"""Copie d'essai du site où Tag, Showtime et EmptyState remplacent le code actuel.
+"""Copie d'essai du site où Tag, Showtime, EmptyState et Button remplacent le code actuel.
 
     python3 design/lab/build_apercu.py   → apercu-composants.html (non versionné)
 
@@ -86,9 +86,37 @@ sans_commentaires = re.sub(r'/\*.*?\*/', '', style.group(0), flags=re.S)
 page = page.replace(style.group(0), re.sub(r'((?:^|[{}])[ \t\n]*)([^{}@<]+)\{[^{}]*\}', trier, sans_commentaires, flags=re.M))
 
 # 7. Charger les composants
-remplacer('</head>', '<link rel="stylesheet" href="src/ui/tag.css">\n<link rel="stylesheet" href="src/ui/showtime.css">\n<link rel="stylesheet" href="src/ui/button.css">\n<link rel="stylesheet" href="src/ui/emptyState.css">\n</head>')
+remplacer('</head>', '<link rel="stylesheet" href="src/ui/tag.css">\n<link rel="stylesheet" href="src/ui/showtime.css">\n<link rel="stylesheet" href="src/ui/emptyState.css">\n</head>')
 remplacer('<div class="nav-shell" id="navShell">',
           '<script src="src/ui/tag.js"></script>\n<script src="src/ui/showtime.js"></script>\n<script src="src/ui/icon.js"></script>\n<script src="src/ui/button.js"></script>\n<script src="src/ui/emptyState.js"></script>\n<div class="nav-shell" id="navShell">')
+
+# 8. Les boutons. L'élément reste en place (id, clic, classes d'état) : il prend
+#    l'apparence d'un Button. Les anciennes règles d'apparence sont retirées, le placement reste.
+BOUTONS = re.compile(r'(\.(strip-arrow|about-btn|mob-cines-btn|mob-burger|tb-btn|tb-date-btn|day-nav-btn|about-close|ev-arrow|ev-plus|ev-past-btn|ev-next|c-pill)(?![\w-])|#detailClose)')
+APPARENCE = re.compile(r'^(background(-color)?|border(-color|-radius)?|color|padding(-\w+)?|font(-\w+)?|letter-spacing|text-transform|line-height|box-shadow|(-webkit-)?backdrop-filter|outline(-offset)?|gap)$')
+
+
+def alleger(m):
+    selecteurs = [x.strip() for x in m.group(2).split(',')]
+    sujets = [re.split(r'[\s>+~]+', x)[-1] for x in selecteurs]
+    if not all(BOUTONS.search(x) for x in sujets):
+        return m.group(0)
+    gardees = []
+    for d in m.group(3).split(';'):
+        prop, _, val = d.partition(':')
+        prop = prop.strip()
+        if prop and not APPARENCE.match(prop) and not (prop in ('width', 'height') and 'px' in val):
+            gardees.append(d.strip())
+    return m.group(1) + m.group(2) + '{' + ';'.join(gardees) + '}'
+
+
+style = re.search(r'<style>.*?</style>', page, re.S)
+page = page.replace(style.group(0), re.sub(r'((?:^|[{}])[ \t\n]*)([^{}@<]+)\{([^{}]*)\}', alleger, style.group(0), flags=re.M))
+# Avant les styles du site : ses règles de placement (flèches, fiche) doivent gagner.
+remplacer('<style>', '<link rel="stylesheet" href="src/ui/button.css">\n<style>')
+habillage = (RACINE / 'design/lab/habiller-boutons.js').read_text(encoding='utf-8')
+i = page.rindex('</body>')
+page = page[:i] + '<script>\n' + habillage + '</script>\n' + page[i:]
 
 (RACINE / 'apercu-composants.html').write_text(page, encoding='utf-8')
 print(f'apercu-composants.html écrit — {retirees} anciennes règles CSS retirées')

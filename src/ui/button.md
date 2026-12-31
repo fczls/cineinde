@@ -20,9 +20,13 @@ Le bouton de la bibliothèque. Aperçu : [`composants.html`](../../composants.ht
 
 ## Reproduire les boutons du site
 
+Écarts voulus, pour s'en tenir aux tokens : marge latérale en `xs` et sur image à 16 px (18 sur le site), écart libellé-icône du bouton doré à 8 px (10 sur le site). Le bouton doré a le même texte que les onglets voisins.
+
 | Sur le site | Réglages |
 |---|---|
-| Onglets, bascule de vue | `variant: 'discret', pressed` — sans icône sur grand écran |
+| Onglets, bascule de vue | `variant: 'discret', pressed, icon, compact: true` |
+| Filtre cinéma | `size: 'lg', pressed, pressedStyle: 'plein'` |
+| Flèches des cinémas | `icon, iconOnly: true, opaque: true` |
 | Flèches de date | `variant: 'discret', icon, iconOnly: true` |
 | Bouton de date | `variant: 'or', icon: 'calendar', iconEnd: true` |
 | Flèches des évènements | `variant: 'contour', icon, iconOnly: true, iconSize: 'md'` |
@@ -37,11 +41,14 @@ Le bouton de la bibliothèque. Aperçu : [`composants.html`](../../composants.ht
 |---|---|---|
 | `label` | texte, obligatoire ; nom lu si `iconOnly` | |
 | `variant` | voir le tableau des variantes | `contour` |
-| `size` | `xs` 32, `sm` 36, `md` 44, `lg` 48, `xl` 72 px (`image` en `md` : 38) | `md` |
+| `size` | `xs` 32, `md` 40, `lg` 48, `xl` 72 px | `md` |
 | `icon` | un nom d'`Icon` | |
 | `iconSize` | `sm` 16, `md` 18 px | `sm` |
 | `iconOnly`, `iconEnd` | oui ou non | non |
 | `pressed` | oui ou non (`contour`, `discret`) | |
+| `pressedStyle` | `plein` : fond doré quand activé (`contour`) | contour doré |
+| `compact` | oui : texte sur grand écran, icône seule sous 820 px (`md`, avec `icon`) | non |
+| `opaque` | oui : fond opaque, quand un contenu défile dessous (`contour`) | non |
 | `disabled`, `loading` | oui ou non | non |
 | `href`, `newTab` | adresse, nouvel onglet | |
 | `onclick`, `id` | texte | |
@@ -84,7 +91,8 @@ Tant qu'un composant n'est pas dans la bibliothèque : garder ce qui existe sur 
 - Libellé court et jamais vide : « Voir les séances », pas « Cliquez ici ».
 - Icône seule uniquement si le symbole est évident (croix, flèche).
 - Désactivé : rare, avec la raison visible à côté.
-- `xs` et `sm` : sous les 44 px recommandés au tactile.
+- Hauteurs sur une grille de 8 pour `md` (40) et `lg` (48). `md` et en dessous sont sous les 44 px qu'Apple conseille au tactile.
+- Sous 820 px, les boutons `md` à texte réduisent leur marge latérale à 12 px.
 
 ## Bloqué par les types (`npm run types`)
 

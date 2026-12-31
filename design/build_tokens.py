@@ -9,7 +9,9 @@ Règles de nommage des variables CSS générées :
     fontFamily.* -> --font-{clé}    (ex. fontFamily.display-italic -> --font-display-italic)
     fontSize.*   -> --fs-{clé}      (ex. fontSize.xs -> --fs-xs)
     radius.*     -> --radius-{clé}  (ex. radius.pill -> --radius-pill)
-    spacing.*    -> --sp-{clé}      (ex. spacing.sm -> --sp-sm)
+    size.*       -> --size-{clé}    (ex. size.sm -> --size-sm)
+    fontWeight.*, opacity.*, letterSpacing.*, lineHeight.*
+                 -> --fw-, --opacity-, --ls-, --lh-
     breakpoint.* -> --breakpoint-{clé} (utilisable en max-width/width ; ⚠️ PAS dans
                     @media, où var() est interdit par CSS — y écrire le littéral)
 
@@ -31,11 +33,15 @@ END = "/* @tokens:end */"
 
 # groupe DTCG -> préfixe de variable CSS (None = non généré en CSS)
 CSS_PREFIX = {"color": "", "fontFamily": "font-", "fontSize": "fs-", "radius": "radius-",
-              "breakpoint": "breakpoint-", "spacing": "sp-"}
+              "breakpoint": "breakpoint-", 
+              "size": "size-", "fontWeight": "fw-", "opacity": "opacity-", "letterSpacing": "ls-",
+              "lineHeight": "lh-"}
 GROUP_LABEL = {"color": "Couleurs", "fontFamily": "Familles de caractères",
                "fontSize": "Tailles de police", "radius": "Rayons",
                "breakpoint": "Seuils responsive (hors @media)",
-               "spacing": "Espacements"}
+               "size": "Dimensions", "fontWeight": "Graisses",
+               "opacity": "Opacités", "letterSpacing": "Interlettrage", "lineHeight": "Interlignes",
+               }
 
 
 def _tokens_of(group: dict):

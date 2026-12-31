@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
-const { Button, Icon, Tag, Showtime, EmptyState } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}; return { Button, Icon, Tag, Showtime, EmptyState };`)();
+const { Button, Icon, Tag, Showtime, EmptyState, Menu } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu };`)();
 let vert = 0;
 const test = (nom, fn) => {
   try { fn(); vert++; console.log(`  ✓ ${nom}`); }
@@ -52,6 +52,13 @@ test('Button dessine son icône par le nom, en 24 px sur xl', () => {
   assert.match(Button({ label: 'x', icon: 'plus' }), /<svg class="ui-icon" width="16"/);
   assert.match(Button({ label: 'x', icon: 'plus', iconOnly: true, size: 'xl' }), /<svg class="ui-icon" width="24"/);
 });
+test('compact, opaque et actif plein : des classes, le libellé reste dans la page', () => {
+  const h = Button({ label: 'Séances', icon: 'reel', compact: true });
+  assert.match(h, /ui-btn--compact/);
+  assert.match(h, /<span class="ui-btn-label">Séances<\/span>/);
+  assert.match(Button({ label: 'x', icon: 'close', iconOnly: true, opaque: true }), /ui-btn--opaque/);
+  assert.match(Button({ label: 'x', pressed: true, pressedStyle: 'plein' }), /ui-btn--actif-plein" type="button" aria-pressed="true"/);
+});
 test('étiquette : contour par défaut, texte échappé, jamais cliquable', () => {
   assert.equal(Tag({ label: '<b>' }), '<span class="ui-tag ui-tag--contour">&lt;b&gt;</span>');
   assert.match(Tag({ label: 'x', variant: 'gris' }), /ui-tag--gris/);
@@ -67,5 +74,12 @@ test('état vide : un encart, pictogramme du site, bouton seulement si on le dem
   assert.match(seul, /ui-icon.*&lt;b&gt;/s);
   assert.doesNotMatch(seul, /ui-btn/);
   assert.match(EmptyState({ titre: 't', message: 'a\nb', action: { label: 'Demain', onclick: 'go()' } }), /a<br>b.*ui-btn--plein/);
+});
+test('menu : un Button ouvre, les lignes sont des boutons, un seul choix', () => {
+  const html = Menu({ id: 'm', bouton: { label: 'Mois' }, elements: [{ label: '<a>', onclick: 'x()' }, { label: 'b', onclick: 'y()' }], choisi: 1 });
+  assert.match(html, /<button popovertarget="m-liste" [^>]*class="ui-btn/);
+  assert.equal(html.match(/class="ui-menu-element"/g)?.length, 2);
+  assert.equal(html.match(/aria-current/g)?.length, 1);
+  assert.match(html, /&lt;a&gt;/);
 });
 console.log(`\n${vert} tests OK`);

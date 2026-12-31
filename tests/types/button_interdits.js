@@ -8,6 +8,9 @@ Button({ label: 'a', pressed: true });
 Button({ label: 'a', icon: 'plus', iconOnly: true, size: 'xl' });
 Button({ label: 'a', icon: 'plus', iconEnd: true });
 Button({ label: 'a', href: '/x', newTab: true, disabled: true });
+Button({ label: 'a', pressed: true, pressedStyle: 'plein' });
+Button({ label: 'a', icon: 'reel', compact: true });
+Button({ label: 'a', icon: 'close', iconOnly: true, opaque: true });
 
 // Interdits
 // @ts-expect-error « Activé » sur plein
@@ -36,3 +39,9 @@ Button({ label: 'a', variant: 'or', pressed: true });
 Button({ label: 'a', variant: 'verre', pressed: true });
 // @ts-expect-error taille d'icône sans icône
 Button({ label: 'a', iconSize: 'md' });
+// @ts-expect-error compact sans icône : rien à afficher sur téléphone
+Button({ label: 'a', compact: true });
+// @ts-expect-error compact n'existe qu'en md
+Button({ label: 'a', icon: 'reel', size: 'lg', compact: true });
+// @ts-expect-error actif plein hors contour
+Button({ label: 'a', variant: 'discret', pressed: true, pressedStyle: 'plein' });
