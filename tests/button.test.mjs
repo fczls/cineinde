@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
-const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton, FilmCard, ListRow } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}\n${lire('segmentedControl.js')}\n${lire('stepper.js')}\n${lire('sectionLabel.js')}\n${lire('skeleton.js')}\n${lire('filmCard.js')}\n${lire('listRow.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton, FilmCard, ListRow };`)();
+const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton, FilmCard, ListRow, Hint, InfoField } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}\n${lire('segmentedControl.js')}\n${lire('stepper.js')}\n${lire('sectionLabel.js')}\n${lire('skeleton.js')}\n${lire('filmCard.js')}\n${lire('listRow.js')}\n${lire('hint.js')}\n${lire('infoField.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton, FilmCard, ListRow, Hint, InfoField };`)();
 let vert = 0;
 const test = (nom, fn) => {
   try { fn(); vert++; console.log(`  ✓ ${nom}`); }
@@ -120,5 +120,20 @@ test('ligne de liste : un seul bouton, heures à la française, texte échappé'
   assert.match(h, /^<button type="button" class="ui-row" onclick="o\(\)"><span class="ui-row-titre">&lt;i&gt;<\/span>/);
   assert.match(h, /14h00 · 18h30<\/span><\/button>$/);
   assert.doesNotMatch(h, / src=/, 'aucune affiche demandée avant le survol');
+});
+test('Hint : texte échappé, précision seulement si on en donne une', () => {
+  const h = Hint({ texte: '<b>', note: 'sauf ici' });
+  assert.match(h, /&lt;b&gt;/);
+  assert.match(h, /ui-hint-note">sauf ici/);
+  assert.doesNotMatch(Hint({ texte: 't' }), /ui-hint-note/);
+});
+test('InfoField : trois variantes, textes échappés, options absentes si non données', () => {
+  assert.match(InfoField({ label: '<b>', valeur: 'v' }), /ui-info--champ.*&lt;b&gt;/);
+  const seul = InfoField({ variant: 'personne', label: 'r', valeur: 'n' });
+  assert.doesNotMatch(seul, /<button|ui-info-films/);
+  assert.match(InfoField({ variant: 'personne', label: 'r', valeur: 'n', films: ['<i>'], prix: { resume: '1', oeuvres: [{ oeuvre: 'F', total: 2, type: 'nomination', lignes: ['a'] }] } }), /aria-expanded="false".*ui-info-films"><li>&lt;i&gt;.*hidden><h4>2 nominations sur <i>F<\/i>, parmi :/);
+  const prix = InfoField({ variant: 'prix', lignes: [{ categorie: 'c', resultat: 'oui', gagne: true }, { categorie: 'd', resultat: 'non' }] });
+  assert.equal(prix.match(/resultat--gagne/g)?.length, 1);
+  assert.doesNotMatch(prix, /<h4/);
 });
 console.log(`\n${vert} tests OK`);

@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="src/ui/tag.css">
 <link rel="stylesheet" href="src/ui/showtime.css">
 <link rel="stylesheet" href="src/ui/emptyState.css">
+<link rel="stylesheet" href="src/ui/hint.css">
+<link rel="stylesheet" href="src/ui/infoField.css">
 <link rel="stylesheet" href="src/ui/menu.css">
 <link rel="stylesheet" href="src/ui/segmentedControl.css">
 <link rel="stylesheet" href="src/ui/stepper.css">
@@ -28,6 +30,10 @@
   nav li span,nav li a{padding:var(--size-sm) var(--size-md);}
   nav a{flex:1;color:var(--text);text-decoration:none;border-radius:var(--radius-md);}
   nav a:hover,nav a[aria-current="page"]{background:var(--bg3);}
+  h3{font-size:var(--fs-lg);margin:var(--size-2xl) 0 var(--size-xs);}
+  h3 + p{margin:0 0 var(--size-md);}
+  .rangee-info{display:flex;flex-wrap:wrap;gap:var(--size-2xl);}
+  .anat-info{width:440px;display:flex;flex-direction:column;gap:var(--size-lg);text-align:left;}
   nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
   nav .a-faire span,.a-faire h2{opacity:.4;}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
@@ -134,6 +140,8 @@
         <li><a href="#skeleton" data-route="skeleton">Skeleton</a></li>
         <li><a href="#filmcard" data-route="filmcard">FilmCard</a></li>
         <li><a href="#listrow" data-route="listrow">ListRow</a></li>
+        <li><a href="#hint" data-route="hint">Hint</a></li>
+        <li><a href="#infofield" data-route="infofield">InfoField</a></li>
     </ul>
   </nav>
 </aside>
@@ -154,6 +162,8 @@
       <li class="carte"><div class="apercu" id="apercu-skeleton" inert aria-hidden="true"></div><h2><a href="#skeleton">Skeleton</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-filmcard" inert aria-hidden="true"></div><h2><a href="#filmcard">FilmCard</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-listrow" inert aria-hidden="true"></div><h2><a href="#listrow">ListRow</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-hint" inert aria-hidden="true"></div><h2><a href="#hint">Hint</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-infofield" inert aria-hidden="true"></div><h2><a href="#infofield">InfoField</a></h2><p>disponible</p></li>
     </ul>
   </div>
   <div id="v-button" hidden>
@@ -277,6 +287,30 @@
     <h2 class="chapeau">Règles et contraintes</h2>
     <section class="regles" data-md="src/ui/listRow.md" aria-label="Règles d'usage"></section>
   </div>
+  <div id="v-hint" hidden>
+    <h1>Hint</h1>
+    <p>Une consigne courte, avec son pictogramme.</p>
+    <h2>Cas d'usage</h2>
+    <div class="panneau" id="hint-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/hint.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-infofield" hidden>
+    <h1>InfoField</h1>
+    <p>Une information de la fiche d'un film : un champ, une personne ou une liste de prix.</p>
+    <h2>Variantes</h2>
+    <h3>Champ</h3>
+    <p>Les repères d'un film, sous son titre, côte à côte.</p>
+    <div class="panneau"><div class="rangee-info" id="infofield-champ"></div></div>
+    <h3>Personne</h3>
+    <p>Un membre de l'équipe, avec ses autres films et ses prix.</p>
+    <div class="panneau" id="infofield-personne"></div>
+    <h3>Prix</h3>
+    <p>Les résultats d'une cérémonie.</p>
+    <div class="panneau" id="infofield-prix"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/infoField.md" aria-label="Règles d'usage"></section>
+  </div>
   <div id="v-menu" hidden>
     <h1>Menu</h1>
     <p>Une liste de choix qui s'ouvre sous un bouton. Essayez à la souris et au clavier.</p>
@@ -292,6 +326,8 @@
 <script src="src/ui/tag.js"></script>
 <script src="src/ui/showtime.js"></script>
 <script src="src/ui/emptyState.js"></script>
+<script src="src/ui/hint.js"></script>
+<script src="src/ui/infoField.js"></script>
 <script src="src/ui/menu.js"></script>
 <script src="src/ui/segmentedControl.js"></script>
 <script src="src/ui/stepper.js"></script>
@@ -364,6 +400,22 @@
     titre: "Plus de séances aujourd'hui", message: 'Toutes les projections du jour sont terminées.\nVoici le programme de demain.',
     action: { label: 'vendredi 1 janvier', onclick: '', icon: 'clock' } });
   id('apercu-emptystate').innerHTML = EmptyState({ titre: 'Aucune séance' });
+
+  // ── Page Hint ──
+  id('hint-cas').innerHTML = Hint({ texte: "Pour réserver une séance, cliquer sur l'horaire", note: 'Ne fonctionne pas sur Comoedia.' });
+  id('apercu-hint').innerHTML = Hint({ texte: 'Consigne' });
+
+  // ── Page InfoField ──
+  const info = {
+    champ: () => InfoField({ label: 'Intitulé', valeur: 'Valeur' }),
+    personne: () => InfoField({ variant: 'personne', label: 'Rôle', valeur: 'Nom Prénom', films: ['Premier film (2014)', 'Deuxième film (2018)'], prix: { resume: '1 nomination', oeuvres: [{ oeuvre: 'Premier film', total: 1, type: 'nomination', lignes: ['Catégorie 2015'] }] } }),
+    prix: () => InfoField({ variant: 'prix', label: 'Cérémonie', lignes: [{ categorie: 'Première catégorie', resultat: 'Lauréat', gagne: true }, { categorie: 'Deuxième catégorie', resultat: 'Nomination' }] }),
+  };
+  id('infofield-champ').innerHTML = [['Réalisation', 'Nom Prénom'], ['Année', '2026'], ['Durée', '110 min']]
+    .map(([label, valeur]) => InfoField({ label, valeur })).join('');
+  id('infofield-personne').innerHTML = InfoField({ variant: 'personne', label: 'Montage', valeur: 'Nom Prénom', films: ['Premier film (2014)', 'Deuxième film (2018)'], prix: { resume: '2 nominations', oeuvres: [{ oeuvre: 'Premier film', total: 2, type: 'nomination', lignes: ['Meilleur montage 2015', 'Meilleur premier film 2015'] }] } });
+  id('infofield-prix').innerHTML = InfoField({ variant: 'prix', label: 'Nom de la cérémonie', lignes: [{ categorie: 'Meilleur film', resultat: 'Lauréat', gagne: true }, { categorie: 'Meilleur montage', resultat: 'Nomination' }] });
+  id('apercu-infofield').innerHTML = info.champ();
 
   // ── Page SegmentedControl ──
   const vues = () => SegmentedControl({ label: 'Type de vue', choisi: 0, compact: true, segments: [
@@ -577,6 +629,23 @@
       noms: { '.ui-vide': 'Encart', '.ui-vide-picto': 'Pictogramme', '.ui-vide-titre': 'Titre', '.ui-vide-texte': 'Texte', '.ui-vide-action': 'Bouton' },
       variantes: [['sans bouton', EmptyState({ titre: 'Aucune séance' })], ['avec bouton', EmptyState({ titre: 'Aucune séance', message: 'Voici demain.', action: { label: 'Demain', onclick: '' } })]],
     },
+    hint: {
+      echelle: 2, exemple: () => Hint({ texte: 'Texte de la consigne', note: 'Précision', icon: 'reel' }),
+      parties: [['.ui-hint-picto', 'Pictogramme (Icon)', 'gauche'], ['.ui-hint-consigne', 'Consigne', 'haut'], ['.ui-hint-note', 'Précision, optionnelle', 'bas'], ['.ui-hint', 'Conteneur', 'droite']],
+      cible: '.ui-hint', css: 'hint.css',
+      noms: { '.ui-hint': 'Conteneur', '.ui-hint-picto': 'Pastille', '.ui-hint-texte': 'Texte', '.ui-hint-note': 'Précision' },
+      variantes: [['bandeau', '.ui-hint'], ['pastille', '.ui-hint-picto']],
+    },
+    infofield: {
+      // une seule scène : les trois variantes l'une sous l'autre
+      echelle: 1.5, exemple: () => `<div class="anat-info">${info.champ()}${info.personne()}${info.prix()}</div>`,
+      mesure: () => `<div class="anat-info">${info.personne()}</div>`,
+      parties: [['.ui-info-label', 'Intitulé : champ et personne', 'gauche'], ['.ui-info-valeur', 'Valeur : champ et personne', 'gauche'], ['.ui-info-films', 'Autres films (personne, option)', 'droite'],
+        ['.ui-info-prix', 'Prix à déplier (personne, option)', 'gauche'], ['.ui-info-ceremonie', 'Cérémonie (prix, option)', 'gauche'], ['.ui-info-categorie', 'Catégorie (prix)', 'gauche'], ['.ui-info-resultat', 'Résultat (prix)', 'droite']],
+      cible: '.ui-info--personne', css: 'infoField.css',
+      noms: { '.ui-info': 'Commun aux variantes', '.ui-info-label': 'Intitulé', '.ui-info-valeur': 'Valeur', '.ui-info--personne': 'personne', '.ui-info-films': 'personne : films', '.ui-info-prix': 'personne : prix', '.ui-info--prix': 'prix', '.ui-info-ceremonie': 'prix : cérémonie', '.ui-info-ligne': 'prix : ligne', '.ui-info-resultat': 'prix : résultat', '.ui-info-resultat--gagne': 'prix : résultat gagné' },
+      variantes: [['personne', '.ui-info--personne'], ['intitulé', '.ui-info-label'], ['valeur', '.ui-info-valeur']],
+    },
     segmentedcontrol: {
       echelle: 2, exemple: vues,
       parties: [['.ui-seg', 'Piste', 'gauche'], ['.ui-btn[aria-pressed="true"]', 'Choix actif (Button discret)', 'haut'], ['.ui-btn[aria-pressed="false"]', 'Autre choix', 'droite']],
@@ -717,7 +786,7 @@
   id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
   let pret = false;
   const montrer = () => {
-    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper', '#sectionlabel', '#skeleton', '#filmcard', '#listrow'].includes(location.hash) ? location.hash.slice(1) : '';
+    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper', '#sectionlabel', '#skeleton', '#filmcard', '#listrow', '#hint', '#infofield'].includes(location.hash) ? location.hash.slice(1) : '';
     id('v-accueil').hidden = route !== '';
     id('v-button').hidden = route !== 'button';
     id('v-icon').hidden = route !== 'icon';
@@ -725,6 +794,8 @@
     id('v-showtime').hidden = route !== 'showtime';
     id('v-emptystate').hidden = route !== 'emptystate';
     id('v-menu').hidden = route !== 'menu';
+    id('v-hint').hidden = route !== 'hint';
+    id('v-infofield').hidden = route !== 'infofield';
     id('v-listrow').hidden = route !== 'listrow';
     id('v-filmcard').hidden = route !== 'filmcard';
     id('v-skeleton').hidden = route !== 'skeleton';
