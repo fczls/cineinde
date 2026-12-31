@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
-const { Button, Icon, Tag, Showtime } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}; return { Button, Icon, Tag, Showtime };`)();
+const { Button, Icon, Tag, Showtime, EmptyState } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}; return { Button, Icon, Tag, Showtime, EmptyState };`)();
 let vert = 0;
 const test = (nom, fn) => {
   try { fn(); vert++; console.log(`  ✓ ${nom}`); }
@@ -61,5 +61,11 @@ test('horaire : réservable avec une adresse, jamais quand il est passé', () =>
   assert.match(Showtime({ heure: '18:00', onclick: 'go()' }), /^<button [^>]*onclick="event.stopPropagation\(\);go\(\)"/);
   assert.doesNotMatch(Showtime(/** @type {any} */ ({ heure: '18:00', href: '/r', passee: true, variant: 'pastille' })), /href/);
   assert.doesNotMatch(Showtime({ variant: 'pastille', heure: '18:00', href: 'javascript:alert(1)' }), /javascript/);
+});
+test('état vide : un encart, pictogramme du site, bouton seulement si on le demande', () => {
+  const seul = EmptyState({ titre: '<b>' });
+  assert.match(seul, /ui-icon.*&lt;b&gt;/s);
+  assert.doesNotMatch(seul, /ui-btn/);
+  assert.match(EmptyState({ titre: 't', message: 'a\nb', action: { label: 'Demain', onclick: 'go()' } }), /a<br>b.*ui-btn--plein/);
 });
 console.log(`\n${vert} tests OK`);

@@ -27,6 +27,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - **Icon** (`src/ui/icon.js`, `icon.md`) : 23 pictogrammes du site demandés par leur nom ; `Button` prend désormais un nom d'icône. Pas encore utilisé par la page.
 - **Tag** (`src/ui/tag.js`, `tag.css`, `tag.md`) : étiquette non cliquable, 3 variantes reprises du site. Pas encore utilisé par la page.
 - **Showtime** (`src/ui/showtime.js`, `showtime.css`, `showtime.md`) : horaire de séance, variantes `carte` et `pastille`, reprises du site. Pas encore utilisé par la page.
+- **EmptyState** (`src/ui/emptyState.js`, `.css`, `.md`) : message quand il n'y a rien à afficher, un seul encart (pictogramme d'`Icon`, bouton facultatif). Pas encore utilisé par la page.
 - Vérification des types avec TypeScript 7.1.2, dépendance de développement (`npm run types`, `tools/check_types.mjs`).
 - Variables `--sp-*` générées depuis les tokens, pour le code neuf.
 

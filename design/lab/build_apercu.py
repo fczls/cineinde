@@ -1,4 +1,4 @@
-"""Copie d'essai du site où Tag et Showtime remplacent le code actuel.
+"""Copie d'essai du site où Tag, Showtime et EmptyState remplacent le code actuel.
 
     python3 design/lab/build_apercu.py   → apercu-composants.html (non versionné)
 
@@ -57,8 +57,18 @@ remplacer("""`<span class="ev-pill ev-pill-cine">${escHtml(SHORT_CINEMA[c] || c)
 remplacer("""`<span class="ev-pill">${escHtml(typeLbl)}</span>`""", """Tag({ label: typeLbl })""")
 remplacer("""`<span class="ev-pill">${escHtml(formeLbl)}</span>`""", """Tag({ label: formeLbl })""")
 
-# 5. Les anciennes règles CSS disparaissent : sinon elles masqueraient les composants.
-CIBLES = re.compile(r'\.(card-time-btn|slot-ver|d-chip|ev-chip|ev-pill|ev-pill-cine)(?![\w-])')
+# 5. Les messages « rien à afficher »
+a = page.index('<div class="empty-day">')
+z = page.index('</div>`;', page.index('class="empty-day-btn"'))
+assert page.count('<div class="empty-day">') == 1
+page = page[:a] + """${EmptyState({ titre: "Plus de séances aujourd'hui",
+        message: 'Toutes les projections du jour sont terminées.\\nVoici le programme de demain.',
+        action: { label: tomorrowLabel, onclick: 'jumpToTomorrow()', icon: 'clock' } })}`;""" + page[z + len('</div>`;'):]
+page, n = re.subn(r'`<div style="[^"`]*">(Aucune séance[^<`]*)</div>`', lambda m: "EmptyState({ titre: '" + m.group(1).rstrip('.') + "' })", page)
+assert n == 4, n
+
+# 6. Les anciennes règles CSS disparaissent : sinon elles masqueraient les composants.
+CIBLES = re.compile(r'\.(card-time-btn|slot-ver|d-chip|ev-chip|ev-pill|ev-pill-cine|empty-day|empty-day-icon|empty-day-title|empty-day-sub|empty-day-btn)(?![\w-])')
 retirees = 0
 
 
@@ -75,10 +85,10 @@ style = re.search(r'<style>.*?</style>', page, re.S)
 sans_commentaires = re.sub(r'/\*.*?\*/', '', style.group(0), flags=re.S)
 page = page.replace(style.group(0), re.sub(r'((?:^|[{}])[ \t\n]*)([^{}@<]+)\{[^{}]*\}', trier, sans_commentaires, flags=re.M))
 
-# 6. Charger les composants
-remplacer('</head>', '<link rel="stylesheet" href="src/ui/tag.css">\n<link rel="stylesheet" href="src/ui/showtime.css">\n</head>')
+# 7. Charger les composants
+remplacer('</head>', '<link rel="stylesheet" href="src/ui/tag.css">\n<link rel="stylesheet" href="src/ui/showtime.css">\n<link rel="stylesheet" href="src/ui/button.css">\n<link rel="stylesheet" href="src/ui/emptyState.css">\n</head>')
 remplacer('<div class="nav-shell" id="navShell">',
-          '<script src="src/ui/tag.js"></script>\n<script src="src/ui/showtime.js"></script>\n<div class="nav-shell" id="navShell">')
+          '<script src="src/ui/tag.js"></script>\n<script src="src/ui/showtime.js"></script>\n<script src="src/ui/icon.js"></script>\n<script src="src/ui/button.js"></script>\n<script src="src/ui/emptyState.js"></script>\n<div class="nav-shell" id="navShell">')
 
 (RACINE / 'apercu-composants.html').write_text(page, encoding='utf-8')
 print(f'apercu-composants.html écrit — {retirees} anciennes règles CSS retirées')
