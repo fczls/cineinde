@@ -963,16 +963,9 @@ function renderFilmsStandard(films, displayDate, opts) {
       today.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
     document.getElementById('ctxCount').textContent = '0 séance';
 
-    container.innerHTML = `
-      <div class="empty-day">
-        <div class="empty-day-icon">🎬</div>
-        <div class="empty-day-title">Plus de séances aujourd'hui</div>
-        <div class="empty-day-sub">Toutes les projections du jour sont terminées.<br>Voici le programme de demain.</div>
-        <button class="empty-day-btn" onclick="jumpToTomorrow()">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"/></svg>
-          ${tomorrowLabel}
-        </button>
-      </div>`;
+    container.innerHTML = EmptyState({ titre: "Plus de séances aujourd'hui",
+      message: 'Toutes les projections du jour sont terminées.\nVoici le programme de demain.',
+      action: { label: tomorrowLabel, onclick: 'jumpToTomorrow()', icon: 'clock' } });
 
     renderFilmsStandard(films, tomorrow, { append: true });
     container.classList.remove('hidden');
@@ -984,7 +977,7 @@ function renderFilmsStandard(films, displayDate, opts) {
       displayDate.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
     document.getElementById('ctxCount').textContent = '0 séance';
     if (!append) {
-      container.innerHTML = `<div style="padding:56px 20px;text-align:center;color:var(--text-3);font-size:var(--fs-md);font-style:italic;font-family:'Playfair Display',serif">Aucune séance programmée ce jour.</div>`;
+      container.innerHTML = EmptyState({ titre: 'Aucune séance programmée ce jour' });
       container.classList.remove('hidden');
     }
     return;
@@ -1076,7 +1069,7 @@ function renderCompactList(films, displayDate) {
   const container = document.getElementById('compactList');
 
   if (!rows.length) {
-    container.innerHTML = `<div style="padding:32px 20px;text-align:center;color:var(--text-3);font-size:var(--fs-md);font-style:italic;font-family:'Playfair Display',serif">Aucune séance programmée ce jour.</div>`;
+    container.innerHTML = EmptyState({ titre: 'Aucune séance programmée ce jour' });
     container.classList.remove('compact-week','hidden');
     return;
   }
@@ -1133,7 +1126,7 @@ function renderFilmsWeek(films) {
     html += `<div class="week-day-section" id="day-${dKey(d)}">
       <div class="week-day-header${isTod?' today':''}">${dayLabel}</div>`;
     if (!rows.length) {
-      html += `<div style="padding:12px 0;color:var(--text-3);font-size:var(--fs-sm);font-style:italic">Aucune séance.</div>`;
+      html += EmptyState({ titre: 'Aucune séance' });
     } else {
       const cardsHtml = rows.map(film => {
         const poster = film._poster || POSTER_FALLBACK;
@@ -1215,7 +1208,7 @@ function renderCompactWeek(films) {
     .concat(Object.keys(cinemaMap).filter(c => !cinemaOrder.includes(c)));
 
   if (!cinemas.length) {
-    container.innerHTML = `<div style="padding:32px 20px;text-align:center;color:var(--text-3);font-size:var(--fs-md);font-style:italic;font-family:'Playfair Display',serif">Aucune séance cette semaine.</div>`;
+    container.innerHTML = EmptyState({ titre: 'Aucune séance cette semaine' });
     container.classList.remove('compact-week','hidden');
     return;
   }

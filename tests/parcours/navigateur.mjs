@@ -21,8 +21,8 @@ function dePlaywright() {
 }
 export const pause = ms => new Promise(r => setTimeout(r, ms));
 
-// « Maintenant » = jeudi 31 décembre 2026 à midi, et le temps continue de s'écouler.
-const HORLOGE = `(() => { const Vraie = Date, ecart = new Vraie(2026, 11, 31, 12).getTime() - Vraie.now();
+// « Maintenant » = jeudi 31 décembre 2026 à midi par défaut, et le temps continue de s'écouler.
+const horloge = jour => `(() => { const Vraie = Date, ecart = new Vraie(2026, 11, ${jour}, 12).getTime() - Vraie.now();
   window.Date = class extends Vraie {
     constructor(...a) { super(...(a.length ? a : [Vraie.now() + ecart])); }
     static now() { return Vraie.now() + ecart; }
@@ -31,13 +31,18 @@ const HORLOGE = `(() => { const Vraie = Date, ecart = new Vraie(2026, 11, 31, 12
   addEventListener('error', e => e.message && __erreurs.push(e.message));
   addEventListener('unhandledrejection', e => __erreurs.push(String(e.reason))); })();`;
 
-/** `pages` : des pages servies depuis la mémoire, sous leur nom, à la racine du site. */
-export async function ouvrirNavigateur({ pages = {} } = {}) {
+/**
+ * `pages` : des pages servies depuis la mémoire, sous leur nom, à la racine du site.
+ * `jour` : le jour de décembre qu'on est. `absents` : fichiers introuvables. `muets` : fichiers qui n'arrivent jamais.
+ */
+export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], muets = [] } = {}) {
   // Avant d'ouvrir quoi que ce soit : un serveur resté ouvert empêcherait la commande de finir.
   const executable = CHROMES.find(c => c && existsSync(c));
   if (!executable) throw new Error('Chrome introuvable : indiquer son chemin dans la variable CHROME.');
   const serveur = createServer((req, res) => {
     const chemin = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (muets.includes(chemin.slice(1))) return;
+    if (absents.includes(chemin.slice(1))) { res.writeHead(404).end(); return; }
     if (pages[chemin.slice(1)] !== undefined) { res.writeHead(200, { 'content-type': 'text/html' }).end(pages[chemin.slice(1)]); return; }
     const base = ['/programme.json', '/fiches.json'].includes(chemin) ? ICI : RACINE;
     const fichier = normalize(join(base, chemin));
@@ -68,7 +73,7 @@ export async function ouvrirNavigateur({ pages = {} } = {}) {
   const envoyer = (method, params = {}) => new Promise((ok, non) => { attentes.set(++n, { ok, non }); ws.send(JSON.stringify({ id: n, method, params })); });
 
   await envoyer('Page.enable');
-  await envoyer('Page.addScriptToEvaluateOnNewDocument', { source: HORLOGE });
+  await envoyer('Page.addScriptToEvaluateOnNewDocument', { source: horloge(jour) });
   await envoyer('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 
   const lire = async expression => {
@@ -91,11 +96,13 @@ export async function ouvrirNavigateur({ pages = {} } = {}) {
 
   return {
     lire, attendre,
-    async aller(page, { largeur = 1280, hauteur = 900 } = {}) {
+    async aller(page, { largeur = 1280, hauteur = 900, charge = true } = {}) {
       await envoyer('Emulation.setDeviceMetricsOverride', { width: largeur, height: hauteur, deviceScaleFactor: 1, mobile: false });
       await envoyer('Page.navigate', { url: 'about:blank' });
       await envoyer('Page.navigate', { url: `${origine}/${page}` });
-      await attendre(`document.readyState === 'complete' && !document.getElementById('skeletons')`, 'la fin du chargement', 15000);
+      // `charge: false` : on veut voir la page pendant qu'elle charge.
+      if (charge) await attendre(`document.readyState === 'complete' && !document.getElementById('skeletons')`, 'la fin du chargement', 15000);
+      else await attendre(`!!document.getElementById('skeletons')`, 'l’écran de chargement');
     },
     voit: (nom, dans = 'body') => lire(`!!${trouver(nom, dans)}`),
     async attendreTexte(nom, dans = 'body') { await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » dans ${dans}`); },
@@ -110,6 +117,6 @@ export async function ouvrirNavigateur({ pages = {} } = {}) {
     },
     erreurs: () => lire('window.__erreurs'),
     photo: async () => Buffer.from((await envoyer('Page.captureScreenshot', { format: 'png' })).data, 'base64'),
-    async fermer() { ws.close(); chrome.kill(); serveur.close(); await pause(300); rmSync(profil, { recursive: true, force: true, maxRetries: 5 }); },
+    async fermer() { ws.close(); chrome.kill(); serveur.closeAllConnections(); serveur.close(); await pause(300); rmSync(profil, { recursive: true, force: true, maxRetries: 5 }); },
   };
 }

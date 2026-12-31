@@ -489,29 +489,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
    s'affichent comme les autres */
 
 /* skeleton */
-.sk-card{border-radius:var(--radius-lg);border:1px solid var(--neutral-lo);background:var(--bg);display:flex;gap:24px;padding:20px;}
-.sk-poster{width:211px;height:317px;border-radius:var(--radius-md);background:var(--bg2);animation:sh 1.6s ease-in-out infinite;flex-shrink:0;}
-.sk-foot{display:flex;flex-direction:column;gap:8px;flex:1;}
-.sk-line{border-radius:var(--radius-sm);background:var(--bg2);animation:sh 1.6s ease-in-out infinite;}
-@keyframes sh{0%,100%{opacity:.4}50%{opacity:.75}}
-
-/* empty-day message */
-.empty-day{
-  margin:24px 20px;padding:28px 24px;
-  border-radius:var(--radius-md);border:1px solid var(--border);
-  background:var(--bg2);text-align:center;
-}
-.empty-day-icon{font-size:var(--fs-2xl);margin-bottom:12px;}
-.empty-day-title{font-family:var(--font-display-italic);font-size:var(--fs-lg);font-style:italic;color:var(--text-2);margin-bottom:6px;}
-.empty-day-sub{font-size:var(--fs-sm);color:var(--text-3);line-height:1.7;margin-bottom:18px;}
-.empty-day-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:var(--fs-sm);font-weight:500;letter-spacing:.08em;text-transform:uppercase;
-  padding:8px 18px;border-radius:var(--radius-pill);
-  background:var(--text);color:var(--bg2);border:none;cursor:pointer;
-  font-family:'DM Sans',sans-serif;transition:opacity .2s;
-}
-
 /* ── DETAIL PANEL ── */
 .detail-wrap{position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;display:flex;flex-direction:column;}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:var(--radius-sm);}
@@ -1087,7 +1064,6 @@ body.detail-open #detailBackdrop{opacity:1;pointer-events:auto;}
   .card-body{grid-column:2;grid-row:1;padding-top:4px;}
   .card-slots{grid-column:1/-1;grid-row:3;margin-top:16px;}
   .card-poster{width:141px;height:200px;border-radius:var(--radius-md);box-shadow:0 4px 4px var(--scrim-sm);}
-  .sk-poster{width:141px;height:200px;}
   .card-title{font-size:var(--fs-2xl);text-align:left;}
   .card-meta{font-size:var(--fs-sm);text-align:left;}
   .card-director{text-align:left;}

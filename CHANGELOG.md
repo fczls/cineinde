@@ -23,6 +23,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2026-12-30
 
 ### Ajouté
+- **Messages et chargement sur la bibliothèque** : les messages « rien à afficher » utilisent `EmptyState` (la bobine remplace l'emoji ; « Aucune séance programmée ce jour » passe dans un encart) et le chargement utilise `Skeleton`. L'ancien CSS est supprimé.
 - **Le site charge la bibliothèque** : `build_ui.py` inclut les composants listés dans `src/ui/composants.json` (affichage inchangé, page plus lourde d'environ 18 Ko compressés). `npm run visuel` compare 12 écrans à `origin/main`, pixel par pixel.
 - **Hint** (`src/ui/hint.*`) : la consigne de réservation de la fiche, avec un pictogramme `ticket` ajouté à `Icon`.
 - **InfoField** (`src/ui/infoField.*`) : champ, personne de l'équipe et liste de prix, en un composant à trois variantes.
