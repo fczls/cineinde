@@ -20,37 +20,48 @@ const ECRANS = [
   ['fiche', fiche],
   ['coulisses', async n => { await fiche(n); await n.cliquer('Coulisses', '#sidePanel'); }],
   ['evenements', async n => n.cliquer('Évènements', '#navShell')],
+  ['cinema-sans-seance', async n => n.lire(`setCinema('Le Zola')`)],
+  ['jour-sans-seance', async n => { await n.lire(`navDay(1)`); await pause(600); await n.lire(`setCinema('Le Zola')`); }],
+  ['semaine-jour-vide', async n => { await n.cliquer('Liste', '#navShell'); await n.cliquer('7J', '#navShell'); await pause(600); await n.lire('scrollTo(0, document.body.scrollHeight)'); }],
+];
+// Les écrans qui demandent une autre date ou des données qui n'arrivent pas.
+const CAS = [
+  [{}, ECRANS],
+  [{ jour: 30 }, [['aujourdhui-vide', async () => {}]]],
+  [{ muets: ['programme.json'] }, [['chargement', async n => n.lire('document.getAnimations().forEach(a => { a.pause(); a.currentTime = 0; })'), { charge: false }]]],
 ];
 
 rmSync(DOSSIER, { recursive: true, force: true });
 mkdirSync(DOSSIER, { recursive: true });
-const n = await ouvrirNavigateur({ pages: { 'reference.html': reference } });
 const differents = [];
 let total = 0;
-try {
-  for (const [largeur, hauteur] of [[1280, 900], [375, 812]]) for (const [nom, aller] of ECRANS) {
-    let photos = [], pareil = false;
-    // Une animation peut être prise à mi-course : un écart n'est retenu que s'il revient.
-    for (let essai = 0; essai < 2 && !pareil; essai++) {
-      photos = [];
-      for (const page of ['reference.html', 'index.html']) {
-        await n.aller(page, { largeur, hauteur });
-        await pause(800);
-        await aller(n);
-        await pause(1800);
-        photos.push(await n.photo());
+for (const [options, ecrans] of CAS) {
+  const n = await ouvrirNavigateur({ ...options, pages: { 'reference.html': reference } });
+  try {
+    for (const [largeur, hauteur] of [[1280, 900], [375, 812]]) for (const [nom, aller, chargement] of ecrans) {
+      let photos = [], pareil = false;
+      // Une animation peut être prise à mi-course : un écart n'est retenu que s'il revient.
+      for (let essai = 0; essai < 2 && !pareil; essai++) {
+        photos = [];
+        for (const page of ['reference.html', 'index.html']) {
+          await n.aller(page, { largeur, hauteur, ...chargement });
+          await pause(800);
+          await aller(n);
+          await pause(1800);
+          photos.push(await n.photo());
+        }
+        pareil = photos[0].equals(photos[1]);
       }
-      pareil = photos[0].equals(photos[1]);
+      total++;
+      const titre = `${nom}-${largeur}`;
+      console.log(`${pareil ? '✓' : '✗'} ${titre}`);
+      if (pareil) continue;
+      differents.push(titre);
+      writeFileSync(`${DOSSIER}${titre}-avant.png`, photos[0]);
+      writeFileSync(`${DOSSIER}${titre}-apres.png`, photos[1]);
     }
-    total++;
-    const titre = `${nom}-${largeur}`;
-    console.log(`${pareil ? '✓' : '✗'} ${titre}`);
-    if (pareil) continue;
-    differents.push(titre);
-    writeFileSync(`${DOSSIER}${titre}-avant.png`, photos[0]);
-    writeFileSync(`${DOSSIER}${titre}-apres.png`, photos[1]);
-  }
-} finally { await n.fermer(); }
+  } finally { await n.fermer(); }
+}
 
 if (differents.length) writeFileSync(`${DOSSIER}index.html`, `<!doctype html><meta charset="utf-8"><title>Comparaison visuelle</title>
 <style>body{background:#777;font-family:sans-serif}img{width:49%;vertical-align:top}</style>

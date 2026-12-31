@@ -98,3 +98,38 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
     await n.attendreTexte('DÉCEMBRE', BARRE);
   });
 });
+
+// Les messages et le chargement demandent une autre date ou des données manquantes : un navigateur par cas.
+describe(`messages : ${PAGE}`, { concurrency: false }, () => {
+  /** @param {object} options @param {(n: any) => Promise<void>} scenario */
+  async function avec(options, scenario) {
+    const n = await ouvrirNavigateur(options);
+    try { await scenario(n); assert.deepEqual(await n.erreurs(), [], 'erreur JavaScript dans la page'); }
+    finally { await n.fermer(); }
+  }
+
+  test('chargement : annoncé tant que le programme n’est pas arrivé', () => avec({ muets: ['programme.json'] }, async n => {
+    await n.aller(PAGE, { charge: false });
+    await n.attendre(`!!document.querySelector('#skeletons')?.firstElementChild?.getBoundingClientRect().height`, 'les cartes grisées');
+  }));
+
+  test('chargement en échec : la page reste utilisable', () => avec({ absents: ['programme.json'] }, async n => {
+    await n.aller(PAGE);
+    await n.attendreTexte('Liste', BARRE);
+  }));
+
+  test('aujourd’hui sans séance : le message et le bouton vers demain', () => avec({ jour: 30 }, async n => {
+    await n.aller(PAGE);
+    await n.attendreTexte('Plus de séances aujourd\'hui', LISTE);
+    await n.cliquer('jeudi 31 décembre', LISTE);
+    await n.attendre(`!document.querySelector('.main').innerText.includes('Plus de séances')`, 'le programme de demain seul');
+    await n.attendreTexte(JOUR, LISTE);
+  }));
+
+  test('jour sans séance : un message le dit', () => avec({}, async n => {
+    await n.aller(PAGE);
+    await n.cliquer('Jour suivant', BARRE);
+    await n.lire(`setCinema('Le Zola')`);   // aucune séance du Zola dans les données d'essai
+    await n.attendre(`document.querySelector('.main').innerText.includes('Aucune séance programmée')`, 'le message');
+  }));
+});
