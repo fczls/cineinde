@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../src/components.css">
 <link rel="stylesheet" href="../../src/ui/button.css">
 <link rel="stylesheet" href="../../src/ui/tag.css">
+<link rel="stylesheet" href="../../src/ui/showtime.css">
 <style>
   html,body{height:auto;overflow:auto;}
   body{display:block;padding:var(--sp-2xl);background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
@@ -70,10 +71,27 @@
   <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><div class="affiche"><div class="d-back-btn-circle"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="white" stroke-width="1.75" stroke-linecap="round"/></svg></div><a class="d-trailer-btn" style="position:static;translate:none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3l9 5-9 5V3z" fill="#201f1d"/></svg>Bande-annonce</a></div></div></div><div><small>Avec les composants</small><div class="rangee" id="n-heros"></div></div></div>
   <h2>Étiquettes d'un évènement</h2>
   <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><span class="ev-pill ev-pill-cine">Comoedia</span><span class="ev-pill">Festival</span><span class="ev-chip">12 → 18 janv.</span></div></div><div><small>Avec les composants</small><div class="rangee" id="n-etiquettes"></div></div></div>
+  <h2>Horaires de séance</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee" id="o-horaires"></div></div><div><small>Avec les composants</small><div class="rangee" id="n-horaires"></div></div></div>
 </main>
 <script src="../../src/ui/icon.js"></script>
 <script src="../../src/ui/button.js"></script>
 <script src="../../src/ui/tag.js"></script>
+<script src="../../src/ui/showtime.js"></script>
+<!-- l'animation de survol du site, telle quelle -->
+<script type="module" src="../../src/app/demarrage.module.js"></script>
+<script type="module">
+  // « Aujourd'hui » : les vraies fonctions du site, lues dans app.js (pas recopiées).
+  const app = await (await fetch('../../src/app/app.js')).text();
+  const src = app.slice(app.indexOf('const _TK_FILL'), app.indexOf('const TICKET_SVG_HINT'))
+    + app.slice(app.indexOf('function cardSlotHtml'), app.indexOf('// Clé normalisée pour déduplication'));
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const { cardSlotHtml, detailChipHtml } = new Function('escHtml', 'escAttr', 'esc', 'safeResaUrl', 'ENABLE_RESA_LINKS', 'SHORT_CINEMA',
+    src + 'return { cardSlotHtml, detailChipHtml };')(esc, esc, esc, u => u, true, {});
+  const film = { titre: 'Film' }, s = { h: '18:00', v: 'VOSTFR' }, r = { ...s, resa_url: '#horaires' };
+  document.getElementById('o-horaires').innerHTML = cardSlotHtml(r, '', s.v, film, 'Comoedia') + cardSlotHtml(s, '', s.v, film, 'Comoedia')
+    + cardSlotHtml(s, 'past', s.v, film, 'Comoedia') + detailChipHtml(r, false) + detailChipHtml(s, false) + detailChipHtml(s, true);
+</script>
 <script>
 (function () {
   const poser = (zone, ...html) => { document.getElementById('n-' + zone).innerHTML = html.join(''); };
@@ -94,6 +112,9 @@
     + Button({ label: 'Fermer', variant: 'verre', size: 'lg', iconOnly: true, icon: 'close' })
     + Button({ label: 'Bande-annonce', variant: 'image', icon: 'play', href: '#' }) + '</div>');
   poser('etiquettes', Tag({ label: 'Comoedia', variant: 'plein' }), Tag({ label: 'Festival' }), Tag({ label: '12 → 18 janv.', variant: 'gris' }));
+  const h = { heure: '18:00', version: 'VOSTFR' }, c = { ...h, film: 'Film', cinema: 'Comoedia' };
+  poser('horaires', Showtime({ ...c, href: '#horaires' }), Showtime({ ...c, onclick: '' }), Showtime({ ...c, onclick: '', passee: true }),
+    Showtime({ ...h, variant: 'pastille', href: '#horaires' }), Showtime({ ...h, variant: 'pastille' }), Showtime({ ...h, variant: 'pastille', passee: true }));
   // Les onglets : le site bascule la classe « active » ; avec Button il faut changer aria-pressed.
   ['onglets', 'vues'].forEach(z => document.getElementById('n-' + z).addEventListener('click', e => {
     const b = e.target.closest('.ui-btn'); if (!b) return;

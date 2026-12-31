@@ -36,6 +36,7 @@ Une étiquette qui informe et ne se clique pas.
 | `variant` | `contour`, `plein`, `gris` | `contour` |
 
 Charger `tokens.css`, `tag.css` et `tag.js`. Il n'y a pas de taille : chaque variante a la sienne.
+Passer le texte brut (sans `escHtml`) : le composant l'échappe lui-même.
 
 ## Bloqué par les types (`npm run types`)
 

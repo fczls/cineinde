@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
-const { Button, Icon, Tag } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}; return { Button, Icon, Tag };`)();
+const { Button, Icon, Tag, Showtime } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}; return { Button, Icon, Tag, Showtime };`)();
 let vert = 0;
 const test = (nom, fn) => {
   try { fn(); vert++; console.log(`  ✓ ${nom}`); }
@@ -55,5 +55,11 @@ test('Button dessine son icône par le nom, en 24 px sur xl', () => {
 test('étiquette : contour par défaut, texte échappé, jamais cliquable', () => {
   assert.equal(Tag({ label: '<b>' }), '<span class="ui-tag ui-tag--contour">&lt;b&gt;</span>');
   assert.match(Tag({ label: 'x', variant: 'gris' }), /ui-tag--gris/);
+});
+test('horaire : réservable avec une adresse, jamais quand il est passé', () => {
+  assert.match(Showtime({ heure: '18:00', href: 'https://x.test/r' }), /^<a [^>]*js-resa/);
+  assert.match(Showtime({ heure: '18:00', onclick: 'go()' }), /^<button [^>]*onclick="event.stopPropagation\(\);go\(\)"/);
+  assert.doesNotMatch(Showtime(/** @type {any} */ ({ heure: '18:00', href: '/r', passee: true, variant: 'pastille' })), /href/);
+  assert.doesNotMatch(Showtime({ variant: 'pastille', heure: '18:00', href: 'javascript:alert(1)' }), /javascript/);
 });
 console.log(`\n${vert} tests OK`);
