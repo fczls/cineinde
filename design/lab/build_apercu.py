@@ -127,9 +127,7 @@ page = page.replace(style.group(0), re.sub(r'((?:^|[{}])[ \t\n]*)([^{}@<]+)\{[^{
 
 # 7. Charger les composants
 NOMS = ['icon', 'button', 'tag', 'showtime', 'emptyState', 'menu', 'segmentedControl', 'stepper', 'sectionLabel', 'skeleton', 'filmCard', 'listRow']
-feuilles = ''.join(f'<link rel="stylesheet" href="src/ui/{n}.css">\n' for n in NOMS if n != 'button')
-scripts = ''.join(f'<script src="src/ui/{n}.js"></script>\n' for n in NOMS)
-scripts += '<script>\n' + lab('carte-composants.js') + lab('remplacer-composants.js') + '</script>\n'
+scripts = '<script>\n' + lab('carte-composants.js') + lab('remplacer-composants.js') + '</script>\n'
 remplacer('<div class="nav-shell" id="navShell">', scripts + '<div class="nav-shell" id="navShell">')
 # Stepper et SegmentedControl prennent la place du balisage, avant que le code du site ne le lise.
 remplacer('<div id="aboutOverlay"', """<script>
@@ -164,7 +162,6 @@ def alleger(m):
 style = re.search(r'<style>.*?</style>', page, re.S)
 page = page.replace(style.group(0), re.sub(r'((?:^|[{}])[ \t\n]*)([^{}@<]+)\{([^{}]*)\}', alleger, style.group(0), flags=re.M))
 # Avant les styles du site : ses règles de placement (flèches, fiche) doivent gagner.
-remplacer('<style>', '<link rel="stylesheet" href="src/ui/button.css">\n' + feuilles + '<style>')
 habillage = (RACINE / 'design/lab/habiller-boutons.js').read_text(encoding='utf-8')
 i = page.rindex('</body>')
 page = page[:i] + '<script>\n' + habillage + lab('brancher-composants.js') + '</script>\n' + page[i:]

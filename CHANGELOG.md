@@ -23,6 +23,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2026-12-30
 
 ### Ajouté
+- **Le site charge la bibliothèque** : `build_ui.py` inclut les composants listés dans `src/ui/composants.json` (affichage inchangé, page plus lourde d'environ 18 Ko compressés). `npm run visuel` compare 12 écrans à `origin/main`, pixel par pixel.
 - **Hint** (`src/ui/hint.*`) : la consigne de réservation de la fiche, avec un pictogramme `ticket` ajouté à `Icon`.
 - **InfoField** (`src/ui/infoField.*`) : champ, personne de l'équipe et liste de prix, en un composant à trois variantes.
 - **Règles verrouillées** : le lint couvre tout le site et les nouveaux fichiers, refuse les éléments natifs hors de `src/ui/` et tolère l'existant (`design/check_tokens_reference.json`). Sur GitHub, chaque pull request lance aussi les types, les tests et les parcours.
