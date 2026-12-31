@@ -23,6 +23,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2026-12-30
 
 ### Ajouté
+- **SegmentedControl** (`src/ui/segmentedControl.js`, `.css`, `.md`) : les bascules du site (Séances/Évènements, Détaillée/Liste, 1J/7J), construites avec `Button`, avec fond qui glisse, repli texte/icône et apparition selon le contexte. Pas encore utilisé par la page.
 - **Garde-fous** : le lint tourne avant chaque commit (`.githooks/pre-commit`, sur le contenu commité) et sur chaque pull request (`.github/workflows/controles.yml`).
 - **Lint** : `design/check_tokens.py` contrôle aussi `src/ui/` (couleurs et valeurs en dur, variables inconnues, variables locales non approuvées) ; tests dans `tests/test_check_tokens_ui.py`.
 - **Tokens** : échelles réduites. Opacité : 0,45 fondu dans 0,5. Interlettrage : trois valeurs (0,05, 0,08, 0,12 em). Interligne : 1,7 supprimé au profit de 1,5 (`src/ui/tokens.json`).

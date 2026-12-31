@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
-const { Button, Icon, Tag, Showtime, EmptyState, Menu } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu };`)();
+const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}\n${lire('segmentedControl.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl };`)();
 let vert = 0;
 const test = (nom, fn) => {
   try { fn(); vert++; console.log(`  ✓ ${nom}`); }
@@ -81,5 +81,12 @@ test('menu : un Button ouvre, les lignes sont des boutons, un seul choix', () =>
   assert.equal(html.match(/class="ui-menu-element"/g)?.length, 2);
   assert.equal(html.match(/aria-current/g)?.length, 1);
   assert.match(html, /&lt;a&gt;/);
+});
+test('bascule : un groupe nommé, des Button, un seul actif', () => {
+  const h = SegmentedControl({ label: 'Vue "a"', choisi: 1, segments: [{ label: 'Un', onclick: 'a()' }, { label: 'Deux', onclick: 'b()' }] });
+  assert.match(h, /^<div class="ui-seg" role="group" aria-label="Vue &quot;a&quot;">/);
+  assert.equal(h.match(/ui-btn--discret/g).length, 2);
+  assert.equal(h.match(/aria-pressed="true"/g).length, 1);
+  assert.match(h, /aria-pressed="true" onclick="b\(\)"/);
 });
 console.log(`\n${vert} tests OK`);

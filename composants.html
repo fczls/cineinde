@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="src/ui/showtime.css">
 <link rel="stylesheet" href="src/ui/emptyState.css">
 <link rel="stylesheet" href="src/ui/menu.css">
+<link rel="stylesheet" href="src/ui/segmentedControl.css">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:var(--fs-md);padding:var(--size-3xl) var(--size-lg);}
@@ -115,7 +116,7 @@
         <li><a href="#showtime" data-route="showtime">Showtime</a></li>
         <li><a href="#emptystate" data-route="emptystate">EmptyState</a></li>
         <li><a href="#menu" data-route="menu">Menu</a></li>
-        <li class="a-faire"><span>SegmentedControl<span class="sr">, à faire</span></span></li>
+        <li><a href="#segmentedcontrol" data-route="segmentedcontrol">SegmentedControl</a></li>
         <li class="a-faire"><span>Stepper<span class="sr">, à faire</span></span></li>
         <li class="a-faire"><span>SectionLabel<span class="sr">, à faire</span></span></li>
         <li class="a-faire"><span>Skeleton<span class="sr">, à faire</span></span></li>
@@ -135,7 +136,7 @@
       <li class="carte"><div class="apercu" id="apercu-showtime" inert aria-hidden="true"></div><h2><a href="#showtime">Showtime</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-emptystate" inert aria-hidden="true"></div><h2><a href="#emptystate">EmptyState</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-menu" inert aria-hidden="true"></div><h2><a href="#menu">Menu</a></h2><p>disponible</p></li>
-      <li class="carte a-faire"><h2>SegmentedControl<span class="sr">, à faire</span></h2></li>
+      <li class="carte"><div class="apercu" id="apercu-segmentedcontrol" inert aria-hidden="true"></div><h2><a href="#segmentedcontrol">SegmentedControl</a></h2><p>disponible</p></li>
       <li class="carte a-faire"><h2>Stepper<span class="sr">, à faire</span></h2></li>
       <li class="carte a-faire"><h2>SectionLabel<span class="sr">, à faire</span></h2></li>
       <li class="carte a-faire"><h2>Skeleton<span class="sr">, à faire</span></h2></li>
@@ -213,6 +214,17 @@
     <h2 class="chapeau">Règles et contraintes</h2>
     <section class="regles" data-md="src/ui/emptyState.md" aria-label="Règles d'usage"></section>
   </div>
+  <div id="v-segmentedcontrol" hidden>
+    <h1>SegmentedControl</h1>
+    <p>Deux choix ou plus, toujours visibles, un seul actif. Cliquez pour le déplacer.</p>
+    <h2>Cas d'usage</h2>
+    <div class="panneau" id="segmentedcontrol-cas"></div>
+    <h2>Selon le contexte</h2>
+    <p>Choisissez « Liste » : la bascule 1J/7J apparaît. « Replier » remplace le texte par les icônes, comme la barre au défilement.</p>
+    <div class="panneau" id="segmentedcontrol-contexte"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/segmentedControl.md" aria-label="Règles d'usage"></section>
+  </div>
   <div id="v-menu" hidden>
     <h1>Menu</h1>
     <p>Une liste de choix qui s'ouvre sous un bouton. Essayez à la souris et au clavier.</p>
@@ -229,6 +241,7 @@
 <script src="src/ui/showtime.js"></script>
 <script src="src/ui/emptyState.js"></script>
 <script src="src/ui/menu.js"></script>
+<script src="src/ui/segmentedControl.js"></script>
 <script>
 (function () {
   /** @type {Array<'plein'|'contour'|'discret'|'or'|'gris'|'verre'|'image'>} */
@@ -294,6 +307,29 @@
     titre: "Plus de séances aujourd'hui", message: 'Toutes les projections du jour sont terminées.\nVoici le programme de demain.',
     action: { label: 'vendredi 1 janvier', onclick: '', icon: 'clock' } });
   id('apercu-emptystate').innerHTML = EmptyState({ titre: 'Aucune séance' });
+
+  // ── Page SegmentedControl ──
+  const vues = () => SegmentedControl({ label: 'Type de vue', choisi: 0, compact: true, segments: [
+    { label: 'Détaillée', icon: 'view-cards', onclick: '' }, { label: 'Liste', icon: 'view-list', onclick: '' }] });
+  id('segmentedcontrol-cas').innerHTML = `<div class="rang"><div class="rang-items">`
+    + SegmentedControl({ label: 'Séances ou évènements', choisi: 0, segments: [{ label: 'Séances', onclick: '' }, { label: 'Évènements', onclick: '' }] })
+    + vues()
+    + SegmentedControl({ label: 'Période', choisi: 1, segments: [{ label: '1J', onclick: '' }, { label: '7J', onclick: '' }, { label: 'Mois', onclick: '', disabled: true }] })
+    + '</div></div>';
+  // Démonstration des deux contextes du site : « Liste » fait apparaître 1J/7J, le défilement replie.
+  const demo = sel => /** @type {HTMLElement} */ (document.querySelector(sel));
+  Object.assign(window, {
+    demoVue: liste => afficherSegments(demo('#demo-periode'), liste),
+    demoRepli: () => { const s = demo('#demo-vue'); replierSegments(s, !s.classList.contains('ui-seg--replie')); },
+  });
+  id('segmentedcontrol-contexte').innerHTML = `<div class="rang"><div class="rang-items">`
+    + SegmentedControl({ id: 'demo-vue', label: 'Type de vue', choisi: 0, compact: true, segments: [
+      { label: 'Détaillée', icon: 'view-cards', onclick: 'demoVue(false)' }, { label: 'Liste', icon: 'view-list', onclick: 'demoVue(true)' }] })
+    + SegmentedControl({ id: 'demo-periode', label: 'Période', choisi: 0, segments: [{ label: '1J', onclick: '' }, { label: '7J', onclick: '' }] })
+    + Button({ label: 'Replier ou déplier', onclick: 'demoRepli()', size: 'xs' })
+    + '</div></div>';
+  demo('#demo-periode').hidden = true;
+  id('apercu-segmentedcontrol').innerHTML = vues();
 
   // ── Page Menu ──
   id('menu-cas').innerHTML = `<div class="rang"><div class="rang-items">` + Menu({ id: 'ex-jours', bouton: { label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true },
@@ -438,6 +474,13 @@
       noms: { '.ui-vide': 'Encart', '.ui-vide-picto': 'Pictogramme', '.ui-vide-titre': 'Titre', '.ui-vide-texte': 'Texte', '.ui-vide-action': 'Bouton' },
       variantes: [['sans bouton', EmptyState({ titre: 'Aucune séance' })], ['avec bouton', EmptyState({ titre: 'Aucune séance', message: 'Voici demain.', action: { label: 'Demain', onclick: '' } })]],
     },
+    segmentedcontrol: {
+      echelle: 2, exemple: vues,
+      parties: [['.ui-seg', 'Piste', 'gauche'], ['.ui-btn[aria-pressed="true"]', 'Choix actif (Button discret)', 'haut'], ['.ui-btn[aria-pressed="false"]', 'Autre choix', 'droite']],
+      cible: '.ui-seg', css: 'segmentedControl.css',
+      noms: { '.ui-seg': 'Piste' },
+      variantes: [['piste', '.ui-seg'], ['choix', '.ui-btn']],
+    },
     menu: {
       echelle: 1.5, exemple: () => Menu({ id: 'anat-menu', bouton: { label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true }, elements: /** @type {[MenuElement, MenuElement]} */ (dates), choisi: 0 }),
       parties: [['.ui-btn', 'Bouton d’ouverture (Button)', 'haut'], ['.ui-menu-liste', 'Liste', 'gauche'], ['[aria-current]', 'Choix actuel', 'droite'], ['.ui-menu-element:not([aria-current]) .ui-menu-numero', 'Numéro (option)', 'bas']],
@@ -533,7 +576,7 @@
   id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
   let pret = false;
   const montrer = () => {
-    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu'].includes(location.hash) ? location.hash.slice(1) : '';
+    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol'].includes(location.hash) ? location.hash.slice(1) : '';
     id('v-accueil').hidden = route !== '';
     id('v-button').hidden = route !== 'button';
     id('v-icon').hidden = route !== 'icon';
@@ -541,6 +584,7 @@
     id('v-showtime').hidden = route !== 'showtime';
     id('v-emptystate').hidden = route !== 'emptystate';
     id('v-menu').hidden = route !== 'menu';
+    id('v-segmentedcontrol').hidden = route !== 'segmentedcontrol';
     document.querySelectorAll('nav a').forEach(a => a.dataset.route === route
       ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     // Les repères se mesurent sur un bouton affiché : on ne dessine qu'à ce moment-là.

@@ -17,7 +17,7 @@ Une liste de choix qui s'ouvre sous un bouton.
 
 | Besoin | À utiliser | État |
 |---|---|---|
-| Choix visibles en permanence | `SegmentedControl` | pas encore dans la bibliothèque |
+| Choix visibles en permanence | `SegmentedControl` | disponible |
 | Une action seule | `Button` | disponible |
 
 ## Réglages
