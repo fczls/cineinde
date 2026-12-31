@@ -1,0 +1,100 @@
+// Parcours d'un visiteur : ouvrir une fiche, changer de jour, de vue, de mois.
+//   npm run parcours                              → le site (index.html)
+//   PAGE=apercu-composants.html npm run parcours  → la copie d'essai des composants
+// Données et date fixes (tests/parcours/), aucun accès à Internet ni à la base.
+import assert from 'node:assert/strict';
+import { after, afterEach, before, describe, test } from 'node:test';
+import { ouvrirNavigateur, pause } from './parcours/navigateur.mjs';
+
+const PAGE = process.env.PAGE || 'index.html';
+const LISTE = '.main', BARRE = '#navShell', FICHE = '#sidePanel';
+const DEUX = 'Film des deux jours', JOUR = 'Film du jour seulement', DEMAIN = 'Film de demain seulement';
+
+describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
+  let n;
+  before(async () => { n = await ouvrirNavigateur(); });
+  after(async () => { await n?.fermer(); });
+  afterEach(async () => { assert.deepEqual(await n.erreurs(), [], 'erreur JavaScript dans la page'); });
+
+  const ficheOuverte = () => n.lire(`document.body.classList.contains('detail-open')`);
+  /** La fiche s'ouvre ET reste ouverte. */
+  async function verifierFiche(titre) {
+    await pause(700);
+    assert.equal(await ficheOuverte(), true, 'la fiche ne reste pas ouverte');
+    await n.attendreTexte(titre, FICHE);
+  }
+
+  test('fiche : un clic sur le titre l’ouvre, la croix la ferme', async () => {
+    await n.aller(PAGE);
+    await n.cliquer(JOUR, LISTE);
+    await verifierFiche(JOUR);
+    await n.cliquer('Fermer la fiche', 'body');
+    await n.attendre(`!document.body.classList.contains('detail-open')`, 'la fiche fermée');
+  });
+
+  test('fiche : les onglets « Coulisses » apparaissent', async () => {
+    await n.aller(PAGE);
+    await n.cliquer(DEUX, LISTE);
+    await verifierFiche(DEUX);
+    await n.attendreTexte('Coulisses', FICHE);
+  });
+
+  test('fiche : elle s’ouvre aussi sur téléphone', async () => {
+    await n.aller(PAGE, { largeur: 375, hauteur: 812 });
+    await n.cliquer(JOUR, LISTE);
+    await verifierFiche(JOUR);
+  });
+
+  test('jour : les flèches avancent et reviennent', async () => {
+    await n.aller(PAGE);
+    assert.equal(await n.voit(JOUR, LISTE), true);
+    assert.equal(await n.voit(DEMAIN, LISTE), false);
+    assert.equal(await n.voit('Jour précédent', BARRE), false, 'rien avant aujourd’hui');
+    await n.cliquer('Jour suivant', BARRE);
+    await n.attendreTexte(DEMAIN, LISTE);
+    assert.equal(await n.voit(JOUR, LISTE), false);
+    await n.cliquer('Jour précédent', BARRE);
+    await n.attendreTexte(JOUR, LISTE);
+  });
+
+  test('jour : on choisit une date dans la liste', async () => {
+    await n.aller(PAGE);
+    await n.cliquer('AUJ 31', BARRE);
+    await n.cliquer('vendredi 1 janvier', 'body');
+    await n.attendreTexte(DEMAIN, LISTE);
+    await n.attendreTexte('VEN 1', BARRE);
+  });
+
+  test('vue : liste, ouverture d’une ligne, retour aux cartes', async () => {
+    await n.aller(PAGE);
+    await n.cliquer('Liste', BARRE);
+    await n.attendreTexte('18h00', LISTE);
+    await n.cliquer(JOUR, LISTE);
+    await verifierFiche(JOUR);
+    await n.cliquer('Fermer la fiche', 'body');
+    await pause(500);
+    await n.cliquer('Détaillée', BARRE);
+    await n.attendreTexte('Par Nom Prénom', LISTE);   // n'apparaît que sur les cartes
+  });
+
+  test('vue : la semaine montre aussi les séances de demain', async () => {
+    await n.aller(PAGE);
+    await n.cliquer('Liste', BARRE);
+    await n.cliquer('7J', BARRE);
+    await n.attendreTexte(DEMAIN, LISTE);
+    assert.equal(await n.voit(JOUR, LISTE), true);
+    await n.cliquer('1J', BARRE);
+    await n.attendre(`!document.querySelector('.main').innerText.toLowerCase().includes(${JSON.stringify(DEMAIN.toLowerCase())})`, 'le retour à un seul jour');
+  });
+
+  test('mois : on passe à janvier et on revient à décembre', async () => {
+    await n.aller(PAGE);
+    await n.cliquer('Évènements', BARRE);
+    await n.attendreTexte('Rencontre de décembre', '#secEvents');
+    await n.cliquer('Mois suivant', BARRE);
+    await n.attendreTexte('JANVIER', BARRE);
+    await n.attendreTexte('Rencontre de janvier', '#secEvents');
+    await n.cliquer('Mois précédent', BARRE);
+    await n.attendreTexte('DÉCEMBRE', BARRE);
+  });
+});

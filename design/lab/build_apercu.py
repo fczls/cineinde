@@ -1,4 +1,4 @@
-"""Copie d'essai du site où Tag, Showtime, EmptyState et Button remplacent le code actuel.
+"""Copie d'essai du site où les composants de src/ui remplacent le code actuel.
 
     python3 design/lab/build_apercu.py   → apercu-composants.html (non versionné)
 
@@ -67,8 +67,48 @@ page = page[:a] + """${EmptyState({ titre: "Plus de séances aujourd'hui",
 page, n = re.subn(r'`<div style="[^"`]*">(Aucune séance[^<`]*)</div>`', lambda m: "EmptyState({ titre: '" + m.group(1).rstrip('.') + "' })", page)
 assert n == 4, n
 
+# 5 bis. Cartes, lignes, titres de section, chargement
+def lab(nom):
+    return (RACINE / 'design/lab' / nom).read_text(encoding='utf-8')
+
+
+corps('const card = `<div class="film-card fade"', 'if (isTod && !pastShown', 'const card = carteFilm(film, filtreCinema, isTod);\n    ')
+a = page.index('return `<div class="film-card fade"')
+z = page.index("html += `<div class=\"week-day-films\">", a)
+page = page[:a] + "return carteFilm(film, filtreCinema, isTod);\n      }).join('');\n      " + page[z:]
+a = page.index('return `<div class="compact-row"')
+z = page.index("}).join('');", a)
+page = page[:a] + """return ListRow({ titre: film.titre, horaires: times.map(s => s.h), onclick: "openFilm('" + esc(film.titre) + "')", affiche: film._poster || POSTER_FALLBACK });
+    """ + page[z:]
+remplacer('<div class="compact-section-header">${getCinemaSectionLabel(cinema)}</div>', '${titreCinema(cinema)}')
+remplacer("""<div class="week-day-header${isTod?' today':''}">${dayLabel}</div>""", '${SectionLabel({ titre: dayLabel, accent: isTod })}')
+# L'enveloppe d-week-lbl reste comme repère : le code des « Coulisses » la cherche pour la masquer.
+remplacer("""<div class="d-week-lbl">${film.seancesHtml ? 'Séances' : 'Prochaines séances'}</div>""", """<div class="d-week-lbl">${SectionLabel({ titre: film.seancesHtml ? 'Séances' : 'Prochaines séances', niveau: 3 })}</div>""")
+remplacer('<div class="ev-films-head">Détails des séances à venir</div>', "${SectionLabel({ titre: 'Détails des séances à venir', niveau: 3 })}")
+remplacer('<div class="ev-label">Sélection</div>', "<script>document.currentScript.outerHTML = SectionLabel({ variant: 'encart', titre: 'Sélection' })</script>")
+remplacer('<div class="ev-label" id="evListLabel">Toute la programmation du mois</div>', "<script>document.currentScript.outerHTML = SectionLabel({ variant: 'encart', titre: 'Toute la programmation du mois' }).replace('<h2', '<h2 id=\"evListLabel\"')</script>")
+a = page.index('<div class="film-list" id="skeletons">')
+z = page.index('<div class="film-list hidden" id="filmList">')
+page = page[:a] + '<div class="film-list" id="skeletons"></div>\n      <script>document.getElementById(\'skeletons\').innerHTML = Skeleton()</script>\n\n      ' + page[z:]
+
+# Sans cela, le clic qui ouvre une fiche depuis une carte ou une ligne la refermait aussitôt.
+remplacer("e.target.closest('.film-card, .compact-row, .cw-film-label, .cw-times')",
+          "e.target.closest('.ui-film, .ui-row, .cw-film-label, .cw-times')")
+
+# Film ouvert : le site le retrouvait par ses anciennes classes (affiche qui glisse).
+corps('function _visualMorphSource(', '// Anime une affiche clonée', """function _visualMorphSource(titre) {
+  const carte = titre && essaiFilm('.ui-film', titre);
+  return carte ? carte.querySelector('.ui-film-affiche') : null;
+}
+
+""")
+# Pas de marque « film ouvert » : la liste est masquée ou couverte tant que la fiche est affichée.
+# En 7 jours, la date s'éteint.
+remplacer("document.getElementById('dayBtn').classList.toggle('inactive', viewMode === 'semaine');",
+          "changerStepper(document.getElementById('dayPas'), { attenue: viewMode === 'semaine' });")
+
 # 6. Les anciennes règles CSS disparaissent : sinon elles masqueraient les composants.
-CIBLES = re.compile(r'\.(card-time-btn|slot-ver|d-chip|ev-chip|ev-pill|ev-pill-cine|empty-day|empty-day-icon|empty-day-title|empty-day-sub|empty-day-btn)(?![\w-])')
+CIBLES = re.compile(r'\.(film-card|card-poster-wrap|card-poster|card-body|card-header|card-title|card-meta|card-director|card-cast|card-slots|card-slot-row|card-cinema-chip|compact-row|compact-title|compact-poster-slot|compact-times|compact-section-header|sk-card|sk-poster|sk-foot|sk-line|week-day-header|ev-films-head|d-week-lbl|ev-label|card-time-btn|slot-ver|d-chip|ev-chip|ev-pill|ev-pill-cine|empty-day|empty-day-icon|empty-day-title|empty-day-sub|empty-day-btn)(?![\w-])')
 retirees = 0
 
 
@@ -86,9 +126,20 @@ sans_commentaires = re.sub(r'/\*.*?\*/', '', style.group(0), flags=re.S)
 page = page.replace(style.group(0), re.sub(r'((?:^|[{}])[ \t\n]*)([^{}@<]+)\{[^{}]*\}', trier, sans_commentaires, flags=re.M))
 
 # 7. Charger les composants
-remplacer('</head>', '<link rel="stylesheet" href="src/ui/tag.css">\n<link rel="stylesheet" href="src/ui/showtime.css">\n<link rel="stylesheet" href="src/ui/emptyState.css">\n</head>')
-remplacer('<div class="nav-shell" id="navShell">',
-          '<script src="src/ui/tag.js"></script>\n<script src="src/ui/showtime.js"></script>\n<script src="src/ui/icon.js"></script>\n<script src="src/ui/button.js"></script>\n<script src="src/ui/emptyState.js"></script>\n<div class="nav-shell" id="navShell">')
+NOMS = ['icon', 'button', 'tag', 'showtime', 'emptyState', 'menu', 'segmentedControl', 'stepper', 'sectionLabel', 'skeleton', 'filmCard', 'listRow']
+feuilles = ''.join(f'<link rel="stylesheet" href="src/ui/{n}.css">\n' for n in NOMS if n != 'button')
+scripts = ''.join(f'<script src="src/ui/{n}.js"></script>\n' for n in NOMS)
+scripts += '<script>\n' + lab('carte-composants.js') + lab('remplacer-composants.js') + '</script>\n'
+remplacer('<div class="nav-shell" id="navShell">', scripts + '<div class="nav-shell" id="navShell">')
+# Stepper et SegmentedControl prennent la place du balisage, avant que le code du site ne le lise.
+remplacer('<div id="aboutOverlay"', """<script>
+essaiSegments('.tb-seg[aria-label="Séances ou évènements"]', 'Séances ou évènements', true, [['hTabS', 'Séances', "swTab('seances')", 'reel'], ['hTabE', 'Évènements', "swTab('events')", 'sparkles']]);
+essaiSegments('#viewSeg', 'Type de vue', true, [['btnViewStandard', 'Détaillée', 'setCompactView(false)', 'view-cards'], ['btnViewCompact', 'Liste', 'setCompactView(true)', 'view-list']]);
+essaiSegments('#rangeSeg', 'Période', false, [['btnViewJour', '1J', "setViewMode('jour')"], ['btnViewSemaine', '7J', "setViewMode('semaine')"]]);
+essaiPas('dateGroup', 'day', 'Jour', '—', 'Jour', 'navDay', [{ label: '—', onclick: '' }], 0);
+essaiPas('monthGroup', 'month', 'Mois', '—', 'Mois', 'navMonth', [{ label: '—', onclick: '' }], 0);
+</script>
+<div id="aboutOverlay\"""")
 
 # 8. Les boutons. L'élément reste en place (id, clic, classes d'état) : il prend
 #    l'apparence d'un Button. Les anciennes règles d'apparence sont retirées, le placement reste.
@@ -113,10 +164,10 @@ def alleger(m):
 style = re.search(r'<style>.*?</style>', page, re.S)
 page = page.replace(style.group(0), re.sub(r'((?:^|[{}])[ \t\n]*)([^{}@<]+)\{([^{}]*)\}', alleger, style.group(0), flags=re.M))
 # Avant les styles du site : ses règles de placement (flèches, fiche) doivent gagner.
-remplacer('<style>', '<link rel="stylesheet" href="src/ui/button.css">\n<style>')
+remplacer('<style>', '<link rel="stylesheet" href="src/ui/button.css">\n' + feuilles + '<style>')
 habillage = (RACINE / 'design/lab/habiller-boutons.js').read_text(encoding='utf-8')
 i = page.rindex('</body>')
-page = page[:i] + '<script>\n' + habillage + '</script>\n' + page[i:]
+page = page[:i] + '<script>\n' + habillage + lab('brancher-composants.js') + '</script>\n' + page[i:]
 
 (RACINE / 'apercu-composants.html').write_text(page, encoding='utf-8')
 print(f'apercu-composants.html écrit — {retirees} anciennes règles CSS retirées')

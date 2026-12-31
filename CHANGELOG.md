@@ -23,6 +23,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2026-12-30
 
 ### Ajouté
+- **Tests de parcours** (`npm run parcours`, `tests/parcours.test.mjs`) : 8 parcours de visiteur (fiche, jour, vue, mois) dans un Chrome sans fenêtre, avec des données et une date fixes, sans accès à Internet. Aucun paquet ajouté.
 - **ListRow** (`src/ui/listRow.js`, `.css`, `.md`) : la ligne de la vue liste, affiche au survol. Pas encore utilisée par la page.
 - **FilmCard** (`src/ui/filmCard.js`, `.css`, `.md`) : la carte d'un film et ses horaires (`Showtime`). Pas encore utilisée par la page.
 - **Skeleton** (`src/ui/skeleton.js`, `.css`, `.md`) : les cartes grisées du chargement. Pas encore utilisé par la page.

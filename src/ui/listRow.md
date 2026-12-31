@@ -32,7 +32,7 @@ Passer les textes bruts. Charger `tokens.css`, `listRow.css`, puis `listRow.js`.
 
 ## Au survol
 
-Sur ordinateur, l'affiche apparaît au milieu de la ligne, penchée. Sur téléphone, rien.
+Sur ordinateur, l'affiche apparaît au milieu de la ligne, penchée. Elle n'est téléchargée qu'à ce moment. Sur téléphone, rien, et aucune image n'est demandée.
 
 ## Au clavier
 
@@ -42,7 +42,6 @@ Toute la ligne est un bouton.
 
 - Le site fait glisser une seule affiche d'une ligne à l'autre ; ici chaque ligne a la sienne.
 - Titre en 600, le site est en 700.
-- La ligne du film déjà ouvert n'est pas surlignée.
 
 ## Bloqué par les types (`npm run types`)
 
