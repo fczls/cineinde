@@ -55,6 +55,8 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
 
   const profil = mkdtempSync(join(tmpdir(), 'parcours-'));
   const chrome = spawn(executable, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profil}`, '--no-first-run',
+    // Une souris, sur toutes les machines : sous Linux sans écran, Chrome dit n'en avoir aucune et rien ne se survole.
+    '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4',
     '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', 'about:blank'], { env: { ...process.env, TZ: 'Europe/Paris' } });
   const port = await new Promise((ok, non) => {
     let sortie = '';
