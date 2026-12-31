@@ -199,3 +199,11 @@ Ouverte via `.detail-open` sur `<body>` + `.has-detail` sur `.app`. Dépend de l
 - **Un composant complet** : son `.js` (et son `.css`), sa fiche `.md`, ses combinaisons interdites dans `tests/types/`, et sa page dans `composants.html` avec anatomie, mesures et tokens.
 - **Tokens** : les règles de la section 2 s'appliquent, et `design/check_tokens.py` les contrôle dans `src/ui/`. Toute nouvelle variable locale se demande d'abord ; une fois acceptée, elle s'inscrit dans `LOCALES_APPROUVEES` du contrôle.
 - **Ne jamais désactiver** une règle, le lint ou un hook sans accord.
+
+### Hors de la bibliothèque
+
+`design/check_tokens.py` juge tous les `.css`, `.html` et `.js` du site, y compris les nouveaux : couleurs,
+dimensions, typographie et opacité sans token, et éléments natifs `<button>`, `<input>`, `<select>`, `<textarea>`.
+L'existant est toléré : son compte, par fichier et par écart, est dans `design/check_tokens_reference.json`.
+Au-delà, le contrôle échoue. Après une migration, réenregistrer (`--ref`, avec accord) pour que le compte ne
+puisse que baisser. Non jugés : `design/lab/`, `tests/`, les pages générées, les liens `<a>`.

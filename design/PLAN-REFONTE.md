@@ -1,0 +1,60 @@
+# Plan de refonte : tout le site sur le design system
+
+**Arrivée :** zéro écart toléré. `design/check_tokens_reference.json` est vide puis supprimé, plus aucune
+valeur brute ni élément natif hors de `src/ui/`, sauf les exceptions que vous aurez acceptées, écrites dans le lint.
+
+**Départ :** 647 écarts, dont 38 éléments écrits à la main.
+
+## La règle à chaque étape
+
+1. Une étape = une branche et une pull request. Le site fonctionne à la fin de chacune.
+2. Avant de toucher un écran : ses parcours sont écrits, et ses captures « avant » sont prises.
+3. Les composants manquants sont proposés un par un (nom, variantes), puis créés avec votre accord.
+4. Après : parcours au vert, comparaison visuelle, **votre validation des différences à l'écran**.
+5. La référence du lint est réenregistrée, avec votre accord : le compte ne peut que baisser.
+6. L'ancien CSS de l'écran est supprimé dans la même pull request.
+
+## Étapes
+
+Les nombres sont ceux de `components.css`, rangés d'après le nom des classes (ordre de grandeur).
+
+| # | Étape | Écarts CSS | Composants existants | À créer (proposition) | Parcours à ajouter d'abord |
+|---|---|---|---|---|---|
+| 0 | **Socle** : `build_ui.py` inclut `src/ui/` depuis une liste unique ; comparaison visuelle automatique | 0 | tous | aucun | les 8 actuels suffisent |
+| 1 | **Messages et chargement** | 7 | `Skeleton`, `EmptyState`, `SectionLabel`, `Tag` | aucun | jour sans séance, chargement en échec |
+| 2 | **Liste** | 27 | `ListRow`, `SectionLabel` | aucun | survol de l'affiche, filtre par cinéma |
+| 3 | **Cartes** | 70 | `FilmCard`, `Showtime`, `Tag` | aucun | **lien de réservation**, séance passée |
+| 4 | **Barre et navigation** | 88 | `Button`, `SegmentedControl`, `Stepper`, `Menu`, `Icon` | barre des cinémas et menus mobiles (à définir) | cinémas, menus sur téléphone, clavier |
+| 5 | **Fiche d'un film** | 153 | `Button`, `Tag`, `SectionLabel`, `Showtime`, `Hint`, `InfoField` | `Tabs`, `EventBanner`, `Podium`, visuel de fiche | onglets, prix, évènement déplié, lien direct |
+| 6 | **Évènements** (liste, sélection, page) | 68 | `Button`, `Tag`, `SectionLabel`, `Showtime` | ligne d'évènement, sélection en éventail, film d'évènement | ouvrir un évènement, sélection, type |
+| 7 | **Grille 7 jours** | 19 | `Showtime`, `SectionLabel` | `WeekGrid` | clic sur un titre et sur une heure |
+| 8 | **À propos** | 15 | `Button` | `Modal` | ouvrir, fermer, clavier |
+| 9 | **Intro** | 35 | `Button` | aucun (voir choix 4) | passer l'intro |
+| 10 | **Fermeture** : règles communes, `composants.html`, `DSDS.md` §3, `frontend.md`, suppression de la référence | 32 | | aucun | |
+
+Hors `components.css` : `template.html` (66), `composants.html` (28), `app.js` (27), `intro.js` (7),
+`brulure.js` (5). Ils se résorbent avec l'écran auquel ils appartiennent ; `composants.html` à l'étape 10.
+
+**Pourquoi cet ordre :** le socle conditionne tout ; les écrans dont les composants existent viennent d'abord ;
+la fiche et les évènements, qui demandent le plus de création, viennent quand la méthode est rodée.
+L'étape 2 doit reporter dans `src/app/` les réparations faites dans la copie d'essai (`AUDIT-COMPOSANTS.md`).
+
+## Vos choix
+
+Une recommandation par défaut est donnée ; rien n'est appliqué sans votre accord.
+
+| # | Choix | Ce qui est en jeu | Recommandation | Avant l'étape |
+|---|---|---|---|---|
+| 1 | **Valeurs hors échelle** : 10 px (33 fois), 6 (20), 14 (16), 28 (10), 44 (8), 18 (7) ; 119 en tout | aligner change un peu l'affichage ; garder ajoute des tokens | aligner, et valider écran par écran | 1 |
+| 2 | **Typographie et opacité** : graisse (29), espacement des lettres (27), opacité (26), interligne (25), police (16) | même arbitrage | aligner sur les tokens existants | 1 |
+| 3 | **Grandes dimensions** (41 valeurs au-delà de 72 px), ombres, dégradés, positions d'animation | tout ne mérite pas un token | variables locales ou exceptions, listées une à une | 3 |
+| 4 | **Intro et effet de brûlure** | ce sont des animations dessinées, pas de l'interface | les exempter, sauf le bouton « Passer l'intro » | 9 |
+| 5 | **Écarts des composants avec le site** (billet sans dégradé, intitulés à 12 px…), listés dans chaque fiche `.md` | rendu exact ou version simplifiée | valider à l'écran à l'étape concernée | chacune |
+| 6 | **`main` protégée** sur GitHub | sans cela un contrôle en échec se fusionne | l'activer | 0 |
+
+## Ce que ce plan ne couvre pas
+
+- Aucune durée n'est estimée.
+- La réorganisation d'`app.js` (découpage, clics écrits en texte) n'est pas une condition du design system.
+  Elle peut se faire ensuite, une fois le site couvert par les parcours.
+- Safari, Firefox, lecteurs d'écran et vrai téléphone ne sont pas couverts par les parcours : à vérifier à la main.

@@ -19,3 +19,41 @@ jobs:
 
       - name: Lint design system
         run: python3 design/check_tokens.py
+
+      - name: Pages générées à jour
+        run: |
+          python3 build_ui.py --check
+          python3 design/build_gallery.py --check
+
+  tests:
+    name: Types, tests et parcours
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - run: npm ci
+
+      - name: Types
+        run: npm run types
+
+      - name: Tests des composants
+        run: node tests/button.test.mjs
+
+      - name: Tests des évènements
+        run: node tests/chip_dates.test.mjs
+
+      - name: Tests Python
+        run: |
+          pip install -r requirements.txt
+          python3 -m unittest discover -s tests
+
+      - name: Parcours de visiteur (Chrome fourni par le runner, sans accès à Internet)
+        run: npm run parcours

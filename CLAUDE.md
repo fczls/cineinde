@@ -66,11 +66,14 @@ pure suppression. Contournement ponctuel : `git push --no-verify`.
 - Dans `src/ui/`, toute marge, tout écart et toute hauteur fixe passe par un token `var(--size-*)`.
 - Demander avant de créer une variable locale dans `src/ui/`, ou d'ajouter une exception au lint.
 - Ne jamais désactiver une règle, le lint ou un hook sans accord.
+- Ni valeur brute ni élément natif (`<button>`, `<input>`, `<select>`, `<textarea>`) dans du code neuf, **où qu'il
+  soit** : `template.html`, `src/app/`, `components.css`, nouvelle page. L'existant est compté dans
+  `design/check_tokens_reference.json` ; ne pas le réenregistrer (`--ref`) sans accord.
 
 Le lint `python3 design/check_tokens.py` fait foi. Un hook `PostToolUse` (`.claude/settings.json`)
 le lance après chaque édition et renvoie les violations — les corriger avant de continuer. Il tourne aussi avant
 chaque commit (`.githooks/pre-commit`, même `core.hooksPath` que plus haut) et sur chaque pull request
-(`.github/workflows/controles.yml`). Pas de `git commit --no-verify` sans accord.
+(`.github/workflows/controles.yml`, qui lance aussi les types, les tests et les parcours). Pas de `git commit --no-verify` sans accord.
 
 ## Galerie
 

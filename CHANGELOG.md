@@ -25,6 +25,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ### Ajouté
 - **Hint** (`src/ui/hint.*`) : la consigne de réservation de la fiche, avec un pictogramme `ticket` ajouté à `Icon`.
 - **InfoField** (`src/ui/infoField.*`) : champ, personne de l'équipe et liste de prix, en un composant à trois variantes.
+- **Règles verrouillées** : le lint couvre tout le site et les nouveaux fichiers, refuse les éléments natifs hors de `src/ui/` et tolère l'existant (`design/check_tokens_reference.json`). Sur GitHub, chaque pull request lance aussi les types, les tests et les parcours.
 - **Tests de parcours** (`npm run parcours`, `tests/parcours.test.mjs`) : 8 parcours de visiteur (fiche, jour, vue, mois) dans un Chrome sans fenêtre, avec des données et une date fixes, sans accès à Internet. Aucun paquet ajouté.
 - **ListRow** (`src/ui/listRow.js`, `.css`, `.md`) : la ligne de la vue liste, affiche au survol. Pas encore utilisée par la page.
 - **FilmCard** (`src/ui/filmCard.js`, `.css`, `.md`) : la carte d'un film et ses horaires (`Showtime`). Pas encore utilisée par la page.
