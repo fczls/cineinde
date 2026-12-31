@@ -2,7 +2,7 @@
 """Inline les données du design system dans design.html (galerie).
 
 Deux blocs <script> inlinés, tenus à jour par ce script :
-    #tokens-data           <- design/tokens.json           (vue « Tokens »)
+    #tokens-data           <- src/ui/tokens.json           (vues « Styles » et « Tokens »)
     #tokens-changelog-data <- design/tokens-changelog.json (vue « Changelog »)
 
 La galerie lit ses données depuis ces blocs — pas de fetch, donc elle marche
@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GALLERY = ROOT / "design.html"
 SOURCES = {
-    "tokens-data": ROOT / "design" / "tokens.json",
+    "tokens-data": ROOT / "src" / "ui" / "tokens.json",
     "tokens-changelog-data": ROOT / "design" / "tokens-changelog.json",
 }
 

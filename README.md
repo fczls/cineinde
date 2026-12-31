@@ -22,12 +22,12 @@ cineinde/
 ├── index.html              # Frontend — ⚙️ GÉNÉRÉ par build_ui.py, ne pas éditer à la main
 ├── build_ui.py             # Assemble src/ → index.html
 ├── src/                    # Sources du frontend (à éditer ici)
-│   ├── template.html       # Squelette : markup + JS + emplacements CSS
+│   ├── template.html       # Squelette : markup + emplacements CSS et JS
+│   ├── app/                # JavaScript de la page, réinséré au build
 │   ├── components.css      # Styles des composants (édition manuelle)
-│   └── tokens.css          # ⚙️ GÉNÉRÉ depuis design/tokens.json
+│   └── ui/                 # Bibliothèque : tokens.json (source), tokens.css (⚙️ généré), composants
 ├── design/                 # Design system
-│   ├── tokens.json         # Source de vérité des tokens (DTCG)
-│   ├── build_tokens.py     # tokens.json → src/tokens.css
+│   ├── build_tokens.py     # tokens.json → src/ui/tokens.css
 │   └── DSDS.md             # Conventions (nommage, etc.)
 ├── programme.json          # Données scrapées (committées par CI)
 ├── pdf_state.json          # État du scraper (committé par CI)
@@ -68,9 +68,9 @@ python3 build_ui.py --check  # (CI) échoue si index.html n'est pas à jour avec
 `build_ui.py` régénère aussi la **galerie du design system** (`design.html`) : `python3 tools/serve.py`
 puis ouvrir `http://localhost:4173/design.html`.
 
-- **Changer une couleur / taille / rayon** → `design/tokens.json`, puis `python3 build_ui.py`.
+- **Changer une couleur / taille / rayon** → `src/ui/tokens.json`, puis `python3 build_ui.py`.
 - **Changer un style de composant** → `src/components.css`.
-- **Changer le markup ou le JS** → `src/template.html`.
+- **Changer le markup** → `src/template.html` ; **le JavaScript** → `src/app/`.
 ```
 
 ---
@@ -154,11 +154,14 @@ Le **résumé du mois** de l'onglet Évènements est produit par l'API Claude (`
 
 ## Tests
 
-Aucune dépendance à installer — stdlib Python et node.
+Les tests n'ont besoin que de Python et node. La vérification des types demande `npm ci` une fois (TypeScript, jamais envoyé au visiteur).
+Les composants se voient sur `http://localhost:4173/composants.html` (`python3 tools/serve.py`).
 
 ```bash
 python3 -m unittest discover -s tests   # pipeline évènements (catégorisation, dédup, jointure)
 node tests/chip_dates.test.mjs          # fonctions pures du front (chip de date, tri, tirage)
+node tests/button.test.mjs              # composant Button
+npm run types                           # types (TypeScript)
 python3 design/check_tokens.py          # lint du design system
 ```
 

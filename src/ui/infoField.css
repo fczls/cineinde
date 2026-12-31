@@ -1,0 +1,28 @@
+/* InfoField — intitulé et valeur (champ, personne), ou liste de prix. */
+.ui-info{box-sizing:border-box;line-height:var(--lh-base);}
+.ui-info ul{list-style:none;margin:0;padding:0;}
+.ui-info-label{display:block;font-size:var(--fs-sm);letter-spacing:var(--ls-md);text-transform:uppercase;color:var(--text-3);margin-bottom:var(--size-xs);}
+.ui-info-valeur{display:block;font-size:var(--fs-lg);color:var(--text);}
+
+/* personne : le nom à gauche, ses films à droite */
+.ui-info--personne{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--size-lg);align-items:start;padding:var(--size-md) 0;border-bottom:1px solid var(--border);}
+.ui-info--personne .ui-info-valeur{font-weight:var(--fw-medium);}
+.ui-info-films,.ui-info-detail{font-size:var(--fs-md);color:var(--text-2);}
+.ui-info [hidden]{display:none;}
+.ui-info li + li{margin-top:var(--size-xs);}
+.ui-info--prix li + li{margin-top:0;}
+.ui-info-prix{display:flex;width:fit-content;align-items:center;gap:var(--size-sm);margin-top:var(--size-sm);padding:var(--size-xs) 0;border:0;background:none;cursor:pointer;font:inherit;font-size:var(--fs-md);color:var(--gold);}
+/* plus / moins : deux traits, le vertical disparaît à l'ouverture */
+.ui-info-prix::after{content:'';width:var(--size-md);height:var(--size-md);background:linear-gradient(currentColor,currentColor) center/var(--size-md) var(--size-2xs) no-repeat,linear-gradient(currentColor,currentColor) center/var(--size-2xs) var(--size-md) no-repeat;}
+.ui-info-prix[aria-expanded="true"]::after{background-size:var(--size-md) var(--size-2xs),0 0;}
+.ui-info-detail h4{margin:0;font-size:var(--fs-md);font-weight:var(--fw-medium);color:var(--text);}
+.ui-info--personne .ui-info-detail ul{list-style:disc;padding-left:var(--size-lg);margin-top:var(--size-sm);}
+.ui-info-detail ul + h4{margin-top:var(--size-md);}
+
+/* prix : la cérémonie, puis catégorie à gauche et résultat à droite */
+.ui-info--prix{padding:var(--size-lg) 0;border-bottom:1px solid var(--border);}
+.ui-info-ceremonie{margin:0 0 var(--size-lg);font-weight:var(--fw-medium);font-size:var(--fs-lg);color:var(--text);}
+.ui-info--prix .ui-info-lignes{display:flex;flex-direction:column;gap:var(--size-lg);}
+.ui-info-ligne{display:flex;justify-content:space-between;align-items:baseline;gap:var(--size-md);font-size:var(--fs-md);color:var(--text-2);}
+.ui-info-resultat{white-space:nowrap;color:var(--text-3);}
+.ui-info-resultat--gagne{color:var(--gold);}

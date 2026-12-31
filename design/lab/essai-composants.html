@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essai — reconstruire avec les composants</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../src/ui/tokens.css">
+<link rel="stylesheet" href="../../src/components.css">
+<link rel="stylesheet" href="../../src/ui/button.css">
+<link rel="stylesheet" href="../../src/ui/tag.css">
+<link rel="stylesheet" href="../../src/ui/showtime.css">
+<link rel="stylesheet" href="../../src/ui/menu.css">
+<style>
+  html,body{height:auto;overflow:auto;}
+  body{display:block;padding:var(--size-2xl);background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
+  main{max-width:900px;margin:0 auto;}
+  h2{font-size:var(--fs-lg);font-weight:500;margin:var(--size-3xl) 0 var(--size-md);}
+  small{color:var(--text-2);}
+  .paire{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--size-lg);}
+  .rangee{display:flex;flex-wrap:wrap;align-items:center;gap:var(--size-sm);padding:var(--size-lg);margin-top:var(--size-xs);border:1px solid var(--border2);border-radius:var(--radius-lg);min-height:104px;}
+  .rangee .about-close{position:static;}
+  .rangee .day-nav-btn{max-width:40px;opacity:1;}
+  .affiche{display:flex;align-items:center;gap:var(--size-lg);width:100%;padding:var(--size-lg);border-radius:var(--radius-lg);background:linear-gradient(120deg,var(--gold-dim),var(--gold-light));}
+</style>
+</head>
+<body>
+<main>
+  <h1>Essai : reconstruire avec les composants</h1>
+  <p><small>Page d'essai : le site n'est pas modifié.</small></p>
+  <h2>Onglets Séances / Évènements</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><button type="button" class="tb-btn has-ico active" title="Séances">
+          <svg class="tb-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="8.2"/><circle cx="11" cy="11" r="1.3"/><circle cx="11" cy="6.6" r="1.6"/><circle cx="11" cy="15.4" r="1.6"/><circle cx="6.6" cy="11" r="1.6"/><circle cx="15.4" cy="11" r="1.6"/><path d="M14 18.9h7"/></svg>
+          <span class="tb-lbl">Séances</span>
+        </button><button type="button" class="tb-btn has-ico" title="Évènements">
+          <svg class="tb-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5c.5 4.3 2.9 6.7 7 7-4.1.3-6.5 2.7-7 7-.5-4.3-2.9-6.7-7-7 4.1-.3 6.5-2.7 7-7z"/><path d="M18.5 14.5c.2 1.6 1 2.4 2.5 2.6-1.5.2-2.3 1-2.5 2.6-.2-1.6-1-2.4-2.5-2.6 1.5-.2 2.3-1 2.5-2.6z"/></svg>
+          <span class="tb-lbl">Évènements</span>
+        </button></div></div><div><small>Avec les composants</small><div class="rangee" id="n-onglets"></div></div></div>
+  <h2>Sélecteur de date</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><button type="button" class="day-nav-btn" aria-label="Jour précédent">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button><button type="button" class="tb-btn tb-date-btn">
+            <span id="dayBtnLabel">Mer. 30 déc.</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </button><button type="button" class="day-nav-btn show" aria-label="Jour suivant">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button></div></div><div><small>Avec les composants</small><div class="rangee" id="n-date"></div></div></div>
+  <h2>Bascule de vue</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><button type="button" class="tb-btn has-ico active" title="Vue détaillée">
+          <svg class="tb-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/></svg>
+          <span class="tb-lbl">Détaillée</span>
+        </button><button type="button" class="tb-btn has-ico" title="Vue liste">
+          <svg class="tb-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span class="tb-lbl">Liste</span>
+        </button></div></div><div><small>Avec les composants</small><div class="rangee" id="n-vues"></div></div></div>
+  <h2>Commandes des évènements à la une</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><button type="button" class="ev-arrow" aria-label="Évènement précédent">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+            </button><button type="button" class="ev-plus" aria-label="Voir le détail de l'évènement">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>
+            </button><button type="button" class="ev-arrow" aria-label="Évènement suivant">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+            </button></div></div><div><small>Avec les composants</small><div class="rangee" id="n-fan"></div></div></div>
+  <h2>Journée terminée</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><button class="empty-day-btn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"/></svg>
+ Voir demain</button></div></div><div><small>Avec les composants</small><div class="rangee" id="n-vide"></div></div></div>
+  <h2>Fermeture « À propos »</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><button type="button" class="about-close" aria-label="Fermer">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button></div></div><div><small>Avec les composants</small><div class="rangee" id="n-fermer"></div></div></div>
+  <h2>Fiche film : sur l’affiche</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><div class="affiche"><div class="d-back-btn-circle"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="white" stroke-width="1.75" stroke-linecap="round"/></svg></div><a class="d-trailer-btn" style="position:static;translate:none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3l9 5-9 5V3z" fill="#201f1d"/></svg>Bande-annonce</a></div></div></div><div><small>Avec les composants</small><div class="rangee" id="n-heros"></div></div></div>
+  <h2>Étiquettes d'un évènement</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><span class="ev-pill ev-pill-cine">Comoedia</span><span class="ev-pill">Festival</span><span class="ev-chip">12 → 18 janv.</span></div></div><div><small>Avec les composants</small><div class="rangee" id="n-etiquettes"></div></div></div>
+  <h2>Horaires de séance</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee" id="o-horaires"></div></div><div><small>Avec les composants</small><div class="rangee" id="n-horaires"></div></div></div>
+  <h2>Liste des dates</h2>
+  <div class="paire"><div><small>Aujourd'hui</small><div class="rangee"><div class="day-dropdown" id="o-liste" style="position:static"><div class="day-dropdown-item active"><span class="d-num">31</span><span>Aujourd'hui</span></div><div class="day-dropdown-item"><span class="d-num">1</span><span>vendredi 1 janvier</span></div><div class="day-dropdown-item"><span class="d-num">2</span><span>samedi 2 janvier</span></div></div></div></div><div><small>Avec les composants (cliquer)</small><div class="rangee" id="n-menu"></div></div></div>
+</main>
+<script src="../../src/ui/icon.js"></script>
+<script src="../../src/ui/button.js"></script>
+<script src="../../src/ui/tag.js"></script>
+<script src="../../src/ui/showtime.js"></script>
+<script src="../../src/ui/menu.js"></script>
+<!-- l'animation de survol du site, telle quelle -->
+<script type="module" src="../../src/app/demarrage.module.js"></script>
+<script type="module">
+  // « Aujourd'hui » : les vraies fonctions du site, lues dans app.js (pas recopiées).
+  const app = await (await fetch('../../src/app/app.js')).text();
+  const src = app.slice(app.indexOf('const _TK_FILL'), app.indexOf('const TICKET_SVG_HINT'))
+    + app.slice(app.indexOf('function cardSlotHtml'), app.indexOf('// Clé normalisée pour déduplication'));
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const { cardSlotHtml, detailChipHtml } = new Function('escHtml', 'escAttr', 'esc', 'safeResaUrl', 'ENABLE_RESA_LINKS', 'SHORT_CINEMA',
+    src + 'return { cardSlotHtml, detailChipHtml };')(esc, esc, esc, u => u, true, {});
+  const film = { titre: 'Film' }, s = { h: '18:00', v: 'VOSTFR' }, r = { ...s, resa_url: '#horaires' };
+  document.getElementById('o-horaires').innerHTML = cardSlotHtml(r, '', s.v, film, 'Comoedia') + cardSlotHtml(s, '', s.v, film, 'Comoedia')
+    + cardSlotHtml(s, 'past', s.v, film, 'Comoedia') + detailChipHtml(r, false) + detailChipHtml(s, false) + detailChipHtml(s, true);
+</script>
+<script>
+(function () {
+  const poser = (zone, ...html) => { document.getElementById('n-' + zone).innerHTML = html.join(''); };
+  const fleche = (icon, label) => Button({ label, variant: 'discret', iconOnly: true, icon });
+  const onglet = (label, pressed) => Button({ label, variant: 'discret', pressed });
+  poser('onglets', onglet('Séances', true), onglet('Évènements', false));
+  poser('date', fleche('chevron-left', 'Jour précédent'),
+    Button({ label: 'Mer. 30 déc.', variant: 'or', icon: 'calendar', iconEnd: true, attrs: { 'aria-haspopup': 'true', 'aria-expanded': 'false' } }),
+    fleche('chevron-right', 'Jour suivant'));
+  poser('vues', onglet('Détaillée', true), onglet('Liste', false));
+  poser('fan',
+    Button({ label: 'Évènement précédent', iconOnly: true, icon: 'chevron-left', iconSize: 'md' }),
+    Button({ label: 'Voir le détail', variant: 'gris', size: 'xl', iconOnly: true, icon: 'plus' }),
+    Button({ label: 'Évènement suivant', iconOnly: true, icon: 'chevron-right', iconSize: 'md' }));
+  poser('vide', Button({ label: 'Voir demain', variant: 'plein', size: 'xs', icon: 'clock' }));
+  poser('fermer', Button({ label: 'Fermer', size: 'sm', iconOnly: true, icon: 'close' }));
+  poser('heros', '<div class="affiche">'
+    + Button({ label: 'Fermer', variant: 'verre', size: 'lg', iconOnly: true, icon: 'close' })
+    + Button({ label: 'Bande-annonce', variant: 'image', icon: 'play', href: '#' }) + '</div>');
+  poser('etiquettes', Tag({ label: 'Comoedia', variant: 'plein' }), Tag({ label: 'Festival' }), Tag({ label: '12 → 18 janv.', variant: 'gris' }));
+  const h = { heure: '18:00', version: 'VOSTFR' }, c = { ...h, film: 'Film', cinema: 'Comoedia' };
+  poser('horaires', Showtime({ ...c, href: '#horaires' }), Showtime({ ...c, onclick: '' }), Showtime({ ...c, onclick: '', passee: true }),
+    Showtime({ ...h, variant: 'pastille', href: '#horaires' }), Showtime({ ...h, variant: 'pastille' }), Showtime({ ...h, variant: 'pastille', passee: true }));
+  poser('menu', Menu({ id: 'essai-jours', bouton: { label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true },
+    elements: [{ label: "Aujourd'hui", numero: 31, onclick: '' }, { label: 'vendredi 1 janvier', numero: 1, onclick: '' }, { label: 'samedi 2 janvier', numero: 2, onclick: '' }], choisi: 0 }));
+  // Les onglets : le site bascule la classe « active » ; avec Button il faut changer aria-pressed.
+  ['onglets', 'vues'].forEach(z => document.getElementById('n-' + z).addEventListener('click', e => {
+    const b = e.target.closest('.ui-btn'); if (!b) return;
+    b.parentElement.querySelectorAll('.ui-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+})();
+</script>
+</body>
+</html>

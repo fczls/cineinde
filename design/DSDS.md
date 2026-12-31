@@ -70,7 +70,12 @@ Sans convention écrite, chaque nouveau composant — surtout quand c'est un age
 
 ## 2. Règles d'usage des tokens
 
-> **Deux sources, complémentaires.** L'usage *court* de chaque token (« quand l'utiliser ») vit dans `design/tokens.json` (champ `$description`) et s'affiche sur la galerie `design.html` — c'est la source unique, à jour automatiquement. Cette section couvre ce qui **ne tient pas en une ligne** : combinaisons, accessibilité, anti-patterns.
+> **Deux sources, complémentaires.** L'usage *court* de chaque token (« quand l'utiliser ») vit dans `src/ui/tokens.json` (champ `$description`) et s'affiche sur la galerie `design.html` — c'est la source unique, à jour automatiquement. Cette section couvre ce qui **ne tient pas en une ligne** : combinaisons, accessibilité, anti-patterns.
+
+### Valeurs
+
+- **Couleurs, tailles de police, rayons** : toujours `var(--…)`, jamais `#hex`, `rgba()` ou `Npx`. Nouveau besoin → proposer un token dans `src/ui/tokens.json`, pas une valeur en dur.
+- **Exceptions couleur** (one-offs) : liste autorisée dans `design/check_tokens.py` et `docs/design-system/color-mapping.md`.
 
 ### Couleur
 
@@ -94,14 +99,20 @@ Sans convention écrite, chaque nouveau composant — surtout quand c'est un age
   - ⚠️ **Riegraf n'a qu'une graisse.** Poser `font-weight:normal` : un `700` déclenche un gras synthétique par-dessus une fonte déjà grasse (et c'est ce qui faisait retomber certains titres sur le repli).
 - **Un composant = un palier de rayon cohérent.** `--radius-pill` uniquement pour du pleinement arrondi (pills, boutons carrés → cercle).
 
-### Espacements
+### Dimensions
 
-- **Grille 2px, valeurs paires uniquement.** Se caler sur `--sp-*` (documentés dans `tokens.json`). Les impairs (3, 5, 7…) sont des accidents — le lint P3 les refusera. Exceptions assumées : positions précises d'animation et hairlines `1px`.
+Une seule échelle, `--size-*` : 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 72 px. Elle sert aux marges, aux écarts, aux décalages et aux hauteurs ou largeurs fixes.
+
+- **Composants (`src/ui/`)** : `padding`, `margin`, `gap` et toute hauteur ou largeur fixe passent par `var(--size-*)`, jamais de px littéral (`0` excepté, traits de `1px` ou `2px` de bordure et de contour). Vaut pour tout composant créé ou modifié. Aucun token ne convient → le proposer et attendre l'accord, sans écrire la valeur en dur.
+- **Largeur ou hauteur qui dépend du contenu** : ne rien fixer, le contenu et les marges la donnent.
+- **Qui dépend du parent ou de l'écran** (`100%`, `flex`, `fr`, `vw`) : réglage CSS écrit tel quel, ce n'est pas un token.
+- **Limite propre à un composant, hors échelle** (largeur minimale d'une liste, largeur d'un horaire) : variable locale déclarée en tête du CSS du composant (`--menu-*`, `--showtime-*`), pas dans `tokens.json`. Un token est partagé ; une valeur qui ne sert qu'à un composant reste chez lui.
+- **Reste du site (`src/components.css`)** : grille 2px, valeurs paires ; littéral px toléré, `var(--size-*)` pour tout code neuf. Les impairs (3, 5, 7…) sont des accidents, refusés par le lint. Exceptions assumées : positions précises d'animation et hairlines `1px`.
 
 ### Anti-patterns (ce que le lint P3 bloquera)
 
-- ❌ Valeur brute (`#hex`, `rgba()`, `px` de police/rayon/spacing) au lieu d'un `var(--…)` — sauf les one-offs documentés (voir `color-mapping.md`).
-- ❌ Éditer `index.html` ou le bloc `:root` (générés). On édite `src/` / `design/tokens.json` puis `python3 build_ui.py`.
+- ❌ Valeur brute (`#hex`, `rgba()`, `px` de police/rayon/dimension) au lieu d'un `var(--…)` — sauf les one-offs documentés (voir `color-mapping.md`).
+- ❌ Éditer `index.html` ou le bloc `:root` (générés). On édite `src/` / `src/ui/tokens.json` puis `python3 build_ui.py`.
 - ❌ Créer un token pour une valeur utilisée une seule fois — d'abord se demander si un token existant convient (règle des deux).
 
 ## 3. Contrats de composants
@@ -179,3 +190,20 @@ Ouverte via `.detail-open` sur `<body>` + `.has-detail` sur `.app`. Dépend de l
 - **Transition liste ⇄ fiche** : l'affiche voyage entre `.card-poster` et `.dv-img` (FLIP — clone `position:fixed` animé via la Web Animations API, géométrie + rayon `--radius-md` → `--radius-3xl`). **Do** : garder la même image des deux côtés (sinon le morph n'a plus de sens). Repli automatique en ouverture instantanée si mobile / `prefers-reduced-motion` / API absente. Le scroll de la liste est mémorisé à l'ouverture et restauré à la fermeture.
 
 ⚠️ Rappel §1 : `d-`/`dc-`/`detail-` coexistent — n'étendre que `d-`. **Dette ajoutée en 2026-07-25** (refonte deux blocs) : `.detail-visual` étend `detail-`, et `.dv-img`/`.dv-scrim` introduisent un préfixe `dv-` de plus. À renommer en `d-visual*` lors d'une passe de nettoyage — ne pas prendre ces noms pour modèle.
+
+## 4. Bibliothèque de composants (`src/ui/`)
+
+- **Réutiliser avant d'écrire.** Chercher d'abord dans la bibliothèque (`composants.html`). La fiche `src/ui/<composant>.md` dit quand l'appeler, quand ne pas l'appeler et qui appeler à sa place.
+- **Demander avant de créer** un composant ou une variante.
+- **Ne pas contourner** : pas de `<button>` ni de copie d'un composant écrite à la main hors de `src/ui/`. *(Les boutons existants du site ne sont pas encore migrés.)*
+- **Un composant complet** : son `.js` (et son `.css`), sa fiche `.md`, ses combinaisons interdites dans `tests/types/`, et sa page dans `composants.html` avec anatomie, mesures et tokens.
+- **Tokens** : les règles de la section 2 s'appliquent, et `design/check_tokens.py` les contrôle dans `src/ui/`. Toute nouvelle variable locale se demande d'abord ; une fois acceptée, elle s'inscrit dans `LOCALES_APPROUVEES` du contrôle.
+- **Ne jamais désactiver** une règle, le lint ou un hook sans accord.
+
+### Hors de la bibliothèque
+
+`design/check_tokens.py` juge tous les `.css`, `.html` et `.js` du site, y compris les nouveaux : couleurs,
+dimensions, typographie et opacité sans token, et éléments natifs `<button>`, `<input>`, `<select>`, `<textarea>`.
+L'existant est toléré : son compte, par fichier et par écart, est dans `design/check_tokens_reference.json`.
+Au-delà, le contrôle échoue. Après une migration, réenregistrer (`--ref`, avec accord) pour que le compte ne
+puisse que baisser. Non jugés : `design/lab/`, `tests/`, les pages générées, les liens `<a>`.

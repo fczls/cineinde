@@ -12,3 +12,9 @@ Untitled
 
 # sortie de l’essai d’enrichissement des fiches (régénérable)
 data/essai-fiches/
+
+# outils de vérification (npm)
+node_modules/
+
+# copie d’essai des composants (design/lab/build_apercu.py)
+apercu-composants.html

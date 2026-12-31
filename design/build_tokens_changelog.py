@@ -6,7 +6,7 @@ checkout superficiel (`fetch-depth: 1`), l'historique git n'y est donc pas dispo
 et `build_gallery.py --check` doit rester déterministe. Le JSON est la donnée, ce script
 la (re)construit en local.
 
-Une entrée par commit ayant touché design/tokens.json, du plus récent au plus ancien :
+Une entrée par commit ayant touché src/ui/tokens.json, du plus récent au plus ancien :
 tokens ajoutés, valeurs modifiées, notes d'usage modifiées, tokens supprimés. Le résumé
 de l'entrée est le sujet du commit.
 
@@ -25,7 +25,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOKENS_PATH = "design/tokens.json"
+TOKENS_PATH = "src/ui/tokens.json"
+# Emplacements successifs du fichier : l'historique se lit sur tous.
+TOKENS_PATHS = (TOKENS_PATH, "design/" + "tokens.json")
 OUT = ROOT / "design" / "tokens-changelog.json"
 
 # groupe DTCG -> (libellé lisible, préfixe de la var CSS ; None = pas de var générée)
@@ -35,7 +37,12 @@ GROUPS = {
     "fontSize":   ("Tailles de police", "fs-"),
     "radius":     ("Rayons", "radius-"),
     "breakpoint": ("Points de rupture", None),
-    "spacing":    ("Espacements", None),
+    "spacing":    ("Espacements", None),  # fusionné dans size : gardé pour l’historique
+    "size":       ("Dimensions", "size-"),
+    "fontWeight": ("Graisses", "fw-"),
+    "opacity":    ("Opacités", "opacity-"),
+    "letterSpacing": ("Interlettrage", "ls-"),
+    "lineHeight": ("Interlignes", "lh-"),
 }
 
 
@@ -89,6 +96,15 @@ def _diff(before: dict, after: dict) -> list:
     return changes
 
 
+def _doc_au_commit(sha: str):
+    for chemin in TOKENS_PATHS:
+        try:
+            return json.loads(_git("show", f"{sha}:{chemin}"))
+        except (subprocess.CalledProcessError, json.JSONDecodeError):
+            continue
+    return None
+
+
 def collect() -> dict:
     # Garde-fou : sur un clone superficiel (CI), l'historique se résume au dernier
     # commit — régénérer écraserait le fichier par une seule entrée « tout ajouté ».
@@ -97,13 +113,12 @@ def collect() -> dict:
                  "reconstructible ici. Ce script se lance en local (clone complet) ; "
                  "la CI se contente du JSON committé.")
     log = _git("log", "--reverse", "--format=%H\t%ad\t%s", "--date=short",
-               "--", TOKENS_PATH).strip().splitlines()
+               "--", *TOKENS_PATHS).strip().splitlines()
     entries, before = [], {}
     for line in log:
         sha, date, subject = line.split("\t", 2)
-        try:
-            doc = json.loads(_git("show", f"{sha}:{TOKENS_PATH}"))
-        except (subprocess.CalledProcessError, json.JSONDecodeError):
+        doc = _doc_au_commit(sha)
+        if doc is None:
             continue                       # fichier absent/illisible à ce commit
         after = _flatten(doc)
         changes = _diff(before, after)
@@ -113,7 +128,7 @@ def collect() -> dict:
         before = after
     entries.reverse()                      # le plus récent en tête, comme le CHANGELOG
     return {"$description": "Historique des design tokens, dérivé de l'historique git de "
-                            "design/tokens.json par design/build_tokens_changelog.py. "
+                            "src/ui/tokens.json par design/build_tokens_changelog.py. "
                             "Ne pas éditer à la main.",
             "entries": entries}
 

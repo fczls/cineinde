@@ -122,7 +122,7 @@ Chaque `scrape_*_events()` **doit** produire des dicts de cette forme, consommé
 ⚠️ **`date_debut`/`date_fin` sont une ENVELOPPE.** Quand les créneaux divergent, elle ne doit jamais être affichée seule — chaque ligne de salle porte sa propre période (c'est ce que fait `evChipDates` côté front).
 
 ### C6 — Le contrat `fiches.json` (onglet Coulisses, 2026-12-25)
-Liste produite par `scripts/essai_fiches.py`, lue par `ajouterCoulisses` (template.html). Jointure par `imdbId`. Renommer une de ces clés = toucher **les deux**.
+Liste produite par `scripts/essai_fiches.py`, lue par `ajouterCoulisses` (src/app/app.js). Jointure par `imdbId`. Renommer une de ces clés = toucher **les deux**.
 
 ```python
 {

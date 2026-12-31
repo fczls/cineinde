@@ -11,23 +11,27 @@ contrats C1–C6) et `CHANGELOG.md` (chronologie).
 Chaîne de build :
 
 ```
-design/tokens.json ──build_tokens.py──▶ src/tokens.css ─┐
+src/ui/tokens.json ──build_tokens.py──▶ src/ui/tokens.css ─┐
 src/components.css ─────────────────────────────────────┤──build_ui.py──▶ index.html
-src/template.html  ─────────────────────────────────────┘   (+ design.html : galerie)
+src/app/*.js ───────────────────────────────────────────┤   (+ design.html : galerie)
+src/template.html  ─────────────────────────────────────┘
 ```
 
-- **Couleur / taille de police / rayon / spacing** → éditer `design/tokens.json`, puis `python3 build_ui.py`.
+- **Couleur / taille de police / rayon / dimension** → éditer `src/ui/tokens.json`, puis `python3 build_ui.py`.
 - **Style d'un composant** → `src/components.css`.
-- **Markup ou JS** → `src/template.html`.
-- Après toute modif de `src/` ou `design/tokens.json` : **`python3 build_ui.py`**, puis commit `index.html` avec les sources.
+- **Markup** → `src/template.html`. **JavaScript** → `src/app/*.js` (réinséré au build à la place des marqueurs `@@JS:…`).
+- Après toute modif de `src/` ou `src/ui/tokens.json` : **`python3 build_ui.py`**, puis commit `index.html` avec les sources.
 
-Fichiers générés à ne pas éditer : `index.html`, `src/tokens.css`, le bloc `:root` (marqueurs `@tokens`).
+Bibliothèque de composants : `src/ui/` (aperçu : `composants.html`). Après une modification de JavaScript :
+`npm run types` (`npm ci` une fois par clone). Ne pas réenregistrer la référence des erreurs (`--ref`) sans accord.
+
+Fichiers générés à ne pas éditer : `index.html`, `src/ui/tokens.css`, le bloc `:root` (marqueurs `@tokens`).
 
 `fiches.json` (onglet Coulisses des fiches) est aussi généré, par `scripts/essai_fiches.py` à chaque run du scraper : ne pas l'éditer à la main.
 
 ### Avant de pousser : le changelog des tokens
 
-**Si un commit de la série à pousser touche `design/tokens.json`**, alors avant `git push` :
+**Si un commit de la série à pousser touche `src/ui/tokens.json`**, alors avant `git push` :
 
 ```
 python3 design/build_tokens_changelog.py && python3 build_ui.py
@@ -53,26 +57,35 @@ pure suppression. Contournement ponctuel : `git push --no-verify`.
 
 ## Design system : jamais de valeur brute
 
-Lire `design/DSDS.md` avant d'écrire du CSS. Dans `src/components.css` :
+**Avant d'utiliser, créer ou modifier un composant ou un token, et avant d'écrire du CSS : relire
+`design/DSDS.md`.** Les règles y sont ; ceci n'en est que le rappel.
 
-- **Couleurs, tailles de police, rayons** → toujours `var(--…)`, jamais `#hex` / `rgba()` / `Npx`.
-  Nouveau besoin → ajouter le token à `design/tokens.json`, pas une valeur en dur.
-- **Espacements** (`padding`/`margin`/`gap`) → grille 2px, valeurs paires (littéral px toléré, pas de var).
-- Exceptions couleur (one-offs) : allowlist dans `design/check_tokens.py` + `docs/design-system/color-mapping.md`.
+- Chercher un composant existant dans `src/ui/` avant d'écrire de l'interface.
+- Demander avant de créer un composant, une variante ou un token.
+- Jamais de couleur, taille de police ou rayon en dur : `var(--…)`.
+- Dans `src/ui/`, toute marge, tout écart et toute hauteur fixe passe par un token `var(--size-*)`.
+- Demander avant de créer une variable locale dans `src/ui/`, ou d'ajouter une exception au lint.
+- Ne jamais désactiver une règle, le lint ou un hook sans accord.
+- Ni valeur brute ni élément natif (`<button>`, `<input>`, `<select>`, `<textarea>`) dans du code neuf, **où qu'il
+  soit** : `template.html`, `src/app/`, `components.css`, nouvelle page. L'existant est compté dans
+  `design/check_tokens_reference.json` ; ne pas le réenregistrer (`--ref`) sans accord.
 
 Le lint `python3 design/check_tokens.py` fait foi. Un hook `PostToolUse` (`.claude/settings.json`)
-le lance après chaque édition et renvoie les violations — les corriger avant de continuer.
+le lance après chaque édition et renvoie les violations — les corriger avant de continuer. Il tourne aussi avant
+chaque commit (`.githooks/pre-commit`, même `core.hooksPath` que plus haut) et sur chaque pull request
+(`.github/workflows/controles.yml`, qui lance aussi les types, les tests et les parcours). Pas de `git commit --no-verify` sans accord.
 
 ## Galerie
 
 `design.html` = référence vivante des tokens (valeurs + notes d'usage), régénérée par `build_ui.py`.
 Voir via `python3 tools/serve.py` → `http://localhost:4173/design.html`.
 
-Deux vues, via la bascule en haut de page : **Tokens** (l'échelle actuelle) et **Changelog**
+Quatre vues, via la bascule en haut de page : **Styles** (l'échelle actuelle, en visuel), **Tokens**
+(`#tokens`, la liste à plat), **Composants** (`#composants`, `composants.html` affiché dans la page) et **Changelog**
 (`#changelog` — l'historique des tokens : ajouts, valeurs et notes d'usage modifiées, suppressions).
 
 Le changelog vient de `design/tokens-changelog.json`, **dérivé de l'historique git** de
-`design/tokens.json` — la CI fait un checkout superficiel, d'où un fichier committé plutôt qu'un
+`src/ui/tokens.json` — la CI fait un checkout superficiel, d'où un fichier committé plutôt qu'un
 calcul à la volée. Le script refuse d'ailleurs de tourner sur un clone superficiel, qui produirait
 un historique tronqué. Procédure de mise à jour : § « Avant de pousser » ci-dessus.
 

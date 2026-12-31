@@ -1,6 +1,6 @@
 {
   "_": "Réglage retenu du dépliage « tissu » — sortie de design/lab/cloth.html.",
-  "_prod": "Repris dans TISSU_PRESET / TISSU_COURBE / TISSU_COTES (src/template.html).",
+  "_prod": "Repris dans TISSU_PRESET / TISSU_COURBE / TISSU_COTES (src/app/app.js).",
   "_ratioCadre": "Volontairement absent : il se calcule par carte depuis le gabarit RENDU (l'éventail en a trois, à échelle élastique). Le figer casserait le cadrage paysage.",
   "_etagementZ": "Sans effet en prod : seule la carte centrale est un tissu. Conservé pour le labo, en mode « toutes les affiches ».",
   "easing": [

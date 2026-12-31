@@ -1,0 +1,127 @@
+{
+ "generated_at": "2026-12-31T06:00:00",
+ "films": [
+  {
+   "titre": "Film des deux jours",
+   "annee": 2026,
+   "realisateur": "Nom Prénom",
+   "duree": 100,
+   "genres": [
+    "Drama"
+   ],
+   "synopsis": "Résumé.",
+   "imdbId": "tt0000001",
+   "cinema": "Le Comoedia",
+   "source": "essai",
+   "poster": "assets/visual-fallback.webp",
+   "seances": [
+    {
+     "date": "2026-12-31",
+     "heure": "18:00",
+     "version": "VF"
+    },
+    {
+     "date": "2027-01-01",
+     "heure": "20:00",
+     "version": "VF"
+    }
+   ]
+  },
+  {
+   "titre": "Film du jour seulement",
+   "annee": 2026,
+   "realisateur": "Nom Prénom",
+   "duree": 100,
+   "genres": [
+    "Drama"
+   ],
+   "synopsis": "Résumé.",
+   "imdbId": null,
+   "cinema": "Lumière Terreaux",
+   "source": "essai",
+   "poster": "assets/visual-fallback.webp",
+   "seances": [
+    {
+     "date": "2026-12-31",
+     "heure": "21:00",
+     "version": "VF"
+    }
+   ]
+  },
+  {
+   "titre": "Film de demain seulement",
+   "annee": 2026,
+   "realisateur": "Nom Prénom",
+   "duree": 100,
+   "genres": [
+    "Drama"
+   ],
+   "synopsis": "Résumé.",
+   "imdbId": null,
+   "cinema": "Lumière Terreaux",
+   "source": "essai",
+   "poster": "assets/visual-fallback.webp",
+   "seances": [
+    {
+     "date": "2027-01-01",
+     "heure": "16:00",
+     "version": "VF"
+    }
+   ]
+  }
+ ],
+ "evenements": [
+  {
+   "cle": "rencontre|rencontre de décembre|2026-12",
+   "type": "rencontre",
+   "forme": null,
+   "titre": "Rencontre de décembre",
+   "description": "Description.",
+   "date_debut": "2026-12-31",
+   "date_fin": "2026-12-31",
+   "precision": "exact",
+   "affiche_url": null,
+   "films": [
+    {
+     "titre": "Rencontre de décembre",
+     "dates": [],
+     "affiche": null
+    }
+   ],
+   "creneaux": [
+    {
+     "cinema": "Le Comoedia",
+     "date": "2026-12-31",
+     "heure": "18:00",
+     "titre_film": "Rencontre de décembre"
+    }
+   ]
+  },
+  {
+   "cle": "rencontre|rencontre de janvier|2027-01",
+   "type": "rencontre",
+   "forme": null,
+   "titre": "Rencontre de janvier",
+   "description": "Description.",
+   "date_debut": "2027-01-15",
+   "date_fin": "2027-01-15",
+   "precision": "exact",
+   "affiche_url": null,
+   "films": [
+    {
+     "titre": "Rencontre de janvier",
+     "dates": [],
+     "affiche": null
+    }
+   ],
+   "creneaux": [
+    {
+     "cinema": "Le Comoedia",
+     "date": "2027-01-15",
+     "heure": "18:00",
+     "titre_film": "Rencontre de janvier"
+    }
+   ]
+  }
+ ]
+}

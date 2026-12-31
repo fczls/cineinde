@@ -1,0 +1,6 @@
+/* EmptyState — un seul encart, avec ou sans bouton. */
+.ui-vide{box-sizing:border-box;margin:var(--size-2xl) var(--size-xl);padding:var(--size-2xl) var(--size-2xl);border-radius:var(--radius-md);border:1px solid var(--border);background:var(--bg2);text-align:center;line-height:var(--lh-base);}
+.ui-vide-picto{display:flex;justify-content:center;color:var(--text-3);margin-bottom:var(--size-md);}
+.ui-vide-titre{font-family:var(--font-display-italic);font-size:var(--fs-lg);font-style:italic;color:var(--text-2);}
+.ui-vide-texte{font-size:var(--fs-sm);color:var(--text-3);line-height:var(--lh-base);margin-top:var(--size-xs);}
+.ui-vide-action{margin-top:var(--size-lg);}

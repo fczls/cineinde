@@ -1,6 +1,309 @@
 {
-  "$description": "Historique des design tokens, dérivé de l'historique git de design/tokens.json par design/build_tokens_changelog.py. Ne pas éditer à la main.",
+  "$description": "Historique des design tokens, dérivé de l'historique git de src/ui/tokens.json par design/build_tokens_changelog.py. Ne pas éditer à la main.",
   "entries": [
+    {
+      "date": "2026-12-31",
+      "commit": "16b0338",
+      "summary": "feat: composant Menu, échelle de dimensions unique et contrôle des composants",
+      "changes": [
+        {
+          "kind": "added",
+          "path": "color.billet-clair",
+          "group": "Couleurs",
+          "var": "--billet-clair",
+          "to": "#CFBFAF",
+          "desc": "Dégradé du billet (horaire réservable) : départ du fond."
+        },
+        {
+          "kind": "added",
+          "path": "color.billet-reflet",
+          "group": "Couleurs",
+          "var": "--billet-reflet",
+          "to": "#ffffff",
+          "desc": "Dégradé du billet : départ du liseré."
+        },
+        {
+          "kind": "added",
+          "path": "color.billet-reflet-fin",
+          "group": "Couleurs",
+          "var": "--billet-reflet-fin",
+          "to": "#999999",
+          "desc": "Dégradé du billet : fin du liseré, transparente."
+        },
+        {
+          "kind": "added",
+          "path": "color.billet-sombre",
+          "group": "Couleurs",
+          "var": "--billet-sombre",
+          "to": "#A09080",
+          "desc": "Dégradé du billet : fin du fond."
+        },
+        {
+          "kind": "added",
+          "path": "fontFamily.body",
+          "group": "Familles",
+          "var": "--font-body",
+          "to": "'DM Sans',sans-serif",
+          "desc": "DM Sans — texte courant et interface."
+        },
+        {
+          "kind": "added",
+          "path": "fontFamily.mono",
+          "group": "Familles",
+          "var": "--font-mono",
+          "to": "'DM Mono',monospace",
+          "desc": "DM Mono — les horaires."
+        },
+        {
+          "kind": "added",
+          "path": "fontWeight.medium",
+          "group": "Graisses",
+          "var": "--fw-medium",
+          "to": "500",
+          "desc": "Libellés de boutons."
+        },
+        {
+          "kind": "added",
+          "path": "fontWeight.regular",
+          "group": "Graisses",
+          "var": "--fw-regular",
+          "to": "400",
+          "desc": "Texte courant."
+        },
+        {
+          "kind": "added",
+          "path": "fontWeight.semibold",
+          "group": "Graisses",
+          "var": "--fw-semibold",
+          "to": "600",
+          "desc": "Mise en avant."
+        },
+        {
+          "kind": "added",
+          "path": "letterSpacing.lg",
+          "group": "Interlettrage",
+          "var": "--ls-lg",
+          "to": ".12em",
+          "desc": "Libellé de bouton, « Réserver » sur une carte."
+        },
+        {
+          "kind": "added",
+          "path": "letterSpacing.md",
+          "group": "Interlettrage",
+          "var": "--ls-md",
+          "to": ".08em",
+          "desc": "Petit bouton."
+        },
+        {
+          "kind": "added",
+          "path": "letterSpacing.sm",
+          "group": "Interlettrage",
+          "var": "--ls-sm",
+          "to": ".05em",
+          "desc": "Version d’un horaire."
+        },
+        {
+          "kind": "added",
+          "path": "lineHeight.base",
+          "group": "Interlignes",
+          "var": "--lh-base",
+          "to": "1.5",
+          "desc": "Texte courant et paragraphes."
+        },
+        {
+          "kind": "added",
+          "path": "lineHeight.tight",
+          "group": "Interlignes",
+          "var": "--lh-tight",
+          "to": "1",
+          "desc": "Une seule ligne, centrée."
+        },
+        {
+          "kind": "added",
+          "path": "opacity.disabled",
+          "group": "Opacités",
+          "var": "--opacity-disabled",
+          "to": ".4",
+          "desc": "Élément désactivé."
+        },
+        {
+          "kind": "added",
+          "path": "opacity.half",
+          "group": "Opacités",
+          "var": "--opacity-half",
+          "to": ".5",
+          "desc": "Atténué : version et séance passée."
+        },
+        {
+          "kind": "added",
+          "path": "opacity.soft",
+          "group": "Opacités",
+          "var": "--opacity-soft",
+          "to": ".85",
+          "desc": "Survol d’un fond plein."
+        },
+        {
+          "kind": "added",
+          "path": "size.2xl",
+          "group": "Dimensions",
+          "var": "--size-2xl",
+          "to": "24px",
+          "desc": "Séparation de sections."
+        },
+        {
+          "kind": "added",
+          "path": "size.2xs",
+          "group": "Dimensions",
+          "var": "--size-2xs",
+          "to": "2px",
+          "desc": "Très fin : décalage du contour de focus (négatif pour le rentrer), ajustements au plus juste."
+        },
+        {
+          "kind": "added",
+          "path": "size.3xl",
+          "group": "Dimensions",
+          "var": "--size-3xl",
+          "to": "32px",
+          "desc": "Grande séparation. Button xs."
+        },
+        {
+          "kind": "added",
+          "path": "size.4xl",
+          "group": "Dimensions",
+          "var": "--size-4xl",
+          "to": "40px",
+          "desc": "Grande respiration. Button md."
+        },
+        {
+          "kind": "added",
+          "path": "size.5xl",
+          "group": "Dimensions",
+          "var": "--size-5xl",
+          "to": "48px",
+          "desc": "Button lg, carte d’horaire sur mobile."
+        },
+        {
+          "kind": "added",
+          "path": "size.6xl",
+          "group": "Dimensions",
+          "var": "--size-6xl",
+          "to": "64px",
+          "desc": "Carte d’horaire."
+        },
+        {
+          "kind": "added",
+          "path": "size.7xl",
+          "group": "Dimensions",
+          "var": "--size-7xl",
+          "to": "72px",
+          "desc": "Button xl."
+        },
+        {
+          "kind": "added",
+          "path": "size.lg",
+          "group": "Dimensions",
+          "var": "--size-lg",
+          "to": "16px",
+          "desc": "Espacement de bloc. Roue de chargement."
+        },
+        {
+          "kind": "added",
+          "path": "size.md",
+          "group": "Dimensions",
+          "var": "--size-md",
+          "to": "12px",
+          "desc": "Espacement standard."
+        },
+        {
+          "kind": "added",
+          "path": "size.sm",
+          "group": "Dimensions",
+          "var": "--size-sm",
+          "to": "8px",
+          "desc": "Petit espacement interne."
+        },
+        {
+          "kind": "added",
+          "path": "size.xl",
+          "group": "Dimensions",
+          "var": "--size-xl",
+          "to": "20px",
+          "desc": "Padding horizontal de carte, gouttières, marges de bloc — le plus courant des grands pas. Ligne version / billet d’une pastille."
+        },
+        {
+          "kind": "added",
+          "path": "size.xs",
+          "group": "Dimensions",
+          "var": "--size-xs",
+          "to": "4px",
+          "desc": "Espacement fin : gaps serrés."
+        },
+        {
+          "kind": "removed",
+          "path": "spacing.2xl",
+          "group": "Espacements",
+          "var": null,
+          "from": "24px",
+          "desc": "Séparation de sections."
+        },
+        {
+          "kind": "removed",
+          "path": "spacing.3xl",
+          "group": "Espacements",
+          "var": null,
+          "from": "32px",
+          "desc": "Grande séparation."
+        },
+        {
+          "kind": "removed",
+          "path": "spacing.4xl",
+          "group": "Espacements",
+          "var": null,
+          "from": "40px",
+          "desc": "Respiration maximale."
+        },
+        {
+          "kind": "removed",
+          "path": "spacing.lg",
+          "group": "Espacements",
+          "var": null,
+          "from": "16px",
+          "desc": "Espacement de bloc."
+        },
+        {
+          "kind": "removed",
+          "path": "spacing.md",
+          "group": "Espacements",
+          "var": null,
+          "from": "12px",
+          "desc": "Espacement standard."
+        },
+        {
+          "kind": "removed",
+          "path": "spacing.sm",
+          "group": "Espacements",
+          "var": null,
+          "from": "8px",
+          "desc": "Petit espacement interne."
+        },
+        {
+          "kind": "removed",
+          "path": "spacing.xl",
+          "group": "Espacements",
+          "var": null,
+          "from": "20px",
+          "desc": "Padding horizontal de carte, gouttières, marges de bloc — le plus courant des grands pas."
+        },
+        {
+          "kind": "removed",
+          "path": "spacing.xs",
+          "group": "Espacements",
+          "var": null,
+          "from": "4px",
+          "desc": "Espacement fin : gaps serrés."
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "commit": "f6e742b",

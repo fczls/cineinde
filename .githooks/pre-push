@@ -2,7 +2,7 @@
 # Garde-fou : refuse de pousser si le changelog des tokens est en retard sur
 # l'historique git (cf. CLAUDE.md § « Avant de pousser »).
 #
-# L'entrée du changelog porte le sha du commit qui modifie design/tokens.json :
+# L'entrée du changelog porte le sha du commit qui modifie src/ui/tokens.json :
 # elle ne peut être générée qu'une fois ce commit écrit, et rien dans la CI ne
 # peut le vérifier (checkout superficiel). Ce hook est le seul endroit où la
 # dérive se voit avant qu'elle ne parte sur le dépôt distant.
@@ -50,7 +50,7 @@ if ! erreur="$("$python" "$root/design/build_tokens_changelog.py" --check 2>&1)"
 
 ✗ pre-push : la vérification du changelog des tokens a échoué (détail ci-dessus).
   S'il est en retard sur l'historique git :
-  un commit à pousser touche design/tokens.json et la galerie (design.html,
+  un commit à pousser touche src/ui/tokens.json et la galerie (design.html,
   vue Changelog) ne le refléterait pas. Régénérer et committer :
 
       python3 design/build_tokens_changelog.py && python3 build_ui.py

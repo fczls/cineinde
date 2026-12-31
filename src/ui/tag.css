@@ -1,0 +1,5 @@
+/* Tag — 3 variantes, chacune avec les marges de l'étiquette qu'elle remplace. */
+.ui-tag{display:inline-block;flex-shrink:0;border-radius:var(--radius-pill);font-size:var(--fs-sm);white-space:nowrap;}
+.ui-tag--contour{padding:var(--size-xs) var(--size-md);border:1px solid var(--border2);color:var(--text-2);}
+.ui-tag--plein{padding:var(--size-xs) var(--size-md);border:1px solid var(--text);background:var(--text);color:var(--bg);}
+.ui-tag--gris{padding:var(--size-xs) var(--size-md);background:var(--bg3);color:var(--text-2);}

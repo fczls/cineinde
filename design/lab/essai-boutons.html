@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Essai : site actuel et copie avec Button</title>
+<link rel="stylesheet" href="../../src/ui/tokens.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg2);color:var(--text);font-family:var(--font-body);}
+  h2{font-size:var(--fs-md);margin:24px 0 12px;}
+  figure{margin:0 0 16px;}
+  figcaption{margin:0 0 8px;font-size:var(--fs-sm);color:var(--text-2);}
+  iframe{display:block;border:1px solid var(--border2);background:var(--bg);}
+  .rangee{display:flex;flex-wrap:wrap;gap:24px;}
+  .tel iframe{width:375px;height:300px;}
+  .large iframe{width:100%;height:190px;}
+</style>
+</head>
+<body>
+<h2>Grand écran</h2>
+<div class="large">
+  <figure><figcaption>Site actuel</figcaption><iframe src="../../index.html"></iframe></figure>
+  <figure><figcaption>Copie avec Button</figcaption><iframe src="../../apercu-composants.html"></iframe></figure>
+</div>
+<h2>Téléphone (375 px)</h2>
+<div class="rangee tel">
+  <figure><figcaption>Site actuel</figcaption><iframe src="../../index.html"></iframe></figure>
+  <figure><figcaption>Copie avec Button</figcaption><iframe src="../../apercu-composants.html"></iframe></figure>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* Skeleton — la carte de chargement du site. L'affiche prend une part de la carte : environ 211×317 dans 960 px, 143×200 sur téléphone. */
+.ui-sk{display:flex;flex-direction:column;gap:var(--size-md);}
+.ui-sk-carte{display:flex;gap:var(--size-2xl);padding:var(--size-xl);background:var(--bg);border:1px solid var(--neutral-lo);border-radius:var(--radius-lg);}
+.ui-sk-bloc{display:block;background:var(--bg2);border-radius:var(--radius-sm);animation:ui-sk-pouls 1.6s ease-in-out infinite;}
+.ui-sk-affiche{flex:4 1 0;align-self:flex-start;aspect-ratio:2/3;border-radius:var(--radius-md);}
+.ui-sk-textes{display:flex;flex-direction:column;gap:var(--size-sm);flex:13 1 0;min-width:0;}
+.ui-sk-ligne--courte{width:50%;height:var(--size-md);}
+.ui-sk-ligne--titre{width:100%;height:var(--size-lg);}
+.ui-sk-puces{display:flex;flex-wrap:wrap;gap:var(--size-sm);}
+.ui-sk-puce{width:var(--size-6xl);height:var(--size-2xl);}
+@keyframes ui-sk-pouls{0%,100%{opacity:var(--opacity-disabled)}50%{opacity:var(--opacity-soft)}}
+@media(max-width:820px){.ui-sk-affiche{flex:1 1 0;aspect-ratio:5/7;}.ui-sk-textes{flex:1 1 0;}}
+@media(prefers-reduced-motion:reduce){.ui-sk-bloc{animation:none;}}

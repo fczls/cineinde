@@ -1,5 +1,5 @@
 /* @tokens:start */
-/* ⚙️  GÉNÉRÉ depuis design/tokens.json — ne pas éditer à la main.
+/* ⚙️  GÉNÉRÉ depuis src/ui/tokens.json — ne pas éditer à la main.
    Régénérer : python3 design/build_tokens.py */
 :root {
   /* Couleurs */
@@ -30,7 +30,13 @@
   --scrim-xl: rgba(0,0,0,.72);
   --overlay-gold-sm: rgba(201,168,76,.15);
   --overlay-gold-lg: rgba(201,168,76,.5);
+  --billet-clair: #CFBFAF;
+  --billet-sombre: #A09080;
+  --billet-reflet: #ffffff;
+  --billet-reflet-fin: #999999;
   /* Familles de caractères */
+  --font-body: 'DM Sans',sans-serif;
+  --font-mono: 'DM Mono',monospace;
   --font-display: 'Riegraf','Playfair Display',serif;
   --font-display-italic: 'Riegraf','Playfair Display',serif;
   /* Tailles de police */
@@ -54,5 +60,33 @@
   /* Seuils responsive (hors @media) */
   --breakpoint-sm: 480px;
   --breakpoint-md: 820px;
+  /* Dimensions */
+  --size-2xs: 2px;
+  --size-xs: 4px;
+  --size-sm: 8px;
+  --size-md: 12px;
+  --size-lg: 16px;
+  --size-xl: 20px;
+  --size-2xl: 24px;
+  --size-3xl: 32px;
+  --size-4xl: 40px;
+  --size-5xl: 48px;
+  --size-6xl: 64px;
+  --size-7xl: 72px;
+  /* Graisses */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  /* Opacités */
+  --opacity-disabled: .4;
+  --opacity-half: .5;
+  --opacity-soft: .85;
+  /* Interlettrage */
+  --ls-sm: .05em;
+  --ls-md: .08em;
+  --ls-lg: .12em;
+  /* Interlignes */
+  --lh-tight: 1;
+  --lh-base: 1.5;
 }
 /* @tokens:end */

@@ -1,0 +1,8 @@
+/* Hint — bandeau en forme de gélule : pictogramme rond, puis la consigne. */
+.ui-hint{box-sizing:border-box;display:flex;align-items:center;gap:var(--size-md);padding:var(--size-xs);border:1px solid var(--border2);border-radius:var(--radius-pill);}
+.ui-hint-picto{box-sizing:border-box;flex:0 0 auto;width:var(--size-4xl);height:var(--size-4xl);display:flex;align-items:center;justify-content:center;border-radius:var(--radius-pill);border:1px solid var(--neutral-lo);background:var(--bg);color:var(--gold-light);}
+.ui-hint-texte{display:flex;flex-wrap:wrap;gap:0 var(--size-sm);min-width:0;margin:0;padding-right:var(--size-md);font-size:var(--fs-md);line-height:var(--lh-base);color:var(--gold-light);}
+.ui-hint-note{color:var(--text-3);font-style:italic;}
+@media(max-width:820px){
+  .ui-hint-picto{width:var(--size-5xl);height:var(--size-5xl);}
+}

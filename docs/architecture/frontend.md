@@ -1,6 +1,6 @@
 # Architecture — Frontend (index.html)
 
-> Le front est **servi** comme un fichier autonome (`index.html`, ~126 Ko : markup + CSS + JS inline) — mais il est **généré** : depuis 2026-07-22 il est assemblé par `build_ui.py` à partir de `src/` (`template.html` + `components.css` + `tokens.css` généré depuis `design/tokens.json`). **Ne pas éditer `index.html` à la main** — éditer `src/`/`design/` puis `python3 build_ui.py`. Le runtime reste mono-fichier (bon pour GitHub Pages) ; seule la *source* est découpée. Rôle inchangé : chargement des données, dédup d'affichage, filtres, rendu semaine, deep-link réservation. Les invariants/contrats transverses vivent dans [Vue d'ensemble](README.md).
+> Le front est **servi** comme un fichier autonome (`index.html`, ~126 Ko : markup + CSS + JS inline) — mais il est **généré** : depuis 2026-07-22 il est assemblé par `build_ui.py` à partir de `src/` (`template.html` + `app/*.js` + `components.css` + `ui/tokens.css` généré depuis `ui/tokens.json`). **Ne pas éditer `index.html` à la main** — éditer `src/`/`design/` puis `python3 build_ui.py`. Le runtime reste mono-fichier (bon pour GitHub Pages) ; seule la *source* est découpée. Rôle inchangé : chargement des données, dédup d'affichage, filtres, rendu semaine, deep-link réservation. Les invariants/contrats transverses vivent dans [Vue d'ensemble](README.md).
 > Dernière mise à jour : 2026-12-25
 
 ---
@@ -82,7 +82,7 @@ Alimenté par Supabase (`loadEventsFromSupabase`, 4 tables jointes) avec repli s
 | `evPasse(ev, cinema, aujourdhui)` | Passé = dernière date connue **dans le périmètre** antérieure à aujourd'hui (date locale). La liste les masque jusqu'au bouton « Voir les passés » (remis à zéro au changement de mois ou d'onglet) ; la sélection ne tire que dans l'à-venir |
 | `evFilmSeul(ev)` | Évènement qui **n'est qu'un film** : un seul film, sous le titre de l'évènement. Il n'a pas de niveau 2 (voir plus bas) |
 
-Ces fonctions sont délimitées par `// @test-block` dans `src/template.html` et testées par `node tests/chip_dates.test.mjs`, qui extrait le bloc et l'évalue (aucune dépendance npm, la contrainte mono-fichier reste intacte).
+Ces fonctions sont délimitées par `// @test-block` dans `src/app/app.js` et testées par `node tests/chip_dates.test.mjs`, qui extrait le bloc et l'évalue (aucune dépendance npm, la contrainte mono-fichier reste intacte).
 
 **Résumé du mois** : segments typés (`strong`/`mute`/`icon`) produits par le scraper. **Masqué dès qu'un filtre est actif** (il décrit le mois entier) et absent si le scraper n'a rien généré. Les icônes sont une **liste fermée** de SVG inline (`EV_ICONS`), miroir de `EVENT_ICONS` côté scraper — un nom hors liste est ignoré.
 

@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CinéInde — Composants</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- La page charge les vrais fichiers de la bibliothèque : ce qu'on voit est ce qui sera servi. -->
+<link rel="stylesheet" href="src/ui/tokens.css">
+<link rel="stylesheet" href="src/ui/button.css">
+<link rel="stylesheet" href="src/ui/tag.css">
+<link rel="stylesheet" href="src/ui/showtime.css">
+<link rel="stylesheet" href="src/ui/emptyState.css">
+<link rel="stylesheet" href="src/ui/hint.css">
+<link rel="stylesheet" href="src/ui/infoField.css">
+<link rel="stylesheet" href="src/ui/menu.css">
+<link rel="stylesheet" href="src/ui/segmentedControl.css">
+<link rel="stylesheet" href="src/ui/stepper.css">
+<link rel="stylesheet" href="src/ui/sectionLabel.css">
+<link rel="stylesheet" href="src/ui/skeleton.css">
+<link rel="stylesheet" href="src/ui/filmCard.css">
+<link rel="stylesheet" href="src/ui/listRow.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:var(--fs-md);padding:var(--size-3xl) var(--size-lg);}
+  .page{display:grid;grid-template-columns:200px minmax(0,960px);justify-content:center;gap:var(--size-4xl);}
+  aside{position:sticky;top:var(--size-3xl);align-self:start;max-height:calc(100vh - 64px);overflow-y:auto;padding:var(--size-xs);}
+  nav ul{list-style:none;margin-top:var(--size-2xl);}
+  nav li{display:flex;color:var(--text);}
+  nav li span,nav li a{padding:var(--size-sm) var(--size-md);}
+  nav a{flex:1;color:var(--text);text-decoration:none;border-radius:var(--radius-md);}
+  nav a:hover,nav a[aria-current="page"]{background:var(--bg3);}
+  h3{font-size:var(--fs-lg);margin:var(--size-2xl) 0 var(--size-xs);}
+  h3 + p{margin:0 0 var(--size-md);}
+  .rangee-info{display:flex;flex-wrap:wrap;gap:var(--size-2xl);}
+  .anat-info{width:440px;display:flex;flex-direction:column;gap:var(--size-lg);text-align:left;}
+  nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  nav .a-faire span,.a-faire h2{opacity:.4;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  [hidden]{display:none !important;}
+  .cartes{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--size-lg);margin-top:var(--size-3xl);}
+  .carte{position:relative;border:1px solid var(--border2);border-radius:var(--radius-lg);padding:var(--size-lg);background:var(--bg2);}
+  .carte h2{font-size:var(--fs-lg);margin:0 0 var(--size-xs);}
+  .carte a{color:var(--text);text-decoration:none;}
+  .carte a::after{content:'';position:absolute;inset:0;border-radius:var(--radius-lg);}
+  .carte a:focus-visible::after{outline:2px solid var(--gold);outline-offset:2px;}
+  .carte:not(.a-faire):hover{border-color:var(--overlay-lg);}
+  .apercu{display:flex;align-items:center;justify-content:center;height:96px;margin-bottom:var(--size-md);}
+  .a-faire{display:flex;flex-direction:column;justify-content:flex-end;background:transparent;}
+    /* Affichée dans design.html : la page hôte a déjà son titre, ses marges et son retour. */
+  .integre body{padding:0;}
+  .integre aside{display:none;}
+  .integre .page{grid-template-columns:minmax(0,1fr);}
+  h1{font-size:var(--fs-3xl);font-weight:400;}
+  h1,h2,h3{font-weight:500;}
+  h2{font-size:var(--fs-2xl);margin:var(--size-4xl) 0 var(--size-lg);}
+  p,th{color:var(--text-2);}
+  code{color:var(--text);}
+  a.retour{color:var(--gold);}
+  .defile{overflow-x:auto;}
+  table{border-collapse:collapse;width:100%;}
+  th,td{padding:var(--size-md);text-align:left;border-bottom:1px solid var(--border);font-weight:400;}
+  td{color:var(--text-2);}
+  /* Panneaux pointillés, à la manière des fiches Material */
+  .panneau{background:var(--bg2) radial-gradient(var(--border2) 1px,transparent 1px) 0 0/var(--size-md) var(--size-md);border-radius:var(--radius-xl);padding:var(--size-3xl) var(--size-xl);}
+  .rang{display:flex;align-items:center;gap:var(--size-2xl);padding:var(--size-xl) 0;}
+  .rang-items{display:flex;flex-wrap:wrap;align-items:center;gap:var(--size-lg);}
+  .num{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:24px;height:24px;border:1px solid var(--text-2);border-radius:var(--radius-pill);background:var(--bg2);color:var(--text);font-size:var(--fs-sm);}
+  .legende{list-style:none;margin-top:var(--size-md);}
+  .legende li{display:flex;align-items:center;gap:var(--size-md);padding:var(--size-xs) 0;color:var(--text-2);}
+  .picto{display:inline-flex;flex-direction:column;align-items:center;gap:var(--size-sm);min-width:72px;}
+  .picto small{color:var(--text-2);}
+  .pictos{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--size-md);}
+  .pictos li{display:flex;flex-direction:column;align-items:center;gap:var(--size-md);padding:var(--size-lg) var(--size-xs);border:1px solid var(--border2);border-radius:var(--radius-lg);text-align:center;}
+  .pictos code{font-size:var(--fs-sm);overflow-wrap:anywhere;}
+  .image{display:inline-flex;padding:var(--size-sm) var(--size-md);background:linear-gradient(120deg,var(--gold-dim),var(--gold-light));border-radius:var(--radius-lg);}
+  /* Anatomie et mesures : le vrai bouton, agrandi */
+  .scene{position:relative;height:260px;}
+  .zoom{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--echelle,2.5));}
+  .repere{position:absolute;transform:translate(-50%,-50%);}
+  .fil{position:absolute;background:var(--text-2);}
+  .zone{position:absolute;background:var(--overlay-gold-sm);border:1px dashed var(--gold);pointer-events:none;}
+  .cote{position:absolute;transform:translate(-50%,-50%);color:var(--gold);font-size:var(--fs-sm);white-space:nowrap;}
+  .groupe th{color:var(--text);font-weight:500;padding-top:var(--size-2xl);}
+  .puce{display:inline-block;width:12px;height:12px;margin-right:var(--size-sm);border:1px solid var(--border2);border-radius:var(--radius-sm);vertical-align:-1px;}
+  @media(max-width:820px){
+    .page{grid-template-columns:minmax(0,1fr);gap:var(--size-lg);}
+    aside{position:static;max-height:none;}
+    nav ul{display:flex;gap:var(--size-sm);overflow-x:auto;margin-top:var(--size-md);white-space:nowrap;}
+    nav a{display:block;}
+  }
+  @media(max-width:560px){
+    .zoom{--echelle:1.8;}
+    .rang{flex-direction:column;align-items:flex-start;gap:var(--size-md);}
+  }
+  /* Anatomie des autres composants : le composant est agrandi à la largeur disponible */
+  .scene-libre .zoom{width:max-content;--echelle:1;}
+  .zoom .ui-menu{display:flex;flex-direction:column;align-items:flex-start;gap:var(--size-sm);}
+  .zoom .ui-menu-liste{display:block;position:static;}
+  .zoom .ui-step .ui-menu-liste{display:none;}
+  .zoom .ui-vide{width:380px;margin:0;}
+  .zoom .ui-sk{width:min(480px,70vw);}
+  #apercu-skeleton .ui-sk{width:100%;}
+  .zoom .ui-film{width:min(560px,70vw);}
+  #apercu-filmcard .ui-film{width:100%;}
+  .zoom .ui-row{width:min(440px,70vw);}
+  .demo-liste{width:100%;padding:var(--size-4xl) 0;}
+  .note{margin-top:var(--size-md);}
+  h2.chapeau{font-size:var(--fs-3xl);font-weight:400;border-top:1px solid var(--border2);padding-top:var(--size-3xl);}
+  .repli{border:1px solid var(--border2);border-radius:var(--radius-lg);padding:0 var(--size-lg);}
+  .repli summary{cursor:pointer;padding:var(--size-lg) 0;}
+  .repli summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .repli[open]{padding-bottom:var(--size-lg);}
+  .regles h3{font-size:var(--fs-xl);color:var(--text);font-weight:500;margin:var(--size-2xl) 0 var(--size-sm);}
+  .regles ul{padding-left:var(--size-lg);}
+  .regles li,.regles p{line-height:1.6;color:var(--text-2);}
+  .regles p{margin-top:var(--size-md);}
+  .regles table{margin-top:var(--size-md);}
+  .regles td{color:var(--text-2);vertical-align:top;}
+  .regles strong{color:var(--text);font-weight:500;}
+  .regles pre{margin-top:var(--size-md);overflow-x:auto;font-size:var(--fs-sm);color:var(--text-2);}
+</style>
+</head>
+<body>
+<div class="page">
+<aside>
+  <p><a class="retour" href="design.html">← Retour</a></p>
+  <nav aria-label="Composants">
+    <ul>
+        <li><a href="#" data-route="">Accueil</a></li>
+        <li><a href="#button" data-route="button">Button</a></li>
+        <li><a href="#icon" data-route="icon">Icon</a></li>
+        <li><a href="#tag" data-route="tag">Tag</a></li>
+        <li><a href="#showtime" data-route="showtime">Showtime</a></li>
+        <li><a href="#emptystate" data-route="emptystate">EmptyState</a></li>
+        <li><a href="#menu" data-route="menu">Menu</a></li>
+        <li><a href="#segmentedcontrol" data-route="segmentedcontrol">SegmentedControl</a></li>
+        <li><a href="#stepper" data-route="stepper">Stepper</a></li>
+        <li><a href="#sectionlabel" data-route="sectionlabel">SectionLabel</a></li>
+        <li><a href="#skeleton" data-route="skeleton">Skeleton</a></li>
+        <li><a href="#filmcard" data-route="filmcard">FilmCard</a></li>
+        <li><a href="#listrow" data-route="listrow">ListRow</a></li>
+        <li><a href="#hint" data-route="hint">Hint</a></li>
+        <li><a href="#infofield" data-route="infofield">InfoField</a></li>
+    </ul>
+  </nav>
+</aside>
+<main>
+  <div id="v-accueil">
+    <h1>Composants</h1>
+    <p>La bibliothèque de CinéInde. Choisissez un composant pour voir ses configurations et ses règles.</p>
+    <ul class="cartes">
+      <li class="carte"><div class="apercu" id="apercu-button" inert></div><h2><a href="#button">Button</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-icon" aria-hidden="true"></div><h2><a href="#icon">Icon</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-tag" aria-hidden="true"></div><h2><a href="#tag">Tag</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-showtime" inert aria-hidden="true"></div><h2><a href="#showtime">Showtime</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-emptystate" inert aria-hidden="true"></div><h2><a href="#emptystate">EmptyState</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-menu" inert aria-hidden="true"></div><h2><a href="#menu">Menu</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-segmentedcontrol" inert aria-hidden="true"></div><h2><a href="#segmentedcontrol">SegmentedControl</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-stepper" inert aria-hidden="true"></div><h2><a href="#stepper">Stepper</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-sectionlabel" inert aria-hidden="true"></div><h2><a href="#sectionlabel">SectionLabel</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-skeleton" inert aria-hidden="true"></div><h2><a href="#skeleton">Skeleton</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-filmcard" inert aria-hidden="true"></div><h2><a href="#filmcard">FilmCard</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-listrow" inert aria-hidden="true"></div><h2><a href="#listrow">ListRow</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-hint" inert aria-hidden="true"></div><h2><a href="#hint">Hint</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-infofield" inert aria-hidden="true"></div><h2><a href="#infofield">InfoField</a></h2><p>disponible</p></li>
+    </ul>
+  </div>
+  <div id="v-button" hidden>
+  <h1>Button</h1>
+  <p>Survol et focus se testent en direct : passez la souris, puis parcourez la page avec la touche Tab.</p>
+
+  <h2>Configurations</h2>
+  <div class="panneau" id="configs"></div>
+  <ol class="legende">
+    <li><span class="num">1</span><span>Taille : <code>xs</code>, <code>md</code>, <code>lg</code>, <code>xl</code> (icône seule)</span></li>
+    <li><span class="num">2</span><span>Couleur : <code>plein</code>, <code>contour</code>, <code>discret</code>, <code>or</code>, <code>gris</code>, <code>verre</code>, <code>image</code></span></li>
+    <li><span class="num">3</span><span>Icône : sans, avant, après, seule</span></li>
+    <li><span class="num">4</span><span>Options : activé contour, activé plein (<code>pressedStyle</code>), fond <code>opaque</code>, <code>compact</code> (réduisez la fenêtre sous 820 px)</span></li>
+  </ol>
+  <p>Une seule forme : en pilule. Il n'y a pas de version carrée.</p>
+
+  <h2>Anatomie</h2>
+  <div class="panneau"><div class="scene" id="anatomie"></div></div>
+  <ol class="legende">
+    <li><span class="num">1</span><span>Conteneur</span></li>
+    <li><span class="num">2</span><span>Libellé</span></li>
+    <li><span class="num">3</span><span>Icône (option)</span></li>
+  </ol>
+
+  <h2>Mesures</h2>
+  <div class="panneau"><div class="scene" id="mesures"></div></div>
+  <div class="defile" id="tailles"></div>
+
+  <h2>Tokens</h2>
+  <details class="repli">
+    <summary>Voir la liste des tokens</summary>
+    <p>Lus dans <code>button.css</code> au chargement. « Valeur directe » : écrite en dur, sans token. « Réglage CSS » : zéro ou mot-clé, pas une valeur de design.</p>
+    <div class="defile" id="tokens"></div>
+  </details>
+
+  <h2 class="chapeau">Règles et contraintes</h2>
+  <section class="regles" data-md="src/ui/button.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-icon" hidden>
+    <h1>Icon</h1>
+    <p>Les pictogrammes du site, demandés par leur nom. Ils prennent la couleur du texte autour.</p>
+    <h2>Tailles</h2>
+    <div class="panneau" id="icon-tailles"></div>
+    <h2>Pictogrammes</h2>
+    <ul class="pictos" id="icon-liste"></ul>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/icon.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-tag" hidden>
+    <h1>Tag</h1>
+    <p>Une étiquette qui informe et ne se clique pas.</p>
+    <h2>Variantes</h2>
+    <div class="panneau" id="tag-variantes"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/tag.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-showtime" hidden>
+    <h1>Showtime</h1>
+    <p>L'horaire d'une séance. Survolez un horaire réservable pour voir le billet.</p>
+    <h2>Variantes</h2>
+    <div class="panneau" id="showtime-variantes"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/showtime.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-emptystate" hidden>
+    <h1>EmptyState</h1>
+    <p>Ce qu'on affiche quand il n'y a rien à montrer.</p>
+    <h2>Cas</h2>
+    <div class="panneau" id="vide-variantes"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/emptyState.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-segmentedcontrol" hidden>
+    <h1>SegmentedControl</h1>
+    <p>Deux choix ou plus, toujours visibles, un seul actif. Cliquez pour le déplacer.</p>
+    <h2>Cas d'usage</h2>
+    <div class="panneau" id="segmentedcontrol-cas"></div>
+    <h2>Selon le contexte</h2>
+    <p>Choisissez « Liste » : la bascule 1J/7J apparaît. « Replier » remplace le texte par les icônes, comme la barre au défilement.</p>
+    <div class="panneau" id="segmentedcontrol-contexte"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/segmentedControl.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-stepper" hidden>
+    <h1>Stepper</h1>
+    <p>Une valeur entre deux flèches. Avancez : la flèche « précédent » apparaît ; au bout, « suivant » disparaît.</p>
+    <h2>Cas d'usage</h2>
+    <div class="panneau" id="stepper-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/stepper.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-sectionlabel" hidden>
+    <h1>SectionLabel</h1>
+    <p>Le titre qui ouvre une section : un jour, un cinéma, une partie de la page.</p>
+    <h2>Variantes</h2>
+    <div class="panneau" id="sectionlabel-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/sectionLabel.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-skeleton" hidden>
+    <h1>Skeleton</h1>
+    <p>Les cartes grisées affichées pendant le chargement.</p>
+    <h2>Cas d'usage</h2>
+    <div class="panneau" id="skeleton-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/skeleton.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-filmcard" hidden>
+    <h1>FilmCard</h1>
+    <p>Un film et ses séances du jour. Survolez un horaire pour voir « Réserver ».</p>
+    <h2>Cas d'usage</h2>
+    <div class="panneau" id="filmcard-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/filmCard.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-listrow" hidden>
+    <h1>ListRow</h1>
+    <p>Un film sur une ligne. Sur ordinateur, survolez une ligne pour voir son affiche.</p>
+    <h2>Cas d'usage</h2>
+    <div class="panneau" id="listrow-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/listRow.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-hint" hidden>
+    <h1>Hint</h1>
+    <p>Une consigne courte, avec son pictogramme.</p>
+    <h2>Cas d'usage</h2>
+    <div class="panneau" id="hint-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/hint.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-infofield" hidden>
+    <h1>InfoField</h1>
+    <p>Une information de la fiche d'un film : un champ, une personne ou une liste de prix.</p>
+    <h2>Variantes</h2>
+    <h3>Champ</h3>
+    <p>Les repères d'un film, sous son titre, côte à côte.</p>
+    <div class="panneau"><div class="rangee-info" id="infofield-champ"></div></div>
+    <h3>Personne</h3>
+    <p>Un membre de l'équipe, avec ses autres films et ses prix.</p>
+    <div class="panneau" id="infofield-personne"></div>
+    <h3>Prix</h3>
+    <p>Les résultats d'une cérémonie.</p>
+    <div class="panneau" id="infofield-prix"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/infoField.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-menu" hidden>
+    <h1>Menu</h1>
+    <p>Une liste de choix qui s'ouvre sous un bouton. Essayez à la souris et au clavier.</p>
+    <h2>Cas</h2>
+    <div class="panneau" id="menu-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/menu.md" aria-label="Règles d'usage"></section>
+  </div>
+</main>
+</div>
+<script src="src/ui/icon.js"></script>
+<script src="src/ui/button.js"></script>
+<script src="src/ui/tag.js"></script>
+<script src="src/ui/showtime.js"></script>
+<script src="src/ui/emptyState.js"></script>
+<script src="src/ui/hint.js"></script>
+<script src="src/ui/infoField.js"></script>
+<script src="src/ui/menu.js"></script>
+<script src="src/ui/segmentedControl.js"></script>
+<script src="src/ui/stepper.js"></script>
+<script src="src/ui/sectionLabel.js"></script>
+<script src="src/ui/skeleton.js"></script>
+<script src="src/ui/filmCard.js"></script>
+<script src="src/ui/listRow.js"></script>
+<script>
+(function () {
+  /** @type {Array<'plein'|'contour'|'discret'|'or'|'gris'|'verre'|'image'>} */
+  const variantes = ['plein', 'contour', 'discret', 'or', 'gris', 'verre', 'image'];
+  /** @type {Array<'xs'|'md'|'lg'>} */
+  const tailles = ['xs', 'md', 'lg'];
+  const id = i => document.getElementById(i);
+  const surImage = (v, html) => v === 'image' || v === 'verre' ? `<span class="image">${html}</span>` : html;
+  const xl = () => Button({ label: 'Voir le détail', size: 'xl', icon: 'plus', iconOnly: true, variant: 'plein' });
+
+  // ── Configurations ──
+  const rang = (n, items) => `<div class="rang"><span class="num">${n}</span><div class="rang-items">${items.join('')}</div></div>`;
+  id('configs').innerHTML =
+    rang(1, [...tailles.map(t => Button({ label: t, size: t, variant: 'plein' })), xl()])
+    + rang(2, variantes.map(v => surImage(v, Button({ label: v, variant: v }))))
+    + rang(3, [
+      Button({ label: 'Ajouter' }),
+      Button({ label: 'Ajouter', icon: 'plus' }),
+      Button({ label: 'Ajouter', icon: 'plus', iconEnd: true }),
+      Button({ label: 'Ajouter', icon: 'plus', iconOnly: true }),
+    ])
+    + rang(4, [
+      Button({ label: 'Activé', pressed: true }),
+      Button({ label: 'Activé plein', pressed: true, pressedStyle: 'plein' }),
+      Button({ label: 'Suivant', icon: 'chevron-right', iconOnly: true, opaque: true }),
+      Button({ label: 'Séances', icon: 'reel', variant: 'discret', compact: true }),
+    ]);
+
+  // ── Page Icon ──
+  /** @type {Array<'sm'|'md'|'lg'>} */
+  const formats = ['sm', 'md', 'lg'];
+  id('icon-tailles').innerHTML = `<div class="rang"><div class="rang-items">${formats.map((t, i) =>
+    `<span class="picto">${Icon({ name: 'calendar', size: t })}<code>${t}</code><small>${[16, 18, 24][i]} px</small></span>`).join('')}</div></div>`;
+  id('icon-liste').innerHTML = Object.keys(ICONS).map(n =>
+    `<li>${Icon({ name: /** @type {IconName} */ (n), size: 'lg' })}<code>${n}</code></li>`).join('');
+  id('apercu-icon').innerHTML = ['calendar', 'plus', 'festival'].map(n => Icon({ name: /** @type {IconName} */ (n), size: 'lg' })).join('');
+
+  // ── Page Tag ──
+  /** @type {Array<'contour'|'plein'|'gris'>} */
+  const etiquettes = ['contour', 'plein', 'gris'];
+  id('tag-variantes').innerHTML = `<div class="rang"><div class="rang-items">${etiquettes.map(v =>
+    `<span class="picto">${Tag({ label: 'Comoedia', variant: v })}<code>${v}</code></span>`).join('')}</div></div>`;
+  id('apercu-tag').innerHTML = etiquettes.map(v => Tag({ label: 'Festival', variant: v })).join(' ');
+
+  // ── Page Showtime ──
+  const seance = { heure: '18:00', version: 'VOSTFR' };
+  /** @param {[string, string][]} cas */
+  const rangee = cas => `<div class="rang"><div class="rang-items">${cas.map(([nom, html]) => `<span class="picto">${html}<code>${nom}</code></span>`).join('')}</div></div>`;
+  id('showtime-variantes').innerHTML = rangee([
+    ['carte réservable', Showtime({ ...seance, href: '#showtime' })],
+    ['carte sans lien', Showtime({ ...seance, onclick: '' })],
+    ['carte passée', Showtime({ ...seance, onclick: '', passee: true })],
+  ]) + rangee([
+    ['pastille réservable', Showtime({ ...seance, variant: 'pastille', href: '#showtime' })],
+    ['pastille', Showtime({ ...seance, variant: 'pastille' })],
+    ['pastille passée', Showtime({ ...seance, variant: 'pastille', passee: true })],
+  ]);
+  id('apercu-showtime').innerHTML = Showtime({ ...seance, href: '#showtime' }) + Showtime({ ...seance, variant: 'pastille' });
+
+  // ── Page EmptyState ──
+  const simple = EmptyState({ titre: 'Aucune séance programmée ce jour' });
+  id('vide-variantes').innerHTML = `<code>sans bouton</code>${simple}<code>avec bouton</code>` + EmptyState({
+    titre: "Plus de séances aujourd'hui", message: 'Toutes les projections du jour sont terminées.\nVoici le programme de demain.',
+    action: { label: 'vendredi 1 janvier', onclick: '', icon: 'clock' } });
+  id('apercu-emptystate').innerHTML = EmptyState({ titre: 'Aucune séance' });
+
+  // ── Page Hint ──
+  id('hint-cas').innerHTML = Hint({ texte: "Pour réserver une séance, cliquer sur l'horaire", note: 'Ne fonctionne pas sur Comoedia.' });
+  id('apercu-hint').innerHTML = Hint({ texte: 'Consigne' });
+
+  // ── Page InfoField ──
+  const info = {
+    champ: () => InfoField({ label: 'Intitulé', valeur: 'Valeur' }),
+    personne: () => InfoField({ variant: 'personne', label: 'Rôle', valeur: 'Nom Prénom', films: ['Premier film (2014)', 'Deuxième film (2018)'], prix: { resume: '1 nomination', oeuvres: [{ oeuvre: 'Premier film', total: 1, type: 'nomination', lignes: ['Catégorie 2015'] }] } }),
+    prix: () => InfoField({ variant: 'prix', label: 'Cérémonie', lignes: [{ categorie: 'Première catégorie', resultat: 'Lauréat', gagne: true }, { categorie: 'Deuxième catégorie', resultat: 'Nomination' }] }),
+  };
+  id('infofield-champ').innerHTML = [['Réalisation', 'Nom Prénom'], ['Année', '2026'], ['Durée', '110 min']]
+    .map(([label, valeur]) => InfoField({ label, valeur })).join('');
+  id('infofield-personne').innerHTML = InfoField({ variant: 'personne', label: 'Montage', valeur: 'Nom Prénom', films: ['Premier film (2014)', 'Deuxième film (2018)'], prix: { resume: '2 nominations', oeuvres: [{ oeuvre: 'Premier film', total: 2, type: 'nomination', lignes: ['Meilleur montage 2015', 'Meilleur premier film 2015'] }] } });
+  id('infofield-prix').innerHTML = InfoField({ variant: 'prix', label: 'Nom de la cérémonie', lignes: [{ categorie: 'Meilleur film', resultat: 'Lauréat', gagne: true }, { categorie: 'Meilleur montage', resultat: 'Nomination' }] });
+  id('apercu-infofield').innerHTML = info.champ();
+
+  // ── Page SegmentedControl ──
+  const vues = () => SegmentedControl({ label: 'Type de vue', choisi: 0, compact: true, segments: [
+    { label: 'Détaillée', icon: 'view-cards', onclick: '' }, { label: 'Liste', icon: 'view-list', onclick: '' }] });
+  id('segmentedcontrol-cas').innerHTML = `<div class="rang"><div class="rang-items">`
+    + SegmentedControl({ label: 'Séances ou évènements', choisi: 0, segments: [{ label: 'Séances', onclick: '' }, { label: 'Évènements', onclick: '' }] })
+    + vues()
+    + SegmentedControl({ label: 'Période', choisi: 1, segments: [{ label: '1J', onclick: '' }, { label: '7J', onclick: '' }, { label: 'Mois', onclick: '', disabled: true }] })
+    + '</div></div>';
+  // Démonstration des deux contextes du site : « Liste » fait apparaître 1J/7J, le défilement replie.
+  const demo = sel => /** @type {HTMLElement} */ (document.querySelector(sel));
+  Object.assign(window, {
+    demoVue: liste => afficherSegments(demo('#demo-periode'), liste),
+    demoRepli: () => { const s = demo('#demo-vue'); replierSegments(s, !s.classList.contains('ui-seg--replie')); },
+  });
+  id('segmentedcontrol-contexte').innerHTML = `<div class="rang"><div class="rang-items">`
+    + SegmentedControl({ id: 'demo-vue', label: 'Type de vue', choisi: 0, compact: true, segments: [
+      { label: 'Détaillée', icon: 'view-cards', onclick: 'demoVue(false)' }, { label: 'Liste', icon: 'view-list', onclick: 'demoVue(true)' }] })
+    + SegmentedControl({ id: 'demo-periode', label: 'Période', choisi: 0, segments: [{ label: '1J', onclick: '' }, { label: '7J', onclick: '' }] })
+    + Button({ label: 'Replier ou déplier', onclick: 'demoRepli()', size: 'xs' })
+    + '</div></div>';
+  demo('#demo-periode').hidden = true;
+  id('apercu-segmentedcontrol').innerHTML = vues();
+
+  // ── Page Stepper ── quatre jours d'essai.
+  const jours = [['AUJ 31', "Aujourd'hui", 31], ['VEN 1', 'vendredi 1 janvier', 1], ['SAM 2', 'samedi 2 janvier', 2], ['DIM 3', 'dimanche 3 janvier', 3]];
+  let jour = 0;
+  const pas = (ident, attenue = false) => Stepper({ id: ident, label: 'Jour', valeur: 'AUJ 31', attenue,
+    precedent: { label: 'Jour précédent', onclick: 'demoJour(-1)', cache: true },
+    suivant: { label: 'Jour suivant', onclick: 'demoJour(1)' },
+    elements: /** @type {[MenuElement]} */ (jours.map(([, l, n], i) => ({ label: String(l), numero: Number(n), onclick: `demoAller(${i})` }))), choisi: 0 });
+  const aller = i => {
+    if (i < 0 || i >= jours.length || i === jour) return;
+    const sens = i > jour ? 1 : -1;
+    jour = i;
+    changerStepper(/** @type {HTMLElement} */ (document.getElementById('demo-jour')), { valeur: String(jours[i][0]), sens, choisi: i, precedent: i > 0, suivant: i < jours.length - 1 });
+  };
+  Object.assign(window, { demoJour: d => aller(jour + d), demoAller: aller });
+  id('stepper-cas').innerHTML = `<div class="rang"><div class="rang-items">` + pas('demo-jour') + pas('ex-attenue', true) + '</div></div>';
+  id('apercu-stepper').innerHTML = pas('apercu-pas');
+
+  // ── Page SectionLabel ──
+  const titres = [
+    ['filet', SectionLabel({ titre: 'Vendredi 1 janvier' })],
+    ['filet, accent, précision', SectionLabel({ titre: "Aujourd'hui", precision: '31 décembre', accent: true })],
+    ['cinema', SectionLabel({ variant: 'cinema', titre: 'Lumière', precision: 'Terreaux' })],
+    ['encart', SectionLabel({ variant: 'encart', titre: 'Sélection' })],
+  ];
+  id('sectionlabel-cas').innerHTML = titres.map(([nom, html]) => `<div class="rang"><div class="rang-items"><code>${nom}</code>${html}</div></div>`).join('');
+  id('apercu-sectionlabel').innerHTML = SectionLabel({ variant: 'encart', titre: 'Sélection' });
+
+  // ── Page Skeleton ──
+  id('skeleton-cas').innerHTML = Skeleton({ cartes: 1 });
+  id('apercu-skeleton').innerHTML = Skeleton({ cartes: 1 });
+
+  // ── Page FilmCard ── film inventé.
+  const carte = () => FilmCard({ titre: 'Titre du film', onclick: '', infos: ['Drame', '2026', '110min'], realisateur: 'Nom Prénom', acteurs: 'Trois noms, au plus',
+    seances: [
+      { cinema: 'Comoedia', horaires: [{ heure: '14:00', version: 'VOSTFR', onclick: '', passee: true }, { heure: '18:00', version: 'VOSTFR', href: '#filmcard' }] },
+      { cinema: 'Terreaux', horaires: [{ heure: '20:30', version: 'VF', onclick: '' }] },
+    ] });
+  id('filmcard-cas').innerHTML = carte();
+  id('apercu-filmcard').innerHTML = carte();
+
+  // ── Page ListRow ── films inventés.
+  const ligne = (titre, horaires) => ListRow({ titre, horaires: /** @type {[string]} */ (horaires), onclick: '' });
+  id('listrow-cas').innerHTML = '<div class="demo-liste">' + SectionLabel({ variant: 'cinema', titre: 'Lumière', precision: 'Terreaux' })
+    + ligne('Titre du film', ['14:00', '18:00']) + ligne('Un autre titre', ['16:30']) + ligne('Troisième film', ['11:00', '20:30', '22:15']) + '</div>';
+  id('apercu-listrow').innerHTML = ligne('Titre du film', ['14:00', '18:00']);
+
+  // ── Page Menu ──
+  id('menu-cas').innerHTML = `<div class="rang"><div class="rang-items">` + Menu({ id: 'ex-jours', bouton: { label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true },
+    elements: [{ label: "Aujourd'hui", numero: 31, onclick: '' }, { label: 'vendredi 1 janvier', numero: 1, onclick: '' }, { label: 'samedi 2 janvier', numero: 2, onclick: '' }], choisi: 0 })
+    + Menu({ id: 'ex-actions', bouton: { label: 'Menu', icon: 'menu', iconOnly: true }, elements: [{ label: 'À propos', onclick: '' }] }) + '</div></div>';
+  id('apercu-menu').innerHTML = Button({ label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true });
+
+  // ── Anatomie et mesures : positions relevées sur le bouton affiché ──
+  const exemple = () => `<div class="zoom">${Button({ label: 'Ajouter', variant: 'plein', size: 'lg', icon: 'plus' })}</div>`;
+  const releve = scene => {
+    const o = scene.getBoundingClientRect();
+    const de = sel => { const r = scene.querySelector(sel).getBoundingClientRect();
+      return { x: r.left - o.left, y: r.top - o.top, l: r.width, h: r.height }; };
+    return { bouton: de('.ui-btn'), icone: de('.ui-btn-icon'), texte: de('.ui-btn-content > span:last-child') };
+  };
+  const bloc = (classe, x, y, l, h, contenu = '') =>
+    `<span class="${classe}" style="left:${x}px;top:${y}px;${l === undefined ? '' : `width:${l}px;height:${h}px`}">${contenu}</span>`;
+  function dessiner() {
+    const a = id('anatomie');
+    a.innerHTML = exemple();
+    let { bouton: b, icone: i, texte: t } = releve(a);
+    const milieu = b.y + b.h / 2, ix = i.x + i.l / 2, tx = t.x + t.l / 2;
+    a.insertAdjacentHTML('beforeend',
+      bloc('fil', b.x - 36, milieu, 36, 1) + bloc('repere num', b.x - 48, milieu, undefined, undefined, '1')
+      + bloc('fil', tx, b.y - 36, 1, t.y - b.y + 36) + bloc('repere num', tx, b.y - 48, undefined, undefined, '2')
+      + bloc('fil', ix, i.y + i.h, 1, b.y + b.h - i.y - i.h + 36) + bloc('repere num', ix, b.y + b.h + 48, undefined, undefined, '3'));
+
+    const m = id('mesures');
+    m.innerHTML = exemple();
+    ({ bouton: b, icone: i, texte: t } = releve(m));
+    const reel = m.querySelector('.ui-btn'), echelle = b.l / reel.offsetWidth;
+    const px = v => `${Math.round(v / echelle)}`;
+    // La bordure ne compte pas dans la marge intérieure.
+    const bord = parseFloat(getComputedStyle(reel).borderLeftWidth) * echelle;
+    const zones = [[b.x + bord, i.x - b.x - bord], [i.x + i.l, t.x - i.x - i.l], [t.x + t.l, b.x + b.l - bord - t.x - t.l]];
+    m.insertAdjacentHTML('beforeend',
+      zones.map(([x, l]) => bloc('zone', x, b.y, l, b.h) + bloc('cote', x + l / 2, b.y + b.h + 16, undefined, undefined, px(l))).join('')
+      + bloc('cote', b.x + b.l + 24, b.y + b.h / 2, undefined, undefined, px(b.h))
+      + bloc('cote', b.x + b.l / 2, b.y - 24, undefined, undefined, `rayon : ${getComputedStyle(reel).borderTopLeftRadius}`));
+  }
+
+  // ── Tableau des mesures, relevé sur les boutons affichés ──
+  function tableauTailles() {
+    const d = document.createElement('div');
+    d.innerHTML = tailles.map(t => Button({ label: 'A', size: t, icon: 'plus' })).join('') + xl();
+    document.body.appendChild(d);
+    const lignes = [...d.querySelectorAll('.ui-btn')].map((el, n) => {
+      const s = getComputedStyle(el), c = el.querySelector('.ui-btn-content');
+      const seule = n === 4;
+      return `<tr><th><code>${[...tailles, 'xl'][n]}</code></th><td>${el.offsetHeight} px</td><td>${seule ? '—' : s.paddingLeft}</td>
+        <td>${seule ? '—' : getComputedStyle(c).columnGap}</td><td>${s.fontSize}</td><td>${s.borderTopLeftRadius}</td><td>${s.borderTopWidth}</td></tr>`;
+    });
+    d.remove();
+    id('tailles').innerHTML = `<table><tr>${['Taille', 'Hauteur', 'Marge latérale', 'Écart icône-texte', 'Texte', 'Rayon', 'Bordure']
+      .map(t => `<th>${t}</th>`).join('')}</tr>${lignes.join('')}</table>`;
+  }
+
+  // ── Tokens : lus dans les feuilles des composants, pour ne rien recopier à la main ──
+  function lireTokens(zone, fichier, nom) {
+    try {
+      const feuille = [...document.styleSheets].find(f => f.href && f.href.endsWith('/' + fichier));
+      const regles = [...feuille.cssRules].flatMap(r => r.selectorText ? [[r, '']]
+        : r.media?.mediaText.includes('max-width') ? [...r.cssRules].map(x => [x, ' (mobile)']) : []);
+      const utiles = /^((min-|max-)?(height|width)|(padding|margin)(-top|-bottom)?|gap|top|line-height|border(-radius|-color)?|outline(-offset)?|background(-color)?|color|font-size|font-weight|font-family|letter-spacing|opacity|box-shadow|stop-color)$/;
+      const racine = getComputedStyle(document.documentElement);
+      // Variables locales : déclarées par le composant lui-même, absentes des tokens.
+      const locales = {};
+      regles.forEach(([r]) => [...r.style].filter(p => p.startsWith('--')).forEach(p => { locales[p] = r.style.getPropertyValue(p).trim(); }));
+      const resoudre = n => locales[n] || racine.getPropertyValue(n).trim();
+      zone.innerHTML = '<table><tr><th>Propriété</th><th>Token</th><th>Valeur</th></tr>' + regles.map(([r, suffixe]) => {
+        const titre = nom(r.selectorText) && nom(r.selectorText) + suffixe;
+        if (!titre) return '';
+        const lignes = r.style.cssText.split(';').map(x => x.trim()).filter(Boolean).map(x => {
+          const p = x.slice(0, x.indexOf(':')), v = x.slice(x.indexOf(':') + 1).trim();
+          if (!utiles.test(p)) return '';
+          const tokens = [...v.matchAll(/var\((--[\w-]+)\)/g)].map(t => t[1]);
+          if (!tokens.length && /^(transparent|none)$|^1px solid transparent$/.test(v)) return '';
+          const valeur = v.replace(/var\((--[\w-]+)\)/g, (_, n) => resoudre(n));
+          const couleur = /color|background/.test(p) ? `<span class="puce" style="background:${valeur}"></span>` : '';
+          // Zéro, 100 % et les mots-clés CSS ne sont pas des choix de design : rien à tokeniser.
+          const reglage = /^((0(px)?|1|100%|none|normal|inherit|currentcolor|transparent)( |$))+$/i.test(v);
+          return `<tr><td>${p}</td><td>${tokens.length ? tokens.map(n => `<code>${n}</code>${locales[n] ? ' (locale)' : ''}`).join(' ') : reglage ? '— réglage CSS' : 'valeur directe'}</td><td>${couleur}${valeur}</td></tr>`;
+        }).join('');
+        return lignes && `<tr class="groupe"><th colspan="3">${titre}</th></tr>${lignes}`;
+      }).join('') + '</table>';
+    } catch {
+      zone.innerHTML = '<p>Tokens non lisibles : ouvrez la page via un serveur local.</p>';
+    }
+  }
+
+  function tableauTokens() {
+      const noms = {
+        '.ui-btn': 'Conteneur et libellé', '.ui-btn-content': 'Contenu (icône et libellé)',
+        '.ui-btn[aria-pressed="true"]': 'État : activé', '.ui-btn:focus-visible': 'État : focus clavier',
+        '.ui-btn-spinner': 'Roue de chargement',
+        '.ui-btn--actif-plein[aria-pressed="true"]': 'État : activé plein', '.ui-btn--opaque': 'Option opaque',
+        '.ui-btn--gris:not(.ui-btn--icon)': 'gris avec texte', '.ui-btn--md': 'Taille md (et marge sur téléphone)',
+        '.ui-btn--compact .ui-btn-icon': null, '.ui-btn--md.ui-btn--compact': 'Option compact', '.ui-btn--compact .ui-btn-label': null,
+        '.ui-btn--image.ui-btn--md': 'image en md', '.ui-btn--or .ui-btn-content': 'or : contenu', '.ui-btn--or .ui-btn-icon': 'or : icône',
+      };
+      const nom = s => noms[s]
+        || (s.includes(':disabled') ? 'État : désactivé'
+          : s.includes('aria-busy') ? null
+          : s.includes('--icon') ? null
+          : s.replace(/^\.ui-btn--(xs|sm|md|lg|xl)$/, 'Taille $1').replace(/^\.ui-btn--(\w+):hover$/, '$1 : survol').replace(/^\.ui-btn--(\w+)$/, 'Variante $1'));
+    lireTokens(id('tokens'), 'button.css', nom);
+  }
+
+  // ── Anatomie, mesures et tokens des autres composants ──
+  const dates = [{ label: "Aujourd'hui", numero: 31, onclick: '' }, { label: 'samedi 2 janvier', numero: 2, onclick: '' }];
+  const fiches = {
+    icon: {
+      echelle: 6, exemple: () => Icon({ name: 'calendar', size: 'lg' }),
+      parties: [['.ui-icon', 'Zone de dessin, carrée', 'gauche'], ['.ui-icon rect, .ui-icon path', 'Trait, à la couleur du texte', 'droite']],
+      cible: '.ui-icon',
+      tableau: { colonnes: ['Taille', 'Côté', 'Épaisseur du trait'],
+        lignes: () => [['sm', '16 px', '1,8'], ['md', '18 px', '1,8'], ['lg', '24 px', '1,8']] },
+    },
+    tag: {
+      echelle: 3.5, exemple: () => Tag({ label: 'Comoedia' }),
+      parties: [['.ui-tag', 'Conteneur', 'gauche'], ['#texte', 'Libellé', 'haut']],
+      cible: '.ui-tag', css: 'tag.css',
+      noms: { '.ui-tag': 'Commun aux variantes', '.ui-tag--contour': 'Variante contour', '.ui-tag--plein': 'Variante plein', '.ui-tag--gris': 'Variante gris' },
+      variantes: ['contour', 'plein', 'gris'].map(v => [v, Tag({ label: 'Comoedia', variant: /** @type {'gris'} */ (v) })]),
+    },
+    showtime: {
+      echelle: 3, exemple: () => Showtime({ heure: '18:00', version: 'VOSTFR', href: '#showtime' }),
+      parties: [['.ui-show', 'Conteneur', 'gauche'], ['.rz-time', 'Heure', 'droite'], ['.rz-ver', 'Version', 'bas']],
+      mesure: () => Showtime({ variant: 'pastille', heure: '18:00', version: 'VOSTFR' }),
+      cible: '.ui-show', css: 'showtime.css',
+      noms: { '.ui-show': 'Commun aux variantes', '.ui-show--carte': 'carte', '.ui-show-ver': 'carte : version', '.ui-billet-clair': 'style billet : fond, départ', '.ui-billet-sombre': 'style billet : fond, fin', '.ui-billet-reflet': 'style billet : liseré, départ', '.ui-billet-reflet-fin': 'style billet : liseré, fin', '.ui-show--pastille': 'pastille', '.ui-show-cv': 'pastille : version',
+        '.ui-show--carte .rz-time': 'carte réservable : heure', '.ui-show--carte .rz-ver': 'carte réservable : version', '.ui-show--carte .rz-lbl': 'carte réservable : « Réserver »', '.ui-show--carte .rz-tkt-wrap': 'carte réservable : billet' },
+      variantes: [['carte', Showtime({ heure: '18:00', version: 'VOSTFR', onclick: '' })], ['pastille', Showtime({ variant: 'pastille', heure: '18:00', version: 'VOSTFR' })]],
+      note: () => matchMedia('(max-width:820px)').matches ? 'Ce cadre fait moins de 820 px : ce sont les mesures mobiles. Sur grand écran, la carte fait 88 × 64 px.'
+        : 'Mesures grand écran. Sous 820 px, la carte fait 72 × 48 px.',
+    },
+    emptystate: {
+      echelle: 1.3, exemple: () => EmptyState({ titre: "Plus de séances aujourd'hui", message: 'Voici le programme de demain.', action: { label: 'Demain', onclick: '', icon: 'clock' } }),
+      parties: [['.ui-vide', 'Encart', 'gauche'], ['.ui-vide-picto .ui-icon', 'Pictogramme (Icon)', 'haut'], ['.ui-vide-titre', 'Titre', 'droite'],
+        ['.ui-vide-texte', 'Texte (option)', 'droite'], ['.ui-btn', 'Button (option)', 'droite']],
+      cible: '.ui-vide', css: 'emptyState.css',
+      noms: { '.ui-vide': 'Encart', '.ui-vide-picto': 'Pictogramme', '.ui-vide-titre': 'Titre', '.ui-vide-texte': 'Texte', '.ui-vide-action': 'Bouton' },
+      variantes: [['sans bouton', EmptyState({ titre: 'Aucune séance' })], ['avec bouton', EmptyState({ titre: 'Aucune séance', message: 'Voici demain.', action: { label: 'Demain', onclick: '' } })]],
+    },
+    hint: {
+      echelle: 2, exemple: () => Hint({ texte: 'Texte de la consigne', note: 'Précision', icon: 'reel' }),
+      parties: [['.ui-hint-picto', 'Pictogramme (Icon)', 'gauche'], ['.ui-hint-consigne', 'Consigne', 'haut'], ['.ui-hint-note', 'Précision, optionnelle', 'bas'], ['.ui-hint', 'Conteneur', 'droite']],
+      cible: '.ui-hint', css: 'hint.css',
+      noms: { '.ui-hint': 'Conteneur', '.ui-hint-picto': 'Pastille', '.ui-hint-texte': 'Texte', '.ui-hint-note': 'Précision' },
+      variantes: [['bandeau', '.ui-hint'], ['pastille', '.ui-hint-picto']],
+    },
+    infofield: {
+      // une seule scène : les trois variantes l'une sous l'autre
+      echelle: 1.5, exemple: () => `<div class="anat-info">${info.champ()}${info.personne()}${info.prix()}</div>`,
+      mesure: () => `<div class="anat-info">${info.personne()}</div>`,
+      parties: [['.ui-info-label', 'Intitulé : champ et personne', 'gauche'], ['.ui-info-valeur', 'Valeur : champ et personne', 'gauche'], ['.ui-info-films', 'Autres films (personne, option)', 'droite'],
+        ['.ui-info-prix', 'Prix à déplier (personne, option)', 'gauche'], ['.ui-info-ceremonie', 'Cérémonie (prix, option)', 'gauche'], ['.ui-info-categorie', 'Catégorie (prix)', 'gauche'], ['.ui-info-resultat', 'Résultat (prix)', 'droite']],
+      cible: '.ui-info--personne', css: 'infoField.css',
+      noms: { '.ui-info': 'Commun aux variantes', '.ui-info-label': 'Intitulé', '.ui-info-valeur': 'Valeur', '.ui-info--personne': 'personne', '.ui-info-films': 'personne : films', '.ui-info-prix': 'personne : prix', '.ui-info--prix': 'prix', '.ui-info-ceremonie': 'prix : cérémonie', '.ui-info-ligne': 'prix : ligne', '.ui-info-resultat': 'prix : résultat', '.ui-info-resultat--gagne': 'prix : résultat gagné' },
+      variantes: [['personne', '.ui-info--personne'], ['intitulé', '.ui-info-label'], ['valeur', '.ui-info-valeur']],
+    },
+    segmentedcontrol: {
+      echelle: 2, exemple: vues,
+      parties: [['.ui-seg', 'Piste', 'gauche'], ['.ui-btn[aria-pressed="true"]', 'Choix actif (Button discret)', 'haut'], ['.ui-btn[aria-pressed="false"]', 'Autre choix', 'droite']],
+      cible: '.ui-seg', css: 'segmentedControl.css',
+      noms: { '.ui-seg': 'Piste' },
+      variantes: [['piste', '.ui-seg'], ['choix', '.ui-btn']],
+    },
+    stepper: {
+      echelle: 2, exemple: () => pas('anat-pas').replace(' hidden>', '>'),
+      parties: [['[data-cote="precedent"]', 'Flèche (Button)', 'gauche'], ['.ui-menu > .ui-btn', 'Valeur : ouvre la liste (Menu)', 'haut'], ['[data-cote="suivant"]', 'Flèche, cachée si impossible', 'droite']],
+      cible: '.ui-step', css: 'stepper.css',
+      noms: { '.ui-step': 'Piste' },
+      variantes: [['piste', '.ui-step'], ['flèche', '.ui-step-fleche .ui-btn']],
+    },
+    sectionlabel: {
+      echelle: 2.5, mesure: () => SectionLabel({ titre: 'Vendredi 1 janvier' }),
+      // schéma : un seul titre avec toutes ses parties ; le <span> sert à désigner le titre
+      exemple: () => SectionLabel({ titre: 'Titre de section', precision: 'précision' }).replace('Titre de section', '<span class="nom">Titre de section</span>'),
+      parties: [['.nom', 'Titre', 'haut'], ['.ui-sec em', 'Précision, optionnelle (filet et cinema)', 'droite'], ['#filet', 'Filet (variante filet)', 'bas']],
+      cible: '.ui-sec', css: 'sectionLabel.css',
+      noms: { '.ui-sec': 'Commun aux variantes', '.ui-sec--filet': 'Variante filet', '.ui-sec--filet.ui-sec--accent': 'Filet : accent', '.ui-sec--cinema': 'Variante cinema', '.ui-sec em': 'Précision', '.ui-sec--encart': 'Variante encart' },
+      variantes: titres.filter(([nom]) => !nom.includes(',')),
+    },
+    skeleton: {
+      echelle: 1, exemple: () => Skeleton({ cartes: 1 }),
+      parties: [['.ui-sk-affiche', "Place de l'affiche", 'gauche'], ['.ui-sk-ligne--titre', 'Lignes de texte', 'haut'], ['.ui-sk-puces', 'Créneaux', 'droite']],
+      cible: '.ui-sk-carte', css: 'skeleton.css',
+      noms: { '.ui-sk-carte': 'Carte', '.ui-sk-bloc': 'Blocs gris', '.ui-sk-affiche': 'Affiche' },
+      variantes: [['carte', '.ui-sk-carte'], ['affiche', '.ui-sk-affiche']],
+    },
+    filmcard: {
+      echelle: 1, exemple: carte,
+      parties: [['.ui-film-affiche', 'Affiche', 'gauche'], ['.ui-film-titre', 'Titre : ouvre la fiche', 'haut'], ['.ui-film-realisateur', 'Informations et équipe', 'droite'], ['.ui-film-cinema', 'Cinéma', 'gauche'], ['.ui-show--resa', 'Horaires (Showtime)', 'bas']],
+      cible: '.ui-film', css: 'filmCard.css',
+      noms: { '.ui-film': 'Carte', '.ui-film-affiche': 'Affiche', '.ui-film-titre': 'Titre', '.ui-film-cinema': 'Cinéma' },
+      variantes: [['carte', '.ui-film'], ['cinéma', '.ui-film-cinema']],
+    },
+    listrow: {
+      echelle: 1.5, exemple: () => ligne('Titre du film', ['14:00', '18:00']),
+      parties: [['.ui-row-titre', 'Titre', 'gauche'], ['.ui-row-place', "Place de l'affiche, au survol", 'haut'], ['.ui-row-horaires', 'Heures', 'bas']],
+      cible: '.ui-row', css: 'listRow.css',
+      noms: { '.ui-row': 'Ligne', '.ui-row-titre': 'Titre', '.ui-row-horaires': 'Heures', '.ui-row-affiche': 'Affiche au survol' },
+      variantes: [['ligne', '.ui-row']],
+    },
+    menu: {
+      echelle: 1.5, exemple: () => Menu({ id: 'anat-menu', bouton: { label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true }, elements: /** @type {[MenuElement, MenuElement]} */ (dates), choisi: 0 }),
+      parties: [['.ui-btn', 'Bouton d’ouverture (Button)', 'haut'], ['.ui-menu-liste', 'Liste', 'gauche'], ['[aria-current]', 'Choix actuel', 'droite'], ['.ui-menu-element:not([aria-current]) .ui-menu-numero', 'Numéro (option)', 'bas']],
+      cible: '.ui-menu-liste', css: 'menu.css', rayonACote: true,
+      noms: { '.ui-menu-liste': 'Liste', '.ui-menu-element': 'Ligne', '.ui-menu-element:hover': 'Ligne : survol', '.ui-menu-element:focus-visible': 'Ligne : focus clavier', '.ui-menu-element[aria-current]': 'Choix actuel', '.ui-menu-numero': 'Numéro' },
+      variantes: [['liste', '.ui-menu-liste'], ['ligne', '.ui-menu-element']],
+    },
+  };
+
+  // Les sections sont posées avant « Règles et contraintes » de chaque page.
+  Object.entries(fiches).forEach(([nom, f]) => {
+    id('v-' + nom).querySelector('h2.chapeau').insertAdjacentHTML('beforebegin',
+      `<h2>Anatomie</h2><div class="panneau"><div class="scene scene-libre" data-anatomie></div></div>
+       <ol class="legende">${f.parties.map(([, l], n) => `<li><span class="num">${n + 1}</span><span>${l}</span></li>`).join('')}</ol>
+       <h2>Mesures</h2><div class="panneau"><div class="scene scene-libre" data-mesures></div></div>
+       <div class="defile" data-tableau></div><p class="note" data-note></p>
+       <h2>Tokens</h2>` + (f.css
+        ? `<details class="repli"><summary>Voir la liste des tokens</summary><p>Lus dans <code>${f.css}</code> au chargement. « Valeur directe » : écrite en dur, sans token. « Réglage CSS » : zéro ou mot-clé, pas une valeur de design.</p><div class="defile" data-tokens></div></details>`
+        : '<p>Aucun token : la couleur est celle du texte autour, et les trois tailles sont fixées dans <code>icon.js</code>.</p>'));
+  });
+
+  /** Pose l'exemple agrandi dans la scène et renvoie de quoi mesurer. */
+  function scener(scene, html, echelle) {
+    scene.innerHTML = `<div class="zoom">${html}</div>`;
+    scene.querySelectorAll('[popover]').forEach(e => e.removeAttribute('popover'));
+    const z = scene.firstElementChild;
+    const e = Math.max(1, Math.min(echelle, (scene.clientWidth - 140) / z.offsetWidth));
+    z.style.setProperty('--echelle', String(e));
+    scene.style.height = `${z.offsetHeight * e + 150}px`;
+    const o = scene.getBoundingClientRect();
+    const rect = r => ({ x: r.left - o.left, y: r.top - o.top, l: r.width, h: r.height });
+    return { e, z, rect, tout: rect(z.getBoundingClientRect()), de: sel => {
+      if (sel === '#texte') { const t = document.createRange(); t.selectNodeContents(z.firstElementChild); return rect(t.getBoundingClientRect()); }
+      if (sel === '#filet') { const r = rect(z.firstElementChild.getBoundingClientRect()); return { x: r.x, y: r.y + r.h - e, l: r.l, h: e }; }
+      return rect(z.querySelector(sel).getBoundingClientRect());
+    } };
+  }
+
+  function dessinerFiche(nom) {
+    const f = fiches[nom], vue = id('v-' + nom);
+    const a = vue.querySelector('[data-anatomie]'), s = scener(a, f.exemple(), f.echelle);
+    a.insertAdjacentHTML('beforeend', f.parties.map(([sel, , cote], n) => {
+      const r = s.de(sel), t = s.tout, mx = r.x + r.l / 2, my = r.y + r.h / 2, num = String(n + 1);
+      if (cote === 'gauche') return bloc('fil', t.x - 36, my, r.x - t.x + 36, 1) + bloc('repere num', t.x - 48, my, undefined, undefined, num);
+      if (cote === 'droite') return bloc('fil', r.x + r.l, my, t.x + t.l - r.x - r.l + 36, 1) + bloc('repere num', t.x + t.l + 48, my, undefined, undefined, num);
+      if (cote === 'haut') return bloc('fil', mx, t.y - 36, 1, r.y - t.y + 36) + bloc('repere num', mx, t.y - 48, undefined, undefined, num);
+      return bloc('fil', mx, r.y + r.h, 1, t.y + t.h - r.y - r.h + 36) + bloc('repere num', mx, t.y + t.h + 48, undefined, undefined, num);
+    }).join(''));
+
+    const m = vue.querySelector('[data-mesures]'), v = scener(m, (f.mesure || f.exemple)(), f.echelle);
+    const el = v.z.querySelector(f.cible), b = v.de(f.cible), st = getComputedStyle(el);
+    const ech = b.l / el.getBoundingClientRect().width * v.e || v.e;
+    const nb = p => parseFloat(st[p]) || 0;
+    const [g, d, h, bas] = ['paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom'].map(nb);
+    const bg = nb('borderLeftWidth'), bh = nb('borderTopWidth');
+    const zone = (x, y, l, haut) => bloc('zone', x, y, l, haut);
+    const cote = (x, y, t) => bloc('cote', x, y, undefined, undefined, t);
+    const larg = el.getAttribute('width') ? Number(el.getAttribute('width')) : el.offsetWidth;
+    const haut = el.getAttribute('height') ? Number(el.getAttribute('height')) : el.offsetHeight;
+    let html = cote(b.x + b.l + 30, b.y + b.h / 2, String(haut)) + cote(b.x + b.l / 2, b.y + b.h + 34, String(larg));
+    if (g) html += zone(b.x + bg * ech, b.y, g * ech, b.h) + cote(b.x + (bg + g / 2) * ech, b.y + b.h + 16, String(g));
+    if (d) html += zone(b.x + b.l - (bg + d) * ech, b.y, d * ech, b.h) + cote(b.x + b.l - (bg + d / 2) * ech, b.y + b.h + 16, String(d));
+    if (h) html += zone(b.x + (bg + g) * ech, b.y + bh * ech, b.l - (2 * bg + g + d) * ech, h * ech) + cote(b.x - 20, b.y + (bh + h / 2) * ech, String(h));
+    if (bas) html += zone(b.x + (bg + g) * ech, b.y + b.h - (bh + bas) * ech, b.l - (2 * bg + g + d) * ech, bas * ech) + cote(b.x - 20, b.y + b.h - (bh + bas / 2) * ech, String(bas));
+    if (parseFloat(st.borderTopLeftRadius)) html += cote(f.rayonACote ? b.x + b.l + 60 : b.x + b.l / 2, f.rayonACote ? b.y + 8 : b.y - 24, `rayon : ${st.borderTopLeftRadius}`);
+    m.insertAdjacentHTML('beforeend', html);
+
+    let colonnes, lignes;
+    if (f.tableau) { colonnes = f.tableau.colonnes; lignes = f.tableau.lignes(); }
+    else {
+      colonnes = ['Élément', 'Hauteur', 'Marge intérieure', 'Rayon', 'Texte', 'Bordure'];
+      lignes = f.variantes.map(([titre, html]) => {
+        const d = document.createElement('div');
+        d.style.cssText = 'position:absolute;visibility:hidden;width:420px';
+        d.innerHTML = html.startsWith('.') ? f.exemple() : html;
+        d.querySelectorAll('[popover]').forEach(e => e.removeAttribute('popover'));
+        // Menu : la liste est mesurée hors popover, comme dans la scène.
+        d.className = 'zoom';
+        d.style.transform = 'none';
+        document.body.appendChild(d);
+        const x = d.querySelector(html.startsWith('.') ? html : f.cible), c = getComputedStyle(x);
+        const ligne = [titre, `${x.offsetHeight} px`, c.padding, c.borderTopLeftRadius, c.fontSize, c.borderTopWidth];
+        d.remove();
+        return ligne;
+      });
+    }
+    vue.querySelector('[data-tableau]').innerHTML = `<table><tr>${colonnes.map(c => `<th>${c}</th>`).join('')}</tr>${lignes.map(l =>
+      `<tr><th><code>${l[0]}</code></th>${l.slice(1).map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+    vue.querySelector('[data-note]').textContent = f.note ? f.note() : '';
+    if (f.css) lireTokens(vue.querySelector('[data-tokens]'), f.css, s => f.noms[s] || null);
+  }
+
+  // ── Accueil ou composant, selon l'adresse (#button) ──
+  id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
+  let pret = false;
+  const montrer = () => {
+    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper', '#sectionlabel', '#skeleton', '#filmcard', '#listrow', '#hint', '#infofield'].includes(location.hash) ? location.hash.slice(1) : '';
+    id('v-accueil').hidden = route !== '';
+    id('v-button').hidden = route !== 'button';
+    id('v-icon').hidden = route !== 'icon';
+    id('v-tag').hidden = route !== 'tag';
+    id('v-showtime').hidden = route !== 'showtime';
+    id('v-emptystate').hidden = route !== 'emptystate';
+    id('v-menu').hidden = route !== 'menu';
+    id('v-hint').hidden = route !== 'hint';
+    id('v-infofield').hidden = route !== 'infofield';
+    id('v-listrow').hidden = route !== 'listrow';
+    id('v-filmcard').hidden = route !== 'filmcard';
+    id('v-skeleton').hidden = route !== 'skeleton';
+    id('v-sectionlabel').hidden = route !== 'sectionlabel';
+    id('v-stepper').hidden = route !== 'stepper';
+    id('v-segmentedcontrol').hidden = route !== 'segmentedcontrol';
+    document.querySelectorAll('nav a').forEach(a => a.dataset.route === route
+      ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    // Les repères se mesurent sur un bouton affiché : on ne dessine qu'à ce moment-là.
+    if (pret && route === 'button') { dessiner(); tableauTailles(); }
+    if (pret && fiches[route]) dessinerFiche(route);
+    if (window.parent !== window) parent.postMessage({ routeComposants: route }, '*');
+  };
+  addEventListener('hashchange', montrer);
+  montrer();
+
+  // La police et les feuilles doivent être chargées avant de relever les positions.
+  addEventListener('load', () => document.fonts.ready.then(() => { pret = true; montrer(); tableauTokens(); }));
+  addEventListener('resize', () => {
+    if (!id('v-button').hidden) dessiner();
+    Object.keys(fiches).forEach(n => { if (!id('v-' + n).hidden) dessinerFiche(n); });
+  });
+
+  // Dans design.html : la page hôte ajuste le cadre à la hauteur annoncée.
+  if (window.parent !== window) {
+    document.documentElement.classList.add('integre');
+    parent.postMessage({ menuComposants: document.querySelector('nav ul').innerHTML, routeComposants: location.hash.slice(1) }, '*');
+    addEventListener('message', e => { if (e.source === parent && typeof e.data?.allerA === 'string') location.hash = e.data.allerA; });
+    new ResizeObserver(() => parent.postMessage({ hauteurComposants: document.querySelector('.page').offsetHeight }, '*'))
+      .observe(document.querySelector('.page'));
+  }
+})();
+</script>
+<script>
+// Les règles affichées sont lues dans les fiches .md : un seul texte à tenir à jour.
+document.querySelectorAll('.regles').forEach(async zone => {
+  const inline = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  // Markdown réduit à ce que button.md utilise : titres, listes, tableaux, bloc de code.
+  const bloc = b => {
+    const l = b.split('\n');
+    if (b.startsWith('## ')) return `<h3>${inline(l[0].slice(3))}</h3>` + (l.length > 1 ? bloc(l.slice(1).join('\n')) : '');
+    if (b.startsWith('```')) return `<pre>${l.slice(1, -1).join('\n').replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>`;
+    if (b.startsWith('- ')) return `<ul>${l.map(x => `<li>${inline(x.slice(2))}</li>`).join('')}</ul>`;
+    if (b.startsWith('|')) return `<div class="defile"><table>${l.filter(x => !/^\|[-| ]+\|$/.test(x)).map((x, i) =>
+      `<tr>${x.slice(1, -1).split('|').map(c => i ? `<td>${inline(c.trim())}</td>` : `<th>${inline(c.trim())}</th>`).join('')}</tr>`).join('')}</table></div>`;
+    return `<p>${inline(b)}</p>`;
+  };
+  try {
+    const r = await fetch(zone.dataset.md);
+    if (!r.ok) throw new Error(String(r.status));
+    const texte = await r.text();
+    zone.innerHTML = texte.slice(texte.indexOf('\n## ')).trim().split(/\n\n+/).map(bloc).join('');
+  } catch {
+    zone.innerHTML = '<p>Règles non chargées : ouvrez la page via un serveur local, ou lisez <a class="retour" href="' + zone.dataset.md + '">la fiche</a>.</p>';
+  }
+});
+</script>
+</body>
+</html>
