@@ -58,14 +58,6 @@ remplacer("""`<span class="ev-pill">${escHtml(typeLbl)}</span>`""", """Tag({ lab
 remplacer("""`<span class="ev-pill">${escHtml(formeLbl)}</span>`""", """Tag({ label: formeLbl })""")
 
 # 5. Les messages « rien à afficher »
-a = page.index('<div class="empty-day">')
-z = page.index('</div>`;', page.index('class="empty-day-btn"'))
-assert page.count('<div class="empty-day">') == 1
-page = page[:a] + """${EmptyState({ titre: "Plus de séances aujourd'hui",
-        message: 'Toutes les projections du jour sont terminées.\\nVoici le programme de demain.',
-        action: { label: tomorrowLabel, onclick: 'jumpToTomorrow()', icon: 'clock' } })}`;""" + page[z + len('</div>`;'):]
-page, n = re.subn(r'`<div style="[^"`]*">(Aucune séance[^<`]*)</div>`', lambda m: "EmptyState({ titre: '" + m.group(1).rstrip('.') + "' })", page)
-assert n == 4, n
 
 # 5 bis. Cartes, lignes, titres de section, chargement
 def lab(nom):
@@ -87,9 +79,6 @@ remplacer("""<div class="d-week-lbl">${film.seancesHtml ? 'Séances' : 'Prochain
 remplacer('<div class="ev-films-head">Détails des séances à venir</div>', "${SectionLabel({ titre: 'Détails des séances à venir', niveau: 3 })}")
 remplacer('<div class="ev-label">Sélection</div>', "<script>document.currentScript.outerHTML = SectionLabel({ variant: 'encart', titre: 'Sélection' })</script>")
 remplacer('<div class="ev-label" id="evListLabel">Toute la programmation du mois</div>', "<script>document.currentScript.outerHTML = SectionLabel({ variant: 'encart', titre: 'Toute la programmation du mois' }).replace('<h2', '<h2 id=\"evListLabel\"')</script>")
-a = page.index('<div class="film-list" id="skeletons">')
-z = page.index('<div class="film-list hidden" id="filmList">')
-page = page[:a] + '<div class="film-list" id="skeletons"></div>\n      <script>document.getElementById(\'skeletons\').innerHTML = Skeleton()</script>\n\n      ' + page[z:]
 
 # Sans cela, le clic qui ouvre une fiche depuis une carte ou une ligne la refermait aussitôt.
 remplacer("e.target.closest('.film-card, .compact-row, .cw-film-label, .cw-times')",

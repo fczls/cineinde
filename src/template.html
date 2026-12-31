@@ -185,11 +185,8 @@
       </div>
 
       <!-- Skeletons -->
-      <div class="film-list" id="skeletons">
-        <div class="sk-card"><div class="sk-poster"></div><div class="sk-foot"><div class="sk-line" style="height:12px;width:45%"></div><div class="sk-line" style="height:17px;width:70%"></div><div style="display:flex;gap:6px;margin-top:2px"><div class="sk-line" style="height:26px;width:62px"></div><div class="sk-line" style="height:26px;width:62px"></div><div class="sk-line" style="height:26px;width:62px"></div></div></div></div>
-        <div class="sk-card"><div class="sk-poster"></div><div class="sk-foot"><div class="sk-line" style="height:12px;width:40%"></div><div class="sk-line" style="height:17px;width:60%"></div><div style="display:flex;gap:6px;margin-top:2px"><div class="sk-line" style="height:26px;width:62px"></div><div class="sk-line" style="height:26px;width:62px"></div></div></div></div>
-        <div class="sk-card"><div class="sk-poster"></div><div class="sk-foot"><div class="sk-line" style="height:12px;width:50%"></div><div class="sk-line" style="height:17px;width:75%"></div><div style="display:flex;gap:6px;margin-top:2px"><div class="sk-line" style="height:26px;width:62px"></div><div class="sk-line" style="height:26px;width:62px"></div><div class="sk-line" style="height:26px;width:62px"></div></div></div></div>
-      </div>
+      <div class="film-list" id="skeletons"></div>
+      <script>document.getElementById('skeletons').innerHTML = Skeleton()</script>
 
       <div class="film-list hidden" id="filmList"></div>
       <div class="compact-list hidden" id="compactList"></div>
