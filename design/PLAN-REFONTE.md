@@ -20,7 +20,7 @@ Les nombres sont ceux de `components.css`, rangés d'après le nom des classes (
 
 | # | Étape | Écarts CSS | Composants existants | À créer (proposition) | Parcours à ajouter d'abord |
 |---|---|---|---|---|---|
-| 0 | **Socle** : `build_ui.py` inclut `src/ui/` depuis une liste unique ; comparaison visuelle automatique | 0 | tous | aucun | les 8 actuels suffisent |
+| 0 | **Socle** (fait) : `build_ui.py` inclut `src/ui/` depuis une liste unique ; comparaison visuelle automatique | 0 | tous | aucun | les 8 actuels suffisent |
 | 1 | **Messages et chargement** | 7 | `Skeleton`, `EmptyState`, `SectionLabel`, `Tag` | aucun | jour sans séance, chargement en échec |
 | 2 | **Liste** | 27 | `ListRow`, `SectionLabel` | aucun | survol de l'affiche, filtre par cinéma |
 | 3 | **Cartes** | 70 | `FilmCard`, `Showtime`, `Tag` | aucun | **lien de réservation**, séance passée |
@@ -50,7 +50,7 @@ Une recommandation par défaut est donnée ; rien n'est appliqué sans votre acc
 | 3 | **Grandes dimensions** (41 valeurs au-delà de 72 px), ombres, dégradés, positions d'animation | tout ne mérite pas un token | variables locales ou exceptions, listées une à une | 3 |
 | 4 | **Intro et effet de brûlure** | ce sont des animations dessinées, pas de l'interface | les exempter, sauf le bouton « Passer l'intro » | 9 |
 | 5 | **Écarts des composants avec le site** (billet sans dégradé, intitulés à 12 px…), listés dans chaque fiche `.md` | rendu exact ou version simplifiée | valider à l'écran à l'étape concernée | chacune |
-| 6 | **`main` protégée** sur GitHub | sans cela un contrôle en échec se fusionne | l'activer | 0 |
+| 6 | **`main` protégée** sur GitHub | sans cela un contrôle en échec peut se fusionner ; mais exiger les contrôles bloquerait aussi le robot de mise à jour (`scraper.yml`), qui écrit directement sur `main` | **ne pas protéger telle quelle** : ne fusionner qu'avec la coche verte. Protéger demanderait d'abord une dérogation pour le robot | 0 |
 
 ## Ce que ce plan ne couvre pas
 

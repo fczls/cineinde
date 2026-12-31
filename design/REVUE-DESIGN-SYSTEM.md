@@ -67,12 +67,12 @@ Autres trous :
 
 Après cette revue, le lint a été étendu à tout le site, avec l'existant toléré (647 écarts enregistrés), les
 éléments natifs refusés, et les types, tests et parcours ajoutés au contrôle GitHub. Le tableau de la section 3
-décrit l'état d'avant. Restent ouverts : la protection de `main`, le hook limité aux outils d'édition,
+décrit l'état d'avant. Restent ouverts : la protection de `main` (à ne pas activer sans dérogation pour le robot de mise à jour), le hook limité aux outils d'édition,
 `DSDS.md` §3 et `frontend.md`.
 
 ## Ordre conseillé
 
-1. **Verrouiller les règles** : lint étendu au reste du site et aux nouveaux fichiers, avec l'existant enregistré comme référence (le principe déjà utilisé pour les types) ; éléments natifs refusés hors de `src/ui/` ; types, tests et parcours sur GitHub. Protéger `main` est un réglage GitHub à faire par vous.
+1. **Verrouiller les règles** : lint étendu au reste du site et aux nouveaux fichiers, avec l'existant enregistré comme référence (le principe déjà utilisé pour les types) ; éléments natifs refusés hors de `src/ui/` ; types, tests et parcours sur GitHub. Ne pas protéger `main` telle quelle : exiger les contrôles bloquerait le robot de mise à jour (`scraper.yml`), qui y écrit directement. À défaut, ne fusionner qu'avec la coche verte.
 2. **Inclure la bibliothèque dans `build_ui.py`** depuis une liste unique, partagée avec la page des composants et les tests.
 3. **Compléter les parcours** (réservation en premier) et automatiser la comparaison visuelle.
 4. **Migrer écran par écran**, une pull request chacun : chargement et titres, puis étiquettes et états vides, liste, cartes, barre d'outils, fiche.

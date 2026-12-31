@@ -31,12 +31,14 @@ const HORLOGE = `(() => { const Vraie = Date, ecart = new Vraie(2026, 11, 31, 12
   addEventListener('error', e => e.message && __erreurs.push(e.message));
   addEventListener('unhandledrejection', e => __erreurs.push(String(e.reason))); })();`;
 
-export async function ouvrirNavigateur() {
+/** `pages` : des pages servies depuis la mémoire, sous leur nom, à la racine du site. */
+export async function ouvrirNavigateur({ pages = {} } = {}) {
   // Avant d'ouvrir quoi que ce soit : un serveur resté ouvert empêcherait la commande de finir.
   const executable = CHROMES.find(c => c && existsSync(c));
   if (!executable) throw new Error('Chrome introuvable : indiquer son chemin dans la variable CHROME.');
   const serveur = createServer((req, res) => {
     const chemin = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (pages[chemin.slice(1)] !== undefined) { res.writeHead(200, { 'content-type': 'text/html' }).end(pages[chemin.slice(1)]); return; }
     const base = ['/programme.json', '/fiches.json'].includes(chemin) ? ICI : RACINE;
     const fichier = normalize(join(base, chemin));
     if (!fichier.startsWith(base.replace(/\/$/, '') + sep) || !existsSync(fichier) || !statSync(fichier).isFile()) { res.writeHead(404).end(); return; }
@@ -107,6 +109,7 @@ export async function ouvrirNavigateur() {
       await pause(150);
     },
     erreurs: () => lire('window.__erreurs'),
+    photo: async () => Buffer.from((await envoyer('Page.captureScreenshot', { format: 'png' })).data, 'base64'),
     async fermer() { ws.close(); chrome.kill(); serveur.close(); await pause(300); rmSync(profil, { recursive: true, force: true, maxRetries: 5 }); },
   };
 }

@@ -14,6 +14,7 @@ Chaîne de build :
 src/ui/tokens.json ──build_tokens.py──▶ src/ui/tokens.css ─┐
 src/components.css ─────────────────────────────────────┤──build_ui.py──▶ index.html
 src/app/*.js ───────────────────────────────────────────┤   (+ design.html : galerie)
+src/ui/*.js, *.css  (liste : src/ui/composants.json) ───┤
 src/template.html  ─────────────────────────────────────┘
 ```
 
@@ -22,7 +23,9 @@ src/template.html  ────────────────────�
 - **Markup** → `src/template.html`. **JavaScript** → `src/app/*.js` (réinséré au build à la place des marqueurs `@@JS:…`).
 - Après toute modif de `src/` ou `src/ui/tokens.json` : **`python3 build_ui.py`**, puis commit `index.html` avec les sources.
 
-Bibliothèque de composants : `src/ui/` (aperçu : `composants.html`). Après une modification de JavaScript :
+Bibliothèque de composants : `src/ui/` (aperçu : `composants.html`). Le site la charge ; tout nouveau composant
+s'ajoute à `src/ui/composants.json`, que lisent le build, la page des composants et les tests. `npm run visuel`
+compare l'affichage à `origin/main`. Après une modification de JavaScript :
 `npm run types` (`npm ci` une fois par clone). Ne pas réenregistrer la référence des erreurs (`--ref`) sans accord.
 
 Fichiers générés à ne pas éditer : `index.html`, `src/ui/tokens.css`, le bloc `:root` (marqueurs `@tokens`).

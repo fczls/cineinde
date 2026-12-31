@@ -19,8 +19,14 @@ const BILLET = 'M20.4227 5.51439C20.6057 5.46536 20.7617 5.34564 20.8564 5.18158
 const BILLET_BORD = 'M1.93387 5.50741L18.4923 1.07059C18.8049 0.986825 19.1384 1.03058 19.4187 1.1924C19.699 1.35421 19.9036 1.62115 19.9874 1.93375L20.7269 4.69381C20.7615 4.82331 20.7431 4.96138 20.6761 5.07747C20.609 5.19356 20.4987 5.27856 20.3692 5.31336C19.7669 5.47475 19.2528 5.86878 18.941 6.40882C18.6293 6.94873 18.5449 7.5903 18.7062 8.19248C18.8676 8.79481 19.2616 9.30892 19.8016 9.62071C20.3416 9.93245 20.9839 10.0167 21.5862 9.85529C21.7157 9.8207 21.8538 9.83914 21.9699 9.90616C22.086 9.97327 22.1711 10.0835 22.2058 10.213L22.9453 12.973C23.029 13.2854 22.9849 13.6184 22.8233 13.8985C22.6615 14.1787 22.3945 14.3834 22.0819 14.4671L5.52346 18.904C5.21086 18.9877 4.87736 18.944 4.59709 18.7822C4.31708 18.6204 4.11244 18.3541 4.02867 18.0417L3.28911 15.2817C3.25441 15.1522 3.27301 15.0142 3.33998 14.898C3.40701 14.7819 3.51737 14.6969 3.64681 14.6621C4.2491 14.5008 4.76324 14.1067 5.07503 13.5667C5.38682 13.0267 5.47101 12.3844 5.30961 11.7821C5.14819 11.1799 4.75427 10.6665 4.21441 10.3548C3.67438 10.043 3.03213 9.95882 2.4298 10.1202C2.3003 10.1548 2.16223 10.1364 2.04614 10.0693C1.93005 10.0023 1.84505 9.89196 1.81025 9.76252L1.0707 7.00246C0.986937 6.68986 1.03069 6.35636 1.19251 6.07609C1.35432 5.79582 1.62127 5.59117 1.93387 5.50741ZM2.66611 9.04386L2.83506 9.03297C3.60937 8.98532 4.37727 9.20706 5.00695 9.66018C5.63639 10.1132 6.08984 10.7701 6.29063 11.5192C6.49141 12.2685 6.42743 13.0647 6.1087 13.772C5.78994 14.4792 5.23554 15.0543 4.54114 15.4002L4.38963 15.4761L5.06069 17.9806L10.2922 16.5788L7.22652 5.13767L1.99505 6.53944L2.66611 9.04386Z';
 
 // Dégradés du billet : une seule fois par page (le gabarit du site les a déjà).
-if (typeof document !== 'undefined' && !document.getElementById('tkGradFill')) {
+function poserDegradesBillet() {
+  if (document.getElementById('tkGradFill')) return;
   document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="tkGradFill" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(23.1189 17.3318) rotate(-169.875) scale(31.6041 44.2457)"> <stop class="ui-billet-clair"/><stop offset="0.520136" class="ui-billet-sombre"/> </radialGradient> <linearGradient id="tkGradStroke" x1="10.1593" y1="3.08808" x2="13.8567" y2="16.887" gradientUnits="userSpaceOnUse"> <stop class="ui-billet-reflet"/><stop offset="1" class="ui-billet-reflet-fin" stop-opacity="0"/> </linearGradient></defs></svg>');
+}
+// Chargé dans l'en-tête, on attend la page : le gabarit a peut-être déjà ces dégradés.
+if (typeof document !== 'undefined') {
+  if (document.body) poserDegradesBillet();
+  else document.addEventListener?.('DOMContentLoaded', poserDegradesBillet);
 }
 
 /** @param {ShowtimeProps} props  @returns {string} */

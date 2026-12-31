@@ -196,6 +196,7 @@ Ouverte via `.detail-open` sur `<body>` + `.has-detail` sur `.app`. Dépend de l
 - **Réutiliser avant d'écrire.** Chercher d'abord dans la bibliothèque (`composants.html`). La fiche `src/ui/<composant>.md` dit quand l'appeler, quand ne pas l'appeler et qui appeler à sa place.
 - **Demander avant de créer** un composant ou une variante.
 - **Ne pas contourner** : pas de `<button>` ni de copie d'un composant écrite à la main hors de `src/ui/`. *(Les boutons existants du site ne sont pas encore migrés.)*
+- **Liste unique** : `src/ui/composants.json`, dans l'ordre de chargement. `build_ui.py` en tire le site et `composants.html`.
 - **Un composant complet** : son `.js` (et son `.css`), sa fiche `.md`, ses combinaisons interdites dans `tests/types/`, et sa page dans `composants.html` avec anatomie, mesures et tokens.
 - **Tokens** : les règles de la section 2 s'appliquent, et `design/check_tokens.py` les contrôle dans `src/ui/`. Toute nouvelle variable locale se demande d'abord ; une fois acceptée, elle s'inscrit dans `LOCALES_APPROUVEES` du contrôle.
 - **Ne jamais désactiver** une règle, le lint ou un hook sans accord.
