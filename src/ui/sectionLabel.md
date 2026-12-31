@@ -29,7 +29,7 @@ Le titre qui ouvre une section.
 | `variant` | `filet`, `cinema`, `encart` | `filet` |
 | `niveau` | 2, 3 ou 4 : niveau du titre pour les lecteurs d'écran | 2 |
 | `accent` | oui : en doré, pour aujourd'hui (`filet`) | non |
-| `precision` | la salle, en italique (`cinema`) | |
+| `precision` | complément optionnel en italique : la salle (`cinema`), une date (`filet`) | |
 
 Passer les textes bruts. Charger `tokens.css`, `sectionLabel.css`, puis `sectionLabel.js`.
 
@@ -42,13 +42,13 @@ Passer les textes bruts. Charger `tokens.css`, `sectionLabel.css`, puis `section
 ## Bloqué par les types (`npm run types`)
 
 - Un titre absent.
-- `accent` ailleurs que sur `filet`, `precision` ailleurs que sur `cinema`.
+- `accent` ailleurs que sur `filet`, `precision` sur `encart`.
 - Une couleur, un `class` ou un `style`.
 
 ## Exemples
 
 ```js
-SectionLabel({ titre: 'Vendredi 1 janvier', accent: true })
+SectionLabel({ titre: "Aujourd'hui", precision: '31 décembre', accent: true })
 SectionLabel({ variant: 'cinema', titre: 'Lumière', precision: 'Terreaux', niveau: 3 })
 SectionLabel({ variant: 'encart', titre: 'Sélection' })
 ```

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
-const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}\n${lire('segmentedControl.js')}\n${lire('stepper.js')}\n${lire('sectionLabel.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel };`)();
+const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}\n${lire('segmentedControl.js')}\n${lire('stepper.js')}\n${lire('sectionLabel.js')}\n${lire('skeleton.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton };`)();
 let vert = 0;
 const test = (nom, fn) => {
   try { fn(); vert++; console.log(`  ✓ ${nom}`); }
@@ -101,5 +101,11 @@ test('titre de section : un vrai titre, texte échappé, précision en italique'
   assert.equal(SectionLabel({ titre: '<b>' }), '<h2 class="ui-sec ui-sec--filet">&lt;b&gt;</h2>');
   assert.equal(SectionLabel({ variant: 'cinema', titre: 'Lumière', precision: 'Terreaux', niveau: 3 }),
     '<h3 class="ui-sec ui-sec--cinema">Lumière <em>Terreaux</em></h3>');
+});
+test('chargement : une seule annonce, les cartes sont muettes', () => {
+  const h = Skeleton();
+  assert.match(h, /^<div class="ui-sk" role="status" aria-label="Chargement des séances">/);
+  assert.equal(h.split('class="ui-sk-carte" aria-hidden="true"').length - 1, 3);
+  assert.equal(Skeleton({ cartes: 1 }).split('ui-sk-carte').length - 1, 1);
 });
 console.log(`\n${vert} tests OK`);

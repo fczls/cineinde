@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="src/ui/segmentedControl.css">
 <link rel="stylesheet" href="src/ui/stepper.css">
 <link rel="stylesheet" href="src/ui/sectionLabel.css">
+<link rel="stylesheet" href="src/ui/skeleton.css">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:var(--fs-md);padding:var(--size-3xl) var(--size-lg);}
@@ -90,6 +91,8 @@
   .zoom .ui-menu-liste{display:block;position:static;}
   .zoom .ui-step .ui-menu-liste{display:none;}
   .zoom .ui-vide{width:380px;margin:0;}
+  .zoom .ui-sk{width:min(480px,70vw);}
+  #apercu-skeleton .ui-sk{width:100%;}
   .note{margin-top:var(--size-md);}
   h2.chapeau{font-size:var(--fs-3xl);font-weight:400;border-top:1px solid var(--border2);padding-top:var(--size-3xl);}
   .repli{border:1px solid var(--border2);border-radius:var(--radius-lg);padding:0 var(--size-lg);}
@@ -122,7 +125,7 @@
         <li><a href="#segmentedcontrol" data-route="segmentedcontrol">SegmentedControl</a></li>
         <li><a href="#stepper" data-route="stepper">Stepper</a></li>
         <li><a href="#sectionlabel" data-route="sectionlabel">SectionLabel</a></li>
-        <li class="a-faire"><span>Skeleton<span class="sr">, à faire</span></span></li>
+        <li><a href="#skeleton" data-route="skeleton">Skeleton</a></li>
         <li class="a-faire"><span>FilmCard<span class="sr">, à faire</span></span></li>
         <li class="a-faire"><span>ListRow<span class="sr">, à faire</span></span></li>
     </ul>
@@ -142,7 +145,7 @@
       <li class="carte"><div class="apercu" id="apercu-segmentedcontrol" inert aria-hidden="true"></div><h2><a href="#segmentedcontrol">SegmentedControl</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-stepper" inert aria-hidden="true"></div><h2><a href="#stepper">Stepper</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-sectionlabel" inert aria-hidden="true"></div><h2><a href="#sectionlabel">SectionLabel</a></h2><p>disponible</p></li>
-      <li class="carte a-faire"><h2>Skeleton<span class="sr">, à faire</span></h2></li>
+      <li class="carte"><div class="apercu" id="apercu-skeleton" inert aria-hidden="true"></div><h2><a href="#skeleton">Skeleton</a></h2><p>disponible</p></li>
       <li class="carte a-faire"><h2>FilmCard<span class="sr">, à faire</span></h2></li>
       <li class="carte a-faire"><h2>ListRow<span class="sr">, à faire</span></h2></li>
     </ul>
@@ -244,6 +247,14 @@
     <h2 class="chapeau">Règles et contraintes</h2>
     <section class="regles" data-md="src/ui/sectionLabel.md" aria-label="Règles d'usage"></section>
   </div>
+  <div id="v-skeleton" hidden>
+    <h1>Skeleton</h1>
+    <p>Les cartes grisées affichées pendant le chargement.</p>
+    <h2>Cas d'usage</h2>
+    <div class="panneau" id="skeleton-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/skeleton.md" aria-label="Règles d'usage"></section>
+  </div>
   <div id="v-menu" hidden>
     <h1>Menu</h1>
     <p>Une liste de choix qui s'ouvre sous un bouton. Essayez à la souris et au clavier.</p>
@@ -263,6 +274,7 @@
 <script src="src/ui/segmentedControl.js"></script>
 <script src="src/ui/stepper.js"></script>
 <script src="src/ui/sectionLabel.js"></script>
+<script src="src/ui/skeleton.js"></script>
 <script>
 (function () {
   /** @type {Array<'plein'|'contour'|'discret'|'or'|'gris'|'verre'|'image'>} */
@@ -372,12 +384,16 @@
   // ── Page SectionLabel ──
   const titres = [
     ['filet', SectionLabel({ titre: 'Vendredi 1 janvier' })],
-    ['filet, accent', SectionLabel({ titre: "Aujourd'hui", accent: true })],
+    ['filet, accent, précision', SectionLabel({ titre: "Aujourd'hui", precision: '31 décembre', accent: true })],
     ['cinema', SectionLabel({ variant: 'cinema', titre: 'Lumière', precision: 'Terreaux' })],
     ['encart', SectionLabel({ variant: 'encart', titre: 'Sélection' })],
   ];
   id('sectionlabel-cas').innerHTML = titres.map(([nom, html]) => `<div class="rang"><div class="rang-items"><code>${nom}</code>${html}</div></div>`).join('');
   id('apercu-sectionlabel').innerHTML = SectionLabel({ variant: 'encart', titre: 'Sélection' });
+
+  // ── Page Skeleton ──
+  id('skeleton-cas').innerHTML = Skeleton({ cartes: 1 });
+  id('apercu-skeleton').innerHTML = Skeleton({ cartes: 1 });
 
   // ── Page Menu ──
   id('menu-cas').innerHTML = `<div class="rang"><div class="rang-items">` + Menu({ id: 'ex-jours', bouton: { label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true },
@@ -537,11 +553,20 @@
       variantes: [['piste', '.ui-step'], ['flèche', '.ui-step-fleche .ui-btn']],
     },
     sectionlabel: {
-      echelle: 2.5, exemple: () => SectionLabel({ titre: 'Vendredi 1 janvier' }),
-      parties: [['#texte', 'Titre', 'haut'], ['.ui-sec', 'Filet (variante filet)', 'droite']],
+      echelle: 2.5, mesure: () => SectionLabel({ titre: 'Vendredi 1 janvier' }),
+      // schéma : un seul titre avec toutes ses parties ; le <span> sert à désigner le titre
+      exemple: () => SectionLabel({ titre: 'Titre de section', precision: 'précision' }).replace('Titre de section', '<span class="nom">Titre de section</span>'),
+      parties: [['.nom', 'Titre', 'haut'], ['.ui-sec em', 'Précision, optionnelle (filet et cinema)', 'droite'], ['#filet', 'Filet (variante filet)', 'bas']],
       cible: '.ui-sec', css: 'sectionLabel.css',
-      noms: { '.ui-sec': 'Commun aux variantes', '.ui-sec--filet': 'Variante filet', '.ui-sec--filet.ui-sec--accent': 'Filet : accent', '.ui-sec--cinema': 'Variante cinema', '.ui-sec--cinema em': 'cinema : précision', '.ui-sec--encart': 'Variante encart' },
+      noms: { '.ui-sec': 'Commun aux variantes', '.ui-sec--filet': 'Variante filet', '.ui-sec--filet.ui-sec--accent': 'Filet : accent', '.ui-sec--cinema': 'Variante cinema', '.ui-sec em': 'Précision', '.ui-sec--encart': 'Variante encart' },
       variantes: titres.filter(([nom]) => !nom.includes(',')),
+    },
+    skeleton: {
+      echelle: 1, exemple: () => Skeleton({ cartes: 1 }),
+      parties: [['.ui-sk-affiche', "Place de l'affiche", 'gauche'], ['.ui-sk-ligne--titre', 'Lignes de texte', 'haut'], ['.ui-sk-puces', 'Créneaux', 'droite']],
+      cible: '.ui-sk-carte', css: 'skeleton.css',
+      noms: { '.ui-sk-carte': 'Carte', '.ui-sk-bloc': 'Blocs gris', '.ui-sk-affiche': 'Affiche' },
+      variantes: [['carte', '.ui-sk-carte'], ['affiche', '.ui-sk-affiche']],
     },
     menu: {
       echelle: 1.5, exemple: () => Menu({ id: 'anat-menu', bouton: { label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true }, elements: /** @type {[MenuElement, MenuElement]} */ (dates), choisi: 0 }),
@@ -576,6 +601,7 @@
     const rect = r => ({ x: r.left - o.left, y: r.top - o.top, l: r.width, h: r.height });
     return { e, z, rect, tout: rect(z.getBoundingClientRect()), de: sel => {
       if (sel === '#texte') { const t = document.createRange(); t.selectNodeContents(z.firstElementChild); return rect(t.getBoundingClientRect()); }
+      if (sel === '#filet') { const r = rect(z.firstElementChild.getBoundingClientRect()); return { x: r.x, y: r.y + r.h - e, l: r.l, h: e }; }
       return rect(z.querySelector(sel).getBoundingClientRect());
     } };
   }
@@ -638,7 +664,7 @@
   id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
   let pret = false;
   const montrer = () => {
-    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper', '#sectionlabel'].includes(location.hash) ? location.hash.slice(1) : '';
+    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper', '#sectionlabel', '#skeleton'].includes(location.hash) ? location.hash.slice(1) : '';
     id('v-accueil').hidden = route !== '';
     id('v-button').hidden = route !== 'button';
     id('v-icon').hidden = route !== 'icon';
@@ -646,6 +672,7 @@
     id('v-showtime').hidden = route !== 'showtime';
     id('v-emptystate').hidden = route !== 'emptystate';
     id('v-menu').hidden = route !== 'menu';
+    id('v-skeleton').hidden = route !== 'skeleton';
     id('v-sectionlabel').hidden = route !== 'sectionlabel';
     id('v-stepper').hidden = route !== 'stepper';
     id('v-segmentedcontrol').hidden = route !== 'segmentedcontrol';

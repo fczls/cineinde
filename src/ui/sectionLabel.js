@@ -2,7 +2,7 @@
 
 /**
  * @typedef {{titre: string, niveau?: 2|3|4} & (
- *     {variant?: 'filet', accent?: boolean, precision?: never}
+ *     {variant?: 'filet', accent?: boolean, precision?: string}
  *   | {variant: 'cinema', precision?: string, accent?: never}
  *   | {variant: 'encart', precision?: never, accent?: never}
  * )} SectionLabelProps

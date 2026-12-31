@@ -23,7 +23,7 @@ Un seul aspect : un encart avec un pictogramme et un titre. Le reste s'ajoute se
 
 | Besoin | À utiliser | État |
 |---|---|---|
-| Chargement | `Skeleton` | pas encore dans la bibliothèque |
+| Chargement | `Skeleton` | disponible |
 
 ## Réglages
 
