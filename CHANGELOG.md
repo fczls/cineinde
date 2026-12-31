@@ -23,6 +23,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2026-12-30
 
 ### Ajouté
+- **ListRow** (`src/ui/listRow.js`, `.css`, `.md`) : la ligne de la vue liste, affiche au survol. Pas encore utilisée par la page.
+- **FilmCard** (`src/ui/filmCard.js`, `.css`, `.md`) : la carte d'un film et ses horaires (`Showtime`). Pas encore utilisée par la page.
 - **Skeleton** (`src/ui/skeleton.js`, `.css`, `.md`) : les cartes grisées du chargement. Pas encore utilisé par la page.
 - **SectionLabel** (`src/ui/sectionLabel.js`, `.css`, `.md`) : titres de section en trois formes (`filet`, `cinema`, `encart`). Pas encore utilisé par la page.
 - **Stepper** (`src/ui/stepper.js`, `.css`, `.md`) : les sélecteurs de date et de mois du site (flèches `Button`, valeur `Menu`), avec leurs mouvements. Pas encore utilisé par la page.

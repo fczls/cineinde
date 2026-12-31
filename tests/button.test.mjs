@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
-const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}\n${lire('segmentedControl.js')}\n${lire('stepper.js')}\n${lire('sectionLabel.js')}\n${lire('skeleton.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton };`)();
+const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton, FilmCard, ListRow } = new Function(`${lire('icon.js')}\n${lire('button.js')}\n${lire('tag.js')}\n${lire('showtime.js')}\n${lire('emptyState.js')}\n${lire('menu.js')}\n${lire('segmentedControl.js')}\n${lire('stepper.js')}\n${lire('sectionLabel.js')}\n${lire('skeleton.js')}\n${lire('filmCard.js')}\n${lire('listRow.js')}; return { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton, FilmCard, ListRow };`)();
 let vert = 0;
 const test = (nom, fn) => {
   try { fn(); vert++; console.log(`  ✓ ${nom}`); }
@@ -107,5 +107,17 @@ test('chargement : une seule annonce, les cartes sont muettes', () => {
   assert.match(h, /^<div class="ui-sk" role="status" aria-label="Chargement des séances">/);
   assert.equal(h.split('class="ui-sk-carte" aria-hidden="true"').length - 1, 3);
   assert.equal(Skeleton({ cartes: 1 }).split('ui-sk-carte').length - 1, 1);
+});
+test('carte de film : titre cliquable, texte échappé, un Showtime par horaire', () => {
+  const h = FilmCard({ titre: '<i>', onclick: 'o()', seances: [{ cinema: 'Comoedia', horaires: [{ heure: '18:00', onclick: 'a()' }, { heure: '20:00', onclick: 'b()' }] }] });
+  assert.match(h, /<h3 class="ui-film-titre"><button type="button" class="ui-film-ouvrir" onclick="o\(\)">&lt;i&gt;<\/button><\/h3>/);
+  assert.equal(h.split('class="ui-show ').length - 1, 2);
+  assert.match(h, /aria-label="18:00 · Comoedia — &lt;i&gt;"/);
+  assert.doesNotMatch(h, /ui-film-realisateur/);
+});
+test('ligne de liste : un seul bouton, heures à la française, texte échappé', () => {
+  const h = ListRow({ titre: '<i>', horaires: ['14:00', '18:30'], onclick: 'o()' });
+  assert.match(h, /^<button type="button" class="ui-row" onclick="o\(\)"><span class="ui-row-titre">&lt;i&gt;<\/span>/);
+  assert.match(h, /14h00 · 18h30<\/span><\/button>$/);
 });
 console.log(`\n${vert} tests OK`);

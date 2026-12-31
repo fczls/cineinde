@@ -25,7 +25,7 @@ Les pictogrammes de la bibliothèque, demandés par leur nom.
 | Besoin | À utiliser | État |
 |---|---|---|
 | Cliquer sur un pictogramme | `Button` avec `iconOnly` | disponible |
-| Billet de réservation | `Showtime` | pas encore dans la bibliothèque |
+| Billet de réservation | `Showtime` | disponible |
 | Illustration d'un écran vide | `EmptyState` | pas encore dans la bibliothèque |
 
 Un pictogramme manque ? **Demander avant de l'ajouter**, et ne pas coller un dessin dans la page.

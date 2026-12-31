@@ -79,7 +79,7 @@ Charger dans cet ordre : `tokens.css`, `button.css`, puis `icon.js`, `button.js`
 |---|---|---|
 | Lien dans une phrase | un lien simple `<a>` | disponible |
 | Information non cliquable | `Tag` | disponible |
-| Horaire de séance | `Showtime` | pas encore dans la bibliothèque |
+| Horaire de séance | `Showtime` | disponible |
 | Choix dans une liste | `Menu` | pas encore dans la bibliothèque |
 | Carte ou ligne cliquable | `FilmCard` ou `ListRow` | pas encore dans la bibliothèque |
 
