@@ -106,6 +106,12 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
     },
     voit: (nom, dans = 'body') => lire(`!!${trouver(nom, dans)}`),
     async attendreTexte(nom, dans = 'body') { await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » dans ${dans}`); },
+    /** La souris posée sur l'élément, sans cliquer. */
+    async survoler(nom, dans = 'body') {
+      await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » à survoler dans ${dans}`);
+      const { x, y } = await lire(`(() => { const r = ${trouver(nom, dans)}.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+      await envoyer('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    },
     /** Vrai clic de souris au centre de l'élément : ce qui le recouvre reçoit le clic, comme pour un visiteur. */
     async cliquer(nom, dans = 'body') {
       await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » à cliquer dans ${dans}`);

@@ -120,7 +120,7 @@ test('carte de film : titre cliquable, texte échappé, un Showtime par horaire'
 });
 test('ligne de liste : un seul bouton, heures à la française, texte échappé', () => {
   const h = ListRow({ titre: '<i>', horaires: ['14:00', '18:30'], onclick: 'o()' });
-  assert.match(h, /^<button type="button" class="ui-row" onclick="o\(\)"><span class="ui-row-titre">&lt;i&gt;<\/span>/);
+  assert.match(h, /^<button type="button" class="ui-row" onclick="o\(\)" data-poster=""><span class="ui-row-titre">&lt;i&gt;<\/span>/);
   assert.match(h, /14h00 · 18h30<\/span><\/button>$/);
   assert.doesNotMatch(h, / src=/, 'aucune affiche demandée avant le survol');
 });

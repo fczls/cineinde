@@ -68,11 +68,6 @@ corps('const card = `<div class="film-card fade"', 'if (isTod && !pastShown', 'c
 a = page.index('return `<div class="film-card fade"')
 z = page.index("html += `<div class=\"week-day-films\">", a)
 page = page[:a] + "return carteFilm(film, filtreCinema, isTod);\n      }).join('');\n      " + page[z:]
-a = page.index('return `<div class="compact-row"')
-z = page.index("}).join('');", a)
-page = page[:a] + """return ListRow({ titre: film.titre, horaires: times.map(s => s.h), onclick: "openFilm('" + esc(film.titre) + "')", affiche: film._poster || POSTER_FALLBACK });
-    """ + page[z:]
-remplacer('<div class="compact-section-header">${getCinemaSectionLabel(cinema)}</div>', '${titreCinema(cinema)}')
 remplacer("""<div class="week-day-header${isTod?' today':''}">${dayLabel}</div>""", '${SectionLabel({ titre: dayLabel, accent: isTod })}')
 # L'enveloppe d-week-lbl reste comme repère : le code des « Coulisses » la cherche pour la masquer.
 remplacer("""<div class="d-week-lbl">${film.seancesHtml ? 'Séances' : 'Prochaines séances'}</div>""", """<div class="d-week-lbl">${SectionLabel({ titre: film.seancesHtml ? 'Séances' : 'Prochaines séances', niveau: 3 })}</div>""")
@@ -81,7 +76,7 @@ remplacer('<div class="ev-label">Sélection</div>', "<script>document.currentScr
 remplacer('<div class="ev-label" id="evListLabel">Toute la programmation du mois</div>', "<script>document.currentScript.outerHTML = SectionLabel({ variant: 'encart', titre: 'Toute la programmation du mois' }).replace('<h2', '<h2 id=\"evListLabel\"')</script>")
 
 # Sans cela, le clic qui ouvre une fiche depuis une carte ou une ligne la refermait aussitôt.
-remplacer("e.target.closest('.film-card, .compact-row, .cw-film-label, .cw-times')",
+remplacer("e.target.closest('.film-card, .ui-row, .cw-film-label, .cw-times')",
           "e.target.closest('.ui-film, .ui-row, .cw-film-label, .cw-times')")
 
 # Film ouvert : le site le retrouvait par ses anciennes classes (affiche qui glisse).

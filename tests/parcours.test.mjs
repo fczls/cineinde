@@ -77,6 +77,32 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
     await n.attendreTexte('Par Nom Prénom', LISTE);   // n'apparaît que sur les cartes
   });
 
+  // Les images qu'un visiteur voit : ni transparentes, ni cachées par un parent.
+  const imagesVisibles = () => n.lire(`[...document.querySelectorAll('img')].filter(i => i.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && i.getBoundingClientRect().width > 100 && i.naturalWidth > 0).length`);
+
+  test('liste : au survol d’un film, son affiche apparaît', async () => {
+    await n.aller(PAGE);
+    await n.cliquer('Liste', BARRE);
+    await n.attendreTexte(JOUR, LISTE);
+    await pause(500);
+    const avant = await imagesVisibles();   // le logo
+    await n.survoler(JOUR, LISTE);
+    await pause(700);
+    assert.equal(await imagesVisibles(), avant + 1, 'une affiche de plus au survol');
+    await n.survoler(DEUX, LISTE);
+    await pause(700);
+    assert.equal(await imagesVisibles(), avant + 1, 'toujours une seule affiche sur la ligne suivante');
+  });
+
+  test('liste : le filtre ne garde que le cinéma choisi', async () => {
+    await n.aller(PAGE);
+    await n.cliquer('Liste', BARRE);
+    await n.attendreTexte(JOUR, LISTE);
+    await n.cliquer('Le Comoedia', 'body');
+    await n.attendre(`!document.querySelector('.main').innerText.toLowerCase().includes(${JSON.stringify(JOUR.toLowerCase())})`, 'les autres cinémas retirés');
+    await n.attendreTexte(DEUX, LISTE);
+  });
+
   test('vue : la semaine montre aussi les séances de demain', async () => {
     await n.aller(PAGE);
     await n.cliquer('Liste', BARRE);

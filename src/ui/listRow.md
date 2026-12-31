@@ -26,13 +26,13 @@ Un film sur une ligne : son titre et ses heures.
 | `titre` | texte, obligatoire | |
 | `horaires` | au moins une heure, « 18:00 » | |
 | `onclick` | ouvre la fiche, obligatoire | |
-| `affiche` | adresse de l'image | image de secours |
+| `affiche` | adresse de l'image, pour le survol | image de secours |
 
 Passer les textes bruts. Charger `tokens.css`, `listRow.css`, puis `listRow.js`.
 
 ## Au survol
 
-Sur ordinateur, l'affiche apparaît au milieu de la ligne, penchée. Elle n'est téléchargée qu'à ce moment. Sur téléphone, rien, et aucune image n'est demandée.
+La ligne ne montre pas d'image elle-même : elle donne son adresse, et la page fait glisser **une seule affiche** d'une ligne à l'autre (`src/app/survol-affiche.js`), dans la colonne du milieu. Sur un écran tactile, rien. La page des composants ne montre donc pas l'affiche.
 
 ## Au clavier
 
@@ -40,7 +40,6 @@ Toute la ligne est un bouton.
 
 ## Écarts avec le site
 
-- Le site fait glisser une seule affiche d'une ligne à l'autre ; ici chaque ligne a la sienne.
 - Titre en 600, le site est en 700.
 
 ## Bloqué par les types (`npm run types`)
