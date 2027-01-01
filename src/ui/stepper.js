@@ -62,6 +62,6 @@ function changerStepper(el, { valeur, sens = 1, precedent, suivant, choisi, atte
 
   if (!anime) return;
   const decalage = avant - menu.offsetLeft;
-  if (decalage) menu.animate({ transform: [`translateX(${decalage}px)`, 'none'] }, { duration: 350, easing: STEP_COURBE });
+  if (decalage) menu.animate({ transform: [`translateX(${decalage}px)`, 'none'] }, { duration: 380, easing: STEP_COURBE });
   if (change) texte.animate({ opacity: [0, 1], transform: [`translateX(${sens * 8}px)`, 'none'] }, { duration: 220, easing: STEP_COURBE });
 }

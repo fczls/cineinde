@@ -27,8 +27,8 @@
 
   /* Réduit au défilement : une barre, la croix et la bande-annonce à ses extrémités.
      Motion écrit l'état en ligne ; ces règles ne sont que le repli sans la bibliothèque. */
-  html:not(.motion-ready) .ui-visuel--entete{transition:height .38s cubic-bezier(.22,1,.36,1),border-radius .38s cubic-bezier(.22,1,.36,1);}
-  html:not(.motion-ready) .ui-visuel-fermer{transition:transform .38s cubic-bezier(.22,1,.36,1);}
+  html:not(.motion-ready) .ui-visuel--entete{transition:height var(--duration-slow) cubic-bezier(.22,1,.36,1),border-radius var(--duration-slow) cubic-bezier(.22,1,.36,1);}
+  html:not(.motion-ready) .ui-visuel-fermer{transition:transform var(--duration-slow) cubic-bezier(.22,1,.36,1);}
   html:not(.motion-ready) .ui-visuel--entete.hero-min{height:var(--visuel-hauteur-reduite);border-radius:var(--radius-pill);}
   html:not(.motion-ready) .hero-min .ui-visuel-fermer{transform:translate(-8px,-9px);}
   html:not(.motion-ready) .hero-min .ui-visuel-bande{left:auto;right:var(--size-xs);translate:0 -50%;}

@@ -24,7 +24,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Modifié
 - Composants, sans changement à l'écran : une seule règle de repli en icône (`.is-replie`) et une piste partagée (`.ui-piste`) dans `button.css` ; le chevron du menu devient le réglage `suffixIcon` de `Button` (fin de la retouche du HTML).
-- Nouveaux tokens `--duration-fast` (150 ms) et `--duration-base` (180 ms) à la place des valeurs en dur.
+- Nouveau token `--duration-base` (180 ms) à la place des durées de 150 et 180 ms écrites en dur, et des deux de 200 ms de `EventBanner` et `Showtime`. Les transitions de 350 ms passent à 380 ms, sur un second token `--duration-slow`.
 - Règles contre les redondances (`design/DSDS.md` §5) et contrôle `design/check_redondances.py`, en alerte au commit.
 - Parcours automatique du filtre de genre ; démo et cas de types du bouton `compact`.
 

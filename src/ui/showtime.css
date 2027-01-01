@@ -20,7 +20,7 @@
 .ui-show--carte{font-size:var(--fs-xl);font-weight:var(--fw-regular);height:var(--size-6xl);width:var(--showtime-largeur);min-width:var(--showtime-largeur);margin:0;padding:var(--size-sm) var(--size-2xl);
   border-radius:var(--radius-md);border:1px solid var(--bg4);background:var(--bg2);cursor:pointer;
   display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
-  transition:background var(--duration-fast),border-color var(--duration-fast);box-shadow:inset 0 1px 0 var(--overlay-sm);}
+  transition:background var(--duration-base),border-color var(--duration-base);box-shadow:inset 0 1px 0 var(--overlay-sm);}
 button.ui-show{line-height:normal;}
 .ui-show--carte:hover{background:var(--bg3);border-color:var(--neutral-lo);}
 .ui-show--carte.ui-show--passee{color:var(--neutral-mid);opacity:var(--opacity-half);cursor:default;}
@@ -47,7 +47,7 @@ button.ui-show{line-height:normal;}
   background:linear-gradient(90deg, var(--scrim-sm) 0%, var(--overlay-gold-sm) 100%), var(--overlay-sm);}
 
 /* Sans Motion (bibliothèque non chargée ou mouvement réduit) : survol en CSS. */
-html:not(.motion-ready) .ui-show--carte.ui-show--resa > span{transition:transform .22s ease, opacity .2s ease;}
+html:not(.motion-ready) .ui-show--carte.ui-show--resa > span{transition:transform .22s ease, opacity var(--duration-base) ease;}
 html:not(.motion-ready) .ui-show--carte.ui-show--resa:is(:hover,:focus-visible) .rz-time{transform:translateY(-13px) scale(.58);opacity:var(--opacity-half);}
 html:not(.motion-ready) .ui-show--carte.ui-show--resa:is(:hover,:focus-visible) .rz-ver{opacity:0;}
 html:not(.motion-ready) .ui-show--carte.ui-show--resa:is(:hover,:focus-visible) .rz-lbl{opacity:1;}
