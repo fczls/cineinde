@@ -27,6 +27,8 @@ Bibliothèque de composants : `src/ui/` (aperçu : `composants.html`). Le site l
 s'ajoute à `src/ui/composants.json`, que lisent le build, la page des composants et les tests. `npm run visuel`
 compare l'affichage à `origin/main`. Après une modification de JavaScript :
 `npm run types` (`npm ci` une fois par clone). Ne pas réenregistrer la référence des erreurs (`--ref`) sans accord.
+Après toute modification de `src/ui/` : `node tests/button.test.mjs` (tests de tous les composants), que ni
+`npm run types` ni `npm run parcours` ne lancent.
 
 Fichiers générés à ne pas éditer : `index.html`, `src/ui/tokens.css`, le bloc `:root` (marqueurs `@tokens`).
 
