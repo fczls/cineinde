@@ -86,7 +86,7 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
   };
   async function attendre(expression, quoi, delai = 4000) {
     for (const fin = Date.now() + delai; Date.now() < fin; await pause(50)) if (await lire(expression)) return;
-    throw new Error('Jamais vu : ' + quoi);
+    throw new Error(`Jamais vu : ${quoi} (page ${await lire('document.visibilityState')})`);
   }
   // Ce qu'un visiteur voit et touche : un texte ou un nom accessible, jamais une classe.
   const trouver = (nom, dans) => `(() => {
@@ -100,6 +100,8 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
   return {
     lire, attendre,
     async aller(page, { largeur = 1280, hauteur = 900, charge = true } = {}) {
+      // Un lien « nouvel onglet » cliqué juste avant laisse la page en arrière-plan : ses fondus ne se jouent plus.
+      await envoyer('Page.bringToFront');
       await envoyer('Emulation.setDeviceMetricsOverride', { width: largeur, height: hauteur, deviceScaleFactor: 1, mobile: false });
       await envoyer('Page.navigate', { url: 'about:blank' });
       await envoyer('Page.navigate', { url: `${origine}/${page}` });
