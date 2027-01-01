@@ -53,7 +53,13 @@
   .carte a::after{content:'';position:absolute;inset:0;border-radius:var(--radius-lg);}
   .carte a:focus-visible::after{outline:2px solid var(--gold);outline-offset:var(--size-2xs);}
   .carte:not(.a-faire):hover{border-color:var(--overlay-lg);}
-  .apercu{display:flex;align-items:center;justify-content:center;height:96px;margin-bottom:var(--size-md);}
+  .apercu{display:flex;align-items:center;justify-content:center;height:96px;margin-bottom:var(--size-md);overflow:hidden;}
+  #apercu-filmcard>*,#apercu-skeleton>*,#apercu-eventfilm>*{flex-shrink:0;}
+  /* Retouches propres aux vignettes : les composants eux-mêmes ne changent pas. */
+  #apercu-icon,#apercu-tag{gap:var(--size-md);}
+  #apercu-filmvisual .ui-visuel-fermer{display:none;}
+  #apercu-podium .ui-podium-mot{visibility:hidden;}
+  #apercu-tabs .ui-tabs{background:transparent;}
   .a-faire{display:flex;flex-direction:column;justify-content:flex-end;background:transparent;}
     /* Affichée dans design.html : la page hôte a déjà son titre, ses marges et son retour. */
   .integre body{padding:0;}
@@ -108,9 +114,7 @@
   .zoom .ui-step .ui-menu-liste{display:none;}
   .zoom .ui-vide{width:380px;margin:0;}
   .zoom .ui-sk{width:min(480px,70vw);}
-  #apercu-skeleton .ui-sk{width:100%;}
   .zoom .ui-film{width:min(560px,70vw);}
-  #apercu-filmcard .ui-film{width:100%;}
   .zoom .ui-row{width:min(440px,70vw);}
   .demo-liste{width:100%;padding:var(--size-4xl) 0;}
   .note{margin-top:var(--size-md);}
@@ -454,7 +458,7 @@
   const etiquettes = ['contour', 'plein', 'gris'];
   id('tag-variantes').innerHTML = `<div class="rang"><div class="rang-items">${etiquettes.map(v =>
     `<span class="picto">${Tag({ label: 'Comoedia', variant: v })}<code>${v}</code></span>`).join('')}</div></div>`;
-  id('apercu-tag').innerHTML = etiquettes.map(v => Tag({ label: 'Festival', variant: v })).join(' ');
+  id('apercu-tag').innerHTML = etiquettes.slice(0, 2).map(v => Tag({ label: 'Festival', variant: v })).join(' ');
 
   // ── Page Showtime ──
   const seance = { heure: '18:00', version: 'VOSTFR' };
@@ -469,7 +473,7 @@
     ['pastille', Showtime({ ...seance, variant: 'pastille' })],
     ['pastille passée', Showtime({ ...seance, variant: 'pastille', passee: true })],
   ]);
-  id('apercu-showtime').innerHTML = Showtime({ ...seance, href: '#showtime' }) + Showtime({ ...seance, variant: 'pastille' });
+  id('apercu-showtime').innerHTML = Showtime({ ...seance, href: '#showtime' });
 
   // ── Page EmptyState ──
   const simple = EmptyState({ titre: 'Aucune séance programmée ce jour' });
@@ -937,6 +941,20 @@
 
   // ── Accueil ou composant, selon l'adresse (#button) ──
   id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
+
+  // Chaque aperçu tient dans sa vignette : réduit quand il est plus grand, intact sinon.
+  const ajustement = new ResizeObserver(entrees => entrees.forEach(({ target }) => {
+    const boite = /** @type {HTMLElement} */ (target.classList.contains('apercu') ? target : target.parentElement);
+    const apercu = /** @type {HTMLElement|null} */ (boite.firstElementChild);
+    if (boite.childElementCount !== 1 || !apercu || !boite.clientWidth) return;
+    // Les composants larges sont mis en page plus grands que la vignette, puis réduits. Le film d'évènement
+    // moins que les autres, pour rester lisible.
+    const large = { 'apercu-filmcard': 2.5, 'apercu-skeleton': 2.5, 'apercu-eventfilm': 2.5 / 1.5 }[boite.id];
+    if (large) apercu.style.width = `${boite.clientWidth * large}px`;
+    const echelle = Math.min(1, boite.clientWidth / apercu.offsetWidth, boite.clientHeight / apercu.offsetHeight);
+    apercu.style.transform = echelle < 1 ? `scale(${echelle})` : '';
+  }));
+  document.querySelectorAll('.apercu').forEach(boite => [boite, ...boite.children].forEach(e => ajustement.observe(e)));
   let pret = false;
   const montrer = () => {
     const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper', '#sectionlabel', '#skeleton', '#filmcard', '#listrow', '#hint', '#infofield', '#tabs', '#eventbanner', '#podium', '#filmvisual', '#eventrow', '#eventfilm'].includes(location.hash) ? location.hash.slice(1) : '';
