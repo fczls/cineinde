@@ -70,13 +70,13 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
 
   test('vue : liste, ouverture d’une ligne, retour aux cartes', async () => {
     await n.aller(PAGE);
-    await n.cliquer('Liste', BARRE);
+    await n.cliquer('Grille', BARRE);
     await n.attendreTexte('18h00', LISTE);
     await n.cliquer(JOUR, LISTE);
     await verifierFiche(JOUR);
     await n.cliquer('Fermer la fiche', 'body');
     await pause(500);
-    await n.cliquer('Détaillée', BARRE);
+    await n.cliquer('Liste', BARRE);
     await n.attendreTexte('Par Nom Prénom', LISTE);   // n'apparaît que sur les cartes
   });
 
@@ -85,7 +85,7 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
 
   test('liste : au survol d’un film, son affiche apparaît', async () => {
     await n.aller(PAGE);
-    await n.cliquer('Liste', BARRE);
+    await n.cliquer('Grille', BARRE);
     await n.attendreTexte(JOUR, LISTE);
     await pause(500);
     const avant = await imagesVisibles();   // le logo
@@ -99,7 +99,7 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
 
   test('liste : le filtre ne garde que le cinéma choisi', async () => {
     await n.aller(PAGE);
-    await n.cliquer('Liste', BARRE);
+    await n.cliquer('Grille', BARRE);
     await n.attendreTexte(JOUR, LISTE);
     await n.cliquer('Le Comoedia', 'body');
     await n.attendre(`!document.querySelector('.main').innerText.toLowerCase().includes(${JSON.stringify(JOUR.toLowerCase())})`, 'les autres cinémas retirés');
@@ -108,7 +108,7 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
 
   test('vue : la semaine montre aussi les séances de demain', async () => {
     await n.aller(PAGE);
-    await n.cliquer('Liste', BARRE);
+    await n.cliquer('Grille', BARRE);
     await n.cliquer('7J', BARRE);
     await n.attendreTexte(DEMAIN, LISTE);
     await n.attendreTexte(JOUR, LISTE);   // la liste arrive en fondu : on l'attend
@@ -118,7 +118,7 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
 
   test('grille 7 jours : un titre puis une heure ouvrent la fiche', async () => {
     await n.aller(PAGE);
-    await n.cliquer('Liste', BARRE);
+    await n.cliquer('Grille', BARRE);
     await n.cliquer('7J', BARRE);
     await n.attendreTexte(DEMAIN, LISTE);
     await pause(500);
@@ -188,7 +188,7 @@ describe(`barre : ${PAGE}`, { concurrency: false }, () => {
 
   test('clavier : Entrée change de vue, de période et de jour', async () => {
     await n.aller(PAGE);
-    await n.clavier('Liste', BARRE);
+    await n.clavier('Grille', BARRE);
     await n.attendreTexte('18h00', LISTE);
     await n.clavier('7J', BARRE);
     await n.attendreTexte(DEMAIN, LISTE);
@@ -207,7 +207,7 @@ describe(`barre : ${PAGE}`, { concurrency: false }, () => {
     await n.lire('scrollTo(0, 200)');
     await n.attendre(`document.getElementById('navShell').classList.contains('compact')`, 'la barre réduite');
     await pause(500);
-    await n.cliquer('Liste', BARRE);
+    await n.cliquer('Grille', BARRE);
     await n.attendreTexte('18h00', LISTE);
   });
 
@@ -330,7 +330,7 @@ describe(`messages : ${PAGE}`, { concurrency: false }, () => {
 
   test('chargement en échec : la page reste utilisable', () => avec({ absents: ['programme.json'] }, async n => {
     await n.aller(PAGE);
-    await n.attendreTexte('Liste', BARRE);
+    await n.attendreTexte('Grille', BARRE);
   }));
 
   test('aujourd’hui sans séance : le message et le bouton vers demain', () => avec({ jour: 30 }, async n => {
@@ -560,7 +560,7 @@ describe(`parcours : ${PAGE}, aucune source de données`, { concurrency: false }
       assert.doesNotMatch(await n.lire(`document.querySelector('.main').innerText`), /\d{1,2}[:h]\d{2}|aucune séance/i);
     };
     await sansSeance();
-    await n.cliquer('Liste', BARRE);
+    await n.cliquer('Grille', BARRE);
     await sansSeance();
     await n.cliquer('7J', BARRE);
     await sansSeance();

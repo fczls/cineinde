@@ -4,21 +4,23 @@
 
 /**
  * @typedef {{label: string, onclick: string, numero?: number}} MenuElement
- * @typedef {{label: string, variant?: 'or'|'contour'|'discret'} & ({icon?: IconName, iconEnd?: boolean, iconOnly?: false} | {icon: IconName, iconOnly: true, iconEnd?: never})} MenuBouton
+ * @typedef {{label: string, variant?: 'or'|'contour'|'discret'} & ({icon?: IconName, iconEnd?: boolean, iconOnly?: false, compact?: never} | {icon: IconName, iconOnly: true, iconEnd?: never, compact?: never} | {icon: IconName, compact: true, iconOnly?: false, iconEnd?: never})} MenuBouton
  * @typedef {object} MenuProps
  * @property {string} id  Unique dans la page.
  * @property {MenuBouton} bouton  Le bouton qui ouvre.
  * @property {[MenuElement, ...MenuElement[]]} elements
  * @property {number} [choisi]  Position (à partir de 0) du seul choix actuel.
+ * @property {boolean} [chevron]  Chevron après le texte : signale une liste. Absent quand le bouton est en icône seule.
  */
 
 /** @param {MenuProps} props  @returns {string} */
-function Menu({ id, bouton, elements, choisi }) {
+function Menu({ id, bouton, elements, choisi, chevron = false }) {
   /** @param {unknown} v */
   const txt = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const liste = `${txt(id)}-liste`;
   const ouvreur = Button(/** @type {ButtonProps} */ ({ ...bouton, attrs: { 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': `${id}-liste` } }))
-    .replace('<button ', `<button popovertarget="${liste}" `);
+    .replace('<button ', `<button popovertarget="${liste}" `)
+    .replace(/<\/span><\/button>$/, fin => (chevron ? `<span class="ui-menu-chevron">${Icon({ name: 'chevron-down' })}</span>` : '') + fin);
   const lignes = elements.map(({ label, onclick, numero }, i) =>
     `<button type="button" class="ui-menu-element"${i === choisi ? ' aria-current="true"' : ''} onclick="${txt(onclick)}">`
     + (numero === undefined ? '' : `<span class="ui-menu-numero" aria-hidden="true">${txt(numero)}</span>`)

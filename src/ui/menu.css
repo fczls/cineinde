@@ -1,6 +1,17 @@
 /* Menu — reprend la liste des dates du site ; un seul style, choix actuel en doré. */
 /* Variables locales, propres à ce composant : largeur minimale, hauteur avant défilement, colonne du numéro. */
 .ui-menu{display:inline-block;--menu-largeur-min:220px;--menu-hauteur-max:300px;--menu-numero:28px;}
+/* Replié par le contexte (`.is-replie` sur un parent) : un bouton `compact` passe en icône seule, comme sur téléphone. */
+.is-replie .ui-menu > .ui-btn--compact{width:var(--size-4xl);padding:0;}
+.is-replie .ui-menu > .ui-btn--compact .ui-btn-icon{display:inline-flex;}
+.is-replie .ui-menu > .ui-btn--compact .ui-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.ui-menu-chevron{display:inline-flex;transition:transform .18s;}
+/* liste ouverte : le chevron se retourne */
+.ui-menu > .ui-btn[aria-expanded="true"] .ui-menu-chevron{transform:rotate(180deg);}
+@media(prefers-reduced-motion:reduce){.ui-menu-chevron{transition:none;}}
+/* en icône seule (téléphone, barre réduite), pas de chevron */
+.is-replie .ui-menu > .ui-btn--compact .ui-menu-chevron{display:none;}
+@media(max-width:820px){.ui-menu > .ui-btn--compact .ui-menu-chevron{display:none;}}
 .ui-menu-liste{position:fixed;inset:auto;margin:0;box-sizing:border-box;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg);
   padding:var(--size-sm);min-width:var(--menu-largeur-min);max-height:var(--menu-hauteur-max);overflow-y:auto;box-shadow:0 16px 48px var(--scrim-xl);color:var(--text-3);}
 .ui-menu-element{box-sizing:border-box;display:flex;align-items:center;gap:var(--size-sm);width:100%;margin:0;padding:var(--size-sm) var(--size-md);border-style:none;background:none;

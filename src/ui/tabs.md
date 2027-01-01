@@ -8,7 +8,7 @@ Des onglets : ils changent le contenu affiché en dessous d'eux.
 
 ## Quand ne surtout pas m'appeler ?
 
-- Pour **régler un affichage** (Détaillée ou Liste, 1J ou 7J).
+- Pour **régler un affichage** (Liste ou Grille, 1J ou 7J).
 - Pour **filtrer une liste**.
 - Pour **aller sur une autre page**.
 - Quand il n'y a **qu'un seul contenu** : pas d'onglets.

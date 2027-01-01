@@ -262,6 +262,17 @@ html:not(.motion-ready) .ui-show--pastille.ui-show--resa:is(:hover,:focus-visibl
 /* Menu — reprend la liste des dates du site ; un seul style, choix actuel en doré. */
 /* Variables locales, propres à ce composant : largeur minimale, hauteur avant défilement, colonne du numéro. */
 .ui-menu{display:inline-block;--menu-largeur-min:220px;--menu-hauteur-max:300px;--menu-numero:28px;}
+/* Replié par le contexte (`.is-replie` sur un parent) : un bouton `compact` passe en icône seule, comme sur téléphone. */
+.is-replie .ui-menu > .ui-btn--compact{width:var(--size-4xl);padding:0;}
+.is-replie .ui-menu > .ui-btn--compact .ui-btn-icon{display:inline-flex;}
+.is-replie .ui-menu > .ui-btn--compact .ui-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.ui-menu-chevron{display:inline-flex;transition:transform .18s;}
+/* liste ouverte : le chevron se retourne */
+.ui-menu > .ui-btn[aria-expanded="true"] .ui-menu-chevron{transform:rotate(180deg);}
+@media(prefers-reduced-motion:reduce){.ui-menu-chevron{transition:none;}}
+/* en icône seule (téléphone, barre réduite), pas de chevron */
+.is-replie .ui-menu > .ui-btn--compact .ui-menu-chevron{display:none;}
+@media(max-width:820px){.ui-menu > .ui-btn--compact .ui-menu-chevron{display:none;}}
 .ui-menu-liste{position:fixed;inset:auto;margin:0;box-sizing:border-box;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg);
   padding:var(--size-sm);min-width:var(--menu-largeur-min);max-height:var(--menu-hauteur-max);overflow-y:auto;box-shadow:0 16px 48px var(--scrim-xl);color:var(--text-3);}
 .ui-menu-element{box-sizing:border-box;display:flex;align-items:center;gap:var(--size-sm);width:100%;margin:0;padding:var(--size-sm) var(--size-md);border-style:none;background:none;
@@ -605,6 +616,10 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   padding:8px 10px;
 }
 .tb-zone{display:flex;flex-shrink:0;}
+/* Cadre de la barre : il porte les flèches quand elle ne tient plus en largeur. */
+.tb-cadre{position:relative;display:flex;flex-shrink:0;margin:0 auto;}
+/* Piste du filtre de genre : la même que celles des bascules et du sélecteur de date. */
+.tb-genre{padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);}
 /* Segment 1J/7J : ouverture/fermeture animée au lieu d'un display:none brutal.
    Technique grid 0fr→1fr : anime la largeur AUTO exacte du contenu (symétrique,
    pas de temps mort). margin négative = annule le gap flex quand replié. */
@@ -648,8 +663,13 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
      disponible. Compacte, elle partage la rangée du logo et de « À propos » :
      on retire en plus les deux gouttières. Dans les deux cas c'est le filtre
      par type — seul groupe élastique — qui absorbe et défile. */
-  .toolbar{max-width:100%;}
-  .nav-shell.compact .toolbar{max-width:calc(100% - 2 * var(--nav-gutter, 220px));}
+  /* Ce que le filtre par type n'absorbe pas défile, comme lui, sous des flèches. */
+  .tb-cadre{flex-shrink:1;min-width:0;max-width:100%;}
+  .nav-shell.compact .tb-cadre{max-width:calc(100% - 2 * var(--nav-gutter, 220px));}
+  .toolbar{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;}
+  .toolbar::-webkit-scrollbar{display:none;}
+  .toolbar.dragging{cursor:grabbing;}
+  .toolbar.dragging .ui-btn{pointer-events:none;}
 }
 
 /* ── MODALE À PROPOS ── */
@@ -1388,7 +1408,7 @@ html.intro-on{overflow:hidden;}
 // Icon — les pictogrammes de la bibliothèque, demandés par leur nom. Voir icon.md.
 // Dessins repris du site, sur une grille 24 × 24. Couleur : celle du texte autour.
 
-/** @typedef {'chevron-left'|'chevron-right'|'chevron-down'|'close'|'plus'|'menu'|'calendar'|'clock'|'play'|'view-cards'|'view-list'|'popcorn'|'reel'|'sparkles'|'festival'|'jeune_public'|'musique'|'monde'|'art'|'documentaire'|'patrimoine'|'rencontre'|'frisson'|'ticket'|'laurel'} IconName */
+/** @typedef {'chevron-left'|'chevron-right'|'chevron-down'|'close'|'plus'|'menu'|'calendar'|'clock'|'play'|'view-cards'|'view-list'|'view-grid'|'filter'|'popcorn'|'reel'|'sparkles'|'festival'|'jeune_public'|'musique'|'monde'|'art'|'documentaire'|'patrimoine'|'rencontre'|'frisson'|'ticket'|'laurel'} IconName */
 /**
  * @typedef {object} IconProps
  * @property {IconName} name
@@ -1409,6 +1429,8 @@ const ICONS = {
   play: '<path d="M7.5 4.5l13.5 7.5-13.5 7.5z" fill="currentColor"/>',
   'view-cards': '<rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/>',
   'view-list': '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  'view-grid': '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  filter: '<path d="M4 5h16l-6 7v5l-4 2v-7z"/>',
   popcorn: '<circle cx="8.5" cy="7.2" r="2.2"/><circle cx="12" cy="5.6" r="2.4"/><circle cx="15.5" cy="7.2" r="2.2"/><path d="M6.6 9.4L8 21h8l1.4-11.6M10 9.5V21M14 9.5V21"/>',
   reel: '<circle cx="11" cy="11" r="8.2"/><circle cx="11" cy="11" r="1.3"/><circle cx="11" cy="6.6" r="1.6"/><circle cx="11" cy="15.4" r="1.6"/><circle cx="6.6" cy="11" r="1.6"/><circle cx="15.4" cy="11" r="1.6"/><path d="M14 18.9h7"/>',
   sparkles: '<path d="M11 3.5c.5 4.3 2.9 6.7 7 7-4.1.3-6.5 2.7-7 7-.5-4.3-2.9-6.7-7-7 4.1-.3 6.5-2.7 7-7z"/><path d="M18.5 14.5c.2 1.6 1 2.4 2.5 2.6-1.5.2-2.3 1-2.5 2.6-.2-1.6-1-2.4-2.5-2.6 1.5-.2 2.3-1 2.5-2.6z"/>',
@@ -1616,21 +1638,23 @@ function EmptyState({ titre, message, icon = 'reel', action }) {
 
 /**
  * @typedef {{label: string, onclick: string, numero?: number}} MenuElement
- * @typedef {{label: string, variant?: 'or'|'contour'|'discret'} & ({icon?: IconName, iconEnd?: boolean, iconOnly?: false} | {icon: IconName, iconOnly: true, iconEnd?: never})} MenuBouton
+ * @typedef {{label: string, variant?: 'or'|'contour'|'discret'} & ({icon?: IconName, iconEnd?: boolean, iconOnly?: false, compact?: never} | {icon: IconName, iconOnly: true, iconEnd?: never, compact?: never} | {icon: IconName, compact: true, iconOnly?: false, iconEnd?: never})} MenuBouton
  * @typedef {object} MenuProps
  * @property {string} id  Unique dans la page.
  * @property {MenuBouton} bouton  Le bouton qui ouvre.
  * @property {[MenuElement, ...MenuElement[]]} elements
  * @property {number} [choisi]  Position (à partir de 0) du seul choix actuel.
+ * @property {boolean} [chevron]  Chevron après le texte : signale une liste. Absent quand le bouton est en icône seule.
  */
 
 /** @param {MenuProps} props  @returns {string} */
-function Menu({ id, bouton, elements, choisi }) {
+function Menu({ id, bouton, elements, choisi, chevron = false }) {
   /** @param {unknown} v */
   const txt = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const liste = `${txt(id)}-liste`;
   const ouvreur = Button(/** @type {ButtonProps} */ ({ ...bouton, attrs: { 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': `${id}-liste` } }))
-    .replace('<button ', `<button popovertarget="${liste}" `);
+    .replace('<button ', `<button popovertarget="${liste}" `)
+    .replace(/<\/span><\/button>$/, fin => (chevron ? `<span class="ui-menu-chevron">${Icon({ name: 'chevron-down' })}</span>` : '') + fin);
   const lignes = elements.map(({ label, onclick, numero }, i) =>
     `<button type="button" class="ui-menu-element"${i === choisi ? ' aria-current="true"' : ''} onclick="${txt(onclick)}">`
     + (numero === undefined ? '' : `<span class="ui-menu-numero" aria-hidden="true">${txt(numero)}</span>`)
@@ -2315,10 +2339,13 @@ function EventFilm({ titre, affiche, dates, etat, onclick, onErreur }) {
   </div>
 
   <div class="toolbar-wrap">
+    <div class="tb-cadre">
+    <span class="strip-arrow left hidden" id="tbArrowL"></span>
     <div class="toolbar" id="toolbar">
       <div class="tb-zone" id="tabZone"></div>
       <div class="tb-zone" id="dateGroup"></div>
       <div class="tb-zone" id="monthGroup"></div>
+      <div class="tb-zone tb-genre hidden" id="genreZone"></div>
       <div class="tb-zone" id="viewSeg"></div>
       <div class="range-wrap" id="rangeWrap"></div>
 
@@ -2332,6 +2359,8 @@ function EventFilm({ titre, affiche, dates, etat, onclick, onErreur }) {
         <div class="ev-type-seg" role="group" aria-label="Type d'évènement" id="evTypeSeg"></div>
         <span class="ev-type-arrow" id="evTypeArrowR"></span>
       </div>
+    </div>
+    <span class="strip-arrow right hidden" id="tbArrowR"></span>
     </div>
   </div>
 </div>
@@ -2590,9 +2619,29 @@ function toHeure(h) {
   return s.length >= 5 ? s.slice(0, 5) : s; // "11:15:00" → "11:15"
 }
 
+// La base mêle les genres d'OMDb (anglais) et de TMDB (français) : un seul
+// vocabulaire à l'affichage, sans toucher aux données. Une valeur vide écarte le
+// genre (« Short » est un format) ; un genre inconnu passe tel quel.
+const GENRES_FR = {
+  'Drama': 'Drame', 'Comedy': 'Comédie', 'Adventure': 'Aventure', 'Crime': 'Policier',
+  'Documentary': 'Documentaire', 'Family': 'Familial', 'Musical': 'Comédie musicale',
+  'Music': 'Musique', 'Biography': 'Biopic', 'Horror': 'Horreur', 'History': 'Histoire',
+  'Fantasy': 'Fantastique', 'War': 'Guerre', 'Sci-Fi': 'Science-fiction',
+  'Science Fiction': 'Science-fiction', 'Science-Fiction': 'Science-fiction',
+  'Mystery': 'Mystère', 'Short': '',
+};
+
+function genresFr(genres) {
+  return [...new Set((genres || []).map(g => GENRES_FR[g] ?? g).filter(Boolean))];
+}
+
+// « Comédie musicale » → « comedie-musicale », pour l'adresse.
+const genreSlug = g => g.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '-');
+
 function toFrontendFilm(f) {
   return {
     ...f,
+    genres:  genresFr(f.genres),
     note:    f.imdbRating ?? f.note ?? null,
     _poster: f.poster     ?? null,
     _backdrop: f.backdrop ?? null,
@@ -2888,7 +2937,8 @@ let _listScrollY = 0;
 let selDate  = (() => { const d=new Date(); d.setHours(0,0,0,0); return d; })();
 let filtreCinema = 'tous';
 let viewMode = 'jour';      // 'jour' (1J) | 'semaine' (7J)
-let compactView = false;    // false = détaillée, true = liste
+let compactView = false;    // false = liste (cartes), true = grille (lignes)
+let filtreGenre = null;     // null = tous les genres
 let currentTab = 'seances'; // 'seances' | 'events'
 
 const SHORT_CINEMA = {
@@ -2974,6 +3024,8 @@ function construireBarre() {
   const poser = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   poser('stripArrowL', Button({ label: 'Faire défiler les cinémas à gauche', icon: 'chevron-left', iconOnly: true, opaque: true }));
   poser('stripArrowR', Button({ label: 'Faire défiler les cinémas à droite', icon: 'chevron-right', iconOnly: true, opaque: true }));
+  poser('tbArrowL', Button({ label: 'Faire défiler la barre à gauche', icon: 'chevron-left', iconOnly: true, opaque: true }));
+  poser('tbArrowR', Button({ label: 'Faire défiler la barre à droite', icon: 'chevron-right', iconOnly: true, opaque: true }));
   poser('evTypeArrowL', Button({ label: 'Faire défiler les types à gauche', variant: 'discret', icon: 'chevron-left', iconOnly: true }));
   poser('evTypeArrowR', Button({ label: 'Faire défiler les types à droite', variant: 'discret', icon: 'chevron-right', iconOnly: true }));
   // Évènements : titres de l'écran, flèches de la sélection, passés et mois suivant.
@@ -2995,8 +3047,8 @@ function construireBarre() {
     { label: 'Évènements', icon: 'sparkles', onclick: "swTab('events')" },
   ] }));
   poser('viewSeg', SegmentedControl({ id: 'vueSeg', label: 'Type de vue', choisi: 0, compact: true, segments: [
-    { label: 'Détaillée', icon: 'view-cards', onclick: 'setCompactView(false)' },
-    { label: 'Liste', icon: 'view-list', onclick: 'setCompactView(true)' },
+    { label: 'Liste', icon: 'view-cards', onclick: 'setCompactView(false)' },
+    { label: 'Grille', icon: 'view-grid', onclick: 'setCompactView(true)' },
   ] }));
   poser('rangeWrap', SegmentedControl({ id: 'rangeSeg', label: 'Période', choisi: 0, segments: [
     { label: '1J', onclick: "setViewMode('jour')" },
@@ -3051,6 +3103,7 @@ function syncToolbar() {
   const isSeances = currentTab === 'seances';
   document.getElementById('dateGroup').classList.toggle('hidden', !isSeances);
   document.getElementById('viewSeg').classList.toggle('hidden', !isSeances);
+  dessinerGenre();
   // Les deux modes n'ont pas le même sélecteur temporel : slider 7 jours côté
   // Séances, sélecteur de mois côté Évènements. Le composant change avec le mode.
   document.getElementById('monthGroup').classList.toggle('hidden', isSeances);
@@ -3069,6 +3122,72 @@ function closeAbout() { document.getElementById('aboutOverlay').classList.add('h
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeAbout();
 });
+
+// ═══════════════════════════════════════════════════════════
+// FILTRE DE GENRE
+// ═══════════════════════════════════════════════════════════
+// Nombre de films par genre sur ce qui est à l'écran (jour ou semaine, cinéma).
+function compterGenres() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const dates = viewMode === 'semaine'
+    ? getWeekBounds(today).days.filter(d => d >= today)
+    : [selDate];
+  const films = new Map();
+  dates.forEach(d => getRowsForDate(allFilms, d, null).forEach(f => films.set(filmGroupKey(f), f.genres)));
+  const comptes = new Map();
+  films.forEach(genres => genres.forEach(g => comptes.set(g, (comptes.get(g) || 0) + 1)));
+  // le genre choisi reste proposé même quand le jour affiché n'en a aucun
+  if (filtreGenre && !comptes.has(filtreGenre)) comptes.set(filtreGenre, 0);
+  return [...comptes].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr'));
+}
+
+function dessinerGenre() {
+  const zone = document.getElementById('genreZone');
+  if (!zone) return;
+  const genres = currentTab === 'seances' ? compterGenres() : [];
+  // Aucun genre connu (fichier de secours) : pas de filtre vide.
+  zone.classList.toggle('hidden', !genres.length);
+  if (!genres.length) return;
+  // Redessiner à l'identique refermerait la liste ouverte.
+  const cle = JSON.stringify([filtreGenre, genres]);
+  if (zone.dataset.cle === cle) return;
+  zone.dataset.cle = cle;
+  dessinerMenu('genreZone', {
+    id: 'menuGenre',
+    bouton: { label: filtreGenre || 'Genre', variant: filtreGenre ? 'or' : 'discret', icon: 'filter', compact: true },
+    elements: /** @type {[MenuElement, ...MenuElement[]]} */ ([
+      { label: 'Tous les genres', onclick: 'setGenre(null)' },
+      ...genres.map(([g, n]) => ({ label: `${g} · ${n}`, onclick: `setGenre('${genreSlug(g)}')` })),
+    ]),
+    choisi: filtreGenre ? genres.findIndex(([g]) => g === filtreGenre) + 1 : 0,
+    chevron: !filtreGenre,   // au repos, rien d'autre ne dit que « Genre » ouvre une liste
+  });
+}
+
+// Le genre désigné par l'adresse, s'il existe dans le programme.
+function genreDepuisSlug(slug) {
+  if (!slug) return null;
+  for (const f of allFilms) {
+    const g = (f.genres || []).find(x => genreSlug(x) === slug);
+    if (g) return g;
+  }
+  return null;
+}
+
+function setGenre(slug) {
+  filtreGenre = genreDepuisSlug(slug);
+  dessinerGenre();
+  renderFilms(allFilms);
+  pushRoute();
+}
+
+// Liste vide : à cause du filtre de genre (avec une porte de sortie), ou pour de bon.
+function etatVide(titre, titreGenre) {
+  return filtreGenre
+    ? EmptyState({ titre: titreGenre,
+        action: { label: 'Voir tous les genres', onclick: 'setGenre(null)' } })
+    : EmptyState({ titre });
+}
 
 // ═══════════════════════════════════════════════════════════
 // DATE PILLS
@@ -3147,7 +3266,7 @@ function buildPills(films) {
 // ═══════════════════════════════════════════════════════════
 // RENDER HELPERS
 // ═══════════════════════════════════════════════════════════
-function getRowsForDate(films, displayDate) {
+function getRowsForDate(films, displayDate, genre = filtreGenre) {
   const today = new Date(); today.setHours(0,0,0,0);
   const isTod = sameDay(displayDate, today);
   let rows = films
@@ -3175,10 +3294,13 @@ function getRowsForDate(films, displayDate) {
         if (!m._cast && row._cast) m._cast = row._cast;
         if (!m._trailer && row._trailer) m._trailer = row._trailer;
         if (!m.note && row.note) m.note = row.note;
+        if (!m.genres.length && row.genres.length) m.genres = row.genres;
       }
     });
     rows = Object.values(merged);
   }
+  // Après la fusion : un film sans genre dans un cinéma peut en avoir dans un autre.
+  if (genre) rows = rows.filter(r => r.genres.includes(genre));
   if (isTod) {
     // Aujourd'hui : trier par proximité de la PROCHAINE séance (la plus proche
     // de l'heure courante en haut). Les films dont toutes les séances du jour
@@ -3237,7 +3359,8 @@ function renderFilmsStandard(films, displayDate, opts) {
   const rows = getRowsForDate(films, displayDate);
   const container = document.getElementById('filmList');
 
-  if (!rows.length && isTod && !forcedDate) {
+  // « terminées » seulement si la journée est vide sans filtre
+  if (!rows.length && isTod && !forcedDate && !getRowsForDate(films, displayDate, null).length) {
     const tomorrow = addDays(today, 1);
     const tomorrowLabel = tomorrow.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
 
@@ -3260,7 +3383,7 @@ function renderFilmsStandard(films, displayDate, opts) {
       displayDate.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
     document.getElementById('ctxCount').textContent = '0 séance';
     if (!append) {
-      container.innerHTML = EmptyState({ titre: 'Aucune séance programmée ce jour' });
+      container.innerHTML = etatVide('Aucune séance programmée ce jour', 'Aucun film de ce genre ce jour');
       container.classList.remove('hidden');
     }
     return;
@@ -3297,7 +3420,7 @@ function renderCompactList(films, displayDate) {
   const container = document.getElementById('compactList');
 
   if (!rows.length) {
-    container.innerHTML = EmptyState({ titre: 'Aucune séance programmée ce jour' });
+    container.innerHTML = etatVide('Aucune séance programmée ce jour', 'Aucun film de ce genre ce jour');
     container.classList.remove('compact-week','hidden');
     return;
   }
@@ -3351,7 +3474,7 @@ function renderFilmsWeek(films) {
     html += `<div class="week-day-section" id="day-${dKey(d)}">
       <div class="week-day-header${isTod?' today':''}">${dayLabel}</div>`;
     if (!rows.length) {
-      html += EmptyState({ titre: 'Aucune séance' });
+      html += etatVide('Aucune séance', 'Aucun film de ce genre');
     } else {
       const cardsHtml = rows.map(film => carteFilm(film, isTod)).join('');
       html += `<div class="week-day-films">${cardsHtml}</div>`;
@@ -3390,7 +3513,7 @@ function renderCompactWeek(films) {
     .concat(Object.keys(cinemaMap).filter(c => !cinemaOrder.includes(c)));
 
   if (!cinemas.length) {
-    container.innerHTML = EmptyState({ titre: 'Aucune séance cette semaine' });
+    container.innerHTML = etatVide('Aucune séance cette semaine', 'Aucun film de ce genre cette semaine');
     container.classList.remove('compact-week','hidden');
     return;
   }
@@ -3455,6 +3578,8 @@ function renderFilms(films) {
     filmListEl.classList.remove('hidden');
     return;
   }
+
+  dessinerGenre();
 
   const today = new Date(); today.setHours(0,0,0,0);
   if (viewMode === 'semaine') {
@@ -5506,7 +5631,8 @@ function serializeState() {
     if (evMois) p.set('mois', evMois);
     if (_openEventCle) p.set('ev', _openEventCle);
   } else {
-    if (compactView) p.set('vue', 'liste');
+    if (compactView) p.set('vue', 'grille');
+    if (filtreGenre) p.set('genre', genreSlug(filtreGenre));
     if (viewMode === 'semaine') p.set('periode', '7j');
     const today = new Date(); today.setHours(0,0,0,0);
     if (!sameDay(selDate, today)) p.set('jour', dKey(selDate));
@@ -5548,7 +5674,8 @@ function applyState(hash) {
       evSelIdx = 0;
       renderEvents();
     } else {
-      compactView = p.get('vue') === 'liste';
+      compactView = ['grille', 'liste'].includes(p.get('vue'));   // « liste » : liens déjà partagés
+      filtreGenre = genreDepuisSlug(p.get('genre'));
       viewMode = p.get('periode') === '7j' ? 'semaine' : 'jour';
       const jour = p.get('jour');
       const today = new Date(); today.setHours(0,0,0,0);
@@ -5632,10 +5759,15 @@ function initNavScroll() {
   const shell = document.getElementById('navShell');
   let lastY = window.scrollY;
   let accum = 0; // distance cumulée dans la même direction (anti-tremblement)
-  const replier = () => ['tabSeg', 'vueSeg'].forEach(id => {
-    const seg = document.getElementById(id);
-    if (seg) replierSegments(seg, shell.classList.contains('compact'));
-  });
+  const replier = () => {
+    const compact = shell.classList.contains('compact');
+    ['tabSeg', 'vueSeg'].forEach(id => {
+      const seg = document.getElementById(id);
+      if (seg) replierSegments(seg, compact);
+    });
+    // Le bouton de genre n'est pas un segment : il passe en icône avec eux.
+    document.getElementById('genreZone')?.classList.toggle('is-replie', compact);
+  };
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
     const dy = y - lastY;
@@ -5656,6 +5788,13 @@ function initCinemaStrip() {
   window._updateStripArrows = initStrip('cinemaBar', 'stripArrowL', 'stripArrowR');
   // Filtre par type : même composant, mêmes flèches, mêmes paramètres.
   window._updateTypeArrows = initStrip('evTypeSeg', 'evTypeArrowL', 'evTypeArrowR');
+  // La barre entière, quand elle déborde (ordinateur étroit).
+  const majBarre = initStrip('toolbar', 'tbArrowL', 'tbArrowR');
+  // Ses groupes changent de largeur sans redimensionnement (vue, repli, genre choisi).
+  if (window.ResizeObserver) {
+    const suivi = new ResizeObserver(majBarre);
+    document.querySelectorAll('#toolbar, #toolbar > *').forEach(el => suivi.observe(el));
+  }
 }
 
 // Barre horizontale élastique : défilement, flèches conditionnelles (masquées

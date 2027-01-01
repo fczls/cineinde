@@ -184,9 +184,29 @@ function toHeure(h) {
   return s.length >= 5 ? s.slice(0, 5) : s; // "11:15:00" → "11:15"
 }
 
+// La base mêle les genres d'OMDb (anglais) et de TMDB (français) : un seul
+// vocabulaire à l'affichage, sans toucher aux données. Une valeur vide écarte le
+// genre (« Short » est un format) ; un genre inconnu passe tel quel.
+const GENRES_FR = {
+  'Drama': 'Drame', 'Comedy': 'Comédie', 'Adventure': 'Aventure', 'Crime': 'Policier',
+  'Documentary': 'Documentaire', 'Family': 'Familial', 'Musical': 'Comédie musicale',
+  'Music': 'Musique', 'Biography': 'Biopic', 'Horror': 'Horreur', 'History': 'Histoire',
+  'Fantasy': 'Fantastique', 'War': 'Guerre', 'Sci-Fi': 'Science-fiction',
+  'Science Fiction': 'Science-fiction', 'Science-Fiction': 'Science-fiction',
+  'Mystery': 'Mystère', 'Short': '',
+};
+
+function genresFr(genres) {
+  return [...new Set((genres || []).map(g => GENRES_FR[g] ?? g).filter(Boolean))];
+}
+
+// « Comédie musicale » → « comedie-musicale », pour l'adresse.
+const genreSlug = g => g.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '-');
+
 function toFrontendFilm(f) {
   return {
     ...f,
+    genres:  genresFr(f.genres),
     note:    f.imdbRating ?? f.note ?? null,
     _poster: f.poster     ?? null,
     _backdrop: f.backdrop ?? null,
@@ -482,7 +502,8 @@ let _listScrollY = 0;
 let selDate  = (() => { const d=new Date(); d.setHours(0,0,0,0); return d; })();
 let filtreCinema = 'tous';
 let viewMode = 'jour';      // 'jour' (1J) | 'semaine' (7J)
-let compactView = false;    // false = détaillée, true = liste
+let compactView = false;    // false = liste (cartes), true = grille (lignes)
+let filtreGenre = null;     // null = tous les genres
 let currentTab = 'seances'; // 'seances' | 'events'
 
 const SHORT_CINEMA = {
@@ -568,6 +589,8 @@ function construireBarre() {
   const poser = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   poser('stripArrowL', Button({ label: 'Faire défiler les cinémas à gauche', icon: 'chevron-left', iconOnly: true, opaque: true }));
   poser('stripArrowR', Button({ label: 'Faire défiler les cinémas à droite', icon: 'chevron-right', iconOnly: true, opaque: true }));
+  poser('tbArrowL', Button({ label: 'Faire défiler la barre à gauche', icon: 'chevron-left', iconOnly: true, opaque: true }));
+  poser('tbArrowR', Button({ label: 'Faire défiler la barre à droite', icon: 'chevron-right', iconOnly: true, opaque: true }));
   poser('evTypeArrowL', Button({ label: 'Faire défiler les types à gauche', variant: 'discret', icon: 'chevron-left', iconOnly: true }));
   poser('evTypeArrowR', Button({ label: 'Faire défiler les types à droite', variant: 'discret', icon: 'chevron-right', iconOnly: true }));
   // Évènements : titres de l'écran, flèches de la sélection, passés et mois suivant.
@@ -589,8 +612,8 @@ function construireBarre() {
     { label: 'Évènements', icon: 'sparkles', onclick: "swTab('events')" },
   ] }));
   poser('viewSeg', SegmentedControl({ id: 'vueSeg', label: 'Type de vue', choisi: 0, compact: true, segments: [
-    { label: 'Détaillée', icon: 'view-cards', onclick: 'setCompactView(false)' },
-    { label: 'Liste', icon: 'view-list', onclick: 'setCompactView(true)' },
+    { label: 'Liste', icon: 'view-cards', onclick: 'setCompactView(false)' },
+    { label: 'Grille', icon: 'view-grid', onclick: 'setCompactView(true)' },
   ] }));
   poser('rangeWrap', SegmentedControl({ id: 'rangeSeg', label: 'Période', choisi: 0, segments: [
     { label: '1J', onclick: "setViewMode('jour')" },
@@ -645,6 +668,7 @@ function syncToolbar() {
   const isSeances = currentTab === 'seances';
   document.getElementById('dateGroup').classList.toggle('hidden', !isSeances);
   document.getElementById('viewSeg').classList.toggle('hidden', !isSeances);
+  dessinerGenre();
   // Les deux modes n'ont pas le même sélecteur temporel : slider 7 jours côté
   // Séances, sélecteur de mois côté Évènements. Le composant change avec le mode.
   document.getElementById('monthGroup').classList.toggle('hidden', isSeances);
@@ -663,6 +687,72 @@ function closeAbout() { document.getElementById('aboutOverlay').classList.add('h
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeAbout();
 });
+
+// ═══════════════════════════════════════════════════════════
+// FILTRE DE GENRE
+// ═══════════════════════════════════════════════════════════
+// Nombre de films par genre sur ce qui est à l'écran (jour ou semaine, cinéma).
+function compterGenres() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const dates = viewMode === 'semaine'
+    ? getWeekBounds(today).days.filter(d => d >= today)
+    : [selDate];
+  const films = new Map();
+  dates.forEach(d => getRowsForDate(allFilms, d, null).forEach(f => films.set(filmGroupKey(f), f.genres)));
+  const comptes = new Map();
+  films.forEach(genres => genres.forEach(g => comptes.set(g, (comptes.get(g) || 0) + 1)));
+  // le genre choisi reste proposé même quand le jour affiché n'en a aucun
+  if (filtreGenre && !comptes.has(filtreGenre)) comptes.set(filtreGenre, 0);
+  return [...comptes].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], 'fr'));
+}
+
+function dessinerGenre() {
+  const zone = document.getElementById('genreZone');
+  if (!zone) return;
+  const genres = currentTab === 'seances' ? compterGenres() : [];
+  // Aucun genre connu (fichier de secours) : pas de filtre vide.
+  zone.classList.toggle('hidden', !genres.length);
+  if (!genres.length) return;
+  // Redessiner à l'identique refermerait la liste ouverte.
+  const cle = JSON.stringify([filtreGenre, genres]);
+  if (zone.dataset.cle === cle) return;
+  zone.dataset.cle = cle;
+  dessinerMenu('genreZone', {
+    id: 'menuGenre',
+    bouton: { label: filtreGenre || 'Genre', variant: filtreGenre ? 'or' : 'discret', icon: 'filter', compact: true },
+    elements: /** @type {[MenuElement, ...MenuElement[]]} */ ([
+      { label: 'Tous les genres', onclick: 'setGenre(null)' },
+      ...genres.map(([g, n]) => ({ label: `${g} · ${n}`, onclick: `setGenre('${genreSlug(g)}')` })),
+    ]),
+    choisi: filtreGenre ? genres.findIndex(([g]) => g === filtreGenre) + 1 : 0,
+    chevron: !filtreGenre,   // au repos, rien d'autre ne dit que « Genre » ouvre une liste
+  });
+}
+
+// Le genre désigné par l'adresse, s'il existe dans le programme.
+function genreDepuisSlug(slug) {
+  if (!slug) return null;
+  for (const f of allFilms) {
+    const g = (f.genres || []).find(x => genreSlug(x) === slug);
+    if (g) return g;
+  }
+  return null;
+}
+
+function setGenre(slug) {
+  filtreGenre = genreDepuisSlug(slug);
+  dessinerGenre();
+  renderFilms(allFilms);
+  pushRoute();
+}
+
+// Liste vide : à cause du filtre de genre (avec une porte de sortie), ou pour de bon.
+function etatVide(titre, titreGenre) {
+  return filtreGenre
+    ? EmptyState({ titre: titreGenre,
+        action: { label: 'Voir tous les genres', onclick: 'setGenre(null)' } })
+    : EmptyState({ titre });
+}
 
 // ═══════════════════════════════════════════════════════════
 // DATE PILLS
@@ -741,7 +831,7 @@ function buildPills(films) {
 // ═══════════════════════════════════════════════════════════
 // RENDER HELPERS
 // ═══════════════════════════════════════════════════════════
-function getRowsForDate(films, displayDate) {
+function getRowsForDate(films, displayDate, genre = filtreGenre) {
   const today = new Date(); today.setHours(0,0,0,0);
   const isTod = sameDay(displayDate, today);
   let rows = films
@@ -769,10 +859,13 @@ function getRowsForDate(films, displayDate) {
         if (!m._cast && row._cast) m._cast = row._cast;
         if (!m._trailer && row._trailer) m._trailer = row._trailer;
         if (!m.note && row.note) m.note = row.note;
+        if (!m.genres.length && row.genres.length) m.genres = row.genres;
       }
     });
     rows = Object.values(merged);
   }
+  // Après la fusion : un film sans genre dans un cinéma peut en avoir dans un autre.
+  if (genre) rows = rows.filter(r => r.genres.includes(genre));
   if (isTod) {
     // Aujourd'hui : trier par proximité de la PROCHAINE séance (la plus proche
     // de l'heure courante en haut). Les films dont toutes les séances du jour
@@ -831,7 +924,8 @@ function renderFilmsStandard(films, displayDate, opts) {
   const rows = getRowsForDate(films, displayDate);
   const container = document.getElementById('filmList');
 
-  if (!rows.length && isTod && !forcedDate) {
+  // « terminées » seulement si la journée est vide sans filtre
+  if (!rows.length && isTod && !forcedDate && !getRowsForDate(films, displayDate, null).length) {
     const tomorrow = addDays(today, 1);
     const tomorrowLabel = tomorrow.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
 
@@ -854,7 +948,7 @@ function renderFilmsStandard(films, displayDate, opts) {
       displayDate.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
     document.getElementById('ctxCount').textContent = '0 séance';
     if (!append) {
-      container.innerHTML = EmptyState({ titre: 'Aucune séance programmée ce jour' });
+      container.innerHTML = etatVide('Aucune séance programmée ce jour', 'Aucun film de ce genre ce jour');
       container.classList.remove('hidden');
     }
     return;
@@ -891,7 +985,7 @@ function renderCompactList(films, displayDate) {
   const container = document.getElementById('compactList');
 
   if (!rows.length) {
-    container.innerHTML = EmptyState({ titre: 'Aucune séance programmée ce jour' });
+    container.innerHTML = etatVide('Aucune séance programmée ce jour', 'Aucun film de ce genre ce jour');
     container.classList.remove('compact-week','hidden');
     return;
   }
@@ -945,7 +1039,7 @@ function renderFilmsWeek(films) {
     html += `<div class="week-day-section" id="day-${dKey(d)}">
       <div class="week-day-header${isTod?' today':''}">${dayLabel}</div>`;
     if (!rows.length) {
-      html += EmptyState({ titre: 'Aucune séance' });
+      html += etatVide('Aucune séance', 'Aucun film de ce genre');
     } else {
       const cardsHtml = rows.map(film => carteFilm(film, isTod)).join('');
       html += `<div class="week-day-films">${cardsHtml}</div>`;
@@ -984,7 +1078,7 @@ function renderCompactWeek(films) {
     .concat(Object.keys(cinemaMap).filter(c => !cinemaOrder.includes(c)));
 
   if (!cinemas.length) {
-    container.innerHTML = EmptyState({ titre: 'Aucune séance cette semaine' });
+    container.innerHTML = etatVide('Aucune séance cette semaine', 'Aucun film de ce genre cette semaine');
     container.classList.remove('compact-week','hidden');
     return;
   }
@@ -1049,6 +1143,8 @@ function renderFilms(films) {
     filmListEl.classList.remove('hidden');
     return;
   }
+
+  dessinerGenre();
 
   const today = new Date(); today.setHours(0,0,0,0);
   if (viewMode === 'semaine') {
@@ -3100,7 +3196,8 @@ function serializeState() {
     if (evMois) p.set('mois', evMois);
     if (_openEventCle) p.set('ev', _openEventCle);
   } else {
-    if (compactView) p.set('vue', 'liste');
+    if (compactView) p.set('vue', 'grille');
+    if (filtreGenre) p.set('genre', genreSlug(filtreGenre));
     if (viewMode === 'semaine') p.set('periode', '7j');
     const today = new Date(); today.setHours(0,0,0,0);
     if (!sameDay(selDate, today)) p.set('jour', dKey(selDate));
@@ -3142,7 +3239,8 @@ function applyState(hash) {
       evSelIdx = 0;
       renderEvents();
     } else {
-      compactView = p.get('vue') === 'liste';
+      compactView = ['grille', 'liste'].includes(p.get('vue'));   // « liste » : liens déjà partagés
+      filtreGenre = genreDepuisSlug(p.get('genre'));
       viewMode = p.get('periode') === '7j' ? 'semaine' : 'jour';
       const jour = p.get('jour');
       const today = new Date(); today.setHours(0,0,0,0);
@@ -3226,10 +3324,15 @@ function initNavScroll() {
   const shell = document.getElementById('navShell');
   let lastY = window.scrollY;
   let accum = 0; // distance cumulée dans la même direction (anti-tremblement)
-  const replier = () => ['tabSeg', 'vueSeg'].forEach(id => {
-    const seg = document.getElementById(id);
-    if (seg) replierSegments(seg, shell.classList.contains('compact'));
-  });
+  const replier = () => {
+    const compact = shell.classList.contains('compact');
+    ['tabSeg', 'vueSeg'].forEach(id => {
+      const seg = document.getElementById(id);
+      if (seg) replierSegments(seg, compact);
+    });
+    // Le bouton de genre n'est pas un segment : il passe en icône avec eux.
+    document.getElementById('genreZone')?.classList.toggle('is-replie', compact);
+  };
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
     const dy = y - lastY;
@@ -3250,6 +3353,13 @@ function initCinemaStrip() {
   window._updateStripArrows = initStrip('cinemaBar', 'stripArrowL', 'stripArrowR');
   // Filtre par type : même composant, mêmes flèches, mêmes paramètres.
   window._updateTypeArrows = initStrip('evTypeSeg', 'evTypeArrowL', 'evTypeArrowR');
+  // La barre entière, quand elle déborde (ordinateur étroit).
+  const majBarre = initStrip('toolbar', 'tbArrowL', 'tbArrowR');
+  // Ses groupes changent de largeur sans redimensionnement (vue, repli, genre choisi).
+  if (window.ResizeObserver) {
+    const suivi = new ResizeObserver(majBarre);
+    document.querySelectorAll('#toolbar, #toolbar > *').forEach(el => suivi.observe(el));
+  }
 }
 
 // Barre horizontale élastique : défilement, flèches conditionnelles (masquées

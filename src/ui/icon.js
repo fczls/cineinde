@@ -1,7 +1,7 @@
 // Icon — les pictogrammes de la bibliothèque, demandés par leur nom. Voir icon.md.
 // Dessins repris du site, sur une grille 24 × 24. Couleur : celle du texte autour.
 
-/** @typedef {'chevron-left'|'chevron-right'|'chevron-down'|'close'|'plus'|'menu'|'calendar'|'clock'|'play'|'view-cards'|'view-list'|'popcorn'|'reel'|'sparkles'|'festival'|'jeune_public'|'musique'|'monde'|'art'|'documentaire'|'patrimoine'|'rencontre'|'frisson'|'ticket'|'laurel'} IconName */
+/** @typedef {'chevron-left'|'chevron-right'|'chevron-down'|'close'|'plus'|'menu'|'calendar'|'clock'|'play'|'view-cards'|'view-list'|'view-grid'|'filter'|'popcorn'|'reel'|'sparkles'|'festival'|'jeune_public'|'musique'|'monde'|'art'|'documentaire'|'patrimoine'|'rencontre'|'frisson'|'ticket'|'laurel'} IconName */
 /**
  * @typedef {object} IconProps
  * @property {IconName} name
@@ -22,6 +22,8 @@ const ICONS = {
   play: '<path d="M7.5 4.5l13.5 7.5-13.5 7.5z" fill="currentColor"/>',
   'view-cards': '<rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/>',
   'view-list': '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  'view-grid': '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  filter: '<path d="M4 5h16l-6 7v5l-4 2v-7z"/>',
   popcorn: '<circle cx="8.5" cy="7.2" r="2.2"/><circle cx="12" cy="5.6" r="2.4"/><circle cx="15.5" cy="7.2" r="2.2"/><path d="M6.6 9.4L8 21h8l1.4-11.6M10 9.5V21M14 9.5V21"/>',
   reel: '<circle cx="11" cy="11" r="8.2"/><circle cx="11" cy="11" r="1.3"/><circle cx="11" cy="6.6" r="1.6"/><circle cx="11" cy="15.4" r="1.6"/><circle cx="6.6" cy="11" r="1.6"/><circle cx="15.4" cy="11" r="1.6"/><path d="M14 18.9h7"/>',
   sparkles: '<path d="M11 3.5c.5 4.3 2.9 6.7 7 7-4.1.3-6.5 2.7-7 7-.5-4.3-2.9-6.7-7-7 4.1-.3 6.5-2.7 7-7z"/><path d="M18.5 14.5c.2 1.6 1 2.4 2.5 2.6-1.5.2-2.3 1-2.5 2.6-.2-1.6-1-2.4-2.5-2.6 1.5-.2 2.3-1 2.5-2.6z"/>',

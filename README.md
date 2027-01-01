@@ -8,7 +8,7 @@ Site programme des cinémas Le Comoedia et Cinémas Lumière (Terreaux, Bellecou
 
 | Composant | Description |
 |-----------|-------------|
-| **Frontend** | `index.html` — programme (navigation flottante, vues Détaillée/Liste & 1J/7J) et **onglet Évènements** (résumé du mois, sélection, programmation mensuelle, détail) ; routing par URL ; charge Supabase (source principale), fallback `programme.json` |
+| **Frontend** | `index.html` — programme (navigation flottante, vues Liste/Grille & 1J/7J, filtres cinéma et genre) et **onglet Évènements** (résumé du mois, sélection, programmation mensuelle, détail) ; routing par URL ; charge Supabase (source principale), fallback `programme.json` |
 | **Scraper** | `scraper.py` — scrape Comoedia (site, PDF en secours) + Lumière + Zola (séances) et Comoedia + Lumière (évènements), produit `programme.json` et upsert Supabase |
 | **Base de données** | Supabase (PostgreSQL) — source principale du frontend |
 | **CI** | GitHub Actions — scraper un jour sur deux (20h UTC) |

@@ -39,6 +39,7 @@ Ces préfixes existent déjà dans le code et forment le vocabulaire officiel. *
 | `cw-` | Grille de la semaine | `.cw-grid`, `.cw-times` |
 | `d-` | Panneau de détail | `.d-hero`, `.d-synopsis` |
 | `ev-` | Événement | `.ev-date`, `.ev-desc` |
+| `tb-` | Groupe de la barre | `.tb-zone`, `.tb-genre` |
 | `nav-` | En-tête / barre flottante | `.nav-shell` |
 | `resa-` | Réservation (deep-link au survol) | `.resa-tkt` |
 
@@ -128,7 +129,8 @@ Les cartes viennent de la bibliothèque : contrat dans [`filmCard.md`](../src/ui
 ### Barre et navigation — `Button`, `SegmentedControl`, `Stepper`, `Menu`
 
 - **Filtre cinéma** : `Button` `lg`, `pressed`, `pressedStyle: 'plein'` (un seul actif). Sous 820 px, un `Menu`.
-- **Séances / Évènements, Détaillée / Liste** : `SegmentedControl` `compact` ; au défilement, `replierSegments`. **1J / 7J** : `SegmentedControl`.
+- **Genre** (onglet Séances) : `Menu` à choix unique, bouton `compact`, `discret` au repos et `or` quand un genre est choisi, avec un chevron au repos ; piste `.tb-genre`. La liste porte le nombre de films du jour ou de la semaine. Le filtre s'applique dans `getRowsForDate`.
+- **Séances / Évènements, Liste / Grille** (dans le code : `compactView` faux / vrai) : `SegmentedControl` `compact` ; au défilement, `replierSegments`. **1J / 7J** : `SegmentedControl`.
 - **Jour et mois** : `Stepper`, mis à jour par `changerStepper` ; la liste n'est redessinée que si elle change.
 - **Do** : changer le choix actif avec `activerChoix` (`app.js`), jamais par une classe.
 
@@ -162,7 +164,7 @@ Le préfixe couvre **tout l'onglet Évènements**, des deux niveaux. Réécrit l
 ### Composants complexes *(doc-only — pas rendus isolés)*
 
 - **Barre de nav — `.nav-shell`** : `position:fixed`, logo qui rétrécit au scroll (`.scrolled`, animé en `transform`). Dépend du scroll.
-- **Barre — `.toolbar`, `.tb-zone`** : au scroll, textes → icônes et la barre perd son air haut et bas. Dépend du scroll + JS.
+- **Barre — `.tb-cadre`, `.toolbar`, `.tb-zone`** : sur ordinateur, une barre trop large défile sous des flèches (`initStrip`). au scroll, textes → icônes et la barre perd son air haut et bas. Dépend du scroll + JS.
 - **Grille semaine — `cw-`** : tableau films × jours ; dédup d'affichage ; deep-link **par séance** (invariant I5/contrat C3). Dépend des données.
 
 - **Fenêtre « À propos »** et **grille semaine** : pas de composant, par décision. Les tokens sont posés dans `components.css` ; la croix de la fenêtre est un `Button`.
