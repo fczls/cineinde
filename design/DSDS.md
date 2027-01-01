@@ -39,7 +39,7 @@ Ces préfixes existent déjà dans le code et forment le vocabulaire officiel. *
 | `cw-` | Grille de la semaine | `.cw-grid`, `.cw-times` |
 | `d-` | Panneau de détail | `.d-hero`, `.d-synopsis` |
 | `ev-` | Événement | `.ev-date`, `.ev-desc` |
-| `tb-` | Groupe de la barre | `.tb-zone`, `.tb-genre` |
+| `tb-` | Groupe de la barre | `.tb-zone`, `.tb-cadre` |
 | `nav-` | En-tête / barre flottante | `.nav-shell` |
 | `resa-` | Réservation (deep-link au survol) | `.resa-tkt` |
 
@@ -129,7 +129,7 @@ Les cartes viennent de la bibliothèque : contrat dans [`filmCard.md`](../src/ui
 ### Barre et navigation — `Button`, `SegmentedControl`, `Stepper`, `Menu`
 
 - **Filtre cinéma** : `Button` `lg`, `pressed`, `pressedStyle: 'plein'` (un seul actif). Sous 820 px, un `Menu`.
-- **Genre** (onglet Séances) : `Menu` à choix unique, bouton `compact`, `discret` au repos et `or` quand un genre est choisi, avec un chevron au repos ; piste `.tb-genre`. La liste porte le nombre de films du jour ou de la semaine. Le filtre s'applique dans `getRowsForDate`.
+- **Genre** (onglet Séances) : `Menu` à choix unique, bouton `compact`, `discret` au repos et `or` quand un genre est choisi, avec un chevron au repos (`suffixIcon`) ; posé sur `.ui-piste`. La liste porte le nombre de films du jour ou de la semaine. Le filtre s'applique dans `getRowsForDate`.
 - **Séances / Évènements, Liste / Grille** (dans le code : `compactView` faux / vrai) : `SegmentedControl` `compact` ; au défilement, `replierSegments`. **1J / 7J** : `SegmentedControl`.
 - **Jour et mois** : `Stepper`, mis à jour par `changerStepper` ; la liste n'est redessinée que si elle change.
 - **Do** : changer le choix actif avec `activerChoix` (`app.js`), jamais par une classe.
@@ -203,3 +203,27 @@ dimensions, typographie et opacité sans token, et éléments natifs `<button>`,
 L'existant est toléré : son compte, par fichier et par écart, est dans `design/check_tokens_reference.json`.
 Au-delà, le contrôle échoue. Après une migration, réenregistrer (`--ref`, avec accord) pour que le compte ne
 puisse que baisser. Non jugés : `design/lab/`, `tests/`, les pages générées, les liens `<a>`.
+
+## 5. Redondances
+
+Une chose s'écrit à un seul endroit. Avant d'ajouter une fonction, un bloc de style ou un dessin,
+chercher s'il existe.
+
+| Quoi | Où il vit | Ne pas |
+|---|---|---|
+| Composant d'interface | `src/ui/` | le refaire à la main dans le site |
+| Dessin d'icône | `src/ui/icon.js` | recopier un tracé SVG ailleurs |
+| Repli en icône, piste | `button.css` (`.is-replie`, `.ui-piste`) | réécrire ces règles dans un autre composant |
+| Fonction utilitaire | une seule définition, importée ou chargée avant | la recopier « parce qu'elle est courte » |
+| Liste de valeurs métier (cinémas, genres) | une seule table, les autres s'en déduisent | tenir deux listes à jour à la main |
+| Fusion ou filtrage de films | une fonction | répéter la règle à chaque écran |
+
+- **Au deuxième usage, on factorise** ; pas avant : une abstraction pour un seul appelant est aussi une dette.
+- **Code remplacé = code supprimé**, dans le même commit.
+- Une répétition voulue (media query et classe qui disent la même chose) se signale par un commentaire et
+  s'inscrit dans la référence, avec l'accord de Fabien.
+
+`python3 design/check_redondances.py` signale tout ce qui s'ajoute à l'existant
+(`design/check_redondances_reference.json`). Le hook `pre-commit` l'affiche **sans bloquer**.
+`--tout` liste la dette connue ; `--ref` la réenregistre, avec l'accord de Fabien.
+

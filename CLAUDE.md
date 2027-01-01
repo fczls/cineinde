@@ -78,6 +78,12 @@ le lance après chaque édition et renvoie les violations — les corriger avant
 chaque commit (`.githooks/pre-commit`, même `core.hooksPath` que plus haut) et sur chaque pull request
 (`.github/workflows/controles.yml`, qui lance aussi les types, les tests et les parcours). Pas de `git commit --no-verify` sans accord.
 
+## Pas de redondance
+
+- Chercher avant d'écrire : une fonction, un style, un dessin ou une liste métier ne s'écrit qu'à un endroit.
+- Après une modification de code : `python3 design/check_redondances.py`. Corriger ce qui est nouveau, ou dire
+  pourquoi la répétition est voulue. Détail : `design/DSDS.md` §5. Pas de `--ref` sans accord.
+
 ## Galerie
 
 `design.html` = référence vivante des tokens (valeurs + notes d'usage), régénérée par `build_ui.py`.

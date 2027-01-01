@@ -106,6 +106,22 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
     await n.attendreTexte(DEUX, LISTE);
   });
 
+  test('genre : le filtre, la liste vide et l’adresse', async () => {
+    await n.aller(PAGE);
+    await n.attendreTexte(JOUR, LISTE);
+    await n.cliquer('Genre', BARRE);
+    await n.cliquer('Comédie · 1', BARRE);
+    await n.attendre(`!document.querySelector('.main').innerText.includes(${JSON.stringify(DEUX)})`, 'les autres genres retirés');
+    await n.attendreTexte(JOUR, LISTE);
+    await n.attendre(`location.hash.includes('genre=comedie')`, 'le genre dans l’adresse');
+    // demain, aucune comédie : un message et une porte de sortie
+    await n.cliquer('Jour suivant', BARRE);
+    await n.attendreTexte('Aucun film de ce genre ce jour', LISTE);
+    await n.cliquer('Voir tous les genres', LISTE);
+    await n.attendreTexte(DEMAIN, LISTE);
+    await n.attendre(`!location.hash.includes('genre=')`, 'le genre retiré de l’adresse');
+  });
+
   test('vue : la semaine montre aussi les séances de demain', async () => {
     await n.aller(PAGE);
     await n.cliquer('Grille', BARRE);

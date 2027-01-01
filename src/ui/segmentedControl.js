@@ -19,7 +19,7 @@ function SegmentedControl({ label, choisi, id, compact = false, segments }) {
   const choix = /** @type {SegmentLibre[]} */ (segments).map(({ label: nom, onclick, icon, disabled }, i) =>
     Button(/** @type {ButtonProps} */ ({ label: nom, onclick, icon, disabled, compact, variant: 'discret', pressed: i === choisi,
       iconSize: icon ? 'md' : undefined }))).join('');
-  return `<div class="ui-seg" role="group" aria-label="${txt(label)}"${id ? ` id="${txt(id)}"` : ''}>${choix}</div>`;
+  return `<div class="ui-seg ui-piste" role="group" aria-label="${txt(label)}"${id ? ` id="${txt(id)}"` : ''}>${choix}</div>`;
 }
 
 // ── Mouvement ── API d'animation du navigateur, sur transform et opacity seulement.
@@ -55,7 +55,7 @@ function replierSegments(seg, replie) {
   const voulu = replie ? 'oui' : 'non';
   if ((seg.dataset.replie ?? 'non') === voulu) return;
   seg.dataset.replie = voulu;
-  const changer = () => seg.classList.toggle('ui-seg--replie', seg.dataset.replie === 'oui');
+  const changer = () => seg.classList.toggle('is-replie', seg.dataset.replie === 'oui');
   if (!segAnimable(seg)) { changer(); return; }
   const contenus = segChoix(seg).map(b => /** @type {HTMLElement} */ (b.querySelector('.ui-btn-content')));
   const sorties = contenus.map(c => c.animate({ opacity: [1, 0] }, { duration: 100, fill: 'forwards' }));

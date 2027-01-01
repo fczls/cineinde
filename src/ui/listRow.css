@@ -1,6 +1,6 @@
 /* ListRow — la ligne de la vue liste. La colonne du milieu laisse la place à l'affiche que la page montre au survol. */
 .ui-row{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr);align-items:center;box-sizing:border-box;width:100%;margin:0;padding:var(--size-md) 0;
-  background:none;border:0;border-bottom:1px solid var(--border);font-family:var(--font-body);line-height:var(--lh-base);color:var(--text);text-align:left;cursor:pointer;transition:background .15s;}
+  background:none;border:0;border-bottom:1px solid var(--border);font-family:var(--font-body);line-height:var(--lh-base);color:var(--text);text-align:left;cursor:pointer;transition:background var(--duration-fast);}
 .ui-row:last-child{border-bottom-color:transparent;}
 .ui-row:hover{background:var(--overlay-sm);}
 .ui-row:focus-visible{outline:2px solid var(--gold);}

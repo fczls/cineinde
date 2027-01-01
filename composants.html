@@ -544,7 +544,7 @@
   const demo = sel => /** @type {HTMLElement} */ (document.querySelector(sel));
   Object.assign(window, {
     demoVue: liste => afficherSegments(demo('#demo-periode'), liste),
-    demoRepli: () => { const s = demo('#demo-vue'); replierSegments(s, !s.classList.contains('ui-seg--replie')); },
+    demoRepli: () => { const s = demo('#demo-vue'); replierSegments(s, !s.classList.contains('is-replie')); },
   });
   id('segmentedcontrol-contexte').innerHTML = `<div class="rang"><div class="rang-items">`
     + SegmentedControl({ id: 'demo-vue', label: 'Type de vue', choisi: 0, compact: true, segments: [
@@ -604,7 +604,11 @@
   // ── Page Menu ──
   id('menu-cas').innerHTML = `<div class="rang"><div class="rang-items">` + Menu({ id: 'ex-jours', bouton: { label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true },
     elements: [{ label: "Aujourd'hui", numero: 31, onclick: '' }, { label: 'vendredi 1 janvier', numero: 1, onclick: '' }, { label: 'samedi 2 janvier', numero: 2, onclick: '' }], choisi: 0 })
-    + Menu({ id: 'ex-actions', bouton: { label: 'Menu', icon: 'menu', iconOnly: true }, elements: [{ label: 'À propos', onclick: '' }] }) + '</div></div>';
+    + Menu({ id: 'ex-actions', bouton: { label: 'Menu', icon: 'menu', iconOnly: true }, elements: [{ label: 'À propos', onclick: '' }] })
+    // `compact` : texte et chevron sur grand écran, icône seule sur téléphone ou sous `.is-replie`.
+    + Menu({ id: 'ex-genre', bouton: { label: 'Genre', variant: 'discret', icon: 'filter', compact: true, suffixIcon: 'chevron-down' }, elements: [{ label: 'Tous les genres', onclick: '' }], choisi: 0 })
+    + '<span class="is-replie">' + Menu({ id: 'ex-genre-replie', bouton: { label: 'Genre', variant: 'discret', icon: 'filter', compact: true, suffixIcon: 'chevron-down' }, elements: [{ label: 'Tous les genres', onclick: '' }], choisi: 0 }) + '</span>'
+    + '</div></div>';
   id('apercu-menu').innerHTML = Button({ label: 'AUJ 31', variant: 'or', icon: 'calendar', iconEnd: true });
 
   // ── Anatomie et mesures : positions relevées sur le bouton affiché ──

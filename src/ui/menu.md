@@ -25,12 +25,11 @@ Une liste de choix qui s'ouvre sous un bouton.
 | Réglage | Valeurs | Défaut |
 |---|---|---|
 | `id` | texte unique dans la page, obligatoire | |
-| `bouton` | `{ label, variant, icon, iconEnd, iconOnly, compact }` (`compact` : texte sur grand écran, icône seule sur téléphone) | `contour` |
+| `bouton` | `{ label, variant, icon, iconEnd, iconOnly, compact, suffixIcon }` (`compact` : texte sur grand écran, icône seule sur téléphone ; `suffixIcon: 'chevron-down'` : chevron après le texte, retourné quand la liste est ouverte) | `contour` |
 | `elements` | au moins un `{ label, onclick, numero }` | |
 | `choisi` | position du choix actuel, à partir de 0 | aucun |
-| `chevron` | `true` : chevron après le texte, retourné quand la liste est ouverte, masqué quand le bouton est en icône seule | `false` |
 
-Avec un bouton `compact`, la classe `is-replie` posée sur un parent force l'icône seule (barre réduite au défilement).
+La classe `is-replie` posée sur un parent met un bouton `compact` en icône seule (voir `button.md`).
 
 Passer les textes bruts. Charger `tokens.css`, `button.css`, `menu.css`, puis `icon.js`, `button.js`, `menu.js`.
 Pour changer le libellé ou le choix, redessiner le `Menu`.

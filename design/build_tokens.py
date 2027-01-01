@@ -12,6 +12,7 @@ Règles de nommage des variables CSS générées :
     size.*       -> --size-{clé}    (ex. size.sm -> --size-sm)
     fontWeight.*, opacity.*, letterSpacing.*, lineHeight.*
                  -> --fw-, --opacity-, --ls-, --lh-
+    duration.*   -> --duration-{clé}
     breakpoint.* -> --breakpoint-{clé} (utilisable en max-width/width ; ⚠️ PAS dans
                     @media, où var() est interdit par CSS — y écrire le littéral)
 
@@ -35,12 +36,12 @@ END = "/* @tokens:end */"
 CSS_PREFIX = {"color": "", "fontFamily": "font-", "fontSize": "fs-", "radius": "radius-",
               "breakpoint": "breakpoint-", 
               "size": "size-", "fontWeight": "fw-", "opacity": "opacity-", "letterSpacing": "ls-",
-              "lineHeight": "lh-"}
+              "lineHeight": "lh-", "duration": "duration-"}
 GROUP_LABEL = {"color": "Couleurs", "fontFamily": "Familles de caractères",
                "fontSize": "Tailles de police", "radius": "Rayons",
                "breakpoint": "Seuils responsive (hors @media)",
                "size": "Dimensions", "fontWeight": "Graisses",
-               "opacity": "Opacités", "letterSpacing": "Interlettrage", "lineHeight": "Interlignes",
+               "opacity": "Opacités", "duration": "Durées", "letterSpacing": "Interlettrage", "lineHeight": "Interlignes",
                }
 
 

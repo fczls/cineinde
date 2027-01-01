@@ -43,6 +43,7 @@ GROUPS = {
     "opacity":    ("Opacités", "opacity-"),
     "letterSpacing": ("Interlettrage", "ls-"),
     "lineHeight": ("Interlignes", "lh-"),
+    "duration": ("Durées", "duration-"),
 }
 
 

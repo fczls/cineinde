@@ -20,7 +20,7 @@
 .ui-show--carte{font-size:var(--fs-xl);font-weight:var(--fw-regular);height:var(--size-6xl);width:var(--showtime-largeur);min-width:var(--showtime-largeur);margin:0;padding:var(--size-sm) var(--size-2xl);
   border-radius:var(--radius-md);border:1px solid var(--bg4);background:var(--bg2);cursor:pointer;
   display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
-  transition:background .15s,border-color .15s;box-shadow:inset 0 1px 0 var(--overlay-sm);}
+  transition:background var(--duration-fast),border-color var(--duration-fast);box-shadow:inset 0 1px 0 var(--overlay-sm);}
 button.ui-show{line-height:normal;}
 .ui-show--carte:hover{background:var(--bg3);border-color:var(--neutral-lo);}
 .ui-show--carte.ui-show--passee{color:var(--neutral-mid);opacity:var(--opacity-half);cursor:default;}
@@ -38,7 +38,7 @@ button.ui-show{line-height:normal;}
 .ui-show--pastille{font-size:var(--fs-md);padding:var(--size-sm);border-radius:var(--radius-md);background:var(--overlay-sm);border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:var(--size-xs);}
 .ui-show--pastille.ui-show--passee{color:var(--text-3);opacity:var(--opacity-half);}
 .ui-show-cv{font-size:var(--fs-md);opacity:var(--opacity-half);letter-spacing:var(--ls-sm);}
-.ui-show--pastille.ui-show--resa{cursor:pointer;transition:border-color .18s,background .18s;}
+.ui-show--pastille.ui-show--resa{cursor:pointer;transition:border-color var(--duration-base),background var(--duration-base);}
 .ui-show--pastille .dc-swap{position:relative;display:inline-flex;align-items:center;justify-content:center;height:var(--size-xl);}
 .ui-show--pastille .dc-ver{font-size:var(--fs-md);opacity:var(--opacity-half);letter-spacing:var(--ls-sm);}
 .ui-show--pastille .dc-tkt path{fill:var(--gold-light);}
@@ -52,7 +52,7 @@ html:not(.motion-ready) .ui-show--carte.ui-show--resa:is(:hover,:focus-visible) 
 html:not(.motion-ready) .ui-show--carte.ui-show--resa:is(:hover,:focus-visible) .rz-ver{opacity:0;}
 html:not(.motion-ready) .ui-show--carte.ui-show--resa:is(:hover,:focus-visible) .rz-lbl{opacity:1;}
 html:not(.motion-ready) .ui-show--carte.ui-show--resa:is(:hover,:focus-visible) .rz-tkt-wrap{opacity:1;transform:translateY(0);}
-html:not(.motion-ready) .ui-show--pastille :is(.dc-ver,.dc-tkt){transition:opacity .18s ease;}
+html:not(.motion-ready) .ui-show--pastille :is(.dc-ver,.dc-tkt){transition:opacity var(--duration-base) ease;}
 html:not(.motion-ready) .ui-show--pastille.ui-show--resa:is(:hover,:focus-visible) .dc-ver{opacity:0;}
 html:not(.motion-ready) .ui-show--pastille.ui-show--resa:is(:hover,:focus-visible) .dc-tkt{opacity:1;}
 
