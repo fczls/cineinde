@@ -23,6 +23,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2027-01-01
 
 ### Modifié
+- Fermeture de la refonte : page des composants sur les tokens, documentation à jour, 189 écarts gardés en référence.
 - Fiche, barre et mise en page : 30 espacements passés aux tokens, sans changement à l’écran.
 - Intro : « Passer l’intro » sur `Button` (majuscules). L’animation reste en dur.
 - Fenêtre « À propos » : tokens dans le code et croix sur `Button` (40 px au lieu de 36).

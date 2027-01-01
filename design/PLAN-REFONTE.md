@@ -5,6 +5,22 @@ valeur brute ni élément natif hors de `src/ui/`, sauf les exceptions que vous 
 
 **Départ :** 647 écarts, dont 38 éléments écrits à la main.
 
+## Bilan (2027-01-01)
+
+La refonte est close **sans atteindre zéro**. Il reste **189 écarts tolérés**, contre 647 au départ. La référence
+du lint est conservée comme inventaire : le contrôle refuse tout nouvel écart, le compte ne peut que baisser.
+
+| Fichier | Restent | Nature principale |
+|---|---|---|
+| `src/components.css` | 151 | évènements (dont l’éventail), intro, mise en page hors échelle |
+| `src/app/app.js` | 10 | couleurs en dur, un `<button>` |
+| `composants.html` | 11 | grandes dimensions des aperçus |
+| `src/intro.js` | 6 | couleurs de l’animation |
+| `src/template.html` | 6 | polices et couleurs |
+| `src/brulure.js` | 5 | couleurs de l’effet |
+
+Reprendre un écran plus tard : corriger, valider à l'écran, puis réenregistrer la référence (`--ref`, avec accord).
+
 ## La règle à chaque étape
 
 1. Une étape = une branche et une pull request. Le site fonctionne à la fin de chacune.
@@ -30,7 +46,7 @@ Les nombres sont ceux de `components.css`, rangés d'après le nom des classes (
 | 7 | **Grille 7 jours** (fait sans composant, par décision : tokens dans le code) | 19 | `Showtime`, `SectionLabel` | `WeekGrid` | clic sur un titre et sur une heure |
 | 8 | **À propos** (fait sans `Modal` : tokens dans le code, croix sur `Button`) | 15 | `Button` | `Modal` | ouvrir, fermer, clavier |
 | 9 | **Intro** (fait : bouton sur `Button` ; l’animation reste en dur, tolérée) | 35 | `Button` | aucun (voir choix 4) | passer l'intro |
-| 10 | **Fermeture** : règles communes, `composants.html`, `DSDS.md` §3, `frontend.md`, suppression de la référence | 32 | | aucun | |
+| 10 | **Fermeture** (faite, référence conservée) : règles communes, `composants.html`, `DSDS.md` §3, `frontend.md`, suppression de la référence | 32 | | aucun | |
 
 **Décision (étape 6) :** l'éventail d'affiches de la sélection ne devient pas un composant. Ses valeurs restent en dur,
 tolérées par le lint : l'étape 10 ne pourra donc pas supprimer la référence en entier.
