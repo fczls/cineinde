@@ -34,8 +34,9 @@ const horloge = jour => `(() => { const Vraie = Date, ecart = new Vraie(2026, 11
 /**
  * `pages` : des pages servies depuis la mémoire, sous leur nom, à la racine du site.
  * `jour` : le jour de décembre qu'on est. `absents` : fichiers introuvables. `muets` : fichiers qui n'arrivent jamais.
+ * `avant` : un script exécuté avant ceux de la page.
  */
-export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], muets = [] } = {}) {
+export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], muets = [], avant = '' } = {}) {
   // Avant d'ouvrir quoi que ce soit : un serveur resté ouvert empêcherait la commande de finir.
   const executable = CHROMES.find(c => c && existsSync(c));
   if (!executable) throw new Error('Chrome introuvable : indiquer son chemin dans la variable CHROME.');
@@ -75,7 +76,7 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
   const envoyer = (method, params = {}) => new Promise((ok, non) => { attentes.set(++n, { ok, non }); ws.send(JSON.stringify({ id: n, method, params })); });
 
   await envoyer('Page.enable');
-  await envoyer('Page.addScriptToEvaluateOnNewDocument', { source: horloge(jour) });
+  await envoyer('Page.addScriptToEvaluateOnNewDocument', { source: horloge(jour) + avant });
   await envoyer('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 
   const lire = async expression => {
@@ -85,7 +86,7 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
   };
   async function attendre(expression, quoi, delai = 4000) {
     for (const fin = Date.now() + delai; Date.now() < fin; await pause(50)) if (await lire(expression)) return;
-    throw new Error('Jamais vu : ' + quoi);
+    throw new Error(`Jamais vu : ${quoi} (page ${await lire('document.visibilityState')})`);
   }
   // Ce qu'un visiteur voit et touche : un texte ou un nom accessible, jamais une classe.
   const trouver = (nom, dans) => `(() => {
@@ -99,6 +100,8 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
   return {
     lire, attendre,
     async aller(page, { largeur = 1280, hauteur = 900, charge = true } = {}) {
+      // Un lien « nouvel onglet » cliqué juste avant laisse la page en arrière-plan : ses fondus ne se jouent plus.
+      await envoyer('Page.bringToFront');
       await envoyer('Emulation.setDeviceMetricsOverride', { width: largeur, height: hauteur, deviceScaleFactor: 1, mobile: false });
       await envoyer('Page.navigate', { url: 'about:blank' });
       await envoyer('Page.navigate', { url: `${origine}/${page}` });
