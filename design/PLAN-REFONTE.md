@@ -24,7 +24,7 @@ Les nombres sont ceux de `components.css`, rangés d'après le nom des classes (
 | 1 | **Messages et chargement** (fait ; les intitulés d'évènements passent à l'étape 6) | 7 | `Skeleton`, `EmptyState`, `SectionLabel`, `Tag` | aucun | jour sans séance, chargement en échec |
 | 2 | **Liste** (fait ; l'affiche glissante du site est gardée) | 27 | `ListRow`, `SectionLabel` | aucun | survol de l'affiche, filtre par cinéma |
 | 3 | **Cartes** (fait) | 70 | `FilmCard`, `Showtime`, `Tag` | aucun | **lien de réservation**, séance passée |
-| 4 | **Barre et navigation** | 88 | `Button`, `SegmentedControl`, `Stepper`, `Menu`, `Icon` | barre des cinémas et menus mobiles (à définir) | cinémas, menus sur téléphone, clavier |
+| 4 | **Barre et navigation** (fait) | 88 | `Button`, `SegmentedControl`, `Stepper`, `Menu`, `Icon` | barre des cinémas et menus mobiles (à définir) | cinémas, menus sur téléphone, clavier |
 | 5 | **Fiche d'un film** | 153 | `Button`, `Tag`, `SectionLabel`, `Showtime`, `Hint`, `InfoField` | `Tabs`, `EventBanner`, `Podium`, visuel de fiche | onglets, prix, évènement déplié, lien direct |
 | 6 | **Évènements** (liste, sélection, page) | 68 | `Button`, `Tag`, `SectionLabel`, `Showtime` | ligne d'évènement, sélection en éventail, film d'évènement | ouvrir un évènement, sélection, type |
 | 7 | **Grille 7 jours** | 19 | `Showtime`, `SectionLabel` | `WeekGrid` | clic sur un titre et sur une heure |

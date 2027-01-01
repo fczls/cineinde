@@ -126,6 +126,86 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
   });
 });
 
+// La barre : cinémas, menus du téléphone, clavier, barre réduite au défilement.
+describe(`barre : ${PAGE}`, { concurrency: false }, () => {
+  let n;
+  before(async () => { n = await ouvrirNavigateur(); });
+  after(async () => { await n?.fermer(); });
+  afterEach(async () => { assert.deepEqual(await n.erreurs(), [], 'erreur JavaScript dans la page'); });
+
+  const TELEPHONE = { largeur: 375, hauteur: 812 };
+  const sansLeFilmDuJour = () => n.attendre(`!document.querySelector('.main').innerText.toLowerCase().includes(${JSON.stringify(JOUR.toLowerCase())})`, 'les autres cinémas retirés');
+  const aProposOuvert = () => n.lire(`!document.getElementById('aboutOverlay').classList.contains('hidden')`);
+
+  test('cinémas : on en choisit un, puis on revient à tous', async () => {
+    await n.aller(PAGE);
+    await n.attendreTexte(JOUR, LISTE);
+    await n.cliquer('Le Comoedia', BARRE);
+    await sansLeFilmDuJour();
+    await n.cliquer('Les 5 cinémas', BARRE);
+    await n.attendreTexte(JOUR, LISTE);
+  });
+
+  test('à propos : le bouton ouvre la fenêtre, la croix la ferme', async () => {
+    await n.aller(PAGE);
+    await n.cliquer('À propos', BARRE);
+    assert.equal(await aProposOuvert(), true);
+    await n.cliquer('Fermer', '#aboutOverlay');
+    assert.equal(await aProposOuvert(), false);
+  });
+
+  test('téléphone : le menu des cinémas filtre', async () => {
+    await n.aller(PAGE, TELEPHONE);
+    await n.attendreTexte(JOUR, LISTE);
+    await n.cliquer('Les cinés', BARRE);
+    await n.cliquer('Le Comoedia', BARRE);
+    await sansLeFilmDuJour();
+  });
+
+  test('téléphone : le menu ☰ ouvre « À propos »', async () => {
+    await n.aller(PAGE, TELEPHONE);
+    await n.cliquer('Menu', BARRE);
+    await n.cliquer('À propos', BARRE);
+    assert.equal(await aProposOuvert(), true);
+  });
+
+  test('clavier : Entrée change de vue, de période et de jour', async () => {
+    await n.aller(PAGE);
+    await n.clavier('Liste', BARRE);
+    await n.attendreTexte('18h00', LISTE);
+    await n.clavier('7J', BARRE);
+    await n.attendreTexte(DEMAIN, LISTE);
+    await n.clavier('1J', BARRE);
+    await n.clavier('Jour suivant', BARRE);
+    await n.attendreTexte('VEN 1', BARRE);
+    await n.clavier('VEN 1', BARRE);
+    await n.attendre(`!!document.querySelector('.ui-menu-liste:popover-open')`, 'la liste des jours ouverte');
+    await n.clavier('VEN 1', BARRE, 'Escape');
+    await n.attendre(`!document.querySelector('.ui-menu-liste:popover-open')`, 'la liste refermée');
+  });
+
+  test('défilement : la barre réduite en icônes reste utilisable', async () => {
+    await n.aller(PAGE, { hauteur: 500 });
+    await n.attendreTexte(JOUR, LISTE);
+    await n.lire('scrollTo(0, 200)');
+    await n.attendre(`document.getElementById('navShell').classList.contains('compact')`, 'la barre réduite');
+    await pause(500);
+    await n.cliquer('Liste', BARRE);
+    await n.attendreTexte('18h00', LISTE);
+  });
+
+  test('évènements : les types filtrent la liste', async () => {
+    await n.aller(PAGE);
+    await n.cliquer('Évènements', BARRE);
+    await n.attendreTexte('Rencontre de décembre', '#secEvents');
+    await n.cliquer('Rencontres', BARRE);
+    await n.attendre(`location.hash.includes('type=')`, 'le type dans l’adresse');
+    await n.attendreTexte('Rencontre de décembre', '#secEvents');
+    await n.cliquer('Tous', BARRE);
+    await n.attendre(`!location.hash.includes('type=')`, 'le retour à tous les types');
+  });
+});
+
 // Les messages et le chargement demandent une autre date ou des données manquantes : un navigateur par cas.
 describe(`messages : ${PAGE}`, { concurrency: false }, () => {
   /** @param {object} options @param {(n: any) => Promise<void>} scenario */
@@ -138,6 +218,8 @@ describe(`messages : ${PAGE}`, { concurrency: false }, () => {
   test('chargement : annoncé tant que le programme n’est pas arrivé', () => avec({ muets: ['programme.json'] }, async n => {
     await n.aller(PAGE, { charge: false });
     await n.attendre(`!!document.querySelector('#skeletons')?.firstElementChild?.getBoundingClientRect().height`, 'les cartes grisées');
+    await n.attendreTexte('AUJ 31', BARRE);   // la date n'attend pas le programme
+    assert.equal(await n.lire(`document.getElementById('evTypeWrap').checkVisibility()`), false, 'pas de filtres d’évènement vides');
   }));
 
   test('chargement en échec : la page reste utilisable', () => avec({ absents: ['programme.json'] }, async n => {

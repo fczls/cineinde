@@ -39,7 +39,6 @@ Ces préfixes existent déjà dans le code et forment le vocabulaire officiel. *
 | `cw-` | Grille de la semaine | `.cw-grid`, `.cw-times` |
 | `d-` | Panneau de détail | `.d-hero`, `.d-synopsis` |
 | `ev-` | Événement | `.ev-date`, `.ev-desc` |
-| `day-` | Navigation par jour | `.day-nav-btn` |
 | `nav-` | En-tête / barre flottante | `.nav-shell` |
 | `resa-` | Réservation (deep-link au survol) | `.resa-tkt` |
 
@@ -126,10 +125,12 @@ Les cartes viennent de la bibliothèque : contrat dans [`filmCard.md`](../src/ui
 - **A11y** : un clic sur la carte ouvre la fiche. Un horaire réservable est un lien qui n'ouvre pas la fiche.
 - **Do** : n'afficher « Réserver » **que** si un lien valide existe (invariant I5). **Don't** : recréer une carte ou un horaire à la main.
 
-### Pills de filtre — `.c-pill`  *(montrable)*
+### Barre et navigation — `Button`, `SegmentedControl`, `Stepper`, `Menu`
 
-- **États** : `.active` — **exclusif** (une seule à la fois).
-- **A11y** *(dette à corriger)* : ajouter `aria-pressed`/`aria-current` sur l'actif.
+- **Filtre cinéma** : `Button` `lg`, `pressed`, `pressedStyle: 'plein'` (un seul actif). Sous 820 px, un `Menu`.
+- **Séances / Évènements, Détaillée / Liste** : `SegmentedControl` `compact` ; au défilement, `replierSegments`. **1J / 7J** : `SegmentedControl`.
+- **Jour et mois** : `Stepper`, mis à jour par `changerStepper` ; la liste n'est redessinée que si elle change.
+- **Do** : changer le choix actif avec `activerChoix` (`app.js`), jamais par une classe.
 
 ### Ligne liste — `compact-`  *(montrable)*
 
@@ -160,7 +161,7 @@ Le préfixe couvre **tout l'onglet Évènements**, des deux niveaux. Réécrit l
 ### Composants complexes *(doc-only — pas rendus isolés)*
 
 - **Barre de nav — `.nav-shell`** : `position:fixed`, logo qui rétrécit au scroll (`.scrolled`, animé en `transform`). Dépend du scroll.
-- **Toolbar — `tb-`** : au scroll, textes → icônes, tout réduit à la hauteur du bouton À propos (48px). Dépend du scroll + JS.
+- **Barre — `.toolbar`, `.tb-zone`** : au scroll, textes → icônes et la barre perd son air haut et bas. Dépend du scroll + JS.
 - **Grille semaine — `cw-`** : tableau films × jours ; dédup d'affichage ; deep-link **par séance** (invariant I5/contrat C3). Dépend des données.
 
 #### Fiche détail — `d-` / `detail-`
