@@ -116,6 +116,21 @@ describe(`parcours : ${PAGE}`, { concurrency: false }, () => {
     await n.attendre(`!document.querySelector('.main').innerText.toLowerCase().includes(${JSON.stringify(DEMAIN.toLowerCase())})`, 'le retour à un seul jour');
   });
 
+  test('grille 7 jours : un titre puis une heure ouvrent la fiche', async () => {
+    await n.aller(PAGE);
+    await n.cliquer('Liste', BARRE);
+    await n.cliquer('7J', BARRE);
+    await n.attendreTexte(DEMAIN, LISTE);
+    await pause(500);
+    await n.cliquer(DEUX, LISTE);
+    await verifierFiche(DEUX);
+    await n.cliquer('Fermer la fiche', 'body');
+    await n.attendre(`!document.body.classList.contains('detail-open')`, 'la fiche fermée');
+    await pause(500);
+    await n.cliquer('20:00', LISTE);
+    await verifierFiche(DEUX);
+  });
+
   test('mois : on passe à janvier et on revient à décembre', async () => {
     await n.aller(PAGE);
     await n.cliquer('Évènements', BARRE);
