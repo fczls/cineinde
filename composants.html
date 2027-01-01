@@ -21,10 +21,16 @@
 <link rel="stylesheet" href="src/ui/listRow.css">
 <link rel="stylesheet" href="src/ui/hint.css">
 <link rel="stylesheet" href="src/ui/infoField.css">
+<link rel="stylesheet" href="src/ui/tabs.css">
+<link rel="stylesheet" href="src/ui/eventBanner.css">
+<link rel="stylesheet" href="src/ui/podium.css">
+<link rel="stylesheet" href="src/ui/filmVisual.css">
+<link rel="stylesheet" href="src/ui/eventRow.css">
+<link rel="stylesheet" href="src/ui/eventFilm.css">
 <!-- /@ui:css -->
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:var(--fs-md);padding:var(--size-3xl) var(--size-lg);}
+  body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--fs-md);padding:var(--size-3xl) var(--size-lg);}
   .page{display:grid;grid-template-columns:200px minmax(0,960px);justify-content:center;gap:var(--size-4xl);}
   aside{position:sticky;top:var(--size-3xl);align-self:start;max-height:calc(100vh - 64px);overflow-y:auto;padding:var(--size-xs);}
   nav ul{list-style:none;margin-top:var(--size-2xl);}
@@ -36,8 +42,8 @@
   h3 + p{margin:0 0 var(--size-md);}
   .rangee-info{display:flex;flex-wrap:wrap;gap:var(--size-2xl);}
   .anat-info{width:440px;display:flex;flex-direction:column;gap:var(--size-lg);text-align:left;}
-  nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-  nav .a-faire span,.a-faire h2{opacity:.4;}
+  nav a:focus-visible{outline:2px solid var(--gold);outline-offset:var(--size-2xs);}
+  nav .a-faire span,.a-faire h2{opacity:var(--opacity-disabled);}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
   [hidden]{display:none !important;}
   .cartes{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--size-lg);margin-top:var(--size-3xl);}
@@ -45,32 +51,38 @@
   .carte h2{font-size:var(--fs-lg);margin:0 0 var(--size-xs);}
   .carte a{color:var(--text);text-decoration:none;}
   .carte a::after{content:'';position:absolute;inset:0;border-radius:var(--radius-lg);}
-  .carte a:focus-visible::after{outline:2px solid var(--gold);outline-offset:2px;}
+  .carte a:focus-visible::after{outline:2px solid var(--gold);outline-offset:var(--size-2xs);}
   .carte:not(.a-faire):hover{border-color:var(--overlay-lg);}
-  .apercu{display:flex;align-items:center;justify-content:center;height:96px;margin-bottom:var(--size-md);}
+  .apercu{display:flex;align-items:center;justify-content:center;height:96px;margin-bottom:var(--size-md);overflow:hidden;}
+  #apercu-filmcard>*,#apercu-skeleton>*,#apercu-eventfilm>*{flex-shrink:0;}
+  /* Retouches propres aux vignettes : les composants eux-mêmes ne changent pas. */
+  #apercu-icon,#apercu-tag{gap:var(--size-md);}
+  #apercu-filmvisual .ui-visuel-fermer{display:none;}
+  #apercu-podium .ui-podium-mot{visibility:hidden;}
+  #apercu-tabs .ui-tabs{background:transparent;}
   .a-faire{display:flex;flex-direction:column;justify-content:flex-end;background:transparent;}
     /* Affichée dans design.html : la page hôte a déjà son titre, ses marges et son retour. */
   .integre body{padding:0;}
   .integre aside{display:none;}
   .integre .page{grid-template-columns:minmax(0,1fr);}
-  h1{font-size:var(--fs-3xl);font-weight:400;}
-  h1,h2,h3{font-weight:500;}
+  h1{font-size:var(--fs-3xl);font-weight:var(--fw-regular);}
+  h1,h2,h3{font-weight:var(--fw-medium);}
   h2{font-size:var(--fs-2xl);margin:var(--size-4xl) 0 var(--size-lg);}
   p,th{color:var(--text-2);}
   code{color:var(--text);}
   a.retour{color:var(--gold);}
   .defile{overflow-x:auto;}
   table{border-collapse:collapse;width:100%;}
-  th,td{padding:var(--size-md);text-align:left;border-bottom:1px solid var(--border);font-weight:400;}
+  th,td{padding:var(--size-md);text-align:left;border-bottom:1px solid var(--border);font-weight:var(--fw-regular);}
   td{color:var(--text-2);}
   /* Panneaux pointillés, à la manière des fiches Material */
   .panneau{background:var(--bg2) radial-gradient(var(--border2) 1px,transparent 1px) 0 0/var(--size-md) var(--size-md);border-radius:var(--radius-xl);padding:var(--size-3xl) var(--size-xl);}
   .rang{display:flex;align-items:center;gap:var(--size-2xl);padding:var(--size-xl) 0;}
   .rang-items{display:flex;flex-wrap:wrap;align-items:center;gap:var(--size-lg);}
-  .num{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:24px;height:24px;border:1px solid var(--text-2);border-radius:var(--radius-pill);background:var(--bg2);color:var(--text);font-size:var(--fs-sm);}
+  .num{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:var(--size-2xl);height:var(--size-2xl);border:1px solid var(--text-2);border-radius:var(--radius-pill);background:var(--bg2);color:var(--text);font-size:var(--fs-sm);}
   .legende{list-style:none;margin-top:var(--size-md);}
   .legende li{display:flex;align-items:center;gap:var(--size-md);padding:var(--size-xs) 0;color:var(--text-2);}
-  .picto{display:inline-flex;flex-direction:column;align-items:center;gap:var(--size-sm);min-width:72px;}
+  .picto{display:inline-flex;flex-direction:column;align-items:center;gap:var(--size-sm);min-width:var(--size-7xl);}
   .picto small{color:var(--text-2);}
   .pictos{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--size-md);}
   .pictos li{display:flex;flex-direction:column;align-items:center;gap:var(--size-md);padding:var(--size-lg) var(--size-xs);border:1px solid var(--border2);border-radius:var(--radius-lg);text-align:center;}
@@ -83,8 +95,8 @@
   .fil{position:absolute;background:var(--text-2);}
   .zone{position:absolute;background:var(--overlay-gold-sm);border:1px dashed var(--gold);pointer-events:none;}
   .cote{position:absolute;transform:translate(-50%,-50%);color:var(--gold);font-size:var(--fs-sm);white-space:nowrap;}
-  .groupe th{color:var(--text);font-weight:500;padding-top:var(--size-2xl);}
-  .puce{display:inline-block;width:12px;height:12px;margin-right:var(--size-sm);border:1px solid var(--border2);border-radius:var(--radius-sm);vertical-align:-1px;}
+  .groupe th{color:var(--text);font-weight:var(--fw-medium);padding-top:var(--size-2xl);}
+  .puce{display:inline-block;width:var(--size-md);height:var(--size-md);margin-right:var(--size-sm);border:1px solid var(--border2);border-radius:var(--radius-sm);vertical-align:-1px;}
   @media(max-width:820px){
     .page{grid-template-columns:minmax(0,1fr);gap:var(--size-lg);}
     aside{position:static;max-height:none;}
@@ -102,25 +114,24 @@
   .zoom .ui-step .ui-menu-liste{display:none;}
   .zoom .ui-vide{width:380px;margin:0;}
   .zoom .ui-sk{width:min(480px,70vw);}
-  #apercu-skeleton .ui-sk{width:100%;}
   .zoom .ui-film{width:min(560px,70vw);}
-  #apercu-filmcard .ui-film{width:100%;}
   .zoom .ui-row{width:min(440px,70vw);}
   .demo-liste{width:100%;padding:var(--size-4xl) 0;}
   .note{margin-top:var(--size-md);}
-  h2.chapeau{font-size:var(--fs-3xl);font-weight:400;border-top:1px solid var(--border2);padding-top:var(--size-3xl);}
+  h2.chapeau{font-size:var(--fs-3xl);font-weight:var(--fw-regular);border-top:1px solid var(--border2);padding-top:var(--size-3xl);}
   .repli{border:1px solid var(--border2);border-radius:var(--radius-lg);padding:0 var(--size-lg);}
   .repli summary{cursor:pointer;padding:var(--size-lg) 0;}
-  .repli summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .repli summary:focus-visible{outline:2px solid var(--gold);outline-offset:var(--size-2xs);}
   .repli[open]{padding-bottom:var(--size-lg);}
-  .regles h3{font-size:var(--fs-xl);color:var(--text);font-weight:500;margin:var(--size-2xl) 0 var(--size-sm);}
+  .regles h3{font-size:var(--fs-xl);color:var(--text);font-weight:var(--fw-medium);margin:var(--size-2xl) 0 var(--size-sm);}
   .regles ul{padding-left:var(--size-lg);}
   .regles li,.regles p{line-height:1.6;color:var(--text-2);}
   .regles p{margin-top:var(--size-md);}
   .regles table{margin-top:var(--size-md);}
   .regles td{color:var(--text-2);vertical-align:top;}
-  .regles strong{color:var(--text);font-weight:500;}
+  .regles strong{color:var(--text);font-weight:var(--fw-medium);}
   .regles pre{margin-top:var(--size-md);overflow-x:auto;font-size:var(--fs-sm);color:var(--text-2);}
+  .essai-affiche{width:50%;aspect-ratio:2/3;}
 </style>
 </head>
 <body>
@@ -131,19 +142,25 @@
     <ul>
         <li><a href="#" data-route="">Accueil</a></li>
         <li><a href="#button" data-route="button">Button</a></li>
-        <li><a href="#icon" data-route="icon">Icon</a></li>
-        <li><a href="#tag" data-route="tag">Tag</a></li>
-        <li><a href="#showtime" data-route="showtime">Showtime</a></li>
         <li><a href="#emptystate" data-route="emptystate">EmptyState</a></li>
-        <li><a href="#menu" data-route="menu">Menu</a></li>
-        <li><a href="#segmentedcontrol" data-route="segmentedcontrol">SegmentedControl</a></li>
-        <li><a href="#stepper" data-route="stepper">Stepper</a></li>
-        <li><a href="#sectionlabel" data-route="sectionlabel">SectionLabel</a></li>
-        <li><a href="#skeleton" data-route="skeleton">Skeleton</a></li>
+        <li><a href="#eventbanner" data-route="eventbanner">EventBanner</a></li>
+        <li><a href="#eventfilm" data-route="eventfilm">EventFilm</a></li>
+        <li><a href="#eventrow" data-route="eventrow">EventRow</a></li>
         <li><a href="#filmcard" data-route="filmcard">FilmCard</a></li>
-        <li><a href="#listrow" data-route="listrow">ListRow</a></li>
+        <li><a href="#filmvisual" data-route="filmvisual">FilmVisual</a></li>
         <li><a href="#hint" data-route="hint">Hint</a></li>
+        <li><a href="#icon" data-route="icon">Icon</a></li>
         <li><a href="#infofield" data-route="infofield">InfoField</a></li>
+        <li><a href="#listrow" data-route="listrow">ListRow</a></li>
+        <li><a href="#menu" data-route="menu">Menu</a></li>
+        <li><a href="#podium" data-route="podium">Podium</a></li>
+        <li><a href="#sectionlabel" data-route="sectionlabel">SectionLabel</a></li>
+        <li><a href="#segmentedcontrol" data-route="segmentedcontrol">SegmentedControl</a></li>
+        <li><a href="#showtime" data-route="showtime">Showtime</a></li>
+        <li><a href="#skeleton" data-route="skeleton">Skeleton</a></li>
+        <li><a href="#stepper" data-route="stepper">Stepper</a></li>
+        <li><a href="#tabs" data-route="tabs">Tabs</a></li>
+        <li><a href="#tag" data-route="tag">Tag</a></li>
     </ul>
   </nav>
 </aside>
@@ -153,19 +170,25 @@
     <p>La bibliothèque de CinéInde. Choisissez un composant pour voir ses configurations et ses règles.</p>
     <ul class="cartes">
       <li class="carte"><div class="apercu" id="apercu-button" inert></div><h2><a href="#button">Button</a></h2><p>disponible</p></li>
-      <li class="carte"><div class="apercu" id="apercu-icon" aria-hidden="true"></div><h2><a href="#icon">Icon</a></h2><p>disponible</p></li>
-      <li class="carte"><div class="apercu" id="apercu-tag" aria-hidden="true"></div><h2><a href="#tag">Tag</a></h2><p>disponible</p></li>
-      <li class="carte"><div class="apercu" id="apercu-showtime" inert aria-hidden="true"></div><h2><a href="#showtime">Showtime</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-emptystate" inert aria-hidden="true"></div><h2><a href="#emptystate">EmptyState</a></h2><p>disponible</p></li>
-      <li class="carte"><div class="apercu" id="apercu-menu" inert aria-hidden="true"></div><h2><a href="#menu">Menu</a></h2><p>disponible</p></li>
-      <li class="carte"><div class="apercu" id="apercu-segmentedcontrol" inert aria-hidden="true"></div><h2><a href="#segmentedcontrol">SegmentedControl</a></h2><p>disponible</p></li>
-      <li class="carte"><div class="apercu" id="apercu-stepper" inert aria-hidden="true"></div><h2><a href="#stepper">Stepper</a></h2><p>disponible</p></li>
-      <li class="carte"><div class="apercu" id="apercu-sectionlabel" inert aria-hidden="true"></div><h2><a href="#sectionlabel">SectionLabel</a></h2><p>disponible</p></li>
-      <li class="carte"><div class="apercu" id="apercu-skeleton" inert aria-hidden="true"></div><h2><a href="#skeleton">Skeleton</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-eventbanner" inert aria-hidden="true"></div><h2><a href="#eventbanner">EventBanner</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-eventfilm" inert aria-hidden="true"></div><h2><a href="#eventfilm">EventFilm</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-eventrow" inert aria-hidden="true"></div><h2><a href="#eventrow">EventRow</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-filmcard" inert aria-hidden="true"></div><h2><a href="#filmcard">FilmCard</a></h2><p>disponible</p></li>
-      <li class="carte"><div class="apercu" id="apercu-listrow" inert aria-hidden="true"></div><h2><a href="#listrow">ListRow</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-filmvisual" inert aria-hidden="true"></div><h2><a href="#filmvisual">FilmVisual</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-hint" inert aria-hidden="true"></div><h2><a href="#hint">Hint</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-icon" aria-hidden="true"></div><h2><a href="#icon">Icon</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-infofield" inert aria-hidden="true"></div><h2><a href="#infofield">InfoField</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-listrow" inert aria-hidden="true"></div><h2><a href="#listrow">ListRow</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-menu" inert aria-hidden="true"></div><h2><a href="#menu">Menu</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-podium" inert aria-hidden="true"></div><h2><a href="#podium">Podium</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-sectionlabel" inert aria-hidden="true"></div><h2><a href="#sectionlabel">SectionLabel</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-segmentedcontrol" inert aria-hidden="true"></div><h2><a href="#segmentedcontrol">SegmentedControl</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-showtime" inert aria-hidden="true"></div><h2><a href="#showtime">Showtime</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-skeleton" inert aria-hidden="true"></div><h2><a href="#skeleton">Skeleton</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-stepper" inert aria-hidden="true"></div><h2><a href="#stepper">Stepper</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-tabs" inert aria-hidden="true"></div><h2><a href="#tabs">Tabs</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-tag" aria-hidden="true"></div><h2><a href="#tag">Tag</a></h2><p>disponible</p></li>
     </ul>
   </div>
   <div id="v-button" hidden>
@@ -313,6 +336,54 @@
     <h2 class="chapeau">Règles et contraintes</h2>
     <section class="regles" data-md="src/ui/infoField.md" aria-label="Règles d'usage"></section>
   </div>
+  <div id="v-tabs" hidden>
+    <h1>Tabs</h1>
+    <p>Des onglets qui changent le contenu affiché en dessous. Essayez à la souris et aux flèches du clavier.</p>
+    <h2>Cas</h2>
+    <div class="panneau" id="tabs-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/tabs.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-eventbanner" hidden>
+    <h1>EventBanner</h1>
+    <p>Le bandeau qui annonce l'évènement d'une séance, avec ou sans détail à déplier.</p>
+    <h2>Cas</h2>
+    <div class="panneau" id="eventbanner-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/eventBanner.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-podium" hidden>
+    <h1>Podium</h1>
+    <p>Le palmarès d'un film en trois marches. La hauteur dit le rang, pas la quantité.</p>
+    <h2>Cas</h2>
+    <div class="panneau" id="podium-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/podium.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-filmvisual" hidden>
+    <h1>FilmVisual</h1>
+    <p>Le visuel de la fiche : l'affiche en grand, ou l'image en tête avec la croix et la bande-annonce.</p>
+    <h2>Variantes</h2>
+    <div class="panneau" id="filmvisual-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/filmVisual.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-eventfilm" hidden>
+    <h1>EventFilm</h1>
+    <p>Un film au programme d'un évènement. Cliquable seulement quand sa fiche existe.</p>
+    <h2>Cas</h2>
+    <div class="panneau" id="eventfilm-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/eventFilm.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-eventrow" hidden>
+    <h1>EventRow</h1>
+    <p>Un évènement sur une ligne : date, type, titre et « + ».</p>
+    <h2>Cas</h2>
+    <div class="panneau" id="eventrow-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/eventRow.md" aria-label="Règles d'usage"></section>
+  </div>
   <div id="v-menu" hidden>
     <h1>Menu</h1>
     <p>Une liste de choix qui s'ouvre sous un bouton. Essayez à la souris et au clavier.</p>
@@ -338,6 +409,12 @@
 <script src="src/ui/listRow.js"></script>
 <script src="src/ui/hint.js"></script>
 <script src="src/ui/infoField.js"></script>
+<script src="src/ui/tabs.js"></script>
+<script src="src/ui/eventBanner.js"></script>
+<script src="src/ui/podium.js"></script>
+<script src="src/ui/filmVisual.js"></script>
+<script src="src/ui/eventRow.js"></script>
+<script src="src/ui/eventFilm.js"></script>
 <!-- /@ui:js -->
 <script>
 (function () {
@@ -381,7 +458,7 @@
   const etiquettes = ['contour', 'plein', 'gris'];
   id('tag-variantes').innerHTML = `<div class="rang"><div class="rang-items">${etiquettes.map(v =>
     `<span class="picto">${Tag({ label: 'Comoedia', variant: v })}<code>${v}</code></span>`).join('')}</div></div>`;
-  id('apercu-tag').innerHTML = etiquettes.map(v => Tag({ label: 'Festival', variant: v })).join(' ');
+  id('apercu-tag').innerHTML = etiquettes.slice(0, 2).map(v => Tag({ label: 'Festival', variant: v })).join(' ');
 
   // ── Page Showtime ──
   const seance = { heure: '18:00', version: 'VOSTFR' };
@@ -396,7 +473,7 @@
     ['pastille', Showtime({ ...seance, variant: 'pastille' })],
     ['pastille passée', Showtime({ ...seance, variant: 'pastille', passee: true })],
   ]);
-  id('apercu-showtime').innerHTML = Showtime({ ...seance, href: '#showtime' }) + Showtime({ ...seance, variant: 'pastille' });
+  id('apercu-showtime').innerHTML = Showtime({ ...seance, href: '#showtime' });
 
   // ── Page EmptyState ──
   const simple = EmptyState({ titre: 'Aucune séance programmée ce jour' });
@@ -420,6 +497,40 @@
   id('infofield-personne').innerHTML = InfoField({ variant: 'personne', label: 'Montage', valeur: 'Nom Prénom', films: ['Premier film (2014)', 'Deuxième film (2018)'], prix: { resume: '2 nominations', oeuvres: [{ oeuvre: 'Premier film', total: 2, type: 'nomination', lignes: ['Meilleur montage 2015', 'Meilleur premier film 2015'] }] } });
   id('infofield-prix').innerHTML = InfoField({ variant: 'prix', label: 'Nom de la cérémonie', lignes: [{ categorie: 'Meilleur film', resultat: 'Lauréat', gagne: true }, { categorie: 'Meilleur montage', resultat: 'Nomination' }] });
   id('apercu-infofield').innerHTML = info.champ();
+
+  // ── Page Tabs ──
+  const onglets = (pre, prime) => Tabs({ label: 'Rubriques', choisi: 0, onglets: [
+    { id: pre + '-a', label: 'Séances', panneau: pre + '-pa' },
+    { id: pre + '-b', label: 'Coulisses', panneau: pre + '-pb', ...(prime ? { icon: /** @type {const} */ ('laurel'), iconLabel: 'Film récompensé' } : {}) },
+  ] });
+  id('tabs-cas').innerHTML = onglets('demo-tabs', true)
+    + '<div id="demo-tabs-pa" role="tabpanel" aria-labelledby="demo-tabs-a">Les séances.</div><div id="demo-tabs-pb" role="tabpanel" aria-labelledby="demo-tabs-b" hidden>Les coulisses.</div>';
+  id('apercu-tabs').innerHTML = onglets('apercu-onglets');
+
+  // ── Page EventBanner ──
+  const bandeau = () => EventBanner({ nom: 'Rencontre', quand: 'Jeudi 31 déc. · 18:00 · Comoedia', mentions: ['En présence de Nom Prénom'], texte: 'Séance suivie d’un débat.' });
+  id('eventbanner-cas').innerHTML = bandeau() + EventBanner({ nom: 'Avant-première', quand: 'Vendredi 1 janv. · 20:00 · Terreaux' });
+  id('apercu-eventbanner').innerHTML = EventBanner({ nom: 'Rencontre', quand: 'Jeudi 18:00' });
+
+  // ── Page Podium ──
+  const podium = () => Podium({ recompenses: 12, nominations: 30, selections: 4 });
+  id('podium-cas').innerHTML = podium() + Podium({ nominations: 2, selections: 1 });
+  id('apercu-podium').innerHTML = podium();
+
+  // ── Page FilmVisual ──
+  const entete = () => FilmVisual({ variant: 'entete', image: 'assets/visual-fallback.webp', onFermer: '', bandeAnnonce: '#filmvisual' });
+  id('filmvisual-cas').innerHTML = '<h3>entete</h3>' + entete() + '<h3>affiche</h3><div class="essai-affiche">' + FilmVisual({ variant: 'affiche', image: 'assets/visual-fallback.webp' }) + '</div>';
+  id('apercu-filmvisual').innerHTML = FilmVisual({ variant: 'entete', image: 'assets/visual-fallback.webp', onFermer: '' });
+
+  // ── Page EventFilm ──
+  const filmEv = () => EventFilm({ titre: 'Billy Elliot', affiche: 'assets/visual-fallback.webp', dates: 'Le 12 janvier', etat: 'Séance au programme', onclick: '' + 'void 0' });
+  id('eventfilm-cas').innerHTML = '<div>' + filmEv() + EventFilm({ titre: 'Film à annoncer', etat: 'Séance passée' }) + '</div>';
+  id('apercu-eventfilm').innerHTML = '<div>' + filmEv() + '</div>';
+
+  // ── Page EventRow ──
+  const ligneEv = passe => EventRow({ date: passe ? '3' : '6 → 12', type: 'Festival', titre: passe ? 'Évènement passé' : 'Les Saisons Hanabi', onclick: '', passe });
+  id('eventrow-cas').innerHTML = '<div>' + ligneEv(false) + ligneEv(true) + '</div>';
+  id('apercu-eventrow').innerHTML = '<div>' + ligneEv(false) + '</div>';
 
   // ── Page SegmentedControl ──
   const vues = () => SegmentedControl({ label: 'Type de vue', choisi: 0, compact: true, segments: [
@@ -650,6 +761,48 @@
       noms: { '.ui-info': 'Commun aux variantes', '.ui-info-label': 'Intitulé', '.ui-info-valeur': 'Valeur', '.ui-info--personne': 'personne', '.ui-info-films': 'personne : films', '.ui-info-prix': 'personne : prix', '.ui-info--prix': 'prix', '.ui-info-ceremonie': 'prix : cérémonie', '.ui-info-ligne': 'prix : ligne', '.ui-info-resultat': 'prix : résultat', '.ui-info-resultat--gagne': 'prix : résultat gagné' },
       variantes: [['personne', '.ui-info--personne'], ['intitulé', '.ui-info-label'], ['valeur', '.ui-info-valeur']],
     },
+    tabs: {
+      echelle: 2, exemple: () => onglets('anat-tabs', true),
+      parties: [['.ui-tabs', 'Barre', 'gauche'], ['.ui-tab[aria-selected="true"]', 'Onglet actif', 'haut'], ['.ui-tab[aria-selected="false"]', 'Autre onglet', 'droite'], ['.ui-tab .ui-icon', 'Pictogramme (Icon), optionnel', 'bas']],
+      cible: '.ui-tabs', css: 'tabs.css',
+      noms: { '.ui-tabs': 'Barre', '.ui-tab': 'Onglet', '.ui-tab[aria-selected="true"]': 'Onglet actif', '.ui-tab:focus-visible': 'Onglet : focus clavier', '.ui-tab .ui-icon': 'Pictogramme' },
+      variantes: [['barre', '.ui-tabs'], ['onglet', '.ui-tab']],
+    },
+    eventbanner: {
+      echelle: 1.5, exemple: () => bandeau().replace('<details ', '<details open '),
+      parties: [['.ui-ev', 'Conteneur', 'gauche'], ['.ui-ev-nom', 'Nom de l’évènement', 'haut'], ['.ui-ev-chevron', 'Chevron (Icon), s’il y a un détail', 'droite'], ['.ui-ev-detail', 'Détail, optionnel', 'bas']],
+      cible: '.ui-ev', css: 'eventBanner.css',
+      noms: { '.ui-ev': 'Conteneur', '.ui-ev-ligne': 'Ligne', '.ui-ev-tete': 'Texte', '.ui-ev-nom': 'Nom', '.ui-ev-chevron': 'Chevron', '.ui-ev-detail': 'Détail' },
+      variantes: [['bandeau', '.ui-ev'], ['nom', '.ui-ev-nom']],
+    },
+    podium: {
+      echelle: 1.2, exemple: () => `<div class="anat-info">${podium()}</div>`,
+      parties: [['.ui-podium-dessus', 'Dessus de marche', 'haut'], ['.ui-podium-gravure', 'Couronne (Icon), sur les récompenses', 'gauche'], ['.ui-podium-chiffre', 'Nombre', 'droite'], ['.ui-podium-mot', 'Rubrique', 'bas']],
+      cible: '.ui-podium', css: 'podium.css',
+      noms: { '.ui-podium': 'Conteneur', '.ui-podium-marche': 'Marche', '.ui-podium-dessus': 'Dessus', '.ui-podium-face': 'Face', '.ui-podium-chiffre': 'Nombre', '.ui-podium-mot': 'Rubrique', '.ui-podium-gravure': 'Couronne' },
+      variantes: [['marche', '.ui-podium-face'], ['rubrique', '.ui-podium-mot']],
+    },
+    filmvisual: {
+      echelle: 1, exemple: () => `<div class="anat-info">${entete()}</div>`,
+      parties: [['.ui-visuel-fermer', 'Croix (Button)', 'gauche'], ['.ui-visuel-bande', 'Bande-annonce (Button), optionnelle', 'droite'], ['.ui-visuel-img', 'Image', 'bas']],
+      cible: '.ui-visuel', css: 'filmVisual.css',
+      noms: { '.ui-visuel': 'Conteneur', '.ui-visuel-img': 'Image', '.ui-visuel-fermer': 'Croix', '.ui-visuel-bande': 'Bande-annonce' },
+      variantes: [['en-tête', '.ui-visuel--entete']],
+    },
+    eventfilm: {
+      echelle: 1.2, exemple: () => `<div class="anat-info">${filmEv()}</div>`,
+      parties: [['.ui-evfilm-visuel', 'Affiche, optionnelle', 'gauche'], ['.ui-evfilm-titre', 'Titre', 'droite'], ['.ui-evfilm-dates', 'Dates', 'droite'], ['.ui-evfilm-etat', 'État', 'droite'], ['.ui-evfilm-plus', '« + » (Icon), si cliquable', 'bas']],
+      cible: '.ui-evfilm', css: 'eventFilm.css',
+      noms: { '.ui-evfilm': 'Conteneur', '.ui-evfilm-visuel': 'Affiche', '.ui-evfilm-titre': 'Titre', '.ui-evfilm-dates': 'Dates', '.ui-evfilm-etat': 'État', '.ui-evfilm-plus': 'Plus' },
+      variantes: [['bloc', '.ui-evfilm']],
+    },
+    eventrow: {
+      echelle: 1.2, exemple: () => `<div class="anat-info">${ligneEv(false)}</div>`,
+      parties: [['.ui-evrow-date', 'Date', 'gauche'], ['.ui-evrow-type', 'Type', 'haut'], ['.ui-evrow-titre', 'Titre', 'bas'], ['.ui-evrow-filet', 'Filet', 'haut'], ['.ui-evrow-plus', '« + » (Icon)', 'droite']],
+      cible: '.ui-evrow', css: 'eventRow.css',
+      noms: { '.ui-evrow': 'Conteneur', '.ui-evrow-date': 'Date', '.ui-evrow-type': 'Type', '.ui-evrow-titre': 'Titre', '.ui-evrow-filet': 'Filet', '.ui-evrow-plus': 'Plus' },
+      variantes: [['ligne', '.ui-evrow']],
+    },
     segmentedcontrol: {
       echelle: 2, exemple: vues,
       parties: [['.ui-seg', 'Piste', 'gauche'], ['.ui-btn[aria-pressed="true"]', 'Choix actif (Button discret)', 'haut'], ['.ui-btn[aria-pressed="false"]', 'Autre choix', 'droite']],
@@ -691,7 +844,7 @@
       echelle: 1.5, exemple: () => ligne('Titre du film', ['14:00', '18:00']),
       parties: [['.ui-row-titre', 'Titre', 'gauche'], ['.ui-row-place', "Place de l'affiche, au survol", 'haut'], ['.ui-row-horaires', 'Heures', 'bas']],
       cible: '.ui-row', css: 'listRow.css',
-      noms: { '.ui-row': 'Ligne', '.ui-row-titre': 'Titre', '.ui-row-horaires': 'Heures', '.ui-row-affiche': 'Affiche au survol' },
+      noms: { '.ui-row': 'Ligne', '.ui-row-titre': 'Titre', '.ui-row-horaires': 'Heures' },
       variantes: [['ligne', '.ui-row']],
     },
     menu: {
@@ -788,9 +941,23 @@
 
   // ── Accueil ou composant, selon l'adresse (#button) ──
   id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
+
+  // Chaque aperçu tient dans sa vignette : réduit quand il est plus grand, intact sinon.
+  const ajustement = new ResizeObserver(entrees => entrees.forEach(({ target }) => {
+    const boite = /** @type {HTMLElement} */ (target.classList.contains('apercu') ? target : target.parentElement);
+    const apercu = /** @type {HTMLElement|null} */ (boite.firstElementChild);
+    if (boite.childElementCount !== 1 || !apercu || !boite.clientWidth) return;
+    // Les composants larges sont mis en page plus grands que la vignette, puis réduits. Le film d'évènement
+    // moins que les autres, pour rester lisible.
+    const large = { 'apercu-filmcard': 2.5, 'apercu-skeleton': 2.5, 'apercu-eventfilm': 2.5 / 1.5 }[boite.id];
+    if (large) apercu.style.width = `${boite.clientWidth * large}px`;
+    const echelle = Math.min(1, boite.clientWidth / apercu.offsetWidth, boite.clientHeight / apercu.offsetHeight);
+    apercu.style.transform = echelle < 1 ? `scale(${echelle})` : '';
+  }));
+  document.querySelectorAll('.apercu').forEach(boite => [boite, ...boite.children].forEach(e => ajustement.observe(e)));
   let pret = false;
   const montrer = () => {
-    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper', '#sectionlabel', '#skeleton', '#filmcard', '#listrow', '#hint', '#infofield'].includes(location.hash) ? location.hash.slice(1) : '';
+    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper', '#sectionlabel', '#skeleton', '#filmcard', '#listrow', '#hint', '#infofield', '#tabs', '#eventbanner', '#podium', '#filmvisual', '#eventrow', '#eventfilm'].includes(location.hash) ? location.hash.slice(1) : '';
     id('v-accueil').hidden = route !== '';
     id('v-button').hidden = route !== 'button';
     id('v-icon').hidden = route !== 'icon';
@@ -800,6 +967,12 @@
     id('v-menu').hidden = route !== 'menu';
     id('v-hint').hidden = route !== 'hint';
     id('v-infofield').hidden = route !== 'infofield';
+    id('v-tabs').hidden = route !== 'tabs';
+    id('v-eventbanner').hidden = route !== 'eventbanner';
+    id('v-podium').hidden = route !== 'podium';
+    id('v-eventrow').hidden = route !== 'eventrow';
+    id('v-eventfilm').hidden = route !== 'eventfilm';
+    id('v-filmvisual').hidden = route !== 'filmvisual';
     id('v-listrow').hidden = route !== 'listrow';
     id('v-filmcard').hidden = route !== 'filmcard';
     id('v-skeleton').hidden = route !== 'skeleton';

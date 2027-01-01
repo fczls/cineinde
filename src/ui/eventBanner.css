@@ -1,0 +1,15 @@
+/* EventBanner — fond doré léger ; se déplie quand il y a un détail à lire. */
+.ui-ev{box-sizing:border-box;border-radius:var(--radius-lg);background:var(--overlay-gold-sm);line-height:var(--lh-base);}
+.ui-ev-ligne{display:flex;align-items:center;gap:var(--size-md);padding:var(--size-md) var(--size-lg);border-radius:var(--radius-lg);}
+summary.ui-ev-ligne{cursor:pointer;list-style:none;}
+summary.ui-ev-ligne::-webkit-details-marker{display:none;}
+summary.ui-ev-ligne:focus-visible{outline:var(--size-2xs) solid var(--gold);outline-offset:var(--size-2xs);}
+.ui-ev-tete{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--size-xs);font-size:var(--fs-md);color:var(--text);}
+.ui-ev-nom{font-size:var(--fs-sm);font-weight:var(--fw-medium);letter-spacing:var(--ls-lg);text-transform:uppercase;color:var(--gold);}
+.ui-ev-nom::before{content:'✦';margin-right:var(--size-sm);}
+.ui-ev-chevron{display:flex;flex-shrink:0;color:var(--gold);transition:transform .2s ease;}
+.ui-ev[open] .ui-ev-chevron{transform:rotate(180deg);}
+.ui-ev-detail{display:flex;flex-direction:column;gap:var(--size-sm);padding:0 var(--size-lg) var(--size-lg);font-size:var(--fs-md);color:var(--text-2);}
+.ui-ev-detail p{margin:0;}
+.ui-ev-detail strong{font-weight:var(--fw-medium);color:var(--text);}
+@media(prefers-reduced-motion:reduce){.ui-ev-chevron{transition:none;}}

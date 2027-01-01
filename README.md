@@ -99,7 +99,7 @@ python3 scraper.py --output programme.json
 
 ### 3. Consulter le frontend
 
-Ouvrir `index.html` dans un navigateur (ou via un serveur local). Le frontend charge **Supabase** en priorité ; en cas d'indisponibilité, il utilise `programme.json` puis les données de démonstration.
+Ouvrir `index.html` dans un navigateur (ou via un serveur local). Le frontend charge **Supabase** en priorité ; en cas d'indisponibilité, il utilise `programme.json` et, si aucune des deux sources ne répond, affiche « Programme indisponible » avec un bouton « Réessayer ».
 
 Pour activer Supabase : renseigner `SUPABASE_URL` et `SUPABASE_ANON_KEY` dans la section CONFIG de `index.html` (clé anon = publique, safe pour le frontend).
 

@@ -34,8 +34,9 @@ const horloge = jour => `(() => { const Vraie = Date, ecart = new Vraie(2026, 11
 /**
  * `pages` : des pages servies depuis la mémoire, sous leur nom, à la racine du site.
  * `jour` : le jour de décembre qu'on est. `absents` : fichiers introuvables. `muets` : fichiers qui n'arrivent jamais.
+ * `avant` : un script exécuté avant ceux de la page.
  */
-export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], muets = [] } = {}) {
+export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], muets = [], avant = '' } = {}) {
   // Avant d'ouvrir quoi que ce soit : un serveur resté ouvert empêcherait la commande de finir.
   const executable = CHROMES.find(c => c && existsSync(c));
   if (!executable) throw new Error('Chrome introuvable : indiquer son chemin dans la variable CHROME.');
@@ -55,6 +56,8 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
 
   const profil = mkdtempSync(join(tmpdir(), 'parcours-'));
   const chrome = spawn(executable, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profil}`, '--no-first-run',
+    // Une souris, sur toutes les machines : sous Linux sans écran, Chrome dit n'en avoir aucune et rien ne se survole.
+    '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4',
     '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', 'about:blank'], { env: { ...process.env, TZ: 'Europe/Paris' } });
   const port = await new Promise((ok, non) => {
     let sortie = '';
@@ -73,7 +76,7 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
   const envoyer = (method, params = {}) => new Promise((ok, non) => { attentes.set(++n, { ok, non }); ws.send(JSON.stringify({ id: n, method, params })); });
 
   await envoyer('Page.enable');
-  await envoyer('Page.addScriptToEvaluateOnNewDocument', { source: horloge(jour) });
+  await envoyer('Page.addScriptToEvaluateOnNewDocument', { source: horloge(jour) + avant });
   await envoyer('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 
   const lire = async expression => {
@@ -83,7 +86,7 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
   };
   async function attendre(expression, quoi, delai = 4000) {
     for (const fin = Date.now() + delai; Date.now() < fin; await pause(50)) if (await lire(expression)) return;
-    throw new Error('Jamais vu : ' + quoi);
+    throw new Error(`Jamais vu : ${quoi} (page ${await lire('document.visibilityState')})`);
   }
   // Ce qu'un visiteur voit et touche : un texte ou un nom accessible, jamais une classe.
   const trouver = (nom, dans) => `(() => {
@@ -97,6 +100,8 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
   return {
     lire, attendre,
     async aller(page, { largeur = 1280, hauteur = 900, charge = true } = {}) {
+      // Un lien « nouvel onglet » cliqué juste avant laisse la page en arrière-plan : ses fondus ne se jouent plus.
+      await envoyer('Page.bringToFront');
       await envoyer('Emulation.setDeviceMetricsOverride', { width: largeur, height: hauteur, deviceScaleFactor: 1, mobile: false });
       await envoyer('Page.navigate', { url: 'about:blank' });
       await envoyer('Page.navigate', { url: `${origine}/${page}` });
@@ -106,6 +111,12 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
     },
     voit: (nom, dans = 'body') => lire(`!!${trouver(nom, dans)}`),
     async attendreTexte(nom, dans = 'body') { await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » dans ${dans}`); },
+    /** La souris posée sur l'élément, sans cliquer. */
+    async survoler(nom, dans = 'body') {
+      await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » à survoler dans ${dans}`);
+      const { x, y } = await lire(`(() => { const r = ${trouver(nom, dans)}.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+      await envoyer('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    },
     /** Vrai clic de souris au centre de l'élément : ce qui le recouvre reçoit le clic, comme pour un visiteur. */
     async cliquer(nom, dans = 'body') {
       await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » à cliquer dans ${dans}`);
@@ -113,6 +124,15 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
       await pause(100);
       const { x, y } = await lire(`(() => { const r = ${trouver(nom, dans)}.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
       for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await envoyer('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+      await pause(150);
+    },
+    /** Le focus posé sur l'élément, puis une vraie touche du clavier (Entrée par défaut, Échap ou une flèche). */
+    async clavier(nom, dans = 'body', touche = 'Enter') {
+      await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » au clavier dans ${dans}`);
+      await lire(`${trouver(nom, dans)}.closest('button,a').focus()`);
+      const CODES = { Escape: 27, ArrowLeft: 37, ArrowRight: 39 };
+      const t = touche === 'Enter' ? { key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' } : { key: touche, code: touche, windowsVirtualKeyCode: CODES[touche] };
+      for (const type of ['keyDown', 'keyUp']) await envoyer('Input.dispatchKeyEvent', { type, ...t });
       await pause(150);
     },
     erreurs: () => lire('window.__erreurs'),

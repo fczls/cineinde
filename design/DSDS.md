@@ -39,7 +39,6 @@ Ces préfixes existent déjà dans le code et forment le vocabulaire officiel. *
 | `cw-` | Grille de la semaine | `.cw-grid`, `.cw-times` |
 | `d-` | Panneau de détail | `.d-hero`, `.d-synopsis` |
 | `ev-` | Événement | `.ev-date`, `.ev-desc` |
-| `day-` | Navigation par jour | `.day-nav-btn` |
 | `nav-` | En-tête / barre flottante | `.nav-shell` |
 | `resa-` | Réservation (deep-link au survol) | `.resa-tkt` |
 
@@ -119,29 +118,19 @@ Une seule échelle, `--size-*` : 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 72 px.
 
 > Un **contrat** décrit ce qu'un composant garantit : son anatomie (parties), ses états, ses variantes, ses règles d'accessibilité, et ses do/don't. Les composants **montrables** sont rendus en vrai dans `design.html` (section Composants) ; les **complexes** (dépendants du contexte de l'app) sont documentés ici mais pas rendus isolés.
 
-### Carte film — `card-`  *(montrable)*
+### Cartes de film — `FilmCard`, `Showtime`
 
-- **Anatomie** : `.film-card` › `.card-poster-wrap`>`.card-poster` · `.card-body`>`.card-header`>(`.card-title`, `.card-meta`, `.card-director`, `.card-cast`) · `.card-slots`>`.card-slot-row`>(`.card-cinema-chip`, boutons créneau).
-- **États** : `.active` (fiche ouverte) ; mise en avant au survol.
-- **A11y** : la carte entière ouvre la fiche (`onclick`). Les créneaux réservables sont des `<a>`/`<button>` internes qui **stoppent la propagation** — sinon un clic sur « Réserver » ouvrirait aussi la fiche.
-- **Do** : un seul titre (`.card-title`, `--fs-3xl`/Riegraf). **Don't** : imbriquer une action cliquable sans `stopPropagation`.
+Les cartes viennent de la bibliothèque : contrat dans [`filmCard.md`](../src/ui/filmCard.md) et [`showtime.md`](../src/ui/showtime.md). `app.js` (`carteFilm`) ne fait que leur passer les données.
 
-### Bouton créneau — `.card-time-btn`  *(montrable)*
+- **A11y** : un clic sur la carte ouvre la fiche. Un horaire réservable est un lien qui n'ouvre pas la fiche.
+- **Do** : n'afficher « Réserver » **que** si un lien valide existe (invariant I5). **Don't** : recréer une carte ou un horaire à la main.
 
-- **Anatomie** : horaire + `.slot-ver` (version : VF/VOSTF).
-- **États** : défaut · `.past` (atténué, non réservable) · `.soon`.
-- **Variante `.resa`** : deep-link billetterie, rendu en `<a>` avec `.rz-time`/`.rz-ver`/`.rz-lbl`/`.rz-tkt-wrap` ; au survol l'horaire se réduit et « Réserver » + billet apparaissent (Motion, repli CSS sous `html:not(.motion-ready)`).
-- **A11y** : variante `.resa` = `<a>` avec `aria-label` « Réserver {heure} — {film} », `target=_blank` + `rel=noopener`. Sinon `<button>` qui ouvre la fiche.
-- **Do** : n'afficher « Réserver » **que** si un lien valide existe (invariant I5 — pas de fausse promesse). **Don't** : un `<a>` sans href réservable.
+### Barre et navigation — `Button`, `SegmentedControl`, `Stepper`, `Menu`
 
-### Puce cinéma — `.card-cinema-chip`  *(montrable)*
-
-Étiquette de salle devant une rangée de créneaux, en mode « Tous les cinémas ». Décorative (pas d'interaction).
-
-### Pills de filtre — `.c-pill`  *(montrable)*
-
-- **États** : `.active` — **exclusif** (une seule à la fois).
-- **A11y** *(dette à corriger)* : ajouter `aria-pressed`/`aria-current` sur l'actif.
+- **Filtre cinéma** : `Button` `lg`, `pressed`, `pressedStyle: 'plein'` (un seul actif). Sous 820 px, un `Menu`.
+- **Séances / Évènements, Détaillée / Liste** : `SegmentedControl` `compact` ; au défilement, `replierSegments`. **1J / 7J** : `SegmentedControl`.
+- **Jour et mois** : `Stepper`, mis à jour par `changerStepper` ; la liste n'est redessinée que si elle change.
+- **Do** : changer le choix actif avec `activerChoix` (`app.js`), jamais par une classe.
 
 ### Ligne liste — `compact-`  *(montrable)*
 
@@ -154,7 +143,8 @@ Le préfixe couvre **tout l'onglet Évènements**, des deux niveaux. Réécrit l
 
 - **Colonne de contenu** : `.ev-col`, `max-width:820px`, centrée. Le desktop est un **centrage doublé d'un élargissement**, pas un passage multi-colonnes : le chrome (barre cinémas, toolbar) reste pleine largeur et la liste reste **mono-colonne à toutes les largeurs**.
 - **Résumé — `.ev-summary`** : segments `.ev-seg-strong` (`--text`) / `.ev-seg-mute` (`--text-3`) et pastilles `.ev-ico` (cercle `--text`, glyphe `--bg`). **Do** : n'accepter qu'une icône de la liste fermée `EV_ICONS`. **Don't** : styler un segment autrement que par ces deux classes — le rendu multicolore doit rester déterministe.
-- **Étiquette de section — `.ev-label`** (« Sélection », « Toute la programmation du mois ») : pill en `--font-display-italic` + `font-style:italic`, la voix éditoriale du système. Réservée aux respirations narratives.
+- **Éventail de la sélection** : pas un composant, par décision ; son style reste dans `components.css`. Ne pas le reprendre comme modèle pour du code neuf.
+- **Titres de la page** (« Sélection », « Toute la programmation du mois ») : `SectionLabel` variante `encart`. Les commandes autour sont des `Button`.
 - **Éventail — `.ev-fan` › `.ev-card`** : trois niveaux de profondeur (`data-niveau` 0/1/2, `data-cote` -1/0/1), décalages et rotation en variables (`--ev-dx1`, `--ev-dx2`, `--ev-rot`), opacité 70 % au niveau 2. **Un seul format : le portrait 2:3** — centre à `--gab-v`, côtés au gabarit réduit (× .9 puis × .81). Toute affiche y est recadrée en `object-fit:cover` / `object-position:top` (préserve le bloc-titre), **y compris une source paysage** : elle remplit un cadre portrait et perd ses côtés. **Don't** : réintroduire un gabarit horizontal — il abaissait la carte centrale et déséquilibrait l'éventail.
   **Do** : n'animer que `transform`/`opacity`, et respecter `prefers-reduced-motion`. **Don't** : masquer une carte dont l'image casse — le **nombre** de cartes suit une règle produit, il ne doit pas dépendre d'un 403 (repli sur le visuel local).
   **État `.is-solo`** (un seul évènement éligible) : ni cartes latérales, ni flèches, ni swipe.
@@ -163,8 +153,8 @@ Le préfixe couvre **tout l'onglet Évènements**, des deux niveaux. Réécrit l
   **Une affiche exploitable au centre** : c'est la carte centrale qui porte le pli ; y placer une affiche que le shader ne peut pas texturer (cross-origin sans CORS) revient à désactiver l'effet. `evCentrerAfficheExploitable()` sonde les affiches et décale la sélection vers la plus proche qui convienne. Le test n'existant qu'une fois l'image chargée, la correction se fait à la volée (`evCardOrient`) — invisible, l'éventail étant encore escamoté. **Do** : la désarmer dès que l'utilisateur a navigué (`_evNavManuelle`), son choix prime. **Don't** : la laisser tourner hors de l'état `.ev-attente` — elle appelle `evFanApply`, qui fait TOURNER l'éventail : à chaque changement de mois, ça se voyait comme une flèche pressée toute seule. **Don't** : la laisser aboutir après le lancement de l'apparition — elle appelle `evFanApply`, qui détruit le tissu ; d'où `_evApparitionLancee` et l'attente de `_evChoixPromesse`.
   **Une seule fois, au mois d'arrivée** : l'apparition est un accueil. Elle ne se rejoue ni en changeant de mois, ni en revenant (`_evApparitionFaite`, `_evMoisAccueil`). **Do** : se caler sur le mois d'ARRIVÉE, pas sur la date du jour — `evMois` retombe sur le premier mois disponible quand le mois en cours est vide, et un test calendaire perdrait l'animation en silence.
   **Do** : précharger les mois adjacents en temps mort (`evPrechargerMoisVoisins`) — la même sonde sert au cache image et à l'arbitrage de la variante. **Do** : compter sur des affiches rapatriées (`scraper.py` → bucket `affiches`) — une origine sans en-tête CORS rend l'affiche intexturable et retire le pli à sa carte. **Do** : garder l'effet strictement facultatif — sans WebGL2, sans en-tête CORS sur l'affiche, ou sous `prefers-reduced-motion`, aucun canvas n'est créé et l'affiche s'affiche normalement. **Don't** : le déclencher sur la navigation de l'éventail — déplier est une **arrivée**, pas un déplacement ; `evFanApply` l'interrompt au contraire. **Don't** : laisser une carte en `.tissu-en-cours` sur un chemin d'erreur, elle resterait vide.
-- **Ligne de liste — `.ev-row`** : `[.ev-chip] [.ev-cat] [.ev-sep-dot] [.ev-row-titre] [.ev-rule] [.ev-plus-sm]`. L'étiquette de catégorie se lit **avant** le titre : c'est une information structurante, lue à chaque item. Le `+` est en absolu à droite pour rester sur la première ligne quand le titre passe à la ligne (mobile).
-- **Niveau 2** : réutilise la grammaire deux blocs de la fiche (`.d-hero` + `.d-body`) ; seules les parties propres portent `ev-` — `.ev-pills` (`.ev-pill-cine` en aplat `--text`, puis type et forme en contour), `.ev-films` › `.ev-film`. **Do** : `.ev-film-etat.is-inactif` (`--text-3`) pour « Séance passée » / « Séances non encore annoncées » — une information, pas une affordance. **Don't** : afficher un `+` sans destination.
+- **Ligne de liste — `EventRow`** : date, type, titre, filet, « + ». Le type se lit **avant** le titre : c'est une information structurante, lue à chaque item. La ligne est un bouton, donc atteignable au clavier.
+- **Niveau 2** : réutilise la grammaire deux blocs de la fiche (`.d-hero` + `.d-body`) ; seules les parties propres portent `ev-` — `.ev-pills` (`.ev-pill-cine` en aplat `--text`, puis type et forme en contour), un `EventFilm` par film, sous un `SectionLabel` pour les séances à venir. **Don't** : afficher un `+` sans destination.
 - **A11y** : `:focus-visible` doré sur les cartes, flèches et `+` ; flèches ‹ › au clavier quand l'éventail a le focus.
 
 ---
@@ -172,8 +162,11 @@ Le préfixe couvre **tout l'onglet Évènements**, des deux niveaux. Réécrit l
 ### Composants complexes *(doc-only — pas rendus isolés)*
 
 - **Barre de nav — `.nav-shell`** : `position:fixed`, logo qui rétrécit au scroll (`.scrolled`, animé en `transform`). Dépend du scroll.
-- **Toolbar — `tb-`** : au scroll, textes → icônes, tout réduit à la hauteur du bouton À propos (48px). Dépend du scroll + JS.
+- **Barre — `.toolbar`, `.tb-zone`** : au scroll, textes → icônes et la barre perd son air haut et bas. Dépend du scroll + JS.
 - **Grille semaine — `cw-`** : tableau films × jours ; dédup d'affichage ; deep-link **par séance** (invariant I5/contrat C3). Dépend des données.
+
+- **Fenêtre « À propos »** et **grille semaine** : pas de composant, par décision. Les tokens sont posés dans `components.css` ; la croix de la fenêtre est un `Button`.
+- **Intro** : animation dessinée, ses valeurs restent en dur ; seul « Passer l'intro » est un `Button`.
 
 #### Fiche détail — `d-` / `detail-`
 
@@ -182,11 +175,11 @@ Ouverte via `.detail-open` sur `<body>` + `.has-detail` sur `.app`. Dépend de l
 - **Desktop (≥821px) — overlay plein écran, deux blocs.** `.app.has-detail` passe en flex et masque la liste (`.main{display:none}`) et le backdrop. Trois enfants : `.detail-visual` (visuel, gauche) · `#detailClose` (croix, centrée verticalement) · `.side` (détail, droite). Marges et gaps de 16px, hauteur `100vh`, coins `--radius-3xl`, liseré `--border`.
 - **Largeurs (3 phases)** : détail figé à 510px puis élastique puis figé à 820px — `flex:0 0 clamp(510px, (100vw - 112px)/2, 820px)` ; le visuel est en `flex:1` plafonné à 820px, l'ensemble se centrant une fois les deux plafonds atteints. `112` = marges + gaps + largeur du bouton fermer : **le recalculer si l'une de ces valeurs bouge**.
 - **Bloc visuel** : `.detail-visual` › `.dv-img` (affiche, `object-fit:cover`) [+ `.dv-scrim` = voile `--scrim-lg` **uniquement** sur l'image de repli]. Vidé/rempli par `renderDetail()`.
-- **Bloc détail** : `.side` › `.detail-wrap` (scroll interne) › `.d-hero` + `.d-body` (padding 24px). Contient la pastille réservation (`.d-chip.resa` + `.dc-tkt`) qui morphe au survol.
+- **Bloc détail** : `.side` › `.detail-wrap` (scroll interne) › `.d-hero` + `.d-body` (padding 24px). La fiche est faite des composants de la bibliothèque (§4) : `Button` (fermer, bande-annonce, « Voir les N lignes »), `InfoField` (informations, équipe, palmarès), `Tag` (genres), `SectionLabel`, `Hint` (consigne de réservation) et `Showtime` en pastille, qui morphe au survol. `Tabs` porte les onglets « Séances / Coulisses », `EventBanner` le bandeau d’évènement, `Podium` le palmarès et `FilmVisual` les deux visuels.
 - **Séances** : `.d-day-row` en grille `100px 1fr` (cinéma en colonne fixe) ; `.d-chips` en grille de chips à **largeur fixe** (140px) qui passent à la ligne. **Don't** : `1fr` sur les chips — elles s'étireraient à la largeur de la colonne.
 - **Mobile (≤820px)** : même grammaire deux blocs que le desktop, empilés. `.side.open` occupe la vue avec 8px de padding et `overflow:hidden` ; `.d-hero` (visuel, sans dégradé) et `.d-body` (contenu, padding 16px) portent chacun `--radius-2xl` + liseré `--border`, séparés par 8px. **Le panneau ne scrolle pas** : chaîne flex `.side.open` › `.detail-wrap` › `#detailContent` (avec `min-height:0` à chaque maillon) pour que seul `.d-body` scrolle, son bas restant dans la vue. **Don't** : oublier un `min-height:0` — le bloc contenu reprend sa hauteur naturelle et sort de l'écran. Fermeture par `.d-back-btn`, backdrop actif.
 - **Visuel réduit au scroll (mobile) — `.hero-min`** : passé ~48px de scroll dans `.d-body`, `.d-hero` passe de `--hero-h` (200px) à `--hero-min-h` (56px) et devient une barre pleinement arrondie ; la croix se cale à 4px du bord gauche, la bande-annonce quitte le centre pour 4px du bord droit (les deux à 48px de haut, l'image reste nette — pas de flou en V1). Motion écrit hauteur / rayon / transforms en inline ; les règles `html:not(.motion-ready)` ne sont que le repli. **Do** : garder les deux hauteurs dans `--hero-h` / `--hero-min-h` — le JS les relit. **Don't** : réduire quand le gain de hauteur suffirait à annuler le scroll (garde `room > gain + seuil`), sinon le scrollTop est écrêté et le bloc rebondit entre les deux états.
-- **Info réservation — `.d-resa-info`** : pastille pleine largeur sous le label « Séances de la semaine ». Billet dégradé (même SVG que la vue liste) dans `.d-resa-ico` — 40px desktop / 56px mobile, le billet gardant ses 24×20 — puis la consigne (`--text-2`) et la restriction Comœdia (`--text-3`, italique) qui passe à la ligne quand la largeur manque. Conteneur : padding 4px, `--radius-pill`, liseré `--border2`.
+- **Info réservation** : `Hint` sous le titre des séances (voir `src/ui/hint.md`).
 - **Transition liste ⇄ fiche** : l'affiche voyage entre `.card-poster` et `.dv-img` (FLIP — clone `position:fixed` animé via la Web Animations API, géométrie + rayon `--radius-md` → `--radius-3xl`). **Do** : garder la même image des deux côtés (sinon le morph n'a plus de sens). Repli automatique en ouverture instantanée si mobile / `prefers-reduced-motion` / API absente. Le scroll de la liste est mémorisé à l'ouverture et restauré à la fermeture.
 
 ⚠️ Rappel §1 : `d-`/`dc-`/`detail-` coexistent — n'étendre que `d-`. **Dette ajoutée en 2026-07-25** (refonte deux blocs) : `.detail-visual` étend `detail-`, et `.dv-img`/`.dv-scrim` introduisent un préfixe `dv-` de plus. À renommer en `d-visual*` lors d'une passe de nettoyage — ne pas prendre ces noms pour modèle.
@@ -195,7 +188,7 @@ Ouverte via `.detail-open` sur `<body>` + `.has-detail` sur `.app`. Dépend de l
 
 - **Réutiliser avant d'écrire.** Chercher d'abord dans la bibliothèque (`composants.html`). La fiche `src/ui/<composant>.md` dit quand l'appeler, quand ne pas l'appeler et qui appeler à sa place.
 - **Demander avant de créer** un composant ou une variante.
-- **Ne pas contourner** : pas de `<button>` ni de copie d'un composant écrite à la main hors de `src/ui/`. *(Les boutons existants du site ne sont pas encore migrés.)*
+- **Ne pas contourner** : pas de `<button>` ni de copie d'un composant écrite à la main hors de `src/ui/`. *(Un seul `<button>` écrit à la main reste toléré, dans `app.js`.)*
 - **Liste unique** : `src/ui/composants.json`, dans l'ordre de chargement. `build_ui.py` en tire le site et `composants.html`.
 - **Un composant complet** : son `.js` (et son `.css`), sa fiche `.md`, ses combinaisons interdites dans `tests/types/`, et sa page dans `composants.html` avec anatomie, mesures et tokens.
 - **Tokens** : les règles de la section 2 s'appliquent, et `design/check_tokens.py` les contrôle dans `src/ui/`. Toute nouvelle variable locale se demande d'abord ; une fois acceptée, elle s'inscrit dans `LOCALES_APPROUVEES` du contrôle.

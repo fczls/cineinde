@@ -11,16 +11,17 @@
   let lastSrc = '';
   let lastRowY = null;
 
-  const ROWS = '.compact-row, .ev-row';
+  const ROWS = '.ui-row, .ui-evrow';
   // Au doigt, le « survol » simulé resterait collé après l'ouverture du détail.
   const peutSurvoler = window.matchMedia('(hover: hover)');
 
   function show(row, poster) {
     clearTimeout(hideTimer);
+    tooltip.classList.remove('au-clic');
     const src = poster || FALLBACK;
 
     // Position: align with the poster slot (middle column)
-    const slot = row.querySelector('.compact-poster-slot');
+    const slot = row.querySelector('.ui-row-place');
     const rect = slot ? slot.getBoundingClientRect() : row.getBoundingClientRect();
     const TW = 193, TH = 289;
     // Ligne d'évènement : pas de colonne réservée, et le titre est à gauche —
@@ -73,6 +74,13 @@
   // Le clic ouvre le détail et masque la liste sous le curseur : aucun
   // `mouseout` n'est garanti, on retire l'affiche nous-mêmes.
   document.addEventListener('click', function(e) {
-    if (e.target.closest('.ev-row')) hide();
+    if (/** @type {Element} */ (e.target).closest('.ui-evrow')) hide();
+    // Liste des séances : la liste disparaît aussitôt, l'affiche ne doit pas traîner seule.
+    if (/** @type {Element} */ (e.target).closest('.ui-row')) {
+      clearTimeout(hideTimer);
+      tooltip.classList.add('au-clic');
+      tooltip.classList.remove('visible');
+      lastRowY = null;
+    }
   });
 })();

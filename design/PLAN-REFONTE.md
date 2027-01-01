@@ -5,6 +5,22 @@ valeur brute ni élément natif hors de `src/ui/`, sauf les exceptions que vous 
 
 **Départ :** 647 écarts, dont 38 éléments écrits à la main.
 
+## Bilan (2027-01-01)
+
+La refonte est close **sans atteindre zéro**. Il reste **189 écarts tolérés**, contre 647 au départ. La référence
+du lint est conservée comme inventaire : le contrôle refuse tout nouvel écart, le compte ne peut que baisser.
+
+| Fichier | Restent | Nature principale |
+|---|---|---|
+| `src/components.css` | 151 | évènements (dont l’éventail), intro, mise en page hors échelle |
+| `src/app/app.js` | 10 | couleurs en dur, un `<button>` |
+| `composants.html` | 11 | grandes dimensions des aperçus |
+| `src/intro.js` | 6 | couleurs de l’animation |
+| `src/template.html` | 6 | polices et couleurs |
+| `src/brulure.js` | 5 | couleurs de l’effet |
+
+Reprendre un écran plus tard : corriger, valider à l'écran, puis réenregistrer la référence (`--ref`, avec accord).
+
 ## La règle à chaque étape
 
 1. Une étape = une branche et une pull request. Le site fonctionne à la fin de chacune.
@@ -22,15 +38,18 @@ Les nombres sont ceux de `components.css`, rangés d'après le nom des classes (
 |---|---|---|---|---|---|
 | 0 | **Socle** (fait) : `build_ui.py` inclut `src/ui/` depuis une liste unique ; comparaison visuelle automatique | 0 | tous | aucun | les 8 actuels suffisent |
 | 1 | **Messages et chargement** (fait ; les intitulés d'évènements passent à l'étape 6) | 7 | `Skeleton`, `EmptyState`, `SectionLabel`, `Tag` | aucun | jour sans séance, chargement en échec |
-| 2 | **Liste** | 27 | `ListRow`, `SectionLabel` | aucun | survol de l'affiche, filtre par cinéma |
-| 3 | **Cartes** | 70 | `FilmCard`, `Showtime`, `Tag` | aucun | **lien de réservation**, séance passée |
-| 4 | **Barre et navigation** | 88 | `Button`, `SegmentedControl`, `Stepper`, `Menu`, `Icon` | barre des cinémas et menus mobiles (à définir) | cinémas, menus sur téléphone, clavier |
-| 5 | **Fiche d'un film** | 153 | `Button`, `Tag`, `SectionLabel`, `Showtime`, `Hint`, `InfoField` | `Tabs`, `EventBanner`, `Podium`, visuel de fiche | onglets, prix, évènement déplié, lien direct |
-| 6 | **Évènements** (liste, sélection, page) | 68 | `Button`, `Tag`, `SectionLabel`, `Showtime` | ligne d'évènement, sélection en éventail, film d'évènement | ouvrir un évènement, sélection, type |
-| 7 | **Grille 7 jours** | 19 | `Showtime`, `SectionLabel` | `WeekGrid` | clic sur un titre et sur une heure |
-| 8 | **À propos** | 15 | `Button` | `Modal` | ouvrir, fermer, clavier |
-| 9 | **Intro** | 35 | `Button` | aucun (voir choix 4) | passer l'intro |
-| 10 | **Fermeture** : règles communes, `composants.html`, `DSDS.md` §3, `frontend.md`, suppression de la référence | 32 | | aucun | |
+| 2 | **Liste** (fait ; l'affiche glissante du site est gardée) | 27 | `ListRow`, `SectionLabel` | aucun | survol de l'affiche, filtre par cinéma |
+| 3 | **Cartes** (fait) | 70 | `FilmCard`, `Showtime`, `Tag` | aucun | **lien de réservation**, séance passée |
+| 4 | **Barre et navigation** (fait) | 88 | `Button`, `SegmentedControl`, `Stepper`, `Menu`, `Icon` | barre des cinémas et menus mobiles (à définir) | cinémas, menus sur téléphone, clavier |
+| 5 | **Fiche d'un film** (fait ; créés : `Tabs`, `EventBanner`, `Podium`, `FilmVisual`) | 153 | `Button`, `Tag`, `SectionLabel`, `Showtime`, `Hint`, `InfoField` | `Tabs`, `EventBanner`, `Podium`, visuel de fiche | onglets, prix, évènement déplié, lien direct |
+| 6 | **Évènements** (fait ; créés : `EventRow`, `EventFilm` ; l'éventail reste en dur) | 68 | `Button`, `Tag`, `SectionLabel`, `Showtime` | ligne d'évènement, sélection en éventail, film d'évènement | ouvrir un évènement, sélection, type |
+| 7 | **Grille 7 jours** (fait sans composant, par décision : tokens dans le code) | 19 | `Showtime`, `SectionLabel` | `WeekGrid` | clic sur un titre et sur une heure |
+| 8 | **À propos** (fait sans `Modal` : tokens dans le code, croix sur `Button`) | 15 | `Button` | `Modal` | ouvrir, fermer, clavier |
+| 9 | **Intro** (fait : bouton sur `Button` ; l’animation reste en dur, tolérée) | 35 | `Button` | aucun (voir choix 4) | passer l'intro |
+| 10 | **Fermeture** (faite, référence conservée) : règles communes, `composants.html`, `DSDS.md` §3, `frontend.md`, suppression de la référence | 32 | | aucun | |
+
+**Décision (étape 6) :** l'éventail d'affiches de la sélection ne devient pas un composant. Ses valeurs restent en dur,
+tolérées par le lint : l'étape 10 ne pourra donc pas supprimer la référence en entier.
 
 Hors `components.css` : `template.html` (66), `composants.html` (28), `app.js` (27), `intro.js` (7),
 `brulure.js` (5). Ils se résorbent avec l'écran auquel ils appartiennent ; `composants.html` à l'étape 10.

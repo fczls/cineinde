@@ -9,7 +9,8 @@
 
 1. **Lecture Supabase en direct** (`loadFromSupabase()`) : requête `seances` avec jointure `films (...)` et `cinemas (name)`, **filtrée `date >= today`** (index.html) — sinon l'historique (>5000 lignes) dépasse le plafond REST 1000 et tronque les séances récentes (invariant I8).
 2. **Fallback `programme.json`** si Supabase est indisponible / vide (invariant I3). Même forme de « film dict » (contrat C4). Le chargeur `loadFromJson` **strippe `resa_url`** à la frontière (I5) : le repli ne sert jamais de deep-link figé/périmé.
-3. Le front **n'écrit jamais** — RLS lecture seule (invariant I7).
+3. **Aucune source** (les deux en échec ou sans aucune séance) : le front affiche « Programme indisponible » et « Réessayer ». Il n'affiche jamais de données de démonstration. Même message dans l'onglet Évènements si aucune source d'évènements ne répond.
+4. Le front **n'écrit jamais** — RLS lecture seule (invariant I7).
 
 ### L'écran d'arrivée : la seule lecture qui ignore `date >= today`
 
@@ -52,10 +53,21 @@ C'est le pendant front de `CINEMA_SLUGS` (scraper.py). *(Le Zola ajouté partout
 
 ---
 
+## Bibliothèque de composants et tokens
+
+Les composants sont des fonctions globales qui rendent une chaîne HTML (`Button`, `FilmCard`, `EventRow`…),
+dans `src/ui/`. Les contrôles fixes de la page sont posés dans des conteneurs de `template.html` par
+`construireBarre()` (`app.js`). Règles : [`design/DSDS.md`](../../design/DSDS.md). Aperçu : `composants.html`.
+
+Le lint `design/check_tokens.py` refuse toute nouvelle valeur en dur. 189 écarts anciens restent tolérés
+(détail : [`design/PLAN-REFONTE.md`](../../design/PLAN-REFONTE.md)).
+
+---
+
 ## Réservation — deep-link billetterie (2026-07-20)
 
 Le front rend le `resa_url` de chaque séance (option A « câbler l'existant » — cf. *Exploration — Accès billetterie*, vault). Deux composants « Réserver » révélés au survol (animés avec **Motion**, paquet `motion` chargé en ESM depuis jsdelivr, comme Supabase ; délégation `pointerover`/`focusin` survivant aux re-rendus `innerHTML` ; repli CSS `:hover` sous `html:not(.motion-ready)` + `prefers-reduced-motion`) :
-- **`cardSlotHtml`** (bouton créneau des cartes) : l'horaire rétrécit et remonte à la place de la langue, « Réserver » + billet montent du bas.
+- **`Showtime`** (`src/ui/showtime.js`, horaire des cartes, appelé par `carteFilm` dans `app.js`) : l'horaire rétrécit et remonte à la place de la langue, « Réserver » + billet montent du bas.
 - **`detailChipHtml`** (pastille de la fiche « Séances de la semaine ») : bascule langue → billet.
 
 Un lien absent (Comoedia, ou séance passée) → bouton **informatif** qui ouvre la fiche, **sans** la fausse promesse « Réserver » (scénario S2). Drapeau de sortie : `ENABLE_RESA_LINKS` (1 booléen).
@@ -98,7 +110,7 @@ Au survol d'une ligne (pointeur fin seulement), l'affiche apparaît : même comp
 
 Trois états d'affordance (`evFilmEtat`) : « Détails et séances » + `+` (film résolu dans `allFilms`, date à venir) · « Séance passée » · « Séances non encore annoncées » — ce dernier est le **régime normal** au-delà de la semaine scrapée.
 
-⚠️ **Pièges d'intégration** : `swTab('events')` masque `#sidePanel` → `openFilm` et `openEvent` le ré-affichent, sinon le rendu se ferait dans un conteneur caché. `openFilm` reçoit le **titre canonique de `films`** (résolu via `allFilms`), jamais le titre affiché dans l'événement (le Comoedia titre en capitales). Le FLIP ne trouve pas de `.film-card` depuis cet onglet et se dégrade seul — c'est voulu.
+⚠️ **Pièges d'intégration** : `swTab('events')` masque `#sidePanel` → `openFilm` et `openEvent` le ré-affichent, sinon le rendu se ferait dans un conteneur caché. `openFilm` reçoit le **titre canonique de `films`** (résolu via `allFilms`), jamais le titre affiché dans l'événement (le Comoedia titre en capitales). Le FLIP ne trouve pas de `.ui-film` depuis cet onglet et se dégrade seul — c'est voulu.
 
 ---
 
@@ -121,7 +133,7 @@ L'app n'avait aucun routing ; le parcours a maintenant trois profondeurs (niveau
 - `applyState(hash)` restaure l'état ; écouteur `popstate` + lecture du hash au boot.
 
 ⚠️ **La zone de régression n'est pas le volume, c'est l'atterrissage** — deux gardes portées par le drapeau `_restoring` :
-1. **le FLIP est court-circuité** (`_flipEnabled()` renvoie `false`) : il mesure une `.film-card` qui n'existe pas encore au chargement à froid ;
+1. **le FLIP est court-circuité** (`_flipEnabled()` renvoie `false`) : il mesure une carte `.ui-film` qui n'existe pas encore au chargement à froid ;
 2. **`_listScrollY` n'est pas écrasé** par le scroll (nul) d'une page en cours de restauration.
 
 `closeDetail` capture le titre du film fermé **avant** de remettre l'état à zéro — sinon le FLIP de fermeture perd sa cible.

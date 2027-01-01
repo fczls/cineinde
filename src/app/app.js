@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════
 // CONFIG
-// Supabase = source principale. Si vide, fallback sur programme.json puis FILMS_DATA.
+// Supabase = source principale. Si vide, fallback sur programme.json ; sinon, message d'erreur.
 // ═══════════════════════════════════════════════════════════
 const SUPABASE_URL = 'https://aaquwublsnfvpklxwxzz.supabase.co';      // https://xxx.supabase.co — depuis Dashboard → Settings → API
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhcXV3dWJsc25mdnBrbHh3eHp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwMjcwNDEsImV4cCI6MjA4ODYwMzA0MX0.PPb9-tnEapTnEZ7Ayv--Qk7KDyKPhW5UL6E6_u1qXI8'; // clé anon (publique, safe pour le frontend)
@@ -10,77 +10,6 @@ const OMDB_KEY = '822f09ad'; // clé démo publique OMDb (fallback d'enrichissem
 // Enrichissement TMDB retiré du front : les métadonnées (poster, synopsis, cast, note)
 // sont désormais produites côté serveur par le scraper et servies via Supabase / programme.json.
 const POSTER_FALLBACK = 'https://images.unsplash.com/photo-1696426483316-7f57831dadc8?w=400&q=80'; // camera on tripod
-
-// ═══════════════════════════════════════════════════════════
-// FILMS — imdbId pour OMDb, images de secours intégrées
-// ═══════════════════════════════════════════════════════════
-const FILMS_DATA = [
-  {
-    titre:"Perfect Days",         titreOriginal:"Perfect Days",
-    annee:2023, realisateur:"Wim Wenders",    duree:124, genres:["Drame"],
-    note:8.1, imdbId:"tt27503384",
-    // couleur de fond dominant du poster (pour le placeholder)
-    color:"#2a3040",
-    synopsis:"À Tokyo, Hirayama mène une vie simple mais intérieurement riche. Agent d'entretien des toilettes publiques, il vit au rythme de ses cassettes de musique des années 70 et de ses habitudes immuables.",
-    seances:[{h:"11:00",v:"VOSTFR",j:0},{h:"16:30",v:"VOSTFR",j:0},{h:"19:15",v:"VOSTFR",j:1},{h:"14:00",v:"VOSTFR",j:2},{h:"20:00",v:"VOSTFR",j:4}]
-  },
-  {
-    titre:"Oppenheimer",          titreOriginal:"Oppenheimer",
-    annee:2023, realisateur:"Christopher Nolan", duree:180, genres:["Biopic","Thriller"],
-    note:8.3, imdbId:"tt15398776",
-    color:"#1a1a0e",
-    synopsis:"L'histoire de J. Robert Oppenheimer et son rôle dans le développement de la bombe atomique. Un portrait saisissant d'un homme tiraillé entre ambition scientifique et responsabilité morale.",
-    seances:[{h:"13:30",v:"VF",j:0},{h:"18:00",v:"VOSTFR",j:0},{h:"21:00",v:"VF",j:0},{h:"15:00",v:"VOSTFR",j:1},{h:"20:30",v:"VF",j:3},{h:"18:00",v:"VOSTFR",j:5}]
-  },
-  {
-    titre:"La Chimère",           titreOriginal:"La Chimera",
-    annee:2023, realisateur:"Alice Rohrwacher", duree:130, genres:["Drame","Mystère"],
-    note:7.5, imdbId:"tt14539648",
-    color:"#2a1e10",
-    synopsis:"Dans les années 80 en Toscane, Arthur erre avec une bande de pilleurs de trésors étrusques, hanté par l'absence de Beniamina.",
-    seances:[{h:"15:00",v:"VOSTFR",j:0},{h:"21:00",v:"VOSTFR",j:0},{h:"17:30",v:"VOSTFR",j:2},{h:"20:00",v:"VOSTFR",j:4},{h:"14:30",v:"VOSTFR",j:6}]
-  },
-  {
-    titre:"Dune : Deuxième Partie", titreOriginal:"Dune: Part Two",
-    annee:2024, realisateur:"Denis Villeneuve", duree:166, genres:["SF","Aventure"],
-    note:8.5, imdbId:"tt15239678",
-    color:"#1e1608",
-    synopsis:"Paul Atréides unit ses forces avec les Fremen pour mener la guerre sainte contre ceux qui ont détruit sa famille, tout en découvrant son véritable destin.",
-    seances:[{h:"14:15",v:"VF",j:0},{h:"16:45",v:"VOSTFR",j:0},{h:"20:00",v:"VF",j:0},{h:"13:00",v:"VF",j:1},{h:"19:30",v:"VOSTFR",j:2},{h:"21:15",v:"VF",j:3}]
-  },
-  {
-    titre:"Anatomie d'une Chute", titreOriginal:"Anatomie d'une chute",
-    annee:2023, realisateur:"Justine Triet",    duree:152, genres:["Thriller","Drame"],
-    note:7.9, imdbId:"tt17009710",
-    color:"#101820",
-    synopsis:"Sandra est accusée du meurtre de son mari retrouvé mort au pied de leur chalet dans les Alpes. Lors du procès, l'anatomie de leur couple se dévoile.",
-    seances:[{h:"18:30",v:"VF",j:0},{h:"11:00",v:"VF",j:1},{h:"20:30",v:"VOSTFR",j:3},{h:"16:00",v:"VF",j:5},{h:"19:00",v:"VF",j:6}]
-  },
-  {
-    titre:"Monster",              titreOriginal:"Kaibutsu",
-    annee:2023, realisateur:"Hirokazu Kore-eda", duree:126, genres:["Drame"],
-    note:7.8, imdbId:"tt21215016",
-    color:"#0e1a14",
-    synopsis:"Après un incident à l'école de son fils, une mère pense que le professeur est responsable. La vérité se révèle progressivement sous trois points de vue différents.",
-    seances:[{h:"14:15",v:"VOSTFR",j:0},{h:"19:45",v:"VOSTFR",j:0},{h:"16:00",v:"VOSTFR",j:2},{h:"20:45",v:"VOSTFR",j:4}]
-  },
-  {
-    titre:"Le Grand Bleu",        titreOriginal:"Le Grand Bleu",
-    annee:1988, realisateur:"Luc Besson",      duree:168, genres:["Aventure","Drame"],
-    note:7.9, imdbId:"tt0095250",
-    color:"#081828",
-    synopsis:"La rivalité entre deux plongeurs d'apnée, Enzo et Jacques. Reprise du grand classique de Luc Besson dans une magnifique copie restaurée 4K.",
-    seances:[{h:"17:00",v:"VF",j:0},{h:"20:45",v:"VF",j:1},{h:"14:30",v:"VF",j:3}]
-  },
-  {
-    titre:"Jeanne du Barry",      titreOriginal:"Jeanne du Barry",
-    annee:2023, realisateur:"Maïwenn",         duree:116, genres:["Historique","Drame"],
-    note:6.4, imdbId:"tt13287846",
-    color:"#1e1408",
-    synopsis:"L'ascension de Jeanne Vaubernier, fille du peuple, jusqu'au rang de favorite de Louis XV à Versailles. Une plongée somptueuse dans les fastes de la cour royale.",
-    seances:[{h:"11:30",v:"VF",j:0},{h:"13:45",v:"VF",j:2},{h:"11:00",v:"VF",j:4},{h:"16:30",v:"VF",j:6}]
-  },
-];
 
 // ═══════════════════════════════════════════════════════════
 // UTILS
@@ -119,54 +48,11 @@ function safeResaUrl(u) {
   return null;
 }
 
-// Billet (réf. Ticket-detail.svg). Silhouette partagée par les deux composants ;
-// les dégradés (liste) vivent dans un <defs> unique injecté dans le DOM
-// (#tkGradFill / #tkGradStroke) pour éviter des IDs dupliqués sur 30 boutons.
-const _TK_FILL = 'M20.4227 5.51439C20.6057 5.46536 20.7617 5.34564 20.8564 5.18158C20.9511 5.01752 20.9768 4.82256 20.9277 4.63957L20.1883 1.87978C20.0902 1.51381 19.8508 1.20179 19.5226 1.01234C19.1945 0.822905 18.8046 0.771568 18.4386 0.86963L1.87989 5.30653C1.51392 5.40459 1.2019 5.64402 1.01246 5.97214C0.823016 6.30026 0.77168 6.69019 0.869741 7.05616L1.60922 9.81595C1.65826 9.99894 1.77797 10.155 1.94203 10.2497C2.10609 10.3444 2.30106 10.3701 2.48404 10.321C3.033 10.1739 3.6179 10.2509 4.11008 10.5351C4.60226 10.8193 4.9614 11.2873 5.1085 11.8363C5.25559 12.3852 5.17858 12.9701 4.89442 13.4623C4.61026 13.9545 4.14222 14.3136 3.59327 14.4607C3.41028 14.5097 3.25427 14.6295 3.15955 14.7935C3.06483 14.9576 3.03916 15.1525 3.08819 15.3355L3.82767 18.0953C3.92574 18.4613 4.16516 18.7733 4.49328 18.9628C4.8214 19.1522 5.21134 19.2035 5.57731 19.1055L22.136 14.6686C22.502 14.5705 22.814 14.3311 23.0035 14.003C23.1929 13.6748 23.2443 13.2849 23.1462 12.9189L22.4067 10.1591C22.3577 9.97616 22.238 9.82015 22.0739 9.72543C21.9098 9.63071 21.7149 9.60504 21.5319 9.65407C20.9829 9.80116 20.398 9.72416 19.9058 9.44C19.4137 9.15584 19.0545 8.6878 18.9074 8.13884C18.7603 7.58989 18.8373 7.00498 19.1215 6.5128C19.4057 6.02062 19.8737 5.66148 20.4227 5.51439ZM4.63447 15.5867C5.37188 15.2194 5.95963 14.6085 6.29813 13.8574C6.63663 13.1063 6.70507 12.2613 6.49185 11.4656C6.27863 10.6698 5.79686 9.97226 5.12817 9.49107C4.45948 9.00988 3.645 8.77465 2.82273 8.82526L2.24964 6.68642L7.07926 5.39233L10.0372 16.4315L5.20757 17.7256L4.63447 15.5867Z';
-const _TK_STROKE = 'M1.93387 5.50741L18.4923 1.07059C18.8049 0.986825 19.1384 1.03058 19.4187 1.1924C19.699 1.35421 19.9036 1.62115 19.9874 1.93375L20.7269 4.69381C20.7615 4.82331 20.7431 4.96138 20.6761 5.07747C20.609 5.19356 20.4987 5.27856 20.3692 5.31336C19.7669 5.47475 19.2528 5.86878 18.941 6.40882C18.6293 6.94873 18.5449 7.5903 18.7062 8.19248C18.8676 8.79481 19.2616 9.30892 19.8016 9.62071C20.3416 9.93245 20.9839 10.0167 21.5862 9.85529C21.7157 9.8207 21.8538 9.83914 21.9699 9.90616C22.086 9.97327 22.1711 10.0835 22.2058 10.213L22.9453 12.973C23.029 13.2854 22.9849 13.6184 22.8233 13.8985C22.6615 14.1787 22.3945 14.3834 22.0819 14.4671L5.52346 18.904C5.21086 18.9877 4.87736 18.944 4.59709 18.7822C4.31708 18.6204 4.11244 18.3541 4.02867 18.0417L3.28911 15.2817C3.25441 15.1522 3.27301 15.0142 3.33998 14.898C3.40701 14.7819 3.51737 14.6969 3.64681 14.6621C4.2491 14.5008 4.76324 14.1067 5.07503 13.5667C5.38682 13.0267 5.47101 12.3844 5.30961 11.7821C5.14819 11.1799 4.75427 10.6665 4.21441 10.3548C3.67438 10.043 3.03213 9.95882 2.4298 10.1202C2.3003 10.1548 2.16223 10.1364 2.04614 10.0693C1.93005 10.0023 1.84505 9.89196 1.81025 9.76252L1.0707 7.00246C0.986937 6.68986 1.03069 6.35636 1.19251 6.07609C1.35432 5.79582 1.62127 5.59117 1.93387 5.50741ZM2.66611 9.04386L2.83506 9.03297C3.60937 8.98532 4.37727 9.20706 5.00695 9.66018C5.63639 10.1132 6.08984 10.7701 6.29063 11.5192C6.49141 12.2685 6.42743 13.0647 6.1087 13.772C5.78994 14.4792 5.23554 15.0543 4.54114 15.4002L4.38963 15.4761L5.06069 17.9806L10.2922 16.5788L7.22652 5.13767L1.99505 6.53944L2.66611 9.04386Z';
-// Composant 2 (liste) — billet métallique dégradé, tel que l'asset.
-const TICKET_SVG_LIST = '<svg class="rz-tkt" width="24" height="20" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="' + _TK_FILL + '" fill="url(#tkGradFill)"/><path d="' + _TK_STROKE + '" stroke="url(#tkGradStroke)" stroke-opacity="0.4" stroke-width="0.416667"/></svg>';
-// Composant 1 (détail) — même silhouette, aplat #CFBFAF, hauteur 20px.
-const TICKET_SVG_DETAIL = '<svg class="dc-tkt" width="24" height="20" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="' + _TK_FILL + '"/></svg>';
-// Composant « info réservation » (fiche) — billet métallique dégradé, identique
-// à celui de la liste ; c'est la pastille sombre qui l'entoure qui change de taille.
-const TICKET_SVG_HINT = '<svg class="d-resa-tkt" width="24" height="20" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="' + _TK_FILL + '" fill="url(#tkGradFill)"/><path d="' + _TK_STROKE + '" stroke="url(#tkGradStroke)" stroke-opacity="0.4" stroke-width="0.416667"/></svg>';
-
-// Composant 2 — bouton créneau des cartes film. Lien valide → <a> réservable
-// (survol : l'horaire se réduit et remonte à la place de la langue, « Réserver »
-// + billet apparaissent du bas vers le haut) ; sinon → bouton informatif qui
-// ouvre la fiche, SANS la fausse promesse « Réserver » (scénario S2).
-function cardSlotHtml(s, cls, ver, film, cinema) {
-  const url = (ENABLE_RESA_LINKS && cls !== 'past') ? safeResaUrl(s.resa_url) : null;
-  const timeH = escHtml(s.h);
-  if (url) {
-    const aria = 'Réserver ' + s.h + (cinema ? ' à ' + cinema : '') + ' — ' + film.titre;
-    return '<a class="card-time-btn resa js-resa ' + cls + '" href="' + escAttr(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escAttr(aria) + '" onclick="event.stopPropagation()">'
-      + '<span class="rz-time">' + timeH + '</span>'
-      + '<span class="rz-ver">' + escHtml(ver) + '</span>'
-      + '<span class="rz-lbl">Réserver</span>'
-      + '<span class="rz-tkt-wrap">' + TICKET_SVG_LIST + '</span>'
-      + '</a>';
-  }
-  const aria = s.h + (cinema ? ' · ' + cinema : '') + ' — ' + film.titre;
-  return '<button type="button" class="card-time-btn ' + cls + '" aria-label="' + escAttr(aria) + '" onclick="event.stopPropagation();openFilm(\'' + esc(film.titre) + '\')">' + timeH + '<span class="slot-ver">' + escHtml(ver) + '</span></button>';
-}
-
-// Composant 1 — pastille de la fiche « Séances de la semaine ». Lien valide →
-// <a> réservable (survol : la version bascule en billet) ; sinon → pastille
-// informative (span) inchangée.
-function detailChipHtml(s, past, soon) {
-  const cls = (past ? ' past' : '');
+// Pastille d'une séance dans la fiche : réservable si l'adresse est sûre et la séance à venir.
+function detailChipHtml(s, past) {
   const url = (ENABLE_RESA_LINKS && !past) ? safeResaUrl(s.resa_url) : null;
-  const timeH = escHtml(s.h), verH = escHtml(s.v);
-  if (url) {
-    const aria = 'Réserver ' + s.h + (s.cinema ? ' · ' + (SHORT_CINEMA[s.cinema] || s.cinema) : '');
-    return '<a class="d-chip resa js-resa' + cls + '" href="' + escAttr(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escAttr(aria) + '">'
-      + '<span class="dc-time">' + timeH + '</span>'
-      + '<span class="dc-swap"><span class="dc-ver">' + verH + '</span>' + TICKET_SVG_DETAIL + '</span>'
-      + '</a>';
-  }
-  return '<div class="d-chip' + cls + '"><span class="dc-time">' + timeH + '</span><span class="cv">' + verH + '</span></div>';
+  const commun = { variant: /** @type {const} */ ('pastille'), heure: s.h, version: s.v, cinema: s.cinema && (SHORT_CINEMA[s.cinema] || s.cinema) };
+  return url ? Showtime({ ...commun, href: url }) : Showtime({ ...commun, passee: !!past });
 }
 // Clé normalisée pour déduplication (même film à Comoedia/Lumière avec variantes de casse)
 // ⚠️ Miroir de `_normalize_title_key` (back) — contrat C3, à garder en phase.
@@ -290,7 +176,7 @@ function actorsTop3(castStr) {
 // LOAD ALL
 // 1. Supabase (source principale)
 // 2. programme.json (fallback si Supabase indisponible)
-// 3. FILMS_DATA (fallback démo)
+// 3. Sinon rien : message « Programme indisponible »
 // ═══════════════════════════════════════════════════════════
 function toHeure(h) {
   if (!h) return '00:00';
@@ -418,8 +304,6 @@ async function loadFromJson() {
 }
 
 async function loadAll() {
-  const today = new Date(); today.setHours(0,0,0,0);
-
   // ── 1. Supabase (source principale) ──
   if (SUPABASE_URL && SUPABASE_ANON_KEY) {
     try {
@@ -447,30 +331,15 @@ async function loadAll() {
     console.warn('[CinémasLyon] programme.json indisponible:', e?.message || e);
   }
 
-  // ── 3. FILMS_DATA (fallback démo) ──
-  console.info('[CinémasLyon] Données de démonstration + TMDB/OMDb');
-  const films = FILMS_DATA.map(f => ({
-    ...f,
-    cinema: f.cinema || 'Le Comoedia',
-    _sd: f.seances.map(s => ({ ...s, date: addDays(today, s.j) })),
-  }));
-  await Promise.all(films.map(enrichFilm));
-  return films;
+  // Aucune source : surtout ne rien inventer, `boot` affiche l'erreur.
+  return [];
 }
 
-// Fallback si loadAll retourne vide (évite écran blanc)
-function ensureFilms(films) {
-  if (films?.length) return films;
-  const today = new Date(); today.setHours(0,0,0,0);
-  return FILMS_DATA.map(f => ({
-    ...f,
-    cinema: f.cinema || 'Le Comoedia',
-    _sd: f.seances.map(s => ({
-      ...s,
-      date: addDays(today, s.j),
-      cinema: f.cinema || 'Le Comoedia',
-    })),
-  }));
+// Le message qui remplace la liste quand aucune source n'a répondu.
+function erreurProgramme() {
+  return EmptyState({ titre: 'Programme indisponible',
+    message: 'Impossible de charger les séances pour le moment.\nRéessayez dans un instant.',
+    action: { label: 'Réessayer', onclick: 'location.reload()' } });
 }
 
 // Supabase peut contenir plusieurs lignes `films` pour un même film (variantes
@@ -605,6 +474,7 @@ function dedupeFilms(films) {
 // STATE
 // ═══════════════════════════════════════════════════════════
 let allFilms = [];
+let programmeIndisponible = false; // aucune source de séances n'a répondu
 // Position de scroll de la liste, mémorisée à l'ouverture d'une fiche : quand la
 // fiche s'ouvre, .main passe en display:none → la page se réduit à 100vh et le
 // scroll window retombe à 0. On le restaure à la fermeture (closeDetail).
@@ -650,23 +520,83 @@ function getCinemaSectionLabel(cinema) {
   return 'COMÉDIA';
 }
 
+/** Le même nom, en titre de section de la vue liste. */
+function cinemaSectionTitle(cinema) {
+  if (cinema.startsWith('Lumière'))
+    return SectionLabel({ variant: 'cinema', titre: 'Lumière', precision: SHORT_CINEMA[cinema] || cinema.replace('Lumière ', '') });
+  return SectionLabel({ variant: 'cinema', titre: cinema === 'Le Zola' ? 'Le Zola' : 'Comédia' });
+}
+
 function buildCinemaBar() {
   const el = document.getElementById('cinemaBar');
   if (!el) return;
   const nCines = CINEMA_FILTERS.length - 1;
   const pillLabel = c => c.id === 'tous' ? `Les ${nCines} cinémas` : c.label;
-  el.innerHTML = CINEMA_FILTERS.map(c =>
-    `<button class="c-pill${filtreCinema===c.id?' active':''}" onclick="setCinema('${esc(c.id)}')">${escHtml(pillLabel(c))}</button>`
-  ).join('');
-  const label = document.getElementById('mobileCinemaLabel');
-  if (label) label.textContent = CINEMA_SHORT[filtreCinema] || 'Cinéma';
-  const dropdown = document.getElementById('mobileCinemaDropdown');
-  if (dropdown) {
-    dropdown.innerHTML = CINEMA_FILTERS.map(c =>
-      `<button class="mv-opt${filtreCinema===c.id?' active':''}" onclick="setCinema('${esc(c.id)}');closeMobileCinemaPicker()">${escHtml(pillLabel(c))}</button>`
-    ).join('');
-  }
+  el.innerHTML = CINEMA_FILTERS.map(c => Button({ label: pillLabel(c), size: 'lg', pressed: filtreCinema === c.id,
+    pressedStyle: 'plein', onclick: `setCinema('${esc(c.id)}')` })).join('');
+  dessinerMenu('mobileCinemaPicker', {
+    id: 'menuCinemas',
+    bouton: { label: CINEMA_SHORT[filtreCinema] || 'Cinéma', variant: 'contour', icon: 'popcorn', iconEnd: true },
+    elements: /** @type {[MenuElement, ...MenuElement[]]} */ (CINEMA_FILTERS.map(c => ({ label: pillLabel(c), onclick: `setCinema('${esc(c.id)}')` }))),
+    choisi: CINEMA_FILTERS.findIndex(c => c.id === filtreCinema),
+  });
   if (window._updateStripArrows) window._updateStripArrows();
+}
+
+/** (Re)dessine un menu ; le focus clavier revient sur son bouton.
+ * @param {string} zoneId  @param {MenuProps} props */
+function dessinerMenu(zoneId, props) {
+  const zone = document.getElementById(zoneId);
+  if (!zone) return;
+  const avaitLeFocus = zone.contains(document.activeElement);
+  zone.innerHTML = Menu(props);
+  if (avaitLeFocus) zone.querySelector('button')?.focus();
+}
+
+/** Le choix actif d'une bascule de la barre.
+ * @param {string} id  @param {number} i */
+function activerChoix(id, i) {
+  const seg = document.getElementById(id);
+  const choix = seg?.querySelectorAll(':scope > .ui-btn')[i];
+  if (seg && choix) choisirSegment(seg, choix);
+}
+
+/** Les éléments fixes de la barre : dessinés une fois, avant tout le reste. */
+function construireBarre() {
+  document.getElementById('detailClose').innerHTML = boutonFermer();
+  /** @param {string} id  @param {string} html */
+  const poser = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  poser('stripArrowL', Button({ label: 'Faire défiler les cinémas à gauche', icon: 'chevron-left', iconOnly: true, opaque: true }));
+  poser('stripArrowR', Button({ label: 'Faire défiler les cinémas à droite', icon: 'chevron-right', iconOnly: true, opaque: true }));
+  poser('evTypeArrowL', Button({ label: 'Faire défiler les types à gauche', variant: 'discret', icon: 'chevron-left', iconOnly: true }));
+  poser('evTypeArrowR', Button({ label: 'Faire défiler les types à droite', variant: 'discret', icon: 'chevron-right', iconOnly: true }));
+  // Évènements : titres de l'écran, flèches de la sélection, passés et mois suivant.
+  poser('evSelTitre', SectionLabel({ titre: 'Sélection', variant: 'encart' }));
+  poser('evListTitre', SectionLabel({ titre: 'Toute la programmation du mois', variant: 'encart' }));
+  // La flèche droite fait glisser l'éventail vers la DROITE (elle amène la carte de gauche au centre).
+  poser('evFanNav',
+    Button({ label: 'Évènement précédent', variant: 'contour', size: 'lg', icon: 'chevron-left', iconSize: 'md', iconOnly: true, id: 'evFanPrev', onclick: 'evFanStep(1)' })
+    + Button({ label: 'Voir le détail de l\'évènement', variant: 'gris', size: 'xl', icon: 'plus', iconOnly: true, id: 'evFanOpen' })
+    + Button({ label: 'Évènement suivant', variant: 'contour', size: 'lg', icon: 'chevron-right', iconSize: 'md', iconOnly: true, id: 'evFanNext', onclick: 'evFanStep(-1)' }));
+  poser('evPastZone', Button({ label: 'Voir les passés', pressed: false, id: 'evPastBtn', onclick: 'evTogglePasses()', attrs: { 'aria-controls': 'evList' } }));
+  poser('evNextWrap', Button({ label: 'Mois suivant', variant: 'gris', size: 'lg', id: 'evNextMonth', onclick: 'evGoNextMonth()' }));
+  poser('aboutClose', Button({ label: 'Fermer', icon: 'close', iconOnly: true, onclick: 'closeAbout()' }));
+  poser('aboutZone', Button({ label: 'À propos', variant: 'gris', size: 'lg', onclick: 'openAbout()' }));
+  dessinerMenu('burgerPicker', { id: 'menuPlus', bouton: { label: 'Menu', variant: 'contour', icon: 'menu', iconOnly: true },
+    elements: [{ label: 'À propos', onclick: 'openAbout()' }] });
+  poser('tabZone', SegmentedControl({ id: 'tabSeg', label: 'Séances ou évènements', choisi: 0, compact: true, segments: [
+    { label: 'Séances', icon: 'reel', onclick: "swTab('seances')" },
+    { label: 'Évènements', icon: 'sparkles', onclick: "swTab('events')" },
+  ] }));
+  poser('viewSeg', SegmentedControl({ id: 'vueSeg', label: 'Type de vue', choisi: 0, compact: true, segments: [
+    { label: 'Détaillée', icon: 'view-cards', onclick: 'setCompactView(false)' },
+    { label: 'Liste', icon: 'view-list', onclick: 'setCompactView(true)' },
+  ] }));
+  poser('rangeWrap', SegmentedControl({ id: 'rangeSeg', label: 'Période', choisi: 0, segments: [
+    { label: '1J', onclick: "setViewMode('jour')" },
+    { label: '7J', onclick: "setViewMode('semaine')" },
+  ] }));
+  syncToolbar();   // dès le chargement : la date est là, les groupes d'un autre onglet sont masqués
 }
 
 function setCinema(cinema) {
@@ -686,8 +616,7 @@ function setCinema(cinema) {
 
 function setViewMode(mode) {
   viewMode = mode;
-  document.getElementById('btnViewJour').classList.toggle('active', mode==='jour');
-  document.getElementById('btnViewSemaine').classList.toggle('active', mode==='semaine');
+  activerChoix('rangeSeg', mode === 'semaine' ? 1 : 0);
   syncToolbar();
   buildPills(allFilms);
   renderFilms(allFilms);
@@ -696,16 +625,10 @@ function setViewMode(mode) {
 
 function setCompactView(compact) {
   compactView = compact;
-  document.getElementById('btnViewStandard').classList.toggle('active', !compact);
-  document.getElementById('btnViewCompact').classList.toggle('active', compact);
+  activerChoix('vueSeg', compact ? 1 : 0);
   if (!compact && viewMode === 'semaine') {
     viewMode = 'jour';
-    document.getElementById('btnViewJour').classList.add('active');
-    document.getElementById('btnViewSemaine').classList.remove('active');
-  }
-  if (compact && !document.getElementById('btnViewJour').classList.contains('active')
-             && !document.getElementById('btnViewSemaine').classList.contains('active')) {
-    document.getElementById('btnViewJour').classList.add('active');
+    activerChoix('rangeSeg', 0);
   }
   syncToolbar();
   buildPills(allFilms);
@@ -731,48 +654,8 @@ function syncToolbar() {
   // Re-mesure APRÈS le changement de visibilité : un conteneur masqué mesure 0,
   // et les flèches resteraient cachées au chargement.
   if (window._updateTypeArrows) window._updateTypeArrows();
-  // En 7J la date ne guide plus l'affichage : état inactif (mais toujours cliquable)
-  document.getElementById('dayBtn').classList.toggle('inactive', viewMode === 'semaine');
-}
-
-function toggleMobileCinemaPicker(e) {
-  e.stopPropagation();
-  const picker = document.getElementById('mobileCinemaPicker');
-  const dropdown = document.getElementById('mobileCinemaDropdown');
-  const isOpen = !dropdown.classList.contains('hidden');
-  if (isOpen) { closeMobileCinemaPicker(); return; }
-  closeBurger();
-  dropdown.classList.remove('hidden');
-  picker.classList.add('open');
-  document.getElementById('mobileCinemaBtn').setAttribute('aria-expanded','true');
-  setTimeout(() => document.addEventListener('click', closeMobileCinemaPicker, {once:true}), 0);
-}
-
-function closeMobileCinemaPicker() {
-  const picker = document.getElementById('mobileCinemaPicker');
-  const dropdown = document.getElementById('mobileCinemaDropdown');
-  if (!picker || !dropdown) return;
-  dropdown.classList.add('hidden');
-  picker.classList.remove('open');
-  document.getElementById('mobileCinemaBtn').setAttribute('aria-expanded','false');
-}
-
-function toggleBurger(e) {
-  e.stopPropagation();
-  const dropdown = document.getElementById('burgerDropdown');
-  const isOpen = !dropdown.classList.contains('hidden');
-  if (isOpen) { closeBurger(); return; }
-  closeMobileCinemaPicker();
-  dropdown.classList.remove('hidden');
-  document.getElementById('burgerBtn').setAttribute('aria-expanded','true');
-  setTimeout(() => document.addEventListener('click', closeBurger, {once:true}), 0);
-}
-
-function closeBurger() {
-  const dropdown = document.getElementById('burgerDropdown');
-  if (!dropdown) return;
-  dropdown.classList.add('hidden');
-  document.getElementById('burgerBtn').setAttribute('aria-expanded','false');
+  // En 7J la date ne guide plus l'affichage : état atténué (mais toujours cliquable)
+  updateDayButton();
 }
 
 function openAbout()  { document.getElementById('aboutOverlay').classList.remove('hidden'); }
@@ -796,58 +679,42 @@ function getDaysUntilNextTuesday() {
 }
 
 function updateDayButton() {
+  const zone = document.getElementById('dateGroup');
+  if (!zone) return;
   const today = new Date(); today.setHours(0,0,0,0);
+  const days = getDaysUntilNextTuesday();
   const isToday = sameDay(selDate, today);
-  const label = isToday ? 'AUJ ' + selDate.getDate() : JOURS[selDate.getDay()].toUpperCase() + ' ' + selDate.getDate();
-  const el = document.getElementById('dayBtnLabel');
-  if (el) el.textContent = label;
+  const valeur = isToday ? 'AUJ ' + selDate.getDate() : JOURS[selDate.getDay()].toUpperCase() + ' ' + selDate.getDate();
+  const choisi = days.findIndex(d => sameDay(d, selDate));
   // Flèches visibles seulement si pertinentes (bornes : aujourd'hui → mardi de fin de semaine)
-  const days = getDaysUntilNextTuesday();
-  const lastDay = days[days.length - 1];
-  const prevBtn = document.getElementById('dayNavPrev');
-  const nextBtn = document.getElementById('dayNavNext');
-  if (prevBtn) prevBtn.classList.toggle('show', !isToday);
-  if (nextBtn) nextBtn.classList.toggle('show', !sameDay(selDate, lastDay));
-}
-
-function buildDayDropdown() {
-  const el = document.getElementById('dayDropdown');
-  if (!el) return;
-  const days = getDaysUntilNextTuesday();
-  const today = new Date(); today.setHours(0,0,0,0);
-  el.innerHTML = days.map(d => {
-    const isToday = sameDay(d, today);
-    const isSel = sameDay(d, selDate);
-    const label = isToday ? 'Aujourd\'hui' : d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
-    return `<div class="day-dropdown-item${isSel?' active':''}" data-day="${dKey(d)}" onclick="pickDay('${dKey(d)}')">
-      <span class="d-num">${d.getDate()}</span>
-      <span>${label}</span>
-    </div>`;
-  }).join('');
+  const precedent = !isToday, suivant = !sameDay(selDate, days[days.length - 1]);
+  const attenue = viewMode === 'semaine';
+  const pas = document.getElementById('jourPas');
+  // La liste n'est redessinée que si les jours ont changé : le composant garde ses mouvements.
+  if (pas && zone.dataset.jours === dKey(today)) {
+    changerStepper(pas, { valeur, choisi, precedent, suivant, attenue, sens: +selDate >= +(zone.dataset.jour || 0) ? 1 : -1 });
+  } else {
+    const elements = days.map(d => ({
+      label: sameDay(d, today) ? "Aujourd'hui" : d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' }),
+      numero: d.getDate(), onclick: `pickDay('${dKey(d)}')`,
+    }));
+    zone.innerHTML = Stepper({ id: 'jourPas', label: 'Jour', valeur, choisi, attenue,
+      precedent: { label: 'Jour précédent', onclick: 'navDay(-1)', cache: !precedent },
+      suivant: { label: 'Jour suivant', onclick: 'navDay(1)', cache: !suivant },
+      elements: /** @type {[MenuElement, ...MenuElement[]]} */ (elements) });
+    zone.dataset.jours = dKey(today);
+  }
+  zone.dataset.jour = String(+selDate);
 }
 
 function pickDay(dayKey) {
   const [y,m,d] = dayKey.split('-').map(Number);
   selDate = new Date(y, m-1, d);
-  document.getElementById('dayDropdown').classList.add('hidden');
   // Choisir une date depuis la vue 7J bascule sur la vue 1J au bon jour
   if (viewMode === 'semaine') { setViewMode('jour'); return; }
   updateDayButton();
-  buildDayDropdown();
   renderFilms(allFilms);
   pushRoute();
-}
-
-function toggleDayDropdown() {
-  const dd = document.getElementById('dayDropdown');
-  dd.classList.toggle('hidden');
-  if (!dd.classList.contains('hidden')) {
-    buildDayDropdown();
-    // Position fixe sous le bouton (le dropdown vit dans une barre qui peut scroller)
-    const r = document.getElementById('dayBtn').getBoundingClientRect();
-    dd.style.top = (r.bottom + 8) + 'px';
-    dd.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 236)) + 'px';
-  }
 }
 
 function navDay(delta) {
@@ -861,23 +728,6 @@ function navDay(delta) {
   renderFilms(allFilms);
   pushRoute();
 }
-
-document.addEventListener('click', e => {
-  const dd = document.getElementById('dayDropdown');
-  const wrap = document.querySelector('.day-selector-wrap');
-  // Le dropdown vit hors de la nav (cf. markup) : tester les deux conteneurs.
-  if (dd && wrap && !wrap.contains(e.target) && !dd.contains(e.target)) dd.classList.add('hidden');
-});
-
-// Bordure spotlight : suit la souris sur la carte survolée (délégation → survit
-// aux re-rendus de la liste). --mx/--my = position du curseur relative à la carte.
-document.addEventListener('pointermove', e => {
-  const card = e.target.closest && e.target.closest('.film-card');
-  if (!card) return;
-  const r = card.getBoundingClientRect();
-  card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-  card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-}, { passive: true });
 
 // Fermer la fiche film avec Échap
 document.addEventListener('keydown', e => {
@@ -942,6 +792,33 @@ function getRowsForDate(films, displayDate) {
   return rows;
 }
 
+// La carte d'un film : ses données passées à FilmCard. Une rangée par cinéma
+// quand tous sont affichés, sinon une par version.
+function carteFilm(film, isTod) {
+  const ouvrir = "openFilm('" + esc(film.titre) + "')";
+  const seance = s => {
+    const passee = isTod && isPast(s.h);
+    const url = (ENABLE_RESA_LINKS && !passee) ? safeResaUrl(s.resa_url) : null;
+    // sans lien sûr, l'horaire ouvre la fiche, sans promettre « Réserver »
+    return url ? { heure: s.h, version: s.v, href: url } : { heure: s.h, version: s.v, passee, onclick: 'openFilm(\'' + esc(film.titre) + '\')' };
+  };
+  const parCinema = filtreCinema === 'tous';
+  const groupes = {};
+  film._day.forEach(s => {
+    const cle = parCinema ? (s.cinema || film.cinema || '') : s.v;
+    (groupes[cle] = groupes[cle] || []).push(s);
+  });
+  const cles = parCinema ? Object.keys(groupes) : ['VOSTFR','VF','VO','VFST'].filter(v => groupes[v]);
+  const carte = FilmCard({
+    titre: film.titre, onclick: ouvrir, affiche: film._poster || POSTER_FALLBACK,
+    infos: [(film.genres||[])[0], film.annee, film.duree ? film.duree + 'min' : null].filter(Boolean),
+    realisateur: film.realisateur || undefined, acteurs: actorsTop3(film._cast) || undefined,
+    // un film affiché a toujours au moins une séance ce jour-là
+    seances: /** @type {[FilmCardRangee, ...FilmCardRangee[]]} */ (cles.map(cle => ({ cinema: parCinema ? (SHORT_CINEMA[cle] || cle) : undefined, horaires: groupes[cle].map(seance) }))),
+  });
+  return '<div class="fade">' + carte + '</div>';
+}
+
 // ═══════════════════════════════════════════════════════════
 // RENDER FILM CARDS (standard)
 // ═══════════════════════════════════════════════════════════
@@ -994,62 +871,7 @@ function renderFilmsStandard(films, displayDate, opts) {
   let pastShown = false;
   const pastDivider = '<div class="list-divider"><span>Les films suivants n\'ont plus de séance aujourd\'hui</span></div>';
   const cardsHtml = rows.map(film => {
-    const poster   = film._poster || POSTER_FALLBACK;
-    const meta     = [(film.genres||[])[0], film.annee, film.duree ? film.duree + 'min' : null].filter(Boolean).join(' · ');
-    const actors   = actorsTop3(film._cast);
-    let slotRows;
-    if (filtreCinema === 'tous') {
-      // Mode multi-cinémas : grouper par cinéma, version inline sur le bouton
-      const byCinema = {};
-      film._day.forEach(s => {
-        const c = s.cinema || film.cinema || '';
-        if (!byCinema[c]) byCinema[c] = [];
-        byCinema[c].push(s);
-      });
-      slotRows = Object.entries(byCinema).map(([cinema, seances]) => {
-        const label = SHORT_CINEMA[cinema] || cinema;
-        const btns = seances.map(s => {
-          const soon = isTod && isSoon(s.h);
-          const past = isTod && isPast(s.h);
-          const cls = past ? 'past' : (soon ? 'soon' : '');
-          return cardSlotHtml(s, cls, s.v, film, label);
-        }).join('');
-        return '<div class="card-slot-row"><div class="card-cinema-chip">' + escHtml(label) + '</div>' + btns + '</div>';
-      }).join('');
-    } else {
-      // Mode cinéma unique : grouper par version (comportement actuel)
-      const byVer = {};
-      film._day.forEach(s => {
-        if (!byVer[s.v]) byVer[s.v] = [];
-        byVer[s.v].push(s);
-      });
-      const verOrder = ['VOSTFR','VF','VO','VFST'];
-      slotRows = verOrder.filter(v => byVer[v]).map(v => {
-        const seances = byVer[v];
-        const btns = seances.map(s => {
-          const soon = isTod && isSoon(s.h);
-          const past = isTod && isPast(s.h);
-          const cls = past ? 'past' : (soon ? 'soon' : '');
-          return cardSlotHtml(s, cls, v, film, null);
-        }).join('');
-        return '<div class="card-slot-row">' + btns + '</div>';
-      }).join('');
-    }
-
-    const card = `<div class="film-card fade" data-t="${escAttr(film.titre)}" onclick="openFilm('${esc(film.titre)}')">
-      <div class="card-poster-wrap">
-        <img class="card-poster" src="${poster}" alt="Affiche — ${escAttr(film.titre)}" loading="lazy" onerror="this.src='${POSTER_FALLBACK}'" />
-      </div>
-      <div class="card-body">
-        <div class="card-header">
-          <div class="card-title">${film.titre}</div>
-          <div class="card-meta">${meta}</div>
-          ${film.realisateur ? `<div class="card-director">Par ${escHtml(film.realisateur)}</div>` : ''}
-          ${actors ? `<div class="card-cast">Avec ${escHtml(actors)}</div>` : ''}
-        </div>
-      </div>
-      <div class="card-slots">${slotRows}</div>
-    </div>`;
+    const card = carteFilm(film, isTod);
     if (isTod && !pastShown && film._nextUp === null) { pastShown = true; return pastDivider + card; }
     return card;
   }).join('');
@@ -1098,14 +920,11 @@ function renderCompactList(films, displayDate) {
     const filmRows = Object.values(byFilm).map(({ film, times }) => {
       times.sort((a,b) => a.h.localeCompare(b.h));
       const timesStr = times.map(s => formatTimeCompact(s.h)).join(' · ');
-      return `<div class="compact-row" onclick="openFilm('${esc(film.titre)}')" data-t="${escAttr(film.titre)}" data-poster="${escAttr(film._poster||'')}">
-        <div class="compact-title">${escHtml(film.titre.toUpperCase())}</div>
-        <div class="compact-poster-slot"></div>
-        <div class="compact-times">${escHtml(timesStr)}</div>
-      </div>`;
+      return ListRow({ titre: film.titre, horaires: /** @type {[string, ...string[]]} */ (times.map(s => s.h)),
+        onclick: `openFilm('${esc(film.titre)}')`, affiche: film._poster || POSTER_FALLBACK });
     }).join('');
     html += `<div class="compact-section">
-      <div class="compact-section-header">${getCinemaSectionLabel(cinema)}</div>
+      ${cinemaSectionTitle(cinema)}
       ${filmRows}
     </div>`;
   });
@@ -1128,50 +947,7 @@ function renderFilmsWeek(films) {
     if (!rows.length) {
       html += EmptyState({ titre: 'Aucune séance' });
     } else {
-      const cardsHtml = rows.map(film => {
-        const poster = film._poster || POSTER_FALLBACK;
-        const meta = [(film.genres||[])[0], film.annee, film.duree ? film.duree + 'min' : null].filter(Boolean).join(' · ');
-        const actors = actorsTop3(film._cast);
-        let slotRows;
-        if (filtreCinema === 'tous') {
-          const byCinema = {};
-          film._day.forEach(s => {
-            const c = s.cinema || film.cinema || '';
-            if (!byCinema[c]) byCinema[c] = [];
-            byCinema[c].push(s);
-          });
-          slotRows = Object.entries(byCinema).map(([cinema, seances]) => {
-            const label = SHORT_CINEMA[cinema] || cinema;
-            const btns = seances.map(s => {
-              const soon = isTod && isSoon(s.h);
-              const past = isTod && isPast(s.h);
-              const cls = past ? 'past' : (soon ? 'soon' : '');
-              return cardSlotHtml(s, cls, s.v, film, label);
-            }).join('');
-            return '<div class="card-slot-row"><div class="card-cinema-chip">' + escHtml(label) + '</div>' + btns + '</div>';
-          }).join('');
-        } else {
-          const byVer = {};
-          film._day.forEach(s => { if (!byVer[s.v]) byVer[s.v] = []; byVer[s.v].push(s); });
-          const verOrder = ['VOSTFR','VF','VO','VFST'];
-          slotRows = verOrder.filter(v => byVer[v]).map(v => {
-            const btns = byVer[v].map(s => {
-              const soon = isTod && isSoon(s.h);
-              const past = isTod && isPast(s.h);
-              const cls = past ? 'past' : (soon ? 'soon' : '');
-              return cardSlotHtml(s, cls, v, film, null);
-            }).join('');
-            return '<div class="card-slot-row">' + btns + '</div>';
-          }).join('');
-        }
-        return `<div class="film-card fade" data-t="${escAttr(film.titre)}" onclick="openFilm('${esc(film.titre)}')">
-          <div class="card-poster-wrap"><img class="card-poster" src="${poster}" alt="" loading="lazy" onerror="this.src='${POSTER_FALLBACK}'" /></div>
-          <div class="card-body">
-            <div class="card-header"><div class="card-title">${film.titre}</div><div class="card-meta">${meta}</div>${film.realisateur ? `<div class="card-director">Par ${escHtml(film.realisateur)}</div>` : ''}${actors ? `<div class="card-cast">Avec ${escHtml(actors)}</div>` : ''}</div>
-          </div>
-          <div class="card-slots">${slotRows}</div>
-        </div>`;
-      }).join('');
+      const cardsHtml = rows.map(film => carteFilm(film, isTod)).join('');
       html += `<div class="week-day-films">${cardsHtml}</div>`;
     }
     html += '</div>';
@@ -1267,6 +1043,13 @@ function renderFilms(films) {
   compactListEl.classList.add('hidden');
   document.getElementById('compactPosterTooltip')?.classList.remove('visible');
 
+  // Quels que soient le jour, la vue ou le cinéma : « aucune séance » serait faux.
+  if (programmeIndisponible) {
+    filmListEl.innerHTML = erreurProgramme();
+    filmListEl.classList.remove('hidden');
+    return;
+  }
+
   const today = new Date(); today.setHours(0,0,0,0);
   if (viewMode === 'semaine') {
     document.getElementById('ctxDate').textContent =
@@ -1312,7 +1095,7 @@ function jumpToTomorrow() {
 function _reducedMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 function _flipEnabled() {
   // ⚠️ Jamais pendant une restauration depuis l'URL : le FLIP mesure une
-  // `.film-card` qui n'existe pas encore au chargement à froid.
+  // `.ui-film` qui n'existe pas encore au chargement à froid.
   return !_restoring && !_reducedMotion() && window.innerWidth > 820
       && typeof Element.prototype.animate === 'function';
 }
@@ -1320,9 +1103,9 @@ let _openFilmTitre = null;
 
 function _visualMorphSource(titre) {
   if (!titre) return null;
-  for (const c of document.querySelectorAll('.film-card')) {
-    if (c.dataset.t && normalizeTitle(c.dataset.t) === normalizeTitle(titre))
-      return c.querySelector('.card-poster');
+  for (const c of document.querySelectorAll('.ui-film')) {
+    if (normalizeTitle(c.querySelector('.ui-film-ouvrir').textContent) === normalizeTitle(titre))
+      return c.querySelector('.ui-film-affiche');
   }
   return null;
 }
@@ -1385,10 +1168,6 @@ function openFilm(titre) {
   _openFilmTitre = titre;
   pushRoute();
   const applyOpen = () => {
-    document.querySelectorAll('.film-card, .compact-row').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('.film-card, .compact-row').forEach(c => {
-      if (c.dataset.t && normalizeTitle(c.dataset.t) === normalizeTitle(titre)) c.classList.add('active');
-    });
     renderDetail(film);
     if (window.innerWidth <= 820) {
       const side = document.getElementById('sidePanel');
@@ -1409,7 +1188,7 @@ function openFilm(titre) {
 
   applyOpen();   // détail rendu, liste masquée, bloc visuel affiché
 
-  const dvImg = document.querySelector('#detailVisual .dv-img');
+  const dvImg = document.querySelector('#detailVisual .ui-visuel-img');
   const container = document.getElementById('detailVisual');
   if (!dvImg || !from.rect.width) return;
   const to = { rect: dvImg.getBoundingClientRect(), radius: getComputedStyle(container).borderRadius };
@@ -1436,7 +1215,7 @@ function closeDetail() {
     document.querySelector('.app')?.classList.remove('has-detail');
     document.body.classList.remove('detail-open');
     document.getElementById('sidePanel')?.classList.remove('open');
-    document.querySelectorAll('.film-card, .compact-row, .cw-film-label, .cw-times').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.cw-film-label, .cw-times').forEach(c => c.classList.remove('active'));
     // .main redevient visible : forcer le reflow puis restaurer la position de
     // scroll de façon SYNCHRONE. La liste ne remonte pas, et la carte reprend sa
     // place à l'écran → cible correcte du FLIP de fermeture.
@@ -1450,7 +1229,7 @@ function closeDetail() {
     pushRoute();
   };
 
-  const dvImg = document.querySelector('#detailVisual .dv-img');
+  const dvImg = document.querySelector('#detailVisual .ui-visuel-img');
   const container = document.getElementById('detailVisual');
   if (!_flipEnabled() || !dvImg) { applyClose(); return; }
   // Mesurer le bloc AVANT de fermer (ensuite il passe en display:none).
@@ -1479,17 +1258,6 @@ function tmdbHiRes(url) {
   return typeof url === 'string' ? url.replace(/\/t\/p\/w\d+\//, '/t/p/original/') : url;
 }
 
-// Repli du bloc visuel : image distante cassée → fallback local + voile 60%.
-function visualFallback(img) {
-  img.onerror = null;
-  img.src = 'assets/visual-fallback.webp';
-  if (img.parentNode && !img.parentNode.querySelector('.dv-scrim')) {
-    const s = document.createElement('div');
-    s.className = 'dv-scrim';
-    img.parentNode.appendChild(s);
-  }
-}
-
 // Bandeau d'un évènement dans la fiche : replié, il dit quoi et quand ; déplié,
 // ce qui distingue la séance. Sans rien à déplier, ce n'est qu'une ligne.
 function evEncartHtml({ ev, creneaux }, titreFilm) {
@@ -1504,15 +1272,10 @@ function evEncartHtml({ ev, creneaux }, titreFilm) {
   const texte = evMentionUtile(evTexteSeance(ev));
   const invites = [...new Set(creneaux.map(c => evMentionUtile(c.invite || c.description)).filter(Boolean))]
     .filter(t => !texte.includes(t));
-  const autres = creneaux.slice(1).map(quand);
-  const detail = invites.map(t => `<p><strong>${escHtml(t)}</strong></p>`).join('')
-    + (texte ? `<p>${escHtml(texte)}</p>` : '')
-    + (autres.length ? `<p>Aussi : ${autres.map(escHtml).join(' ; ')}</p>` : '');
-  const tete = `<span class="d-ev-tete"><span class="d-ev-type">${escHtml(nom)}</span><span>${escHtml(quand(creneaux[0]))}</span></span>`;
-  return detail
-    ? `<details class="d-ev"><summary>${tete}<svg class="d-ev-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="d-ev-detail">${detail}</div></details>`
-    : `<div class="d-ev"><div class="d-ev-ligne">${tete}</div></div>`;
+  return EventBanner({ nom, quand: quand(creneaux[0]), mentions: invites, texte, autres: creneaux.slice(1).map(quand) });
 }
+
+const boutonFermer = () => Button({ variant: 'verre', size: 'lg', icon: 'close', iconOnly: true, label: 'Fermer la fiche', onclick: 'closeDetail()' });
 
 function renderDetail(film) {
   const poster = film._poster || null;
@@ -1551,15 +1314,13 @@ function renderDetail(film) {
           .map(([cinema, sess]) => {
             const short = SHORT_CINEMA[cinema] || cinema;
             const chips = sess.sort((a,b)=>a.h.localeCompare(b.h)).map(s => {
-              const past=isTod&&isPast(s.h), soon=isTod&&isSoon(s.h);
-              return detailChipHtml(s, past, soon);
+              return detailChipHtml(s, isTod&&isPast(s.h));
             }).join('');
             return `<div class="d-day-row"><span class="d-cine-tag">${short}</span><span class="d-chips">${chips}</span></div>`;
           }).join('');
       } else {
         const chips = seances.sort((a,b)=>a.h.localeCompare(b.h)).map(s => {
-          const past=isTod&&isPast(s.h), soon=isTod&&isSoon(s.h);
-          return detailChipHtml(s, past, soon);
+          return detailChipHtml(s, isTod&&isPast(s.h));
         }).join('');
         content = `<div class="d-chips">${chips}</div>`;
       }
@@ -1569,23 +1330,15 @@ function renderDetail(film) {
   document.getElementById('detailEmpty').classList.add('hidden');
   document.querySelector('.app').classList.add('has-detail');
   document.body.classList.add('detail-open');
-  // Bloc visuel (gauche, desktop) : backdrop/affiche du film, ou fallback + voile 60%.
-  // onerror : si l'image distante casse (backdrop TMDB 404), bascule sur le fallback.
-  // Bloc visuel = l'AFFICHE (même image que la carte de la liste) → le FLIP fait
-  // voyager la même image de la carte vers ce bloc.
+  // Bloc visuel (gauche, desktop) = l'AFFICHE, la même image que la carte de la
+  // liste : le FLIP la fait voyager de l'une à l'autre.
   const visSrc = poster || film._backdrop;
-  document.getElementById('detailVisual').innerHTML = visSrc
-    ? `<img class="dv-img" src="${tmdbHiRes(visSrc)}" alt="" onerror="visualFallback(this)" />`
-    : `<img class="dv-img" src="assets/visual-fallback.webp" alt="" /><div class="dv-scrim"></div>`;
+  document.getElementById('detailVisual').innerHTML = FilmVisual({ variant: 'affiche', image: visSrc && tmdbHiRes(visSrc) });
   const el = document.getElementById('detailContent');
   el.classList.remove('hidden');
   el.innerHTML = `
     <div class="d-hero fade">
-      ${(film._backdrop || poster)
-        ? `<img class="d-back ${film._backdrop ? 'sharp' : 'blurred'}" src="${tmdbHiRes(film._backdrop || poster)}" alt="" />`
-        : `<div class="d-back-ph" style="background:${film.color}"></div>`}
-      <div class="d-back-btn"><div class="d-back-btn-circle" onclick="closeDetail()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="white" stroke-width="1.75" stroke-linecap="round"/></svg></div></div>
-      ${film._trailer ? `<a class="d-trailer-btn" href="${film._trailer}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3l9 5-9 5V3z" fill="#201f1d"/></svg>Bande-annonce</a>` : ''}
+      ${FilmVisual({ variant: 'entete', image: (film._backdrop || poster) && tmdbHiRes(film._backdrop || poster), flou: !film._backdrop, onFermer: 'closeDetail()', bandeAnnonce: film._trailer })}
     </div>
     <div class="d-body fade">
       <div class="d-title-row">
@@ -1594,17 +1347,17 @@ function renderDetail(film) {
       ${film.titreOriginal && film.titreOriginal !== film.titre ? `<div class="d-orig">${film.titreOriginal}</div>` : ''}
       ${encarts.length ? `<div class="d-evs">${encarts.map(e => evEncartHtml(e, film.titre)).join('')}</div>` : ''}
       <div class="d-crew">
-        <div class="d-ci"><span class="lbl">Réalisation</span><span class="val">${film.realisateur ? escHtml(film.realisateur) : '—'}</span></div>
-        <div class="d-ci"><span class="lbl">Année</span><span class="val">${film.annee || '—'}</span></div>
-        <div class="d-ci"><span class="lbl">Durée</span><span class="val">${film.duree ? film.duree + ' min' : '—'}</span></div>
-        ${cast ? `<div class="d-ci d-ci-cast"><span class="lbl">Avec</span><span class="val">${cast}</span></div>` : ''}
+        ${InfoField({ label: 'Réalisation', valeur: film.realisateur || '—' })}
+        ${InfoField({ label: 'Année', valeur: String(film.annee || '—') })}
+        ${InfoField({ label: 'Durée', valeur: film.duree ? film.duree + ' min' : '—' })}
+        ${cast ? `<div class="d-ci-cast">${InfoField({ label: 'Avec', valeur: cast })}</div>` : ''}
       </div>
       ${synop ? `<p class="d-synopsis">${synop}</p>` : ''}
-      <div class="d-genres">${(film.genres||[]).map(g=>`<span class="d-genre">${g}</span>`).join('')}</div>
+      <div class="d-genres">${(film.genres||[]).map(g=>Tag({ label: g })).join('')}</div>
       <div class="d-seances">
       <div class="d-week-head">
-        <div class="d-week-lbl">${film.seancesHtml ? 'Séances' : 'Prochaines séances'}</div>
-        ${ENABLE_RESA_LINKS && film._sd.some(s => safeResaUrl(s.resa_url)) ? `<div class="d-resa-info"><span class="d-resa-ico">${TICKET_SVG_HINT}</span><span class="d-resa-txt">Pour réserver une séance, cliquer sur l'horaire<span class="d-resa-note">Ne fonctionne pas sur Comoedia.</span></span></div>` : ''}
+        <div class="d-week-lbl">${SectionLabel({ titre: film.seancesHtml ? 'Séances' : 'Prochaines séances', niveau: 3 })}</div>
+        ${ENABLE_RESA_LINKS && film._sd.some(s => safeResaUrl(s.resa_url)) ? Hint({ texte: "Pour réserver une séance, cliquer sur l'horaire", note: 'Ne fonctionne pas sur Comoedia.' }) : ''}
       </div>
       ${film.seancesHtml || weekHtml}
       </div>
@@ -1633,64 +1386,26 @@ function coPersonnes(f) {
   });
   return [...m.values()];
 }
-// Une ligne en deux colonnes : la personne et le total de ses récompenses à
-// gauche, ses films à droite. Le bouton remplace les films par le détail.
-// Sans aucune récompense, le total est celui des nominations.
-function coPrix(liste, i) {
+// Les récompenses passées d'une personne, film par film. Sans aucune récompense,
+// le total est celui des nominations.
+function coPrix(liste) {
   const oeuvres = (liste || []).filter(o => o.top);
-  if (!oeuvres.length) return ['', ''];
+  if (!oeuvres.length) return undefined;
   const somme = type => oeuvres.filter(o => o.type === type).reduce((s, o) => s + o.total, 0);
   const [n, mot] = somme('recompenses') ? [somme('recompenses'), 'récompense'] : [somme('nominations'), 'nomination'];
-  return [`<button type="button" class="co-prix" data-co-prix aria-expanded="false" aria-controls="coPrix${i}">${n} ${mot}${n > 1 ? 's' : ''}</button>`,
-    `<div id="coPrix${i}" data-co-detail hidden>${oeuvres.map(coOeuvre).join('')}</div>`];
-}
-// « 2 récompenses sur Aviator, parmi : … » ; nominations si le film n'a rien gagné.
-function coOeuvre(o) {
-  const mot = o.type === 'recompenses' ? 'récompense' : 'nomination';
-  return `<h4>${o.total} ${mot}${o.total > 1 ? 's' : ''} sur <i>${escHtml(o.oeuvre)}</i>${o.total > o.top.length ? ', parmi' : ''} :</h4>
-    <ul>${o.top.map(x => `<li>${escHtml(coMaj(x.nom))}${x.annee ? ' ' + escHtml(x.annee) : ''}</li>`).join('')}</ul>`;
+  return { resume: `${n} ${mot}${n > 1 ? 's' : ''}`, oeuvres: oeuvres.map(o => ({
+    oeuvre: o.oeuvre, total: o.total, type: o.type === 'recompenses' ? 'recompense' : 'nomination',
+    lignes: o.top.map(x => coMaj(x.nom) + (x.annee ? ' ' + x.annee : '')),
+  })) };
 }
 const coMaj = t => t.charAt(0).toUpperCase() + t.slice(1);
-const coEquipe = f => coPersonnes(f).map((p, i) => {
-  const [bouton, detail] = coPrix(p.prix_passes, i);
-  const films = p.autres_films?.length ? `<ul data-co-films>${p.autres_films.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul>` : '';
-  return `<div class="co-person"><div><small>${escHtml(p.roles.join(' · '))}</small><b>${escHtml(p.nom)}</b>${bouton}</div>
-    <div>${films}${detail}</div></div>`;
-}).join('');
+const coEquipe = f => coPersonnes(f).map(p => InfoField({
+  variant: 'personne', label: p.roles.join(' · '), valeur: p.nom, films: p.autres_films, prix: coPrix(p.prix_passes),
+})).join('');
 
 const CO_TYPES = [['recompenses','Lauréat',''], ['nominations','Nomination','nom'], ['selections','Sélection','nom'], ['autres','Prix / sélection','nom']];
 const CO_VISIBLES = 10;
 const coLignes = f => CO_TYPES.flatMap(([k, tag, cls]) => (f.palmares?.[k] || []).map(t => ({ t, tag, cls })));
-// Couronne de lauriers : gravée dans la marche des récompenses, et en petit
-// sur l'onglet « Coulisses ».
-// Une branche : une tige en arc et ses feuilles par paires ; l'autre est son miroir.
-const CO_BRANCHE = (() => {
-  const rad = d => d * Math.PI / 180, R = 8.5;
-  const point = a => [12 + R * Math.cos(rad(a)), 12 + R * Math.sin(rad(a))];
-  const feuille = (a, biais) => {
-    const [x, y] = point(a), sens = a + 90 + biais;
-    const cx = x + 1.9 * Math.cos(rad(sens)), cy = y + 1.9 * Math.sin(rad(sens));
-    return `<ellipse cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" rx="2.2" ry="1" transform="rotate(${sens} ${cx.toFixed(2)} ${cy.toFixed(2)})"/>`;
-  };
-  const [x0, y0] = point(100), [x1, y1] = point(236);
-  return `<path d="M${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}" fill="none" stroke-width="1"/>`
-    + [118, 146, 174, 202].map(a => feuille(a, -38) + feuille(a, 38)).join('') + feuille(232, 0);
-})();
-const coLauriers = (classe, taille, attrs, plus = 0) => `<svg class="${classe}" viewBox="0 0 24 24" width="${taille}" height="${taille}" ${attrs}><g fill="currentColor" stroke="currentColor" stroke-width="${plus}">${CO_BRANCHE}<g transform="matrix(-1 0 0 1 24 0)">${CO_BRANCHE}</g></g></svg>`;
-const CO_GRAVURE = coLauriers('co-grave', 50, 'aria-hidden="true"');
-
-// Podium : la hauteur dit le rang (récompense, nomination, sélection), pas la
-// quantité. Une rubrique absente ne fait pas monter les suivantes.
-function coPodium(p) {
-  const marches = [
-    [p.total_recompenses, 'récompense', 'or'],
-    [p.total_nominations, 'nomination', 'nom'],
-    [p.selections?.length, 'sélection', 'sel'],
-  ].filter(([n]) => n).map(([n, mot, rang]) => `<div class="co-marche ${rang}"><div class="co-bloc-marche"><div class="co-dessus"></div>
-    <div class="co-face">${rang === 'or' ? CO_GRAVURE : ''}<b>${n}</b></div></div><span>${mot}${n > 1 ? 's' : ''}</span></div>`);
-  return marches.length ? `<div class="co-podium">${marches.join('')}</div>` : '';
-}
-
 // Regroupé par cérémonie (« Oscars 2012 : Meilleur son ») : le titre du groupe
 // porte la cérémonie, chaque ligne la catégorie et son type. Un intitulé sans
 // « : » reste une ligne seule. Les groupes suivent leur première apparition.
@@ -1705,17 +1420,22 @@ function coGroupes(f) {
   });
   return [...m.values()];
 }
-function coPalmares(f) {
-  const p = f.palmares, nb = coLignes(f).length;
-  let n = 0;   // rang de la ligne, tous groupes confondus : 10 visibles d'abord
-  const cache = i => i >= CO_VISIBLES ? 'data-co-extra hidden' : '';
-  const groupes = coGroupes(f).map(g => {
-    const debut = n;
-    const lignes = g.lignes.map(l => `<li class="co-award" ${cache(n++)}><span>${escHtml(coMaj(l.categorie))}</span><em class="${l.cls}">${l.tag}</em></li>`).join('');
-    return `<div class="co-ceremonie" ${cache(debut)}>${g.ceremonie ? `<h4>${escHtml(g.ceremonie)}</h4>` : ''}<ul>${lignes}</ul></div>`;
+// Les `max` premières lignes, toutes cérémonies confondues.
+function coCeremonies(f, max) {
+  let reste = max;
+  return coGroupes(f).map(g => {
+    const lignes = g.lignes.slice(0, Math.max(reste, 0));
+    reste -= g.lignes.length;
+    return lignes.length ? InfoField({ variant: 'prix', label: g.ceremonie,
+      lignes: lignes.map(l => ({ categorie: coMaj(l.categorie), resultat: l.tag, gagne: !l.cls })) }) : '';
   }).join('');
-  return `${coPodium(p)}${groupes}
-    ${nb > CO_VISIBLES ? `<button type="button" class="co-all" data-co-all aria-expanded="false">Voir les ${nb} lignes</button>` : ''}`;
+}
+const coToutVoir = (f, ouvert) => Button({ label: ouvert ? 'Replier' : `Voir les ${coLignes(f).length} lignes`,
+  attrs: { 'data-co-all': '', 'aria-expanded': String(ouvert) } });
+function coPalmares(f) {
+  const p = f.palmares;
+  return `${Podium({ recompenses: p.total_recompenses, nominations: p.total_nominations, selections: p.selections?.length })}<div data-co-liste>${coCeremonies(f, CO_VISIBLES)}</div>
+    ${coLignes(f).length > CO_VISIBLES ? `<div class="co-all">${coToutVoir(f, false)}</div>` : ''}`;
 }
 
 // Un seul bloc : le texte est un récit continu (700 signes au plus), le découper
@@ -1731,11 +1451,6 @@ function coSources(f) {
   return `<div class="co-src">Sources : ${l.join(', ')}.</div>`;
 }
 
-// Les lauriers signalent, avant d'ouvrir l'onglet, que le film a été
-// récompensé (les prix passés de l'équipe ne comptent pas). Traits épaissis :
-// l'icône est petite.
-const CO_LAURIERS = coLauriers('co-lauriers', 20, 'role="img" aria-label="Film récompensé"', .5);
-
 // Une rubrique vide est omise ; un film sans aucune rubrique n'a pas d'onglets.
 function coulissesHtml(f) {
   const blocs = [
@@ -1745,36 +1460,6 @@ function coulissesHtml(f) {
   ].filter(([, plein]) => plein)
    .map(([titre, , rendu]) => `<section class="co-bloc"><h3 class="co-h">${titre}</h3>${rendu(f)}</section>`);
   return blocs.length ? blocs.join('') + coSources(f) : '';
-}
-
-// Films ⇄ récompenses : le contenu sortant s'efface, l'entrant apparaît, et ce
-// qui suit glisse vers sa nouvelle place (transform seul, pas de hauteur animée).
-// L'état voulu est lu sur le bouton : un second clic pendant le fondu l'emporte.
-async function coBascule(ligne) {
-  const colonne = ligne.lastElementChild;
-  const appliquer = () => {
-    const ouvert = ligne.querySelector('[data-co-prix]').getAttribute('aria-expanded') === 'true';
-    ligne.querySelector('[data-co-detail]').hidden = !ouvert;
-    const films = ligne.querySelector('[data-co-films]');
-    if (films) films.hidden = ouvert;
-  };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return appliquer();
-  colonne.getAnimations().forEach(a => a.cancel());
-  const sortie = colonne.animate({ opacity: [1, 0], transform: ['none', 'translateY(-4px)'] },
-    { duration: 220, easing: 'ease-in', fill: 'forwards' });
-  try { await sortie.finished; } catch { return; }   // annulée par un nouveau clic
-  const suite = [];
-  for (let el = ligne; el && el.id !== 'dCoulisses'; el = el.parentElement)
-    for (let s = el.nextElementSibling; s; s = s.nextElementSibling) suite.push(s);
-  const avant = suite.map(s => s.getBoundingClientRect().top);
-  appliquer();
-  sortie.cancel();
-  suite.forEach((s, i) => {
-    const d = avant[i] - s.getBoundingClientRect().top;
-    if (d) s.animate({ transform: [`translateY(${d}px)`, 'none'] }, { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
-  });
-  colonne.animate({ opacity: [0, 1], transform: ['translateY(6px)', 'none'] },
-    { duration: 420, delay: 120, easing: 'ease-out', fill: 'backwards' });
 }
 
 async function ajouterCoulisses(film, body) {
@@ -1787,41 +1472,26 @@ async function ajouterCoulisses(film, body) {
   seances.id = 'dSeances';
   seances.setAttribute('role', 'tabpanel');
   if (!film.seancesHtml) seances.querySelector('.d-week-lbl').classList.add('hidden');   // l'onglet le dit déjà
-  seances.insertAdjacentHTML('beforebegin', `<div class="co-tabs" role="tablist">
-    <button type="button" role="tab" aria-selected="true" aria-controls="dSeances">Séances</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="dCoulisses">Coulisses${fiche.palmares?.recompenses?.length ? CO_LAURIERS : ''}</button></div>`);
-  seances.insertAdjacentHTML('afterend', `<div id="dCoulisses" role="tabpanel" class="hidden">${html}</div>`);
+  seances.setAttribute('aria-labelledby', 'ongletSeances');
+  // Les lauriers signalent, avant d'ouvrir l'onglet, que le film a été récompensé
+  // (les prix passés de l'équipe ne comptent pas).
+  const prime = fiche.palmares?.recompenses?.length
+    ? { icon: /** @type {const} */ ('laurel'), iconLabel: 'Film récompensé' } : {};
+  seances.insertAdjacentHTML('beforebegin', Tabs({ label: 'Rubriques de la fiche', choisi: 0, onglets: [
+    { id: 'ongletSeances', label: 'Séances', panneau: 'dSeances' },
+    { id: 'ongletCoulisses', label: 'Coulisses', panneau: 'dCoulisses', ...prime },
+  ] }));
+  seances.insertAdjacentHTML('afterend', `<div id="dCoulisses" role="tabpanel" aria-labelledby="ongletCoulisses" hidden>${html}</div>`);
 
-  const barre = body.querySelector('.co-tabs');
-  const onglets = [...barre.children];
-  barre.addEventListener('click', e => {
-    const tab = e.target.closest('[role="tab"]');
-    if (!tab) return;
-    // Sur mobile c'est .d-body qui défile, sur desktop son parent.
-    const scroller = getComputedStyle(body).overflowY === 'auto' ? body : body.closest('.detail-wrap');
-    const colle = scroller && barre.getBoundingClientRect().top <= scroller.getBoundingClientRect().top + 1;
-    onglets.forEach(o => {
-      o.setAttribute('aria-selected', o === tab);
-      body.querySelector('#' + o.getAttribute('aria-controls')).classList.toggle('hidden', o !== tab);
-    });
-    // Barre collée : revenir en tête du panneau qu'on ouvre.
-    if (colle) scroller.scrollTop += body.querySelector('#' + tab.getAttribute('aria-controls')).getBoundingClientRect().top - barre.getBoundingClientRect().bottom - 20;
-  });
   const coulisses = body.querySelector('#dCoulisses');
   coulisses.addEventListener('click', e => {
-    const prix = e.target.closest('[data-co-prix]');
-    if (prix) {
-      const ouvrir = prix.getAttribute('aria-expanded') === 'false';
-      const ligne = prix.closest('.co-person');
-      prix.setAttribute('aria-expanded', ouvrir);
-      coBascule(ligne);
-    }
     const all = e.target.closest('[data-co-all]');
     if (all) {
       const ouvrir = all.getAttribute('aria-expanded') === 'false';
-      coulisses.querySelectorAll('[data-co-extra]').forEach(x => x.hidden = !ouvrir);
-      all.setAttribute('aria-expanded', ouvrir);
-      all.textContent = ouvrir ? 'Replier' : `Voir les ${coLignes(fiche).length} lignes`;
+      coulisses.querySelector('[data-co-liste]').innerHTML = coCeremonies(fiche, ouvrir ? Infinity : CO_VISIBLES);
+      const zone = all.parentElement;
+      zone.innerHTML = coToutVoir(fiche, ouvrir);
+      zone.querySelector('button').focus({ preventScroll: true });
     }
   });
 }
@@ -1833,6 +1503,7 @@ async function ajouterCoulisses(film, body) {
 // réinitialisent (§8.3 du brief).
 // ═══════════════════════════════════════════════════════════
 let evData    = [];      // tous les évènements chargés (tous mois confondus)
+let evenementsIndisponibles = false; // aucune source d'évènements n'a répondu
 let evMois    = null;    // 'YYYY-MM' affiché
 let filtreType = 'tous';
 let evSeeds   = {};      // 'YYYY-MM' → graine de tirage de la sélection
@@ -1928,8 +1599,9 @@ async function loadEventsMonths() {
 }
 
 async function loadEvents() {
+  let evs = null;
   try {
-    const evs = await loadEventsFromSupabase();
+    evs = await loadEventsFromSupabase();
     if (evs?.length) {
       await loadEventsMonths();
       console.info(`[CinémasLyon] Évènements Supabase — ${evs.length}`);
@@ -1942,14 +1614,14 @@ async function loadEvents() {
     const res = await fetch('./programme.json');
     if (res.ok) {
       const data = await res.json();
-      const evs = data.evenements || [];
-      console.info(`[CinémasLyon] Évènements programme.json — ${evs.length}`);
-      return evs;
+      const repli = data.evenements || [];
+      console.info(`[CinémasLyon] Évènements programme.json — ${repli.length}`);
+      return repli;
     }
   } catch (e) {
     console.warn('[CinémasLyon] programme.json indisponible pour les évènements');
   }
-  return [];
+  return evs; // [] : Supabase a répondu sans évènement ; null : aucune source
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -2383,6 +2055,11 @@ function renderEvents() {
   buildEvTypeSeg();
   updateMonthButton();
 
+  const elErreur = document.getElementById('evErreur');
+  elErreur.classList.toggle('hidden', !evenementsIndisponibles);
+  document.querySelector('#secEvents .ev-col').classList.toggle('hidden', evenementsIndisponibles);
+  if (evenementsIndisponibles) { elErreur.innerHTML = erreurProgramme(); return; }
+
   const events = evScopeEvents();
   const filtreActif = filtreCinema !== 'tous' || filtreType !== 'tous';
 
@@ -2399,7 +2076,6 @@ function renderEvents() {
   const suivant = evMoisSuivant();
   const btn = document.getElementById('evNextMonth');
   btn.classList.toggle('hidden', !suivant);
-  if (suivant) btn.textContent = 'Mois suivant';
   document.getElementById('evListHead').classList.toggle('hidden', !events.length);
 }
 
@@ -3057,21 +2733,17 @@ function renderEvList(events) {
   const btn = document.getElementById('evPastBtn');
   btn.classList.toggle('hidden', !nPasses);
   btn.setAttribute('aria-pressed', String(evVoirPasses));
-  btn.textContent = evVoirPasses ? 'Masquer les passés' : `Voir les passés (${nPasses})`;
+  // Le texte seul change : remplacer le bouton ferait perdre le focus clavier.
+  btn.querySelector('.ui-btn-content > span').textContent = evVoirPasses ? 'Masquer les passés' : `Voir les passés (${nPasses})`;
 
   const tries = sortEvents(evVoirPasses ? events : [...aVenir], evMois);
   el.innerHTML = tries.map(ev => {
     const chip = evChipDates(ev, filtreCinema);
-    return `<div class="ev-row${aVenir.has(ev) ? '' : ' is-passe'}" data-poster="${escAttr(evAffiche(ev) || '')}" onclick="openEvent('${esc(ev.cle)}')">
-      <span class="ev-chip">${escHtml(eventDateChip(chip.dates, evMois, { mode: chip.mode, precision: ev.precision }))}</span>
-      <span class="ev-cat">${escHtml(evSousClasse(ev))}</span>
-      <span class="ev-sep-dot">•</span>
-      <span class="ev-row-titre">${escHtml(ev.titre)}</span>
-      <span class="ev-rule"></span>
-      <span class="ev-plus ev-plus-sm" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>
-      </span>
-    </div>`;
+    return EventRow({
+      date: eventDateChip(chip.dates, evMois, { mode: chip.mode, precision: ev.precision }),
+      type: evSousClasse(ev), titre: ev.titre, affiche: evAffiche(ev) || '',
+      passe: !aVenir.has(ev), onclick: `openEvent('${esc(ev.cle)}')`,
+    });
   }).join('');
 }
 
@@ -3085,15 +2757,26 @@ function evMoisSuivant() {
 }
 
 function updateMonthButton() {
-  const el = document.getElementById('monthBtnLabel');
-  if (el) el.textContent = (evMoisLabel(evMois).split(' ')[0] || '').toUpperCase();
-  const dispo = evMoisDispos();
-  const prev = document.getElementById('monthNavPrev');
-  const next = document.getElementById('monthNavNext');
+  const zone = document.getElementById('monthGroup');
+  if (!zone) return;
+  const valeur = (evMois && evMoisLabel(evMois).split(' ')[0] || '—').toUpperCase();
   // Mois vides non sélectionnables : aucune affordance ne mène à un mois sans
   // évènement (ni flèche grisée, ni page vide).
-  if (prev) prev.classList.toggle('show', dispo.some(m => m < evMois));
-  if (next) next.classList.toggle('show', dispo.some(m => m > evMois));
+  const dispo = evMoisDispos();
+  const precedent = dispo.some(m => m < evMois), suivant = dispo.some(m => m > evMois);
+  const choisi = dispo.indexOf(evMois);
+  const pas = document.getElementById('moisPas');
+  if (pas && zone.dataset.mois === dispo.join()) {
+    changerStepper(pas, { valeur, choisi, precedent, suivant, sens: evMois >= (zone.dataset.courant || '') ? 1 : -1 });
+  } else {
+    const elements = dispo.map(m => ({ label: evMoisLabelCap(m), onclick: `setEvMois('${m}')` }));
+    zone.innerHTML = Stepper({ id: 'moisPas', label: 'Mois', valeur, choisi,
+      precedent: { label: 'Mois précédent', onclick: 'navMonth(-1)', cache: !precedent },
+      suivant: { label: 'Mois suivant', onclick: 'navMonth(1)', cache: !suivant },
+      elements: /** @type {[MenuElement, ...MenuElement[]]} */ (elements.length ? elements : [{ label: 'Aucun mois à venir', onclick: '' }]) });
+    zone.dataset.mois = dispo.join();
+  }
+  zone.dataset.courant = evMois || '';
 }
 
 function setEvMois(mois) {
@@ -3116,32 +2799,6 @@ function evGoNextMonth() {
   if (suivant) { setEvMois(suivant); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 }
 
-function buildMonthDropdown() {
-  const el = document.getElementById('monthDropdown');
-  if (!el) return;
-  el.innerHTML = evMoisDispos().map(m => `
-    <div class="day-dropdown-item${m === evMois ? ' active' : ''}" onclick="setEvMois('${m}');closeMonthDropdown()">
-      <span>${evMoisLabelCap(m)}</span>
-    </div>`).join('') || '<div class="day-dropdown-item">Aucun mois à venir</div>';
-}
-
-function toggleMonthDropdown() {
-  const dd = document.getElementById('monthDropdown');
-  dd.classList.toggle('hidden');
-  if (!dd.classList.contains('hidden')) {
-    buildMonthDropdown();
-    const r = document.getElementById('monthBtn').getBoundingClientRect();
-    dd.style.top = (r.bottom + 8) + 'px';
-    dd.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 236)) + 'px';
-  }
-  document.getElementById('monthBtn').setAttribute('aria-expanded',
-    String(!dd.classList.contains('hidden')));
-}
-function closeMonthDropdown() {
-  document.getElementById('monthDropdown')?.classList.add('hidden');
-  document.getElementById('monthBtn')?.setAttribute('aria-expanded', 'false');
-}
-
 // Une catégorie sans évènement dans le mois affiché reste À SA PLACE mais devient
 // inatteignable — la liste ne se réordonne ni ne se raccourcit d'un mois à
 // l'autre, elle reste un repère stable ; seule la disponibilité change. C'est la
@@ -3160,8 +2817,8 @@ function buildEvTypeSeg() {
   // La catégorie ACTIVE n'est jamais désactivée : un filtre en cours doit rester
   // lisible dans la barre, même si un changement de salle vient de le vider.
   el.innerHTML = EV_TYPES.map(t => {
-    const vide = evTypeVide(t.id);
-    return `<button type="button" class="tb-btn${filtreType === t.id ? ' active' : ''}"${vide ? ' disabled' : ''} onclick="setFiltreType('${t.id}')">${escHtml(t.label)}</button>`;
+    return Button({ label: t.label, variant: 'discret', pressed: filtreType === t.id, disabled: evTypeVide(t.id),
+      onclick: `setFiltreType('${t.id}')` });
   }).join('');
   if (window._updateTypeArrows) window._updateTypeArrows();
 }
@@ -3196,12 +2853,6 @@ document.addEventListener('keydown', e => {
   if (!document.activeElement?.closest?.('#evSelection')) return;
   if (e.key === 'ArrowLeft')  { evFanStep(-1); e.preventDefault(); }
   if (e.key === 'ArrowRight') { evFanStep(1);  e.preventDefault(); }
-});
-
-document.addEventListener('click', e => {
-  const dd = document.getElementById('monthDropdown');
-  const wrap = document.getElementById('monthGroup');
-  if (dd && wrap && !wrap.contains(e.target) && !dd.contains(e.target)) closeMonthDropdown();
 });
 
 // ═══════════════════════════════════════════════════════════
@@ -3294,7 +2945,7 @@ function evSeancesHtml(creneaux, datesConnues) {
         .filter(h => h && h !== '00:00'))].sort();
       if (!heures.length) return '';
       const chips = `<span class="d-chips">${heures.map(h =>
-        `<span class="d-chip${jour < today ? ' past' : ''}">${escHtml(h)}</span>`).join('')}</span>`;
+        Showtime({ variant: 'pastille', heure: h, passee: jour < today })).join('')}</span>`;
       return multiCinema
         ? `<div class="d-day-row"><span class="d-cine-tag">${escHtml(SHORT_CINEMA[salle] || salle)}</span>${chips}</div>`
         : chips;
@@ -3365,9 +3016,7 @@ function renderEventDetail(ev) {
   const affiche = evAffiche(ev);
   // Pas de nouvel asset : on réutilise l'affiche (recadrée) ou le backdrop du
   // film. Le recadrage d'une affiche portrait est assumé.
-  document.getElementById('detailVisual').innerHTML = affiche
-    ? `<img class="dv-img" src="${escAttr(tmdbHiRes(affiche))}" alt="" onerror="visualFallback(this)" />`
-    : '<img class="dv-img" src="assets/visual-fallback.webp" alt="" /><div class="dv-scrim"></div>';
+  document.getElementById('detailVisual').innerHTML = FilmVisual({ variant: 'affiche', image: affiche && tmdbHiRes(affiche) });
 
   // Pastilles cinéma : salles DISTINCTES des créneaux, héritant du filtre actif
   // au niveau 1 (un évènement joué dans deux salles en affiche deux ; une seule
@@ -3401,30 +3050,20 @@ function renderEventDetail(ev) {
     const src = evFilmAffiche(f);
     const dates = evFilmDates(f._dates);
     // Sans affiche, la ligne se condense au lieu d'aligner un cadre vide.
-    // Toute la carte ouvre la fiche quand il y en a une : le « + » n'est plus
-    // qu'une affordance visuelle, comme sur les lignes de la programmation.
-    const ouvre = etat.titre
-      ? ` role="button" tabindex="0" onclick="openFilm('${esc(etat.titre)}')"`
-      + ` onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFilm('${esc(etat.titre)}')}"`
-      + ` aria-label="Ouvrir la fiche de ${escAttr(f.titre)}"` : '';
-    return `<div class="ev-film${src ? '' : ' is-condense'}${etat.titre ? ' is-ouvrable' : ''}"${ouvre}>
-      ${src ? `<div class="ev-film-visuel"><img src="${escAttr(src)}" alt="" loading="lazy" onerror="evCardFallback(this)"></div>` : ''}
-      <div class="ev-film-info">
-        <div class="ev-film-titre">${escHtml(f.titre)}</div>
-        ${dates ? `<div class="ev-film-dates">${escHtml(dates)}</div>` : ''}
-        ${etat.titre ? `<div class="ev-film-etat">${escHtml(etat.label)}</div>
-          <span class="ev-plus ev-plus-sm ev-film-plus" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>
-          </span>`
-        : (sousTitreSection ? '' : `<div class="ev-film-etat is-inactif">${escHtml(etat.label)}</div>`)}
-      </div>
-    </div>`;
+    // Tout le bloc ouvre la fiche quand il y en a une. Sans elle, dans la section
+    // « à venir », le titre de section dit déjà pourquoi : pas de mention répétée.
+    return EventFilm({
+      titre: f.titre, affiche: src, dates,
+      etat: etat.titre || !sousTitreSection ? etat.label : undefined,
+      onclick: etat.titre ? `openFilm('${esc(etat.titre)}')` : undefined,
+      onErreur: 'evCardFallback(this)',
+    });
   };
 
   const filmsHtml =
     (programmes.length ? `<div class="ev-films">${programmes.map(f => ligne(f, false)).join('')}</div>` : '')
     + (aVenir.length
-      ? `<div class="ev-films-head">Détails des séances à venir</div>
+      ? `<div class="ev-films-head">${SectionLabel({ titre: 'Détails des séances à venir' })}</div>
          <div class="ev-films ev-films--condense">${aVenir.map(f => ligne(f, true)).join('')}</div>`
       : '');
 
@@ -3435,9 +3074,7 @@ function renderEventDetail(ev) {
   el.classList.remove('hidden');
   el.innerHTML = `
     <div class="d-hero fade">
-      ${affiche ? `<img class="d-back sharp" src="${escAttr(tmdbHiRes(affiche))}" alt="" onerror="evCardFallback(this)" />`
-                : '<div class="d-back-ph"></div>'}
-      <div class="d-back-btn"><div class="d-back-btn-circle" onclick="closeDetail()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="white" stroke-width="1.75" stroke-linecap="round"/></svg></div></div>
+      ${FilmVisual({ variant: 'entete', image: affiche && tmdbHiRes(affiche), onFermer: 'closeDetail()', onErreur: 'evCardFallback(this)' })}
     </div>
     <div class="d-body fade">
       <div class="d-title">${escHtml(ev.titre)}</div>
@@ -3495,8 +3132,7 @@ function applyState(hash) {
     currentTab = onglet;
     document.getElementById('secSeances').classList.toggle('hidden', onglet !== 'seances');
     document.getElementById('secEvents').classList.toggle('hidden', onglet !== 'events');
-    document.getElementById('hTabS').classList.toggle('active', onglet === 'seances');
-    document.getElementById('hTabE').classList.toggle('active', onglet === 'events');
+    activerChoix('tabSeg', onglet === 'events' ? 1 : 0);
 
     if (onglet === 'events') {
       const type = p.get('type');
@@ -3512,10 +3148,8 @@ function applyState(hash) {
       const today = new Date(); today.setHours(0,0,0,0);
       const d = jour && /^\d{4}-\d{2}-\d{2}$/.test(jour) ? new Date(jour + 'T00:00:00') : today;
       selDate = d >= today ? d : today;
-      document.getElementById('btnViewJour').classList.toggle('active', viewMode === 'jour');
-      document.getElementById('btnViewSemaine').classList.toggle('active', viewMode === 'semaine');
-      document.getElementById('btnViewStandard').classList.toggle('active', !compactView);
-      document.getElementById('btnViewCompact').classList.toggle('active', compactView);
+      activerChoix('rangeSeg', viewMode === 'semaine' ? 1 : 0);
+      activerChoix('vueSeg', compactView ? 1 : 0);
       buildPills(allFilms);
       renderFilms(allFilms);
     }
@@ -3549,8 +3183,7 @@ function swTab(t) {
   currentTab = t;
   document.getElementById('secSeances').classList.toggle('hidden', t!=='seances');
   document.getElementById('secEvents') .classList.toggle('hidden', t!=='events');
-  document.getElementById('hTabS').classList.toggle('active', t==='seances');
-  document.getElementById('hTabE').classList.toggle('active', t==='events');
+  activerChoix('tabSeg', t === 'events' ? 1 : 0);
   // La barre cinémas RESTE : le filtre cinéma est commun aux deux onglets et
   // persiste au basculement (§8.3). Seuls le filtre type et le mois se
   // réinitialisent — c'est fait ici, à l'entrée dans l'onglet.
@@ -3593,15 +3226,20 @@ function initNavScroll() {
   const shell = document.getElementById('navShell');
   let lastY = window.scrollY;
   let accum = 0; // distance cumulée dans la même direction (anti-tremblement)
+  const replier = () => ['tabSeg', 'vueSeg'].forEach(id => {
+    const seg = document.getElementById(id);
+    if (seg) replierSegments(seg, shell.classList.contains('compact'));
+  });
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
     const dy = y - lastY;
     lastY = y;
     shell.classList.toggle('scrolled', y > 4);
-    if (y <= 8) { shell.classList.remove('compact'); accum = 0; return; }
+    if (y <= 8) { shell.classList.remove('compact'); accum = 0; replier(); return; }
     accum = (dy >= 0) === (accum >= 0) ? accum + dy : dy;
     if (accum > 24 && y > 64) shell.classList.add('compact');
     else if (accum < -24) shell.classList.remove('compact');
+    replier();
   }, { passive: true });
   window.addEventListener('resize', syncNavOffset);
   window.addEventListener('resize', () => requestAnimationFrame(evFanResync));
@@ -3626,11 +3264,8 @@ function initStrip(stripId, arrLId, arrRId) {
     const max = strip.scrollWidth - strip.clientWidth;
     const cacheG = max <= 4 || strip.scrollLeft <= 4;
     const cacheD = max <= 4 || strip.scrollLeft >= max - 4;
-    // Deux grammaires de flèche coexistent : `.strip-arrow` se masque par
-    // `.hidden`, `.day-nav-btn` s'ouvre en largeur par `.show`. On pilote les
-    // deux, ce qui laisse le choix du composant au markup.
-    arrL.classList.toggle('hidden', cacheG); arrL.classList.toggle('show', !cacheG);
-    arrR.classList.toggle('hidden', cacheD); arrR.classList.toggle('show', !cacheD);
+    arrL.classList.toggle('hidden', cacheG);
+    arrR.classList.toggle('hidden', cacheD);
   }
   strip.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
@@ -3660,6 +3295,7 @@ function initStrip(stripId, arrLId, arrRId) {
 
 async function boot() {
   updateHeaderSubtitle();
+  construireBarre();
   buildCinemaBar();
   initCinemaStrip();
   initNavScroll();
@@ -3672,11 +3308,11 @@ async function boot() {
     if (window._updateTypeArrows) window._updateTypeArrows();
   });
   try {
-    allFilms = dedupeFilms(ensureFilms(await loadAll()));
+    allFilms = dedupeFilms(await loadAll());
   } catch(e) {
     console.error('[CinémasLyon] Erreur loadAll:', e);
-    allFilms = ensureFilms([]);
   }
+  programmeIndisponible = !allFilms.length;
   // Liste noire des mentions, lue avant qu'une fiche puisse s'ouvrir par URL.
   // Absente ou illisible : les mentions s'affichent toutes, rien ne casse.
   try {
@@ -3688,15 +3324,15 @@ async function boot() {
   // Les évènements se chargent APRÈS les films : le niveau 1 comme le niveau 2
   // s'appuient sur `allFilms` (affiche TMDB, résolution des séances).
   try {
-    evData = dedupeEvents(await loadEvents());
+    const evs = await loadEvents();
+    evenementsIndisponibles = !evs;
+    evData = dedupeEvents(evs || []);
   } catch(e) {
     console.error('[CinémasLyon] Erreur loadEvents:', e);
-    evData = [];
+    evenementsIndisponibles = true;
   }
   renderEvents();
   document.getElementById('skeletons').remove();
-  document.getElementById('btnViewJour').classList.add('active');
-  document.getElementById('btnViewStandard').classList.add('active');
   syncToolbar();
   buildPills(allFilms);
   renderFilms(allFilms);
@@ -3715,7 +3351,7 @@ async function boot() {
   document.querySelector('.main').addEventListener('click', function(e) {
     if (!document.body.classList.contains('detail-open')) return;
     if (e.target.closest('#secEvents')) return;
-    if (!e.target.closest('.film-card, .compact-row, .cw-film-label, .cw-times')) closeDetail();
+    if (!e.target.closest('.ui-film, .ui-row, .cw-film-label, .cw-times')) closeDetail();
   });
 }
 

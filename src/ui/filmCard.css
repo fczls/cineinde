@@ -21,8 +21,9 @@
 .ui-film-acteurs{font-size:var(--fs-md);color:var(--text-3);}
 .ui-film-seances{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:var(--size-md);margin-top:var(--size-lg);min-width:0;}
 .ui-film-rangee{display:flex;flex-wrap:wrap;align-items:center;gap:var(--size-xs);}
-.ui-film-rangee > *{position:relative;z-index:1;} /* au-dessus de la zone de clic du titre */
-.ui-film-cinema{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:var(--size-7xl);height:var(--size-6xl);padding:0 var(--size-md);
+.ui-film-rangee > :not(.ui-film-cinema){position:relative;z-index:1;} /* les horaires passent au-dessus de la zone de clic du titre ; l'étiquette ouvre la fiche */
+/* même largeur quel que soit le nom : 88 px, comme le site */
+.ui-film-cinema{display:flex;flex:none;align-items:center;justify-content:center;box-sizing:border-box;width:calc(var(--size-7xl) + var(--size-lg));height:var(--size-6xl);padding:0 var(--size-xs);text-align:center;
   border-radius:var(--radius-md);border:1px solid var(--neutral-lo);background:var(--overlay-sm);color:var(--text-2);font-size:var(--fs-sm);font-weight:var(--fw-medium);letter-spacing:var(--ls-md);text-transform:uppercase;}
 @media(max-width:820px){
   .ui-film-halo{display:none;}

@@ -51,8 +51,11 @@ function choisirSegment(seg, clic) {
 /** Change le contenu des choix (texte ↔ icône) : il s'efface, les choix glissent à leur place, il réapparaît.
  * @param {HTMLElement} seg  @param {boolean} replie  `true` : icônes seules, quelle que soit la largeur d'écran. */
 function replierSegments(seg, replie) {
-  const changer = () => seg.classList.toggle('ui-seg--replie', replie);
-  if (seg.classList.contains('ui-seg--replie') === replie) return;
+  // La dernière demande l'emporte, même si elle arrive pendant le fondu de la précédente.
+  const voulu = replie ? 'oui' : 'non';
+  if ((seg.dataset.replie ?? 'non') === voulu) return;
+  seg.dataset.replie = voulu;
+  const changer = () => seg.classList.toggle('ui-seg--replie', seg.dataset.replie === 'oui');
   if (!segAnimable(seg)) { changer(); return; }
   const contenus = segChoix(seg).map(b => /** @type {HTMLElement} */ (b.querySelector('.ui-btn-content')));
   const sorties = contenus.map(c => c.animate({ opacity: [1, 0] }, { duration: 100, fill: 'forwards' }));

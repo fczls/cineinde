@@ -1,0 +1,20 @@
+/* EventFilm — affiche à gauche, texte à droite. Cliquable seulement quand une fiche existe. */
+.ui-evfilm{
+  /* Variable locale : la colonne de l'affiche. */
+  --affiche-largeur:110px;
+  display:grid;grid-template-columns:var(--affiche-largeur) 1fr;gap:var(--size-lg);align-items:start;box-sizing:border-box;width:100%;margin:0;padding:0;
+  background:none;border:0;border-radius:var(--radius-md);font-family:var(--font-body);line-height:var(--lh-base);color:var(--text);text-align:left;}
+.ui-evfilm--sans-affiche{grid-template-columns:1fr;}
+.ui-evfilm-visuel{display:block;overflow:hidden;border-radius:var(--radius-md);background:var(--bg2);}
+.ui-evfilm-visuel img{display:block;width:100%;height:auto;}
+.ui-evfilm-info,.ui-evfilm-titre,.ui-evfilm-dates,.ui-evfilm-etat{display:block;}
+.ui-evfilm-titre{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:var(--fw-regular);transition:color .18s;}
+.ui-evfilm-dates{margin-top:var(--size-xs);font-size:var(--fs-md);color:var(--text-3);}
+.ui-evfilm-etat{margin-top:var(--size-sm);font-size:var(--fs-md);color:var(--text-3);}
+.ui-evfilm-plus{display:flex;align-items:center;justify-content:center;width:var(--size-3xl);height:var(--size-3xl);margin-top:var(--size-md);border-radius:var(--radius-pill);background:var(--bg3);color:var(--text-2);transition:background .18s,color .18s;}
+.ui-evfilm--ouvrable{cursor:pointer;transition:background .18s;}
+.ui-evfilm--ouvrable .ui-evfilm-etat{color:var(--text);}
+.ui-evfilm--ouvrable:hover{background:var(--overlay-sm);}
+.ui-evfilm--ouvrable:hover .ui-evfilm-titre{color:var(--gold);}
+.ui-evfilm--ouvrable:hover .ui-evfilm-plus{background:var(--bg4);color:var(--text);}
+.ui-evfilm--ouvrable:focus-visible{outline:2px solid var(--gold);}

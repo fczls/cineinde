@@ -20,9 +20,43 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 > la même PR. Un `fix:` de parsing/sélecteur/casse qui ne touche aucun de ces points ne
 > demande rien. Le CHANGELOG garde la *chronologie* ; l'architecture garde l'*état stable*.
 
+## 2027-01-01
+
+### Modifié
+- Page des composants : les vignettes tiennent dans leur carte et sont simplifiées.
+- Fermeture de la refonte : page des composants sur les tokens, documentation à jour, 189 écarts gardés en référence.
+- Fiche, barre et mise en page : 30 espacements passés aux tokens, sans changement à l’écran.
+- Intro : « Passer l’intro » sur `Button` (majuscules). L’animation reste en dur.
+- Fenêtre « À propos » : tokens dans le code et croix sur `Button` (40 px au lieu de 36).
+- La grille 7 jours utilise les tokens pour ses marges, graisses et interlignes (sans nouveau composant) ; elle est un peu plus dense. Parcours ajouté : un titre ou une heure ouvre la fiche.
+- **Fiche d'un film sur la bibliothèque** : `Button`, `InfoField`, `Tag`, `SectionLabel`, `Hint` et `Showtime` remplacent le code et le CSS écrits à la main (croix, bande-annonce, informations, genres, consigne, horaires, équipe, palmarès). La fiche d'un évènement partage la croix et les horaires.
+- **Barre et navigation sur la bibliothèque** : `Button`, `SegmentedControl`, `Stepper` et `Menu` remplacent les boutons, sélecteurs, listes de dates et menus du téléphone écrits à la main. Boutons de 40 px, listes utilisables au clavier (Échap ferme).
+- **Cartes de film sur la bibliothèque** (vues jour et 7 jours) : `FilmCard` et `Showtime` remplacent le code et le CSS des anciennes cartes. Titre un peu plus haut et en taille fixe, affiche proportionnelle, étiquettes de cinéma toutes de même largeur (88 px), nom centré. Sur téléphone, le billet du survol n'est plus coupé.
+
+### Corrigé
+- `SegmentedControl` : un repli puis dépli rapide pendant le fondu laissait la bascule repliée (`src/ui/segmentedControl.js`).
+- **Plus de séances inventées** : quand ni Supabase ni `programme.json` ne répondent, le site affiche « Programme indisponible » et « Réessayer » au lieu de films et d'horaires de démonstration, y compris dans l'onglet Évènements (`src/app/app.js`).
+
+### Ajouté
+- Écran des évènements : flèches, « + », « Voir les passés » et « Mois suivant » sur `Button`, les deux titres sur `SectionLabel`.
+- **`EventFilm`**, le film au programme d'un évènement (`src/ui/eventFilm.js`), avec une variable locale approuvée.
+- **`EventRow`**, la ligne de la liste des évènements (`src/ui/eventRow.js`). Les lignes s'ouvrent désormais au clavier. Parcours des évènements ajoutés.
+- **`FilmVisual`**, l'affiche et l'en-tête de la fiche (`src/ui/filmVisual.js`), avec trois variables locales approuvées. Un parcours couvre la réduction en barre sur téléphone.
+- **`Podium`**, le palmarès en trois marches (`src/ui/podium.js`), avec cinq variables locales approuvées.
+- **`EventBanner`**, le bandeau d'évènement de la fiche (`src/ui/eventBanner.js`). Galerie des composants rangée par ordre alphabétique.
+- **`Tabs`**, les onglets de la fiche : flèches du clavier en plus, et la couronne de lauriers dans `Icon` (`src/ui/tabs.js`).
+- **Parcours de la fiche** (onglets, prix, évènement déplié, bande-annonce, lien direct), écrans de la fiche dans `npm run visuel`, et `SEUL=…` pour n'en comparer qu'une partie.
+- **Parcours de la barre** (cinémas, menus du téléphone, clavier, barre réduite, types d'évènement) et écrans de la barre dans `npm run visuel`.
+- **Parcours des liens de réservation** (`tests/parcours/base.mjs`, fausse base dans le navigateur de test) et cinq écrans de réservation dans `npm run visuel`.
+
+### Supprimé
+- Les données de démonstration `FILMS_DATA` et leur repli `ensureFilms` (`src/app/app.js`).
+
 ## 2026-12-30
 
 ### Ajouté
+- **Vue liste** : au clic sur un film, l'affiche du survol disparaît immédiatement (environ 0,4 s auparavant).
+- **Vue liste sur la bibliothèque** : les lignes utilisent `ListRow` et les titres de cinéma `SectionLabel` (titres en 600, lignes un peu plus hautes, heures plus grandes sur téléphone). L'affiche glissante du survol est conservée ; `ListRow` ne porte plus sa propre image. L'ancien CSS est supprimé.
 - **Messages et chargement sur la bibliothèque** : les messages « rien à afficher » utilisent `EmptyState` (la bobine remplace l'emoji ; « Aucune séance programmée ce jour » passe dans un encart) et le chargement utilise `Skeleton`. L'ancien CSS est supprimé.
 - **Le site charge la bibliothèque** : `build_ui.py` inclut les composants listés dans `src/ui/composants.json` (affichage inchangé, page plus lourde d'environ 18 Ko compressés). `npm run visuel` compare 12 écrans à `origin/main`, pixel par pixel.
 - **Hint** (`src/ui/hint.*`) : la consigne de réservation de la fiche, avec un pictogramme `ticket` ajouté à `Icon`.

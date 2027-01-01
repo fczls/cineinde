@@ -58,108 +58,34 @@
   </div>
 
   <div class="cinema-strip-wrap" id="cinemaStripWrap">
-    <button type="button" class="strip-arrow left hidden" id="stripArrowL" aria-label="Faire défiler les cinémas à gauche">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
+    <span class="strip-arrow left hidden" id="stripArrowL"></span>
     <div class="cinema-strip" id="cinemaBar"></div>
-    <button type="button" class="strip-arrow right hidden" id="stripArrowR" aria-label="Faire défiler les cinémas à droite">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-    </button>
+    <span class="strip-arrow right hidden" id="stripArrowR"></span>
   </div>
 
   <div class="nav-right">
-    <button type="button" class="about-btn" onclick="openAbout()">À propos</button>
-    <div class="nav-dd" id="mobileCinemaPicker">
-      <button type="button" class="mob-cines-btn" id="mobileCinemaBtn" onclick="toggleMobileCinemaPicker(event)" aria-haspopup="true" aria-expanded="false">
-        <span id="mobileCinemaLabel">Les cinés</span>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="7.2" r="2.2"/><circle cx="12" cy="5.6" r="2.4"/><circle cx="15.5" cy="7.2" r="2.2"/><path d="M6.6 9.4L8 21h8l1.4-11.6M10 9.5V21M14 9.5V21"/></svg>
-      </button>
-      <div class="mv-dropdown hidden" id="mobileCinemaDropdown"></div>
-    </div>
-    <div class="nav-dd" id="burgerPicker">
-      <button type="button" class="mob-burger" id="burgerBtn" onclick="toggleBurger(event)" aria-haspopup="true" aria-expanded="false" aria-label="Menu">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <div class="mv-dropdown hidden" id="burgerDropdown">
-        <button class="mv-opt" onclick="closeBurger();openAbout()">À propos</button>
-      </div>
-    </div>
+    <div class="about-zone" id="aboutZone"></div>
+    <div class="nav-dd" id="mobileCinemaPicker"></div>
+    <div class="nav-dd" id="burgerPicker"></div>
   </div>
 
   <div class="toolbar-wrap">
     <div class="toolbar" id="toolbar">
-      <div class="tb-seg" role="group" aria-label="Séances ou évènements">
-        <button type="button" class="tb-btn has-ico active" id="hTabS" onclick="swTab('seances')" title="Séances">
-          <svg class="tb-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="8.2"/><circle cx="11" cy="11" r="1.3"/><circle cx="11" cy="6.6" r="1.6"/><circle cx="11" cy="15.4" r="1.6"/><circle cx="6.6" cy="11" r="1.6"/><circle cx="15.4" cy="11" r="1.6"/><path d="M14 18.9h7"/></svg>
-          <span class="tb-lbl">Séances</span>
-        </button>
-        <button type="button" class="tb-btn has-ico" id="hTabE" onclick="swTab('events')" title="Évènements">
-          <svg class="tb-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5c.5 4.3 2.9 6.7 7 7-4.1.3-6.5 2.7-7 7-.5-4.3-2.9-6.7-7-7 4.1-.3 6.5-2.7 7-7z"/><path d="M18.5 14.5c.2 1.6 1 2.4 2.5 2.6-1.5.2-2.3 1-2.5 2.6-.2-1.6-1-2.4-2.5-2.6 1.5-.2 2.3-1 2.5-2.6z"/></svg>
-          <span class="tb-lbl">Évènements</span>
-        </button>
-      </div>
-
-      <div class="tb-date" id="dateGroup">
-        <button type="button" class="day-nav-btn" id="dayNavPrev" onclick="navDay(-1)" aria-label="Jour précédent">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="day-selector-wrap">
-          <button type="button" class="tb-btn tb-date-btn" id="dayBtn" onclick="toggleDayDropdown()">
-            <span id="dayBtnLabel">—</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          </button>
-        </div>
-        <button type="button" class="day-nav-btn show" id="dayNavNext" onclick="navDay(1)" aria-label="Jour suivant">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
-
-      <div class="tb-date" id="monthGroup">
-        <button type="button" class="day-nav-btn" id="monthNavPrev" onclick="navMonth(-1)" aria-label="Mois précédent">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="day-selector-wrap">
-          <button type="button" class="tb-btn tb-date-btn" id="monthBtn" onclick="toggleMonthDropdown()" aria-haspopup="true" aria-expanded="false">
-            <span id="monthBtnLabel">—</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          </button>
-        </div>
-        <button type="button" class="day-nav-btn" id="monthNavNext" onclick="navMonth(1)" aria-label="Mois suivant">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
-
-      <div class="tb-seg" role="group" aria-label="Type de vue" id="viewSeg">
-        <button type="button" class="tb-btn has-ico active" id="btnViewStandard" onclick="setCompactView(false)" title="Vue détaillée">
-          <svg class="tb-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/></svg>
-          <span class="tb-lbl">Détaillée</span>
-        </button>
-        <button type="button" class="tb-btn has-ico" id="btnViewCompact" onclick="setCompactView(true)" title="Vue liste">
-          <svg class="tb-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          <span class="tb-lbl">Liste</span>
-        </button>
-      </div>
-
-      <div class="range-wrap" id="rangeWrap">
-        <div class="tb-seg" role="group" aria-label="Période" id="rangeSeg">
-          <button type="button" class="tb-btn" id="btnViewJour" onclick="setViewMode('jour')">1J</button>
-          <button type="button" class="tb-btn" id="btnViewSemaine" onclick="setViewMode('semaine')">7J</button>
-        </div>
-      </div>
+      <div class="tb-zone" id="tabZone"></div>
+      <div class="tb-zone" id="dateGroup"></div>
+      <div class="tb-zone" id="monthGroup"></div>
+      <div class="tb-zone" id="viewSeg"></div>
+      <div class="range-wrap" id="rangeWrap"></div>
 
       <!-- Filtre par type — desktop uniquement (la maquette mobile ne l'expose
            pas ; le filtre cinéma, lui, reste accessible via « Les cinés »).
            Même mécanique que la barre cinémas : largeur élastique, défilement
            horizontal et flèches conditionnelles, pour ne jamais sortir de
            l'écran ni chevaucher le logo. -->
-      <div class="tb-date ev-type-wrap" id="evTypeWrap">
-        <button type="button" class="day-nav-btn" id="evTypeArrowL" aria-label="Faire défiler les types à gauche">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
+      <div class="ev-type-wrap" id="evTypeWrap">
+        <span class="ev-type-arrow" id="evTypeArrowL"></span>
         <div class="ev-type-seg" role="group" aria-label="Type d'évènement" id="evTypeSeg"></div>
-        <button type="button" class="day-nav-btn" id="evTypeArrowR" aria-label="Faire défiler les types à droite">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
+        <span class="ev-type-arrow" id="evTypeArrowR"></span>
       </div>
     </div>
   </div>
@@ -167,9 +93,7 @@
 
 <div id="aboutOverlay" class="hidden" onclick="closeAbout()">
   <div class="about-modal" onclick="event.stopPropagation()">
-    <button type="button" class="about-close" onclick="closeAbout()" aria-label="Fermer">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
+    <div class="about-close" id="aboutClose"></div>
     <h2>À propos</h2>
     <p>Ce site regroupe en un seul endroit les séances des cinémas indépendants lyonnais : Le Comoedia, les cinémas Lumière (Terreaux, Bellecour, Fourmi) et Le Zola.</p>
     <p>Le programme est mis à jour quotidiennement, du mercredi au mardi, au rythme des sorties.</p>
@@ -195,39 +119,28 @@
     <!-- Onglet Évènements — colonne de contenu centrée (820px), le chrome
          (barre cinémas, toolbar) restant pleine largeur. -->
     <div id="secEvents" class="hidden">
+      <div id="evErreur" class="hidden"></div>
       <div class="ev-col">
         <div class="ev-summary hidden" id="evSummary"></div>
         <div class="ev-selection hidden" id="evSelection">
-          <div class="ev-label">Sélection</div>
+          <div class="ev-sel-titre" id="evSelTitre"></div>
           <div class="ev-fan" id="evFan"></div>
           <div class="ev-meta" id="evMeta"></div>
-          <div class="ev-fan-nav" id="evFanNav">
-            <button type="button" class="ev-arrow" id="evFanPrev" onclick="evFanStep(1)" aria-label="Évènement précédent">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
-            </button>
-            <button type="button" class="ev-plus" id="evFanOpen" aria-label="Voir le détail de l'évènement">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>
-            </button>
-            <!-- Sens de défilement : la flèche droite fait glisser l'éventail
-                 vers la DROITE (elle amène la carte de gauche au centre). -->
-            <button type="button" class="ev-arrow" id="evFanNext" onclick="evFanStep(-1)" aria-label="Évènement suivant">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
-            </button>
-          </div>
+          <div class="ev-fan-nav" id="evFanNav"></div>
         </div>
         <div class="ev-list-head" id="evListHead">
-          <div class="ev-label" id="evListLabel">Toute la programmation du mois</div>
-          <button type="button" class="ev-label ev-past-btn hidden" id="evPastBtn" onclick="evTogglePasses()" aria-pressed="false" aria-controls="evList"></button>
+          <div id="evListTitre"></div>
+          <span id="evPastZone"></span>
         </div>
         <div class="ev-list" id="evList"></div>
-        <div class="ev-next-wrap"><button type="button" class="ev-next" id="evNextMonth" onclick="evGoNextMonth()">Mois suivant</button></div>
+        <div class="ev-next-wrap" id="evNextWrap"></div>
       </div>
     </div>
   </div>
 
   <div id="detailBackdrop" onclick="closeDetail()"></div>
   <div class="detail-visual" id="detailVisual" aria-hidden="true"></div>
-  <button id="detailClose" onclick="closeDetail()" aria-label="Fermer la fiche"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="white" stroke-width="1.85" stroke-linecap="round"/></svg></button>
+  <div id="detailClose"></div>
 
   <div class="side" id="sidePanel">
     <div class="detail-wrap">
@@ -248,10 +161,6 @@
 <script>
 /*@@JS:app.js@@*/
 </script>
-<!-- Hors de la nav : .toolbar-wrap a un transform (animation compact) qui
-     ferait de lui le référentiel du position:fixed → dropdown décalé. -->
-<div class="day-dropdown hidden" id="dayDropdown"></div>
-<div class="day-dropdown hidden" id="monthDropdown"></div>
 <div id="compactPosterTooltip">
   <div class="poster-layer" id="compactPosterA"><img src="" alt="" /></div>
   <div class="poster-layer" id="compactPosterB"><img src="" alt="" /></div>
