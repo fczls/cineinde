@@ -2,6 +2,29 @@
   "$description": "Historique des design tokens, dérivé de l'historique git de src/ui/tokens.json par design/build_tokens_changelog.py. Ne pas éditer à la main.",
   "entries": [
     {
+      "date": "2027-01-01",
+      "commit": "ab92819",
+      "summary": "refactor: règles et contrôle des redondances, repli et piste partagés",
+      "changes": [
+        {
+          "kind": "added",
+          "path": "duration.base",
+          "group": "Durées",
+          "var": "--duration-base",
+          "to": "180ms",
+          "desc": "Changement d'état d'un bouton : couleur, bordure, fond, rotation d'un picto."
+        },
+        {
+          "kind": "added",
+          "path": "duration.fast",
+          "group": "Durées",
+          "var": "--duration-fast",
+          "to": "150ms",
+          "desc": "Survol d'une ligne ou d'une entrée de liste."
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "commit": "16b0338",
       "summary": "feat: composant Menu, échelle de dimensions unique et contrôle des composants",
