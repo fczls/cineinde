@@ -3,6 +3,29 @@
   "entries": [
     {
       "date": "2027-01-01",
+      "commit": "62ff32e",
+      "summary": "style: deux durées de transition, --duration-base et --duration-slow",
+      "changes": [
+        {
+          "kind": "added",
+          "path": "duration.slow",
+          "group": "Durées",
+          "var": "--duration-slow",
+          "to": "380ms",
+          "desc": "Mouvement ou changement de mise en page : panneau, barre, affiche."
+        },
+        {
+          "kind": "removed",
+          "path": "duration.fast",
+          "group": "Durées",
+          "var": "--duration-fast",
+          "from": "150ms",
+          "desc": "Survol d'une ligne ou d'une entrée de liste."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "commit": "ab92819",
       "summary": "refactor: règles et contrôle des redondances, repli et piste partagés",
       "changes": [
