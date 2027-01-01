@@ -7,7 +7,7 @@ summary.ui-ev-ligne:focus-visible{outline:var(--size-2xs) solid var(--gold);outl
 .ui-ev-tete{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--size-xs);font-size:var(--fs-md);color:var(--text);}
 .ui-ev-nom{font-size:var(--fs-sm);font-weight:var(--fw-medium);letter-spacing:var(--ls-lg);text-transform:uppercase;color:var(--gold);}
 .ui-ev-nom::before{content:'✦';margin-right:var(--size-sm);}
-.ui-ev-chevron{display:flex;flex-shrink:0;color:var(--gold);transition:transform .2s ease;}
+.ui-ev-chevron{display:flex;flex-shrink:0;color:var(--gold);transition:transform var(--duration-base) ease;}
 .ui-ev[open] .ui-ev-chevron{transform:rotate(180deg);}
 .ui-ev-detail{display:flex;flex-direction:column;gap:var(--size-sm);padding:0 var(--size-lg) var(--size-lg);font-size:var(--fs-md);color:var(--text-2);}
 .ui-ev-detail p{margin:0;}
