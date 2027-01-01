@@ -667,6 +667,7 @@ function construireBarre() {
     + Button({ label: 'Évènement suivant', variant: 'contour', size: 'lg', icon: 'chevron-right', iconSize: 'md', iconOnly: true, id: 'evFanNext', onclick: 'evFanStep(-1)' }));
   poser('evPastZone', Button({ label: 'Voir les passés', pressed: false, id: 'evPastBtn', onclick: 'evTogglePasses()', attrs: { 'aria-controls': 'evList' } }));
   poser('evNextWrap', Button({ label: 'Mois suivant', variant: 'gris', size: 'lg', id: 'evNextMonth', onclick: 'evGoNextMonth()' }));
+  poser('aboutClose', Button({ label: 'Fermer', icon: 'close', iconOnly: true, onclick: 'closeAbout()' }));
   poser('aboutZone', Button({ label: 'À propos', variant: 'gris', size: 'lg', onclick: 'openAbout()' }));
   dessinerMenu('burgerPicker', { id: 'menuPlus', bouton: { label: 'Menu', variant: 'contour', icon: 'menu', iconOnly: true },
     elements: [{ label: 'À propos', onclick: 'openAbout()' }] });
