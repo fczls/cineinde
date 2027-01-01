@@ -12,11 +12,12 @@ Un seul aspect : un encart avec un pictogramme et un titre. Le reste s'ajoute se
 |---|---|---|
 | Rien à montrer | `titre` | « Aucune séance programmée ce jour » |
 | Avec une suite à proposer | `titre`, `message`, `action` | « Plus de séances aujourd'hui » et le bouton vers demain |
+| Programme indisponible (aucune source ne répond) | `titre`, `message`, `action` | « Programme indisponible » et le bouton « Réessayer » |
 
 ## Quand ne surtout pas m'appeler ?
 
 - Pendant un **chargement**.
-- Pour une **erreur**.
+- Pour une **erreur**, sauf « Programme indisponible » ci-dessus.
 - Comme **séparateur** entre deux listes.
 
 ## Qui appeler à ma place ?

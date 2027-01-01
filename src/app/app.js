@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════
 // CONFIG
-// Supabase = source principale. Si vide, fallback sur programme.json puis FILMS_DATA.
+// Supabase = source principale. Si vide, fallback sur programme.json ; sinon, message d'erreur.
 // ═══════════════════════════════════════════════════════════
 const SUPABASE_URL = 'https://aaquwublsnfvpklxwxzz.supabase.co';      // https://xxx.supabase.co — depuis Dashboard → Settings → API
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhcXV3dWJsc25mdnBrbHh3eHp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwMjcwNDEsImV4cCI6MjA4ODYwMzA0MX0.PPb9-tnEapTnEZ7Ayv--Qk7KDyKPhW5UL6E6_u1qXI8'; // clé anon (publique, safe pour le frontend)
@@ -10,77 +10,6 @@ const OMDB_KEY = '822f09ad'; // clé démo publique OMDb (fallback d'enrichissem
 // Enrichissement TMDB retiré du front : les métadonnées (poster, synopsis, cast, note)
 // sont désormais produites côté serveur par le scraper et servies via Supabase / programme.json.
 const POSTER_FALLBACK = 'https://images.unsplash.com/photo-1696426483316-7f57831dadc8?w=400&q=80'; // camera on tripod
-
-// ═══════════════════════════════════════════════════════════
-// FILMS — imdbId pour OMDb, images de secours intégrées
-// ═══════════════════════════════════════════════════════════
-const FILMS_DATA = [
-  {
-    titre:"Perfect Days",         titreOriginal:"Perfect Days",
-    annee:2023, realisateur:"Wim Wenders",    duree:124, genres:["Drame"],
-    note:8.1, imdbId:"tt27503384",
-    // couleur de fond dominant du poster (pour le placeholder)
-    color:"#2a3040",
-    synopsis:"À Tokyo, Hirayama mène une vie simple mais intérieurement riche. Agent d'entretien des toilettes publiques, il vit au rythme de ses cassettes de musique des années 70 et de ses habitudes immuables.",
-    seances:[{h:"11:00",v:"VOSTFR",j:0},{h:"16:30",v:"VOSTFR",j:0},{h:"19:15",v:"VOSTFR",j:1},{h:"14:00",v:"VOSTFR",j:2},{h:"20:00",v:"VOSTFR",j:4}]
-  },
-  {
-    titre:"Oppenheimer",          titreOriginal:"Oppenheimer",
-    annee:2023, realisateur:"Christopher Nolan", duree:180, genres:["Biopic","Thriller"],
-    note:8.3, imdbId:"tt15398776",
-    color:"#1a1a0e",
-    synopsis:"L'histoire de J. Robert Oppenheimer et son rôle dans le développement de la bombe atomique. Un portrait saisissant d'un homme tiraillé entre ambition scientifique et responsabilité morale.",
-    seances:[{h:"13:30",v:"VF",j:0},{h:"18:00",v:"VOSTFR",j:0},{h:"21:00",v:"VF",j:0},{h:"15:00",v:"VOSTFR",j:1},{h:"20:30",v:"VF",j:3},{h:"18:00",v:"VOSTFR",j:5}]
-  },
-  {
-    titre:"La Chimère",           titreOriginal:"La Chimera",
-    annee:2023, realisateur:"Alice Rohrwacher", duree:130, genres:["Drame","Mystère"],
-    note:7.5, imdbId:"tt14539648",
-    color:"#2a1e10",
-    synopsis:"Dans les années 80 en Toscane, Arthur erre avec une bande de pilleurs de trésors étrusques, hanté par l'absence de Beniamina.",
-    seances:[{h:"15:00",v:"VOSTFR",j:0},{h:"21:00",v:"VOSTFR",j:0},{h:"17:30",v:"VOSTFR",j:2},{h:"20:00",v:"VOSTFR",j:4},{h:"14:30",v:"VOSTFR",j:6}]
-  },
-  {
-    titre:"Dune : Deuxième Partie", titreOriginal:"Dune: Part Two",
-    annee:2024, realisateur:"Denis Villeneuve", duree:166, genres:["SF","Aventure"],
-    note:8.5, imdbId:"tt15239678",
-    color:"#1e1608",
-    synopsis:"Paul Atréides unit ses forces avec les Fremen pour mener la guerre sainte contre ceux qui ont détruit sa famille, tout en découvrant son véritable destin.",
-    seances:[{h:"14:15",v:"VF",j:0},{h:"16:45",v:"VOSTFR",j:0},{h:"20:00",v:"VF",j:0},{h:"13:00",v:"VF",j:1},{h:"19:30",v:"VOSTFR",j:2},{h:"21:15",v:"VF",j:3}]
-  },
-  {
-    titre:"Anatomie d'une Chute", titreOriginal:"Anatomie d'une chute",
-    annee:2023, realisateur:"Justine Triet",    duree:152, genres:["Thriller","Drame"],
-    note:7.9, imdbId:"tt17009710",
-    color:"#101820",
-    synopsis:"Sandra est accusée du meurtre de son mari retrouvé mort au pied de leur chalet dans les Alpes. Lors du procès, l'anatomie de leur couple se dévoile.",
-    seances:[{h:"18:30",v:"VF",j:0},{h:"11:00",v:"VF",j:1},{h:"20:30",v:"VOSTFR",j:3},{h:"16:00",v:"VF",j:5},{h:"19:00",v:"VF",j:6}]
-  },
-  {
-    titre:"Monster",              titreOriginal:"Kaibutsu",
-    annee:2023, realisateur:"Hirokazu Kore-eda", duree:126, genres:["Drame"],
-    note:7.8, imdbId:"tt21215016",
-    color:"#0e1a14",
-    synopsis:"Après un incident à l'école de son fils, une mère pense que le professeur est responsable. La vérité se révèle progressivement sous trois points de vue différents.",
-    seances:[{h:"14:15",v:"VOSTFR",j:0},{h:"19:45",v:"VOSTFR",j:0},{h:"16:00",v:"VOSTFR",j:2},{h:"20:45",v:"VOSTFR",j:4}]
-  },
-  {
-    titre:"Le Grand Bleu",        titreOriginal:"Le Grand Bleu",
-    annee:1988, realisateur:"Luc Besson",      duree:168, genres:["Aventure","Drame"],
-    note:7.9, imdbId:"tt0095250",
-    color:"#081828",
-    synopsis:"La rivalité entre deux plongeurs d'apnée, Enzo et Jacques. Reprise du grand classique de Luc Besson dans une magnifique copie restaurée 4K.",
-    seances:[{h:"17:00",v:"VF",j:0},{h:"20:45",v:"VF",j:1},{h:"14:30",v:"VF",j:3}]
-  },
-  {
-    titre:"Jeanne du Barry",      titreOriginal:"Jeanne du Barry",
-    annee:2023, realisateur:"Maïwenn",         duree:116, genres:["Historique","Drame"],
-    note:6.4, imdbId:"tt13287846",
-    color:"#1e1408",
-    synopsis:"L'ascension de Jeanne Vaubernier, fille du peuple, jusqu'au rang de favorite de Louis XV à Versailles. Une plongée somptueuse dans les fastes de la cour royale.",
-    seances:[{h:"11:30",v:"VF",j:0},{h:"13:45",v:"VF",j:2},{h:"11:00",v:"VF",j:4},{h:"16:30",v:"VF",j:6}]
-  },
-];
 
 // ═══════════════════════════════════════════════════════════
 // UTILS
@@ -247,7 +176,7 @@ function actorsTop3(castStr) {
 // LOAD ALL
 // 1. Supabase (source principale)
 // 2. programme.json (fallback si Supabase indisponible)
-// 3. FILMS_DATA (fallback démo)
+// 3. Sinon rien : message « Programme indisponible »
 // ═══════════════════════════════════════════════════════════
 function toHeure(h) {
   if (!h) return '00:00';
@@ -375,8 +304,6 @@ async function loadFromJson() {
 }
 
 async function loadAll() {
-  const today = new Date(); today.setHours(0,0,0,0);
-
   // ── 1. Supabase (source principale) ──
   if (SUPABASE_URL && SUPABASE_ANON_KEY) {
     try {
@@ -404,30 +331,15 @@ async function loadAll() {
     console.warn('[CinémasLyon] programme.json indisponible:', e?.message || e);
   }
 
-  // ── 3. FILMS_DATA (fallback démo) ──
-  console.info('[CinémasLyon] Données de démonstration + TMDB/OMDb');
-  const films = FILMS_DATA.map(f => ({
-    ...f,
-    cinema: f.cinema || 'Le Comoedia',
-    _sd: f.seances.map(s => ({ ...s, date: addDays(today, s.j) })),
-  }));
-  await Promise.all(films.map(enrichFilm));
-  return films;
+  // Aucune source : surtout ne rien inventer, `boot` affiche l'erreur.
+  return [];
 }
 
-// Fallback si loadAll retourne vide (évite écran blanc)
-function ensureFilms(films) {
-  if (films?.length) return films;
-  const today = new Date(); today.setHours(0,0,0,0);
-  return FILMS_DATA.map(f => ({
-    ...f,
-    cinema: f.cinema || 'Le Comoedia',
-    _sd: f.seances.map(s => ({
-      ...s,
-      date: addDays(today, s.j),
-      cinema: f.cinema || 'Le Comoedia',
-    })),
-  }));
+// Le message qui remplace la liste quand aucune source n'a répondu.
+function erreurProgramme() {
+  return EmptyState({ titre: 'Programme indisponible',
+    message: 'Impossible de charger les séances pour le moment.\nRéessayez dans un instant.',
+    action: { label: 'Réessayer', onclick: 'location.reload()' } });
 }
 
 // Supabase peut contenir plusieurs lignes `films` pour un même film (variantes
@@ -562,6 +474,7 @@ function dedupeFilms(films) {
 // STATE
 // ═══════════════════════════════════════════════════════════
 let allFilms = [];
+let programmeIndisponible = false; // aucune source de séances n'a répondu
 // Position de scroll de la liste, mémorisée à l'ouverture d'une fiche : quand la
 // fiche s'ouvre, .main passe en display:none → la page se réduit à 100vh et le
 // scroll window retombe à 0. On le restaure à la fermeture (closeDetail).
@@ -1130,6 +1043,13 @@ function renderFilms(films) {
   compactListEl.classList.add('hidden');
   document.getElementById('compactPosterTooltip')?.classList.remove('visible');
 
+  // Quels que soient le jour, la vue ou le cinéma : « aucune séance » serait faux.
+  if (programmeIndisponible) {
+    filmListEl.innerHTML = erreurProgramme();
+    filmListEl.classList.remove('hidden');
+    return;
+  }
+
   const today = new Date(); today.setHours(0,0,0,0);
   if (viewMode === 'semaine') {
     document.getElementById('ctxDate').textContent =
@@ -1583,6 +1503,7 @@ async function ajouterCoulisses(film, body) {
 // réinitialisent (§8.3 du brief).
 // ═══════════════════════════════════════════════════════════
 let evData    = [];      // tous les évènements chargés (tous mois confondus)
+let evenementsIndisponibles = false; // aucune source d'évènements n'a répondu
 let evMois    = null;    // 'YYYY-MM' affiché
 let filtreType = 'tous';
 let evSeeds   = {};      // 'YYYY-MM' → graine de tirage de la sélection
@@ -1678,8 +1599,9 @@ async function loadEventsMonths() {
 }
 
 async function loadEvents() {
+  let evs = null;
   try {
-    const evs = await loadEventsFromSupabase();
+    evs = await loadEventsFromSupabase();
     if (evs?.length) {
       await loadEventsMonths();
       console.info(`[CinémasLyon] Évènements Supabase — ${evs.length}`);
@@ -1692,14 +1614,14 @@ async function loadEvents() {
     const res = await fetch('./programme.json');
     if (res.ok) {
       const data = await res.json();
-      const evs = data.evenements || [];
-      console.info(`[CinémasLyon] Évènements programme.json — ${evs.length}`);
-      return evs;
+      const repli = data.evenements || [];
+      console.info(`[CinémasLyon] Évènements programme.json — ${repli.length}`);
+      return repli;
     }
   } catch (e) {
     console.warn('[CinémasLyon] programme.json indisponible pour les évènements');
   }
-  return [];
+  return evs; // [] : Supabase a répondu sans évènement ; null : aucune source
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -2132,6 +2054,11 @@ function renderEvents() {
                      || new Date().toISOString().slice(0, 7);
   buildEvTypeSeg();
   updateMonthButton();
+
+  const elErreur = document.getElementById('evErreur');
+  elErreur.classList.toggle('hidden', !evenementsIndisponibles);
+  document.querySelector('#secEvents .ev-col').classList.toggle('hidden', evenementsIndisponibles);
+  if (evenementsIndisponibles) { elErreur.innerHTML = erreurProgramme(); return; }
 
   const events = evScopeEvents();
   const filtreActif = filtreCinema !== 'tous' || filtreType !== 'tous';
@@ -3381,11 +3308,11 @@ async function boot() {
     if (window._updateTypeArrows) window._updateTypeArrows();
   });
   try {
-    allFilms = dedupeFilms(ensureFilms(await loadAll()));
+    allFilms = dedupeFilms(await loadAll());
   } catch(e) {
     console.error('[CinémasLyon] Erreur loadAll:', e);
-    allFilms = ensureFilms([]);
   }
+  programmeIndisponible = !allFilms.length;
   // Liste noire des mentions, lue avant qu'une fiche puisse s'ouvrir par URL.
   // Absente ou illisible : les mentions s'affichent toutes, rien ne casse.
   try {
@@ -3397,10 +3324,12 @@ async function boot() {
   // Les évènements se chargent APRÈS les films : le niveau 1 comme le niveau 2
   // s'appuient sur `allFilms` (affiche TMDB, résolution des séances).
   try {
-    evData = dedupeEvents(await loadEvents());
+    const evs = await loadEvents();
+    evenementsIndisponibles = !evs;
+    evData = dedupeEvents(evs || []);
   } catch(e) {
     console.error('[CinémasLyon] Erreur loadEvents:', e);
-    evData = [];
+    evenementsIndisponibles = true;
   }
   renderEvents();
   document.getElementById('skeletons').remove();
