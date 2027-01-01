@@ -369,18 +369,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   #compactPosterTooltip,#compactPosterTooltip .poster-layer{transition:none;}
 }
 
-/* ── CINEMA CHIP (slot row label in "Tous" mode) ── */
-.card-cinema-chip{
-  flex-shrink:0;width:88px;min-width:82px;height:64px;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:var(--radius-md);border:1px solid var(--neutral-lo);
-  background:var(--overlay-sm);color:var(--text-2);
-  font-size:var(--fs-sm);font-weight:500;letter-spacing:.07em;text-transform:uppercase;
-  padding:8px 12px;
-}
-/* tiny version label inside time button */
-.slot-ver{font-size:var(--fs-xs);opacity:.45;margin-left:4px;letter-spacing:.05em;font-family:'DM Sans',sans-serif;}
-
 /* ── FILM CARDS (design maquette) ── */
 .film-list{padding:16px 20px 40px;display:flex;flex-direction:column;gap:16px;}
 /* Séparateur : films sans séance restante aujourd'hui (relégués en bas).
@@ -406,65 +394,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   .list-divider::before{background-size:auto 220px;}
   .list-divider span{font-size:var(--fs-lg);padding:12px 24px;}
 }
-
-.film-card{
-  position:relative;
-  border-radius:var(--radius-lg);overflow:visible;cursor:pointer;
-  background:var(--bg);border:1px solid var(--bg);
-  transition:transform .2s ease,box-shadow .2s ease,border-color .2s;
-  display:grid;grid-template-columns:211px 1fr;grid-template-rows:auto 1fr;column-gap:24px;padding:20px;align-items:start;
-}
-.film-card:hover{transform:translateY(-2px);box-shadow:0 12px 40px var(--scrim-md);}
-.film-card.active{border-color:var(--overlay-gold-lg);box-shadow:0 0 0 1px var(--overlay-gold-sm);}
-/* Bordure "spotlight" réactive à la souris (desktop) : vive (var(--gold-dim)) près du
-   curseur, se diffuse largement en s'éloignant. --mx/--my posés en JS. */
-@media(min-width:821px){
-  .film-card::before{
-    content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:1;
-    background:radial-gradient(620px circle at var(--mx,50%) var(--my,50%), var(--text-3) 0%, rgba(120,105,91,.30) 40%, rgba(120,105,91,0) 74%);
-    -webkit-mask:linear-gradient(var(--bg) 0 0) content-box,linear-gradient(var(--bg) 0 0);
-    -webkit-mask-composite:xor;
-    mask:linear-gradient(var(--bg) 0 0) content-box,linear-gradient(var(--bg) 0 0);
-    mask-composite:exclude;
-    opacity:0;transition:opacity .3s ease;pointer-events:none;
-  }
-  .film-card:hover::before{opacity:1;}
-}
-
-/* poster — col 1, spans both rows */
-.card-poster-wrap{grid-column:1;grid-row:1/3;}
-.card-poster{
-  width:211px;height:317px;border-radius:var(--radius-md);
-  object-fit:cover;display:block;
-  box-shadow:0 8px 24px var(--scrim-md);
-  background:var(--bg2);
-}
-
-/* card body — col 2, row 1 */
-.card-body{grid-column:2;grid-row:1;min-width:0;padding-top:0px;padding-bottom:0px;}
-.card-header{display:flex;flex-direction:column;gap:0;margin-bottom:0;}
-.card-title{font-family:var(--font-display);font-size:clamp(var(--fs-2xl),calc(4vw - 4px),var(--fs-3xl));font-weight:normal;color:var(--text);line-height:1.15;padding-top:16px;}
-.card-meta{font-size:var(--fs-lg);color:rgba(207,207,207,1);margin-top:8px;line-height:1.5;}
-.card-director{font-size:var(--fs-md);color:var(--text-2);margin-top:16px;line-height:1.4;}
-.card-cast{font-size:var(--fs-md);color:var(--text-3);margin-top:8px;line-height:1.4;}
-
-/* grid langue + créneaux — col 2, row 2 on desktop; spans full width on mobile */
-.card-slots{display:flex;flex-direction:column;gap:12px;margin-top:16px;min-width:0;grid-column:2;grid-row:2;}
-.card-slot-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;}
-/* bouton créneau */
-.card-time-btn{
-  font-family:'DM Mono',monospace;font-size:var(--fs-xl);font-weight:400;
-  height:64px;width:88px;min-width:88px;padding:8px 24px;
-  border-radius:var(--radius-md);border:1px solid var(--bg4);
-  background:var(--bg2);color:var(--text);cursor:pointer;
-  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
-  transition:background .15s,border-color .15s;
-  box-shadow:inset 0 1px 0 var(--overlay-sm);
-}
-.card-time-btn:hover{background:var(--bg3);border-color:var(--neutral-lo);}
-.card-time-btn.past{color:var(--neutral-mid);opacity:.5;cursor:default;}
-/* état « soon » (rouge) retiré du design system — les séances imminentes
-   s'affichent comme les autres */
 
 /* skeleton */
 /* ── DETAIL PANEL ── */
@@ -541,23 +470,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 /* Remplissage des billets (SVG injectés en JS) — piloté par token, pas par attribut fill */
 .dc-tkt path{ fill:var(--gold-light); }
 
-/* ── Composant 2 : bouton créneau réservable (cartes film) ──
-   Au survol : l'horaire rétrécit + remonte à la place de la langue ; « Réserver »
-   et le billet apparaissent du bas vers le haut. Ordre final : horaire · Réserver
-   · billet. Éléments en absolu pour orchestrer le morph (Motion pilote y/scale/
-   opacity ; repli CSS :hover sous html:not(.motion-ready)). */
-.card-time-btn.resa{
-  position:relative; text-decoration:none; overflow:hidden;
-  background:radial-gradient(57.81% 57.81% at 50% 73.61%, rgba(102,102,102,0.20) 0%, var(--scrim-sm) 100%), var(--bg2);
-}
-.card-time-btn.resa > span{ position:absolute; left:0; right:0; text-align:center; line-height:1; }
-.card-time-btn.resa .rz-time{ top:21px; font-family:'DM Mono',monospace; font-size:var(--fs-xl); color:var(--text); }
-.card-time-btn.resa .rz-ver{ top:42px; font-family:'DM Sans',sans-serif; font-size:var(--fs-xs); letter-spacing:.05em; color:var(--neutral-hi); }
-.card-time-btn.resa .rz-lbl{ top:29px; font-family:'DM Sans',sans-serif; font-size:var(--fs-xs); font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--text); opacity:0; }
-.card-time-btn.resa .rz-tkt-wrap{ top:40px; display:flex; justify-content:center; opacity:0; transform:translateY(6px); }
-.card-time-btn.resa .rz-tkt{ width:24px; height:20px; }
-.card-time-btn.resa:hover, .card-time-btn.resa:focus-visible{ outline:none; }
-
 /* ── Composant 1 : pastille réservable (fiche « Séances de la semaine ») ── */
 .d-week-head{ display:flex; flex-direction:column; align-items:stretch; gap:12px; margin-bottom:20px; }
 .d-week-head .d-week-lbl{ margin-bottom:0; }
@@ -593,15 +505,7 @@ a.d-chip.resa:focus-visible{ outline:none; border-color:var(--resa-line);
   background:linear-gradient(90deg, var(--scrim-sm) 0%, var(--overlay-gold-sm) 100%), var(--overlay-sm); }
 
 /* ── Repli sans Motion (lib non chargée / mouvement réduit) — via :hover CSS ── */
-html:not(.motion-ready) .card-time-btn.resa > span{ transition:transform .22s ease, opacity .2s ease; }
-html:not(.motion-ready) .card-time-btn.resa:hover .rz-time,
-html:not(.motion-ready) .card-time-btn.resa:focus-visible .rz-time{ transform:translateY(-13px) scale(.58); opacity:.5; }
-html:not(.motion-ready) .card-time-btn.resa:hover .rz-ver,
-html:not(.motion-ready) .card-time-btn.resa:focus-visible .rz-ver{ opacity:0; }
-html:not(.motion-ready) .card-time-btn.resa:hover .rz-lbl,
-html:not(.motion-ready) .card-time-btn.resa:focus-visible .rz-lbl{ opacity:1; }
-html:not(.motion-ready) .card-time-btn.resa:hover .rz-tkt-wrap,
-html:not(.motion-ready) .card-time-btn.resa:focus-visible .rz-tkt-wrap{ opacity:1; transform:translateY(0); }
+
 html:not(.motion-ready) a.d-chip.resa .dc-ver,
 html:not(.motion-ready) a.d-chip.resa .dc-tkt{ transition:opacity .18s ease; }
 html:not(.motion-ready) a.d-chip.resa:hover .dc-ver,
@@ -610,7 +514,7 @@ html:not(.motion-ready) a.d-chip.resa:hover .dc-tkt,
 html:not(.motion-ready) a.d-chip.resa:focus-visible .dc-tkt{ opacity:1; }
 
 @media (prefers-reduced-motion: reduce){
-  .card-time-btn.resa > span, a.d-chip.resa .dc-ver, a.d-chip.resa .dc-tkt{ transition-duration:1ms !important; }
+  a.d-chip.resa .dc-ver, a.d-chip.resa .dc-tkt{ transition-duration:1ms !important; }
   .logo img{ transition-duration:1ms !important; }
 }
 
@@ -1036,25 +940,7 @@ body.detail-open #detailBackdrop{opacity:1;pointer-events:auto;}
   #detailContent{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0;}
   #detailContent.hidden{display:none;}
   .film-list{padding:12px 12px 32px;}
-  /* Cards mobile: narrower poster columns, slots span full width */
-  .film-card{grid-template-columns:141px 1fr;column-gap:20px;row-gap:0;padding:16px 20px;}
-  .card-poster-wrap{grid-column:1;grid-row:1/3;}
-  .card-body{grid-column:2;grid-row:1;padding-top:4px;}
-  .card-slots{grid-column:1/-1;grid-row:3;margin-top:16px;}
-  .card-poster{width:141px;height:200px;border-radius:var(--radius-md);box-shadow:0 4px 4px var(--scrim-sm);}
-  .card-title{font-size:var(--fs-2xl);text-align:left;}
-  .card-meta{font-size:var(--fs-sm);text-align:left;}
-  .card-director{text-align:left;}
-  .card-cast{text-align:left;}
-  .card-slot-row{flex-wrap:wrap;}
-  .card-cinema-chip{width:80px;min-width:70px;height:48px;background:var(--bg2);border-color:var(--neutral-lo);font-size:var(--fs-sm);}
-  .card-time-btn{min-width:72px;width:72px;height:48px;font-size:var(--fs-md);flex-direction:column;padding:4px 8px;}
-  .slot-ver{display:block;margin-left:0;font-size:var(--fs-xs);opacity:1;color:var(--neutral-hi);}
-  /* Bouton réservable : les lignes sont positionnées en absolu avec des top
-     calibrés pour la hauteur desktop (64px) → on les recentre pour le 48px
-     mobile, sinon la version (VOSTFR) déborde et se fait couper. */
-  .card-time-btn.resa .rz-time{top:11px;font-size:var(--fs-lg);}
-  .card-time-btn.resa .rz-ver{top:29px;font-size:var(--fs-xs);}
+
   /* --hero-h / --hero-min-h : hauteurs des deux états du bloc visuel. Motion les
      relit pour animer (cf. template.html) — les garder ici comme source unique. */
   .d-hero{

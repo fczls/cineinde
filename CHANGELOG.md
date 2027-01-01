@@ -20,6 +20,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 > la même PR. Un `fix:` de parsing/sélecteur/casse qui ne touche aucun de ces points ne
 > demande rien. Le CHANGELOG garde la *chronologie* ; l'architecture garde l'*état stable*.
 
+## 2027-01-01
+
+### Modifié
+- **Cartes de film sur la bibliothèque** (vues jour et 7 jours) : `FilmCard` et `Showtime` remplacent le code et le CSS des anciennes cartes. Titre un peu plus haut et en taille fixe, affiche proportionnelle, étiquettes de cinéma toutes de même largeur (88 px), nom centré. Sur téléphone, le billet du survol n'est plus coupé.
+
+### Ajouté
+- **Parcours des liens de réservation** (`tests/parcours/base.mjs`, fausse base dans le navigateur de test) et cinq écrans de réservation dans `npm run visuel`.
+
 ## 2026-12-30
 
 ### Ajouté

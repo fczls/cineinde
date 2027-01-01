@@ -42,13 +42,12 @@ Sur ordinateur, le contour s'éclaire autour du curseur, comme sur le site. La c
 
 ## Au clavier
 
-Le titre est un bouton : sa zone de clic couvre la carte. Les horaires restent cliquables séparément.
+Le titre est un bouton : sa zone de clic couvre la carte, étiquette de cinéma comprise. Les horaires restent cliquables séparément.
 
 ## Écarts avec le site
 
 - L'affiche suit la largeur de la carte ; le site la fixe.
 - Titre en taille fixe (38 px, 24 px sur téléphone) au lieu de suivre l'écran.
-- L'étiquette du cinéma prend la largeur de son nom.
 
 ## Bloqué par les types (`npm run types`)
 

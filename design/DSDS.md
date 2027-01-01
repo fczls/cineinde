@@ -119,24 +119,12 @@ Une seule échelle, `--size-*` : 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 72 px.
 
 > Un **contrat** décrit ce qu'un composant garantit : son anatomie (parties), ses états, ses variantes, ses règles d'accessibilité, et ses do/don't. Les composants **montrables** sont rendus en vrai dans `design.html` (section Composants) ; les **complexes** (dépendants du contexte de l'app) sont documentés ici mais pas rendus isolés.
 
-### Carte film — `card-`  *(montrable)*
+### Cartes de film — `FilmCard`, `Showtime`
 
-- **Anatomie** : `.film-card` › `.card-poster-wrap`>`.card-poster` · `.card-body`>`.card-header`>(`.card-title`, `.card-meta`, `.card-director`, `.card-cast`) · `.card-slots`>`.card-slot-row`>(`.card-cinema-chip`, boutons créneau).
-- **États** : `.active` (fiche ouverte) ; mise en avant au survol.
-- **A11y** : la carte entière ouvre la fiche (`onclick`). Les créneaux réservables sont des `<a>`/`<button>` internes qui **stoppent la propagation** — sinon un clic sur « Réserver » ouvrirait aussi la fiche.
-- **Do** : un seul titre (`.card-title`, `--fs-3xl`/Riegraf). **Don't** : imbriquer une action cliquable sans `stopPropagation`.
+Les cartes viennent de la bibliothèque : contrat dans [`filmCard.md`](../src/ui/filmCard.md) et [`showtime.md`](../src/ui/showtime.md). `app.js` (`carteFilm`) ne fait que leur passer les données.
 
-### Bouton créneau — `.card-time-btn`  *(montrable)*
-
-- **Anatomie** : horaire + `.slot-ver` (version : VF/VOSTF).
-- **États** : défaut · `.past` (atténué, non réservable) · `.soon`.
-- **Variante `.resa`** : deep-link billetterie, rendu en `<a>` avec `.rz-time`/`.rz-ver`/`.rz-lbl`/`.rz-tkt-wrap` ; au survol l'horaire se réduit et « Réserver » + billet apparaissent (Motion, repli CSS sous `html:not(.motion-ready)`).
-- **A11y** : variante `.resa` = `<a>` avec `aria-label` « Réserver {heure} — {film} », `target=_blank` + `rel=noopener`. Sinon `<button>` qui ouvre la fiche.
-- **Do** : n'afficher « Réserver » **que** si un lien valide existe (invariant I5 — pas de fausse promesse). **Don't** : un `<a>` sans href réservable.
-
-### Puce cinéma — `.card-cinema-chip`  *(montrable)*
-
-Étiquette de salle devant une rangée de créneaux, en mode « Tous les cinémas ». Décorative (pas d'interaction).
+- **A11y** : un clic sur la carte ouvre la fiche. Un horaire réservable est un lien qui n'ouvre pas la fiche.
+- **Do** : n'afficher « Réserver » **que** si un lien valide existe (invariant I5). **Don't** : recréer une carte ou un horaire à la main.
 
 ### Pills de filtre — `.c-pill`  *(montrable)*
 

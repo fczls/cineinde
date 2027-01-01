@@ -55,7 +55,7 @@ C'est le pendant front de `CINEMA_SLUGS` (scraper.py). *(Le Zola ajouté partout
 ## Réservation — deep-link billetterie (2026-07-20)
 
 Le front rend le `resa_url` de chaque séance (option A « câbler l'existant » — cf. *Exploration — Accès billetterie*, vault). Deux composants « Réserver » révélés au survol (animés avec **Motion**, paquet `motion` chargé en ESM depuis jsdelivr, comme Supabase ; délégation `pointerover`/`focusin` survivant aux re-rendus `innerHTML` ; repli CSS `:hover` sous `html:not(.motion-ready)` + `prefers-reduced-motion`) :
-- **`cardSlotHtml`** (bouton créneau des cartes) : l'horaire rétrécit et remonte à la place de la langue, « Réserver » + billet montent du bas.
+- **`Showtime`** (`src/ui/showtime.js`, horaire des cartes, appelé par `carteFilm` dans `app.js`) : l'horaire rétrécit et remonte à la place de la langue, « Réserver » + billet montent du bas.
 - **`detailChipHtml`** (pastille de la fiche « Séances de la semaine ») : bascule langue → billet.
 
 Un lien absent (Comoedia, ou séance passée) → bouton **informatif** qui ouvre la fiche, **sans** la fausse promesse « Réserver » (scénario S2). Drapeau de sortie : `ENABLE_RESA_LINKS` (1 booléen).
@@ -98,7 +98,7 @@ Au survol d'une ligne (pointeur fin seulement), l'affiche apparaît : même comp
 
 Trois états d'affordance (`evFilmEtat`) : « Détails et séances » + `+` (film résolu dans `allFilms`, date à venir) · « Séance passée » · « Séances non encore annoncées » — ce dernier est le **régime normal** au-delà de la semaine scrapée.
 
-⚠️ **Pièges d'intégration** : `swTab('events')` masque `#sidePanel` → `openFilm` et `openEvent` le ré-affichent, sinon le rendu se ferait dans un conteneur caché. `openFilm` reçoit le **titre canonique de `films`** (résolu via `allFilms`), jamais le titre affiché dans l'événement (le Comoedia titre en capitales). Le FLIP ne trouve pas de `.film-card` depuis cet onglet et se dégrade seul — c'est voulu.
+⚠️ **Pièges d'intégration** : `swTab('events')` masque `#sidePanel` → `openFilm` et `openEvent` le ré-affichent, sinon le rendu se ferait dans un conteneur caché. `openFilm` reçoit le **titre canonique de `films`** (résolu via `allFilms`), jamais le titre affiché dans l'événement (le Comoedia titre en capitales). Le FLIP ne trouve pas de `.ui-film` depuis cet onglet et se dégrade seul — c'est voulu.
 
 ---
 
@@ -121,7 +121,7 @@ L'app n'avait aucun routing ; le parcours a maintenant trois profondeurs (niveau
 - `applyState(hash)` restaure l'état ; écouteur `popstate` + lecture du hash au boot.
 
 ⚠️ **La zone de régression n'est pas le volume, c'est l'atterrissage** — deux gardes portées par le drapeau `_restoring` :
-1. **le FLIP est court-circuité** (`_flipEnabled()` renvoie `false`) : il mesure une `.film-card` qui n'existe pas encore au chargement à froid ;
+1. **le FLIP est court-circuité** (`_flipEnabled()` renvoie `false`) : il mesure une carte `.ui-film` qui n'existe pas encore au chargement à froid ;
 2. **`_listScrollY` n'est pas écrasé** par le scroll (nul) d'une page en cours de restauration.
 
 `closeDetail` capture le titre du film fermé **avant** de remettre l'état à zéro — sinon le FLIP de fermeture perd sa cible.
