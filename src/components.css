@@ -110,17 +110,12 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 #aboutOverlay{position:fixed;inset:0;z-index:600;background:var(--scrim-md);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;}
 .about-modal{
   max-width:480px;width:100%;background:var(--bg2);border:1px solid var(--border2);
-  border-radius:var(--radius-xl);padding:32px 32px 28px;position:relative;
+  border-radius:var(--radius-xl);padding:var(--size-3xl) var(--size-3xl) var(--size-2xl);position:relative;
   box-shadow:0 24px 80px var(--scrim-xl);
 }
-.about-modal h2{font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:normal;margin-bottom:14px;}
-.about-modal p{font-size:var(--fs-md);line-height:1.8;color:var(--text-2);margin-bottom:10px;}
-.about-close{
-  position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:var(--radius-pill);
-  border:1px solid var(--border);background:transparent;color:var(--text-3);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color .2s,border-color .2s;
-}
-.about-close:hover{color:var(--text);border-color:var(--border2);}
+.about-modal h2{font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:normal;margin-bottom:var(--size-md);}
+.about-modal p{font-size:var(--fs-md);line-height:var(--lh-base);color:var(--text-2);margin-bottom:var(--size-sm);}
+.about-close{position:absolute;top:var(--size-md);right:var(--size-md);}
 
 /* ── LAYOUT ── */
 /* Par défaut : une seule colonne de films, centrée (pas de panneau de droite).

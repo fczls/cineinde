@@ -656,17 +656,12 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 #aboutOverlay{position:fixed;inset:0;z-index:600;background:var(--scrim-md);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;}
 .about-modal{
   max-width:480px;width:100%;background:var(--bg2);border:1px solid var(--border2);
-  border-radius:var(--radius-xl);padding:32px 32px 28px;position:relative;
+  border-radius:var(--radius-xl);padding:var(--size-3xl) var(--size-3xl) var(--size-2xl);position:relative;
   box-shadow:0 24px 80px var(--scrim-xl);
 }
-.about-modal h2{font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:normal;margin-bottom:14px;}
-.about-modal p{font-size:var(--fs-md);line-height:1.8;color:var(--text-2);margin-bottom:10px;}
-.about-close{
-  position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:var(--radius-pill);
-  border:1px solid var(--border);background:transparent;color:var(--text-3);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color .2s,border-color .2s;
-}
-.about-close:hover{color:var(--text);border-color:var(--border2);}
+.about-modal h2{font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:normal;margin-bottom:var(--size-md);}
+.about-modal p{font-size:var(--fs-md);line-height:var(--lh-base);color:var(--text-2);margin-bottom:var(--size-sm);}
+.about-close{position:absolute;top:var(--size-md);right:var(--size-md);}
 
 /* ── LAYOUT ── */
 /* Par défaut : une seule colonne de films, centrée (pas de panneau de droite).
@@ -2349,9 +2344,7 @@ function EventFilm({ titre, affiche, dates, etat, onclick, onErreur }) {
 
 <div id="aboutOverlay" class="hidden" onclick="closeAbout()">
   <div class="about-modal" onclick="event.stopPropagation()">
-    <button type="button" class="about-close" onclick="closeAbout()" aria-label="Fermer">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
+    <div class="about-close" id="aboutClose"></div>
     <h2>À propos</h2>
     <p>Ce site regroupe en un seul endroit les séances des cinémas indépendants lyonnais : Le Comoedia, les cinémas Lumière (Terreaux, Bellecour, Fourmi) et Le Zola.</p>
     <p>Le programme est mis à jour quotidiennement, du mercredi au mardi, au rythme des sorties.</p>
@@ -3085,6 +3078,7 @@ function construireBarre() {
     + Button({ label: 'Évènement suivant', variant: 'contour', size: 'lg', icon: 'chevron-right', iconSize: 'md', iconOnly: true, id: 'evFanNext', onclick: 'evFanStep(-1)' }));
   poser('evPastZone', Button({ label: 'Voir les passés', pressed: false, id: 'evPastBtn', onclick: 'evTogglePasses()', attrs: { 'aria-controls': 'evList' } }));
   poser('evNextWrap', Button({ label: 'Mois suivant', variant: 'gris', size: 'lg', id: 'evNextMonth', onclick: 'evGoNextMonth()' }));
+  poser('aboutClose', Button({ label: 'Fermer', icon: 'close', iconOnly: true, onclick: 'closeAbout()' }));
   poser('aboutZone', Button({ label: 'À propos', variant: 'gris', size: 'lg', onclick: 'openAbout()' }));
   dessinerMenu('burgerPicker', { id: 'menuPlus', bouton: { label: 'Menu', variant: 'contour', icon: 'menu', iconOnly: true },
     elements: [{ label: 'À propos', onclick: 'openAbout()' }] });
