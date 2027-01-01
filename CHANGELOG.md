@@ -23,6 +23,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2027-01-01
 
 ### Modifié
+- Intro : « Passer l’intro » sur `Button` (majuscules). L’animation reste en dur.
 - Fenêtre « À propos » : tokens dans le code et croix sur `Button` (40 px au lieu de 36).
 - La grille 7 jours utilise les tokens pour ses marges, graisses et interlignes (sans nouveau composant) ; elle est un peu plus dense. Parcours ajouté : un titre ou une heure ouvre la fiche.
 - **Fiche d'un film sur la bibliothèque** : `Button`, `InfoField`, `Tag`, `SectionLabel`, `Hint` et `Showtime` remplacent le code et le CSS écrits à la main (croix, bande-annonce, informations, genres, consigne, horaires, équipe, palmarès). La fiche d'un évènement partage la croix et les horaires.

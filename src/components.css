@@ -808,14 +808,8 @@ html.intro-on{overflow:hidden;}
 /* ── « Passer l'intro » : discret, au coin bas droit de la moitié gauche ──── */
 .fn-passer{
   position:absolute;right:calc(50% + 64px);bottom:64px;z-index:4;
-  padding:8px 16px;border-radius:var(--radius-pill);cursor:pointer;
-  border:1px solid var(--border2);background:transparent;color:var(--text-3);
-  font-family:'DM Sans',sans-serif;font-size:var(--fs-sm);white-space:nowrap;
   opacity:0;animation:fn-entre .8s ease .4s forwards;
-  transition:color .18s,border-color .18s;
 }
-.fn-passer:hover{color:var(--text);border-color:var(--overlay-lg);}
-.fn-passer:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 
 /* ── Mobile : la fenêtre est l'écran entier ───────────────────────────────── */
 /* ⚠️ `right:auto` ici mettrait la fenêtre à 0 de large : en absolu sans droite ni
@@ -841,5 +835,5 @@ html.intro-on{overflow:hidden;}
   /* Remonté pour laisser le pied d'écran au bouton. */
   .fn-filet{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);width:52%;}
   /* Centré par les marges : `transform` est déjà pris par l'animation d'entrée. */
-  .fn-passer{left:0;right:0;bottom:32px;width:fit-content;margin:0 auto;color:var(--text-2);}
+  .fn-passer{left:0;right:0;bottom:32px;width:fit-content;margin:0 auto;}
 }

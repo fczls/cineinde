@@ -453,7 +453,7 @@ async function jouer(ecran, data, webglOk) {
   // L'écran n'est plus masqué aux lecteurs d'écran : il porte désormais une commande.
   ecran.removeAttribute('aria-hidden');
   ecran.insertAdjacentHTML('beforeend',
-    '<button type="button" class="fn-passer">Passer l\'intro</button>');
+    `<div class="fn-passer">${Button({ label: 'Passer l\'intro', size: 'xs' })}</div>`);
 
   const cadre  = ecran.querySelector(mobile ? '.fn-slot' : '.fn-cadre');
   const bobine = ecran.querySelector('.fn-bobine');
