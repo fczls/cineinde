@@ -23,6 +23,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## 2027-01-01
 
 ### Modifié
+- La grille 7 jours utilise les tokens pour ses marges, graisses et interlignes (sans nouveau composant) ; elle est un peu plus dense. Parcours ajouté : un titre ou une heure ouvre la fiche.
 - **Fiche d'un film sur la bibliothèque** : `Button`, `InfoField`, `Tag`, `SectionLabel`, `Hint` et `Showtime` remplacent le code et le CSS écrits à la main (croix, bande-annonce, informations, genres, consigne, horaires, équipe, palmarès). La fiche d'un évènement partage la croix et les horaires.
 - **Barre et navigation sur la bibliothèque** : `Button`, `SegmentedControl`, `Stepper` et `Menu` remplacent les boutons, sélecteurs, listes de dates et menus du téléphone écrits à la main. Boutons de 40 px, listes utilisables au clavier (Échap ferme).
 - **Cartes de film sur la bibliothèque** (vues jour et 7 jours) : `FilmCard` et `Showtime` remplacent le code et le CSS des anciennes cartes. Titre un peu plus haut et en taille fixe, affiche proportionnelle, étiquettes de cinéma toutes de même largeur (88 px), nom centré. Sur téléphone, le billet du survol n'est plus coupé.

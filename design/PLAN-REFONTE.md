@@ -27,7 +27,7 @@ Les nombres sont ceux de `components.css`, rangés d'après le nom des classes (
 | 4 | **Barre et navigation** (fait) | 88 | `Button`, `SegmentedControl`, `Stepper`, `Menu`, `Icon` | barre des cinémas et menus mobiles (à définir) | cinémas, menus sur téléphone, clavier |
 | 5 | **Fiche d'un film** (fait ; créés : `Tabs`, `EventBanner`, `Podium`, `FilmVisual`) | 153 | `Button`, `Tag`, `SectionLabel`, `Showtime`, `Hint`, `InfoField` | `Tabs`, `EventBanner`, `Podium`, visuel de fiche | onglets, prix, évènement déplié, lien direct |
 | 6 | **Évènements** (fait ; créés : `EventRow`, `EventFilm` ; l'éventail reste en dur) | 68 | `Button`, `Tag`, `SectionLabel`, `Showtime` | ligne d'évènement, sélection en éventail, film d'évènement | ouvrir un évènement, sélection, type |
-| 7 | **Grille 7 jours** | 19 | `Showtime`, `SectionLabel` | `WeekGrid` | clic sur un titre et sur une heure |
+| 7 | **Grille 7 jours** (fait sans composant, par décision : tokens dans le code) | 19 | `Showtime`, `SectionLabel` | `WeekGrid` | clic sur un titre et sur une heure |
 | 8 | **À propos** | 15 | `Button` | `Modal` | ouvrir, fermer, clavier |
 | 9 | **Intro** | 35 | `Button` | aucun (voir choix 4) | passer l'intro |
 | 10 | **Fermeture** : règles communes, `composants.html`, `DSDS.md` §3, `frontend.md`, suppression de la référence | 32 | | aucun | |
