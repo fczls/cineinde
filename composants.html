@@ -534,13 +534,13 @@
 
   // ── Page SegmentedControl ──
   const vues = () => SegmentedControl({ label: 'Type de vue', choisi: 0, compact: true, segments: [
-    { label: 'Détaillée', icon: 'view-cards', onclick: '' }, { label: 'Liste', icon: 'view-list', onclick: '' }] });
+    { label: 'Liste', icon: 'view-cards', onclick: '' }, { label: 'Grille', icon: 'view-grid', onclick: '' }] });
   id('segmentedcontrol-cas').innerHTML = `<div class="rang"><div class="rang-items">`
     + SegmentedControl({ label: 'Séances ou évènements', choisi: 0, segments: [{ label: 'Séances', onclick: '' }, { label: 'Évènements', onclick: '' }] })
     + vues()
     + SegmentedControl({ label: 'Période', choisi: 1, segments: [{ label: '1J', onclick: '' }, { label: '7J', onclick: '' }, { label: 'Mois', onclick: '', disabled: true }] })
     + '</div></div>';
-  // Démonstration des deux contextes du site : « Liste » fait apparaître 1J/7J, le défilement replie.
+  // Démonstration des deux contextes du site : « Grille » fait apparaître 1J/7J, le défilement replie.
   const demo = sel => /** @type {HTMLElement} */ (document.querySelector(sel));
   Object.assign(window, {
     demoVue: liste => afficherSegments(demo('#demo-periode'), liste),
@@ -548,7 +548,7 @@
   });
   id('segmentedcontrol-contexte').innerHTML = `<div class="rang"><div class="rang-items">`
     + SegmentedControl({ id: 'demo-vue', label: 'Type de vue', choisi: 0, compact: true, segments: [
-      { label: 'Détaillée', icon: 'view-cards', onclick: 'demoVue(false)' }, { label: 'Liste', icon: 'view-list', onclick: 'demoVue(true)' }] })
+      { label: 'Liste', icon: 'view-cards', onclick: 'demoVue(false)' }, { label: 'Grille', icon: 'view-grid', onclick: 'demoVue(true)' }] })
     + SegmentedControl({ id: 'demo-periode', label: 'Période', choisi: 0, segments: [{ label: '1J', onclick: '' }, { label: '7J', onclick: '' }] })
     + Button({ label: 'Replier ou déplier', onclick: 'demoRepli()', size: 'xs' })
     + '</div></div>';

@@ -22,7 +22,13 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## 2027-01-01
 
+### Ajouté
+- Sur ordinateur, la barre qui ne tient plus en largeur défile sous des flèches, comme le filtre par type des évènements, au lieu de dépasser sur « À propos ».
+- **Filtre de genre** dans la barre des séances, entre la date et le type de vue : un genre à la fois, nombre de films par genre, `?genre=drame` dans l'adresse. Composants existants (`Menu`, `Button`), aucun nouveau token. `Menu` accepte désormais un bouton `compact` ; icônes `filter` et `view-grid` (`src/ui/`).
+
 ### Modifié
+- Les deux vues des séances changent de nom : « Détaillée » devient **« Liste »**, « Liste » devient **« Grille »** (nouvelle icône). L'adresse écrit `vue=grille` ; les anciens liens `vue=liste` restent lus.
+- Genres affichés en français sur les cartes et les fiches (`GENRES_FR`, `src/app/app.js`) ; la base n'est pas modifiée.
 - Page des composants : les vignettes tiennent dans leur carte et sont simplifiées.
 - Fermeture de la refonte : page des composants sur les tokens, documentation à jour, 189 écarts gardés en référence.
 - Fiche, barre et mise en page : 30 espacements passés aux tokens, sans changement à l’écran.

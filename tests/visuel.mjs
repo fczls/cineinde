@@ -18,17 +18,17 @@ const FILM = 'Film des deux jours';
 const fiche = async n => { await n.cliquer(FILM, '.main'); await pause(900); };
 const ECRANS = [
   ['accueil', async () => {}],
-  ['liste', async n => n.cliquer('Liste', '#navShell')],
-  ['liste-survol', async n => { await n.cliquer('Liste', '#navShell'); await pause(600); await n.survoler('Film du jour seulement', '.main'); await pause(600); }],
-  ['liste-filtree', async n => { await n.cliquer('Liste', '#navShell'); await pause(600); await n.lire(`setCinema('Le Comoedia')`); }],
-  ['semaine', async n => { await n.cliquer('Liste', '#navShell'); await n.cliquer('7J', '#navShell'); }],
+  ['liste', async n => n.lire('setCompactView(true)')],
+  ['liste-survol', async n => { await n.lire('setCompactView(true)'); await pause(600); await n.survoler('Film du jour seulement', '.main'); await pause(600); }],
+  ['liste-filtree', async n => { await n.lire('setCompactView(true)'); await pause(600); await n.lire(`setCinema('Le Comoedia')`); }],
+  ['semaine', async n => { await n.lire('setCompactView(true)'); await n.cliquer('7J', '#navShell'); }],
   ['fiche', fiche],
   ['coulisses', async n => { await fiche(n); await n.cliquer('Coulisses', '#sidePanel'); }],
   ['evenements', async n => n.cliquer('Évènements', '#navShell')],
   ['evenements-survol', async n => { await n.cliquer('Évènements', '#navShell'); await pause(900); await n.survoler('Rencontre de décembre', '#evList'); await pause(600); }],
   ['cinema-sans-seance', async n => n.lire(`setCinema('Le Zola')`)],
   ['jour-sans-seance', async n => { await n.lire(`navDay(1)`); await pause(600); await n.lire(`setCinema('Le Zola')`); }],
-  ['semaine-jour-vide', async n => { await n.cliquer('Liste', '#navShell'); await n.cliquer('7J', '#navShell'); await pause(600); await n.lire('scrollTo(0, document.body.scrollHeight)'); }],
+  ['semaine-jour-vide', async n => { await n.lire('setCompactView(true)'); await n.cliquer('7J', '#navShell'); await pause(600); await n.lire('scrollTo(0, document.body.scrollHeight)'); }],
 ];
 // La barre : ses listes ouvertes, sa forme réduite, ses choix actifs.
 const defiler = async n => { await n.lire('scrollTo(0, 300)'); await pause(900); };

@@ -59,6 +59,10 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   padding:8px 10px;
 }
 .tb-zone{display:flex;flex-shrink:0;}
+/* Cadre de la barre : il porte les flèches quand elle ne tient plus en largeur. */
+.tb-cadre{position:relative;display:flex;flex-shrink:0;margin:0 auto;}
+/* Piste du filtre de genre : la même que celles des bascules et du sélecteur de date. */
+.tb-genre{padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);}
 /* Segment 1J/7J : ouverture/fermeture animée au lieu d'un display:none brutal.
    Technique grid 0fr→1fr : anime la largeur AUTO exacte du contenu (symétrique,
    pas de temps mort). margin négative = annule le gap flex quand replié. */
@@ -102,8 +106,13 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
      disponible. Compacte, elle partage la rangée du logo et de « À propos » :
      on retire en plus les deux gouttières. Dans les deux cas c'est le filtre
      par type — seul groupe élastique — qui absorbe et défile. */
-  .toolbar{max-width:100%;}
-  .nav-shell.compact .toolbar{max-width:calc(100% - 2 * var(--nav-gutter, 220px));}
+  /* Ce que le filtre par type n'absorbe pas défile, comme lui, sous des flèches. */
+  .tb-cadre{flex-shrink:1;min-width:0;max-width:100%;}
+  .nav-shell.compact .tb-cadre{max-width:calc(100% - 2 * var(--nav-gutter, 220px));}
+  .toolbar{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;}
+  .toolbar::-webkit-scrollbar{display:none;}
+  .toolbar.dragging{cursor:grabbing;}
+  .toolbar.dragging .ui-btn{pointer-events:none;}
 }
 
 /* ── MODALE À PROPOS ── */

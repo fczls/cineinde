@@ -4,7 +4,7 @@ Deux choix ou plus, toujours visibles, dont un seul est actif.
 
 ## Quand m'appeler ?
 
-- Pour **basculer d'une vue à l'autre** : Séances ou Évènements, Détaillée ou Liste.
+- Pour **basculer d'une vue à l'autre** : Séances ou Évènements, Liste ou Grille.
 - Pour **choisir entre deux à quatre valeurs courtes** : 1 jour ou 7 jours.
 
 ## Quand ne surtout pas m'appeler ?
@@ -60,7 +60,7 @@ Tab passe d'un choix à l'autre, Entrée ou Espace l'active.
 
 ```js
 SegmentedControl({ label: 'Type de vue', choisi: 0, compact: true, segments: [
-  { label: 'Détaillée', icon: 'view-cards', onclick: 'setCompactView(false)' },
-  { label: 'Liste', icon: 'view-list', onclick: 'setCompactView(true)' },
+  { label: 'Liste', icon: 'view-cards', onclick: 'setCompactView(false)' },
+  { label: 'Grille', icon: 'view-grid', onclick: 'setCompactView(true)' },
 ] })
 ```
