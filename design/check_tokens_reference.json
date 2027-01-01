@@ -48,7 +48,7 @@
   "`bottom: 88px` sans token → var(--…)": 1,
   "`column-gap: 10px` sans token → var(--…)": 1,
   "`column-gap: 24px` sans token → var(--…)": 1,
-  "`font-family: 'DM Sans',sans-serif` sans token → var(--…)": 2,
+  "`font-family: 'DM Sans',sans-serif` sans token → var(--…)": 1,
   "`font-weight: 400` sans token → var(--…)": 2,
   "`font-weight: 500` sans token → var(--…)": 2,
   "`gap: 10px` sans token → var(--…)": 4,
@@ -133,7 +133,6 @@
   "`opacity: .4` sans token → var(--…)": 1,
   "`opacity: .55` sans token → var(--…)": 1,
   "`opacity: .7` sans token → var(--…)": 2,
-  "`outline-offset: 2px` sans token → var(--…)": 1,
   "`outline-offset: 3px` sans token → var(--…)": 1,
   "`padding-bottom: 12px` sans token → var(--…)": 1,
   "`padding-bottom: 40px` sans token → var(--…)": 1,
@@ -163,7 +162,6 @@
   "`padding: 6px 14px` sans token → var(--…)": 1,
   "`padding: 8px 10px` sans token → var(--…)": 1,
   "`padding: 8px 12px 32px` sans token → var(--…)": 1,
-  "`padding: 8px 16px` sans token → var(--…)": 1,
   "`padding: 8px` sans token → var(--…)": 1,
   "`right: -8px` sans token → var(--…)": 1,
   "`right: 16px` sans token → var(--…)": 1,
@@ -201,8 +199,7 @@
   "couleur en dur `#241b18` → classe CSS et var(--…)": 1,
   "couleur en dur `#996424` → classe CSS et var(--…)": 1,
   "couleur en dur `#eff2f6` → classe CSS et var(--…)": 1,
-  "couleur en dur `#fff4db` → classe CSS et var(--…)": 1,
-  "élément <button> écrit à la main → un composant de src/ui/": 1
+  "couleur en dur `#fff4db` → classe CSS et var(--…)": 1
  },
  "src/template.html": {
   "`font-family: 'Riegraf'` sans token → var(--…)": 2,

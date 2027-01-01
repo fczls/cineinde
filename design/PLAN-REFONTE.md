@@ -29,7 +29,7 @@ Les nombres sont ceux de `components.css`, rangés d'après le nom des classes (
 | 6 | **Évènements** (fait ; créés : `EventRow`, `EventFilm` ; l'éventail reste en dur) | 68 | `Button`, `Tag`, `SectionLabel`, `Showtime` | ligne d'évènement, sélection en éventail, film d'évènement | ouvrir un évènement, sélection, type |
 | 7 | **Grille 7 jours** (fait sans composant, par décision : tokens dans le code) | 19 | `Showtime`, `SectionLabel` | `WeekGrid` | clic sur un titre et sur une heure |
 | 8 | **À propos** (fait sans `Modal` : tokens dans le code, croix sur `Button`) | 15 | `Button` | `Modal` | ouvrir, fermer, clavier |
-| 9 | **Intro** | 35 | `Button` | aucun (voir choix 4) | passer l'intro |
+| 9 | **Intro** (fait : bouton sur `Button` ; l’animation reste en dur, tolérée) | 35 | `Button` | aucun (voir choix 4) | passer l'intro |
 | 10 | **Fermeture** : règles communes, `composants.html`, `DSDS.md` §3, `frontend.md`, suppression de la référence | 32 | | aucun | |
 
 **Décision (étape 6) :** l'éventail d'affiches de la sélection ne devient pas un composant. Ses valeurs restent en dur,
