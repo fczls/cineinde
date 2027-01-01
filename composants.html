@@ -30,7 +30,7 @@
 <!-- /@ui:css -->
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:var(--fs-md);padding:var(--size-3xl) var(--size-lg);}
+  body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--fs-md);padding:var(--size-3xl) var(--size-lg);}
   .page{display:grid;grid-template-columns:200px minmax(0,960px);justify-content:center;gap:var(--size-4xl);}
   aside{position:sticky;top:var(--size-3xl);align-self:start;max-height:calc(100vh - 64px);overflow-y:auto;padding:var(--size-xs);}
   nav ul{list-style:none;margin-top:var(--size-2xl);}
@@ -42,8 +42,8 @@
   h3 + p{margin:0 0 var(--size-md);}
   .rangee-info{display:flex;flex-wrap:wrap;gap:var(--size-2xl);}
   .anat-info{width:440px;display:flex;flex-direction:column;gap:var(--size-lg);text-align:left;}
-  nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-  nav .a-faire span,.a-faire h2{opacity:.4;}
+  nav a:focus-visible{outline:2px solid var(--gold);outline-offset:var(--size-2xs);}
+  nav .a-faire span,.a-faire h2{opacity:var(--opacity-disabled);}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
   [hidden]{display:none !important;}
   .cartes{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--size-lg);margin-top:var(--size-3xl);}
@@ -51,32 +51,38 @@
   .carte h2{font-size:var(--fs-lg);margin:0 0 var(--size-xs);}
   .carte a{color:var(--text);text-decoration:none;}
   .carte a::after{content:'';position:absolute;inset:0;border-radius:var(--radius-lg);}
-  .carte a:focus-visible::after{outline:2px solid var(--gold);outline-offset:2px;}
+  .carte a:focus-visible::after{outline:2px solid var(--gold);outline-offset:var(--size-2xs);}
   .carte:not(.a-faire):hover{border-color:var(--overlay-lg);}
-  .apercu{display:flex;align-items:center;justify-content:center;height:96px;margin-bottom:var(--size-md);}
+  .apercu{display:flex;align-items:center;justify-content:center;height:96px;margin-bottom:var(--size-md);overflow:hidden;}
+  #apercu-filmcard>*,#apercu-skeleton>*,#apercu-eventfilm>*{flex-shrink:0;}
+  /* Retouches propres aux vignettes : les composants eux-mêmes ne changent pas. */
+  #apercu-icon,#apercu-tag{gap:var(--size-md);}
+  #apercu-filmvisual .ui-visuel-fermer{display:none;}
+  #apercu-podium .ui-podium-mot{visibility:hidden;}
+  #apercu-tabs .ui-tabs{background:transparent;}
   .a-faire{display:flex;flex-direction:column;justify-content:flex-end;background:transparent;}
     /* Affichée dans design.html : la page hôte a déjà son titre, ses marges et son retour. */
   .integre body{padding:0;}
   .integre aside{display:none;}
   .integre .page{grid-template-columns:minmax(0,1fr);}
-  h1{font-size:var(--fs-3xl);font-weight:400;}
-  h1,h2,h3{font-weight:500;}
+  h1{font-size:var(--fs-3xl);font-weight:var(--fw-regular);}
+  h1,h2,h3{font-weight:var(--fw-medium);}
   h2{font-size:var(--fs-2xl);margin:var(--size-4xl) 0 var(--size-lg);}
   p,th{color:var(--text-2);}
   code{color:var(--text);}
   a.retour{color:var(--gold);}
   .defile{overflow-x:auto;}
   table{border-collapse:collapse;width:100%;}
-  th,td{padding:var(--size-md);text-align:left;border-bottom:1px solid var(--border);font-weight:400;}
+  th,td{padding:var(--size-md);text-align:left;border-bottom:1px solid var(--border);font-weight:var(--fw-regular);}
   td{color:var(--text-2);}
   /* Panneaux pointillés, à la manière des fiches Material */
   .panneau{background:var(--bg2) radial-gradient(var(--border2) 1px,transparent 1px) 0 0/var(--size-md) var(--size-md);border-radius:var(--radius-xl);padding:var(--size-3xl) var(--size-xl);}
   .rang{display:flex;align-items:center;gap:var(--size-2xl);padding:var(--size-xl) 0;}
   .rang-items{display:flex;flex-wrap:wrap;align-items:center;gap:var(--size-lg);}
-  .num{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:24px;height:24px;border:1px solid var(--text-2);border-radius:var(--radius-pill);background:var(--bg2);color:var(--text);font-size:var(--fs-sm);}
+  .num{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:var(--size-2xl);height:var(--size-2xl);border:1px solid var(--text-2);border-radius:var(--radius-pill);background:var(--bg2);color:var(--text);font-size:var(--fs-sm);}
   .legende{list-style:none;margin-top:var(--size-md);}
   .legende li{display:flex;align-items:center;gap:var(--size-md);padding:var(--size-xs) 0;color:var(--text-2);}
-  .picto{display:inline-flex;flex-direction:column;align-items:center;gap:var(--size-sm);min-width:72px;}
+  .picto{display:inline-flex;flex-direction:column;align-items:center;gap:var(--size-sm);min-width:var(--size-7xl);}
   .picto small{color:var(--text-2);}
   .pictos{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--size-md);}
   .pictos li{display:flex;flex-direction:column;align-items:center;gap:var(--size-md);padding:var(--size-lg) var(--size-xs);border:1px solid var(--border2);border-radius:var(--radius-lg);text-align:center;}
@@ -89,8 +95,8 @@
   .fil{position:absolute;background:var(--text-2);}
   .zone{position:absolute;background:var(--overlay-gold-sm);border:1px dashed var(--gold);pointer-events:none;}
   .cote{position:absolute;transform:translate(-50%,-50%);color:var(--gold);font-size:var(--fs-sm);white-space:nowrap;}
-  .groupe th{color:var(--text);font-weight:500;padding-top:var(--size-2xl);}
-  .puce{display:inline-block;width:12px;height:12px;margin-right:var(--size-sm);border:1px solid var(--border2);border-radius:var(--radius-sm);vertical-align:-1px;}
+  .groupe th{color:var(--text);font-weight:var(--fw-medium);padding-top:var(--size-2xl);}
+  .puce{display:inline-block;width:var(--size-md);height:var(--size-md);margin-right:var(--size-sm);border:1px solid var(--border2);border-radius:var(--radius-sm);vertical-align:-1px;}
   @media(max-width:820px){
     .page{grid-template-columns:minmax(0,1fr);gap:var(--size-lg);}
     aside{position:static;max-height:none;}
@@ -108,24 +114,22 @@
   .zoom .ui-step .ui-menu-liste{display:none;}
   .zoom .ui-vide{width:380px;margin:0;}
   .zoom .ui-sk{width:min(480px,70vw);}
-  #apercu-skeleton .ui-sk{width:100%;}
   .zoom .ui-film{width:min(560px,70vw);}
-  #apercu-filmcard .ui-film{width:100%;}
   .zoom .ui-row{width:min(440px,70vw);}
   .demo-liste{width:100%;padding:var(--size-4xl) 0;}
   .note{margin-top:var(--size-md);}
-  h2.chapeau{font-size:var(--fs-3xl);font-weight:400;border-top:1px solid var(--border2);padding-top:var(--size-3xl);}
+  h2.chapeau{font-size:var(--fs-3xl);font-weight:var(--fw-regular);border-top:1px solid var(--border2);padding-top:var(--size-3xl);}
   .repli{border:1px solid var(--border2);border-radius:var(--radius-lg);padding:0 var(--size-lg);}
   .repli summary{cursor:pointer;padding:var(--size-lg) 0;}
-  .repli summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .repli summary:focus-visible{outline:2px solid var(--gold);outline-offset:var(--size-2xs);}
   .repli[open]{padding-bottom:var(--size-lg);}
-  .regles h3{font-size:var(--fs-xl);color:var(--text);font-weight:500;margin:var(--size-2xl) 0 var(--size-sm);}
+  .regles h3{font-size:var(--fs-xl);color:var(--text);font-weight:var(--fw-medium);margin:var(--size-2xl) 0 var(--size-sm);}
   .regles ul{padding-left:var(--size-lg);}
   .regles li,.regles p{line-height:1.6;color:var(--text-2);}
   .regles p{margin-top:var(--size-md);}
   .regles table{margin-top:var(--size-md);}
   .regles td{color:var(--text-2);vertical-align:top;}
-  .regles strong{color:var(--text);font-weight:500;}
+  .regles strong{color:var(--text);font-weight:var(--fw-medium);}
   .regles pre{margin-top:var(--size-md);overflow-x:auto;font-size:var(--fs-sm);color:var(--text-2);}
   .essai-affiche{width:50%;aspect-ratio:2/3;}
 </style>
@@ -454,7 +458,7 @@
   const etiquettes = ['contour', 'plein', 'gris'];
   id('tag-variantes').innerHTML = `<div class="rang"><div class="rang-items">${etiquettes.map(v =>
     `<span class="picto">${Tag({ label: 'Comoedia', variant: v })}<code>${v}</code></span>`).join('')}</div></div>`;
-  id('apercu-tag').innerHTML = etiquettes.map(v => Tag({ label: 'Festival', variant: v })).join(' ');
+  id('apercu-tag').innerHTML = etiquettes.slice(0, 2).map(v => Tag({ label: 'Festival', variant: v })).join(' ');
 
   // ── Page Showtime ──
   const seance = { heure: '18:00', version: 'VOSTFR' };
@@ -469,7 +473,7 @@
     ['pastille', Showtime({ ...seance, variant: 'pastille' })],
     ['pastille passée', Showtime({ ...seance, variant: 'pastille', passee: true })],
   ]);
-  id('apercu-showtime').innerHTML = Showtime({ ...seance, href: '#showtime' }) + Showtime({ ...seance, variant: 'pastille' });
+  id('apercu-showtime').innerHTML = Showtime({ ...seance, href: '#showtime' });
 
   // ── Page EmptyState ──
   const simple = EmptyState({ titre: 'Aucune séance programmée ce jour' });
@@ -937,6 +941,20 @@
 
   // ── Accueil ou composant, selon l'adresse (#button) ──
   id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
+
+  // Chaque aperçu tient dans sa vignette : réduit quand il est plus grand, intact sinon.
+  const ajustement = new ResizeObserver(entrees => entrees.forEach(({ target }) => {
+    const boite = /** @type {HTMLElement} */ (target.classList.contains('apercu') ? target : target.parentElement);
+    const apercu = /** @type {HTMLElement|null} */ (boite.firstElementChild);
+    if (boite.childElementCount !== 1 || !apercu || !boite.clientWidth) return;
+    // Les composants larges sont mis en page plus grands que la vignette, puis réduits. Le film d'évènement
+    // moins que les autres, pour rester lisible.
+    const large = { 'apercu-filmcard': 2.5, 'apercu-skeleton': 2.5, 'apercu-eventfilm': 2.5 / 1.5 }[boite.id];
+    if (large) apercu.style.width = `${boite.clientWidth * large}px`;
+    const echelle = Math.min(1, boite.clientWidth / apercu.offsetWidth, boite.clientHeight / apercu.offsetHeight);
+    apercu.style.transform = echelle < 1 ? `scale(${echelle})` : '';
+  }));
+  document.querySelectorAll('.apercu').forEach(boite => [boite, ...boite.children].forEach(e => ajustement.observe(e)));
   let pret = false;
   const montrer = () => {
     const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper', '#sectionlabel', '#skeleton', '#filmcard', '#listrow', '#hint', '#infofield', '#tabs', '#eventbanner', '#podium', '#filmvisual', '#eventrow', '#eventfilm'].includes(location.hash) ? location.hash.slice(1) : '';

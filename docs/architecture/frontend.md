@@ -52,6 +52,17 @@ C'est le pendant front de `CINEMA_SLUGS` (scraper.py). *(Le Zola ajouté partout
 
 ---
 
+## Bibliothèque de composants et tokens
+
+Les composants sont des fonctions globales qui rendent une chaîne HTML (`Button`, `FilmCard`, `EventRow`…),
+dans `src/ui/`. Les contrôles fixes de la page sont posés dans des conteneurs de `template.html` par
+`construireBarre()` (`app.js`). Règles : [`design/DSDS.md`](../../design/DSDS.md). Aperçu : `composants.html`.
+
+Le lint `design/check_tokens.py` refuse toute nouvelle valeur en dur. 189 écarts anciens restent tolérés
+(détail : [`design/PLAN-REFONTE.md`](../../design/PLAN-REFONTE.md)).
+
+---
+
 ## Réservation — deep-link billetterie (2026-07-20)
 
 Le front rend le `resa_url` de chaque séance (option A « câbler l'existant » — cf. *Exploration — Accès billetterie*, vault). Deux composants « Réserver » révélés au survol (animés avec **Motion**, paquet `motion` chargé en ESM depuis jsdelivr, comme Supabase ; délégation `pointerover`/`focusin` survivant aux re-rendus `innerHTML` ; repli CSS `:hover` sous `html:not(.motion-ready)` + `prefers-reduced-motion`) :

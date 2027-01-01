@@ -165,6 +165,9 @@ Le préfixe couvre **tout l'onglet Évènements**, des deux niveaux. Réécrit l
 - **Barre — `.toolbar`, `.tb-zone`** : au scroll, textes → icônes et la barre perd son air haut et bas. Dépend du scroll + JS.
 - **Grille semaine — `cw-`** : tableau films × jours ; dédup d'affichage ; deep-link **par séance** (invariant I5/contrat C3). Dépend des données.
 
+- **Fenêtre « À propos »** et **grille semaine** : pas de composant, par décision. Les tokens sont posés dans `components.css` ; la croix de la fenêtre est un `Button`.
+- **Intro** : animation dessinée, ses valeurs restent en dur ; seul « Passer l'intro » est un `Button`.
+
 #### Fiche détail — `d-` / `detail-`
 
 Ouverte via `.detail-open` sur `<body>` + `.has-detail` sur `.app`. Dépend de l'état global + JS.
@@ -185,7 +188,7 @@ Ouverte via `.detail-open` sur `<body>` + `.has-detail` sur `.app`. Dépend de l
 
 - **Réutiliser avant d'écrire.** Chercher d'abord dans la bibliothèque (`composants.html`). La fiche `src/ui/<composant>.md` dit quand l'appeler, quand ne pas l'appeler et qui appeler à sa place.
 - **Demander avant de créer** un composant ou une variante.
-- **Ne pas contourner** : pas de `<button>` ni de copie d'un composant écrite à la main hors de `src/ui/`. *(Les boutons existants du site ne sont pas encore migrés.)*
+- **Ne pas contourner** : pas de `<button>` ni de copie d'un composant écrite à la main hors de `src/ui/`. *(Un seul `<button>` écrit à la main reste toléré, dans `app.js`.)*
 - **Liste unique** : `src/ui/composants.json`, dans l'ordre de chargement. `build_ui.py` en tire le site et `composants.html`.
 - **Un composant complet** : son `.js` (et son `.css`), sa fiche `.md`, ses combinaisons interdites dans `tests/types/`, et sa page dans `composants.html` avec anatomie, mesures et tokens.
 - **Tokens** : les règles de la section 2 s'appliquent, et `design/check_tokens.py` les contrôle dans `src/ui/`. Toute nouvelle variable locale se demande d'abord ; une fois acceptée, elle s'inscrit dans `LOCALES_APPROUVEES` du contrôle.
