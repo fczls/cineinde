@@ -87,7 +87,7 @@ test('menu : un Button ouvre, les lignes sont des boutons, un seul choix', () =>
 });
 test('bascule : un groupe nommé, des Button, un seul actif', () => {
   const h = SegmentedControl({ label: 'Vue "a"', choisi: 1, segments: [{ label: 'Un', onclick: 'a()' }, { label: 'Deux', onclick: 'b()' }] });
-  assert.match(h, /^<div class="ui-seg" role="group" aria-label="Vue &quot;a&quot;">/);
+  assert.match(h, /^<div class="ui-seg ui-piste" role="group" aria-label="Vue &quot;a&quot;">/);
   assert.equal(h.match(/ui-btn--discret/g).length, 2);
   assert.equal(h.match(/aria-pressed="true"/g).length, 1);
   assert.match(h, /aria-pressed="true" onclick="b\(\)"/);
