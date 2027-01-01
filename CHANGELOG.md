@@ -35,6 +35,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Corrigé
 - `SegmentedControl` : un repli puis dépli rapide pendant le fondu laissait la bascule repliée (`src/ui/segmentedControl.js`).
+- **Plus de séances inventées** : quand ni Supabase ni `programme.json` ne répondent, le site affiche « Programme indisponible » et « Réessayer » au lieu de films et d'horaires de démonstration, y compris dans l'onglet Évènements (`src/app/app.js`).
 
 ### Ajouté
 - Écran des évènements : flèches, « + », « Voir les passés » et « Mois suivant » sur `Button`, les deux titres sur `SectionLabel`.
@@ -47,6 +48,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - **Parcours de la fiche** (onglets, prix, évènement déplié, bande-annonce, lien direct), écrans de la fiche dans `npm run visuel`, et `SEUL=…` pour n'en comparer qu'une partie.
 - **Parcours de la barre** (cinémas, menus du téléphone, clavier, barre réduite, types d'évènement) et écrans de la barre dans `npm run visuel`.
 - **Parcours des liens de réservation** (`tests/parcours/base.mjs`, fausse base dans le navigateur de test) et cinq écrans de réservation dans `npm run visuel`.
+
+### Supprimé
+- Les données de démonstration `FILMS_DATA` et leur repli `ensureFilms` (`src/app/app.js`).
 
 ## 2026-12-30
 

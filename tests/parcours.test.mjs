@@ -542,3 +542,37 @@ describe(`fiche d’un film : ${PAGE}`, { concurrency: false }, () => {
     await n.attendre(`!document.body.classList.contains('detail-open') && !location.hash.includes('film=')`, 'l’adresse sans le film');
   });
 });
+
+describe(`parcours : ${PAGE}, aucune source de données`, { concurrency: false }, () => {
+  let n;
+  // Sans Internet, Supabase est hors d'atteinte ; `absents` retire le repli.
+  before(async () => { n = await ouvrirNavigateur({ absents: ['programme.json'] }); });
+  after(async () => { await n?.fermer(); });
+  afterEach(async () => { assert.deepEqual(await n.erreurs(), [], 'erreur JavaScript dans la page'); });
+
+  const TITRE = 'Programme indisponible';
+
+  test('panne : un message et « Réessayer », jamais de séances', async () => {
+    await n.aller(PAGE);
+    await n.attendreTexte(TITRE, LISTE);
+    const sansSeance = async () => {
+      await n.attendreTexte(TITRE, LISTE);
+      assert.doesNotMatch(await n.lire(`document.querySelector('.main').innerText`), /\d{1,2}[:h]\d{2}|aucune séance/i);
+    };
+    await sansSeance();
+    await n.cliquer('Liste', BARRE);
+    await sansSeance();
+    await n.cliquer('7J', BARRE);
+    await sansSeance();
+    await n.cliquer('Évènements', BARRE);
+    await n.attendreTexte(TITRE, '#secEvents');
+  });
+
+  test('panne : « Réessayer » recharge la page', async () => {
+    await n.aller(PAGE);
+    await n.lire('window.__avant = true');
+    await n.cliquer('Réessayer', LISTE);
+    await n.attendre(`!window.__avant && document.readyState === 'complete' && !document.getElementById('skeletons')`, 'le rechargement', 15000);
+    await n.attendreTexte(TITRE, LISTE);
+  });
+});

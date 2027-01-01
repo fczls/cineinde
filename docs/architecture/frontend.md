@@ -9,7 +9,8 @@
 
 1. **Lecture Supabase en direct** (`loadFromSupabase()`) : requête `seances` avec jointure `films (...)` et `cinemas (name)`, **filtrée `date >= today`** (index.html) — sinon l'historique (>5000 lignes) dépasse le plafond REST 1000 et tronque les séances récentes (invariant I8).
 2. **Fallback `programme.json`** si Supabase est indisponible / vide (invariant I3). Même forme de « film dict » (contrat C4). Le chargeur `loadFromJson` **strippe `resa_url`** à la frontière (I5) : le repli ne sert jamais de deep-link figé/périmé.
-3. Le front **n'écrit jamais** — RLS lecture seule (invariant I7).
+3. **Aucune source** (les deux en échec ou sans aucune séance) : le front affiche « Programme indisponible » et « Réessayer ». Il n'affiche jamais de données de démonstration. Même message dans l'onglet Évènements si aucune source d'évènements ne répond.
+4. Le front **n'écrit jamais** — RLS lecture seule (invariant I7).
 
 ### L'écran d'arrivée : la seule lecture qui ignore `date >= today`
 
