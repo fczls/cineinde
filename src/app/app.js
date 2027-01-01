@@ -640,18 +640,59 @@ function buildCinemaBar() {
   if (!el) return;
   const nCines = CINEMA_FILTERS.length - 1;
   const pillLabel = c => c.id === 'tous' ? `Les ${nCines} cinémas` : c.label;
-  el.innerHTML = CINEMA_FILTERS.map(c =>
-    `<button class="c-pill${filtreCinema===c.id?' active':''}" onclick="setCinema('${esc(c.id)}')">${escHtml(pillLabel(c))}</button>`
-  ).join('');
-  const label = document.getElementById('mobileCinemaLabel');
-  if (label) label.textContent = CINEMA_SHORT[filtreCinema] || 'Cinéma';
-  const dropdown = document.getElementById('mobileCinemaDropdown');
-  if (dropdown) {
-    dropdown.innerHTML = CINEMA_FILTERS.map(c =>
-      `<button class="mv-opt${filtreCinema===c.id?' active':''}" onclick="setCinema('${esc(c.id)}');closeMobileCinemaPicker()">${escHtml(pillLabel(c))}</button>`
-    ).join('');
-  }
+  el.innerHTML = CINEMA_FILTERS.map(c => Button({ label: pillLabel(c), size: 'lg', pressed: filtreCinema === c.id,
+    pressedStyle: 'plein', onclick: `setCinema('${esc(c.id)}')` })).join('');
+  dessinerMenu('mobileCinemaPicker', {
+    id: 'menuCinemas',
+    bouton: { label: CINEMA_SHORT[filtreCinema] || 'Cinéma', variant: 'contour', icon: 'popcorn', iconEnd: true },
+    elements: /** @type {[MenuElement, ...MenuElement[]]} */ (CINEMA_FILTERS.map(c => ({ label: pillLabel(c), onclick: `setCinema('${esc(c.id)}')` }))),
+    choisi: CINEMA_FILTERS.findIndex(c => c.id === filtreCinema),
+  });
   if (window._updateStripArrows) window._updateStripArrows();
+}
+
+/** (Re)dessine un menu ; le focus clavier revient sur son bouton.
+ * @param {string} zoneId  @param {MenuProps} props */
+function dessinerMenu(zoneId, props) {
+  const zone = document.getElementById(zoneId);
+  if (!zone) return;
+  const avaitLeFocus = zone.contains(document.activeElement);
+  zone.innerHTML = Menu(props);
+  if (avaitLeFocus) zone.querySelector('button')?.focus();
+}
+
+/** Le choix actif d'une bascule de la barre.
+ * @param {string} id  @param {number} i */
+function activerChoix(id, i) {
+  const seg = document.getElementById(id);
+  const choix = seg?.querySelectorAll(':scope > .ui-btn')[i];
+  if (seg && choix) choisirSegment(seg, choix);
+}
+
+/** Les éléments fixes de la barre : dessinés une fois, avant tout le reste. */
+function construireBarre() {
+  /** @param {string} id  @param {string} html */
+  const poser = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  poser('stripArrowL', Button({ label: 'Faire défiler les cinémas à gauche', icon: 'chevron-left', iconOnly: true, opaque: true }));
+  poser('stripArrowR', Button({ label: 'Faire défiler les cinémas à droite', icon: 'chevron-right', iconOnly: true, opaque: true }));
+  poser('evTypeArrowL', Button({ label: 'Faire défiler les types à gauche', variant: 'discret', icon: 'chevron-left', iconOnly: true }));
+  poser('evTypeArrowR', Button({ label: 'Faire défiler les types à droite', variant: 'discret', icon: 'chevron-right', iconOnly: true }));
+  poser('aboutZone', Button({ label: 'À propos', variant: 'gris', size: 'lg', onclick: 'openAbout()' }));
+  dessinerMenu('burgerPicker', { id: 'menuPlus', bouton: { label: 'Menu', variant: 'contour', icon: 'menu', iconOnly: true },
+    elements: [{ label: 'À propos', onclick: 'openAbout()' }] });
+  poser('tabZone', SegmentedControl({ id: 'tabSeg', label: 'Séances ou évènements', choisi: 0, compact: true, segments: [
+    { label: 'Séances', icon: 'reel', onclick: "swTab('seances')" },
+    { label: 'Évènements', icon: 'sparkles', onclick: "swTab('events')" },
+  ] }));
+  poser('viewSeg', SegmentedControl({ id: 'vueSeg', label: 'Type de vue', choisi: 0, compact: true, segments: [
+    { label: 'Détaillée', icon: 'view-cards', onclick: 'setCompactView(false)' },
+    { label: 'Liste', icon: 'view-list', onclick: 'setCompactView(true)' },
+  ] }));
+  poser('rangeWrap', SegmentedControl({ id: 'rangeSeg', label: 'Période', choisi: 0, segments: [
+    { label: '1J', onclick: "setViewMode('jour')" },
+    { label: '7J', onclick: "setViewMode('semaine')" },
+  ] }));
+  syncToolbar();   // dès le chargement : la date est là, les groupes d'un autre onglet sont masqués
 }
 
 function setCinema(cinema) {
@@ -671,8 +712,7 @@ function setCinema(cinema) {
 
 function setViewMode(mode) {
   viewMode = mode;
-  document.getElementById('btnViewJour').classList.toggle('active', mode==='jour');
-  document.getElementById('btnViewSemaine').classList.toggle('active', mode==='semaine');
+  activerChoix('rangeSeg', mode === 'semaine' ? 1 : 0);
   syncToolbar();
   buildPills(allFilms);
   renderFilms(allFilms);
@@ -681,16 +721,10 @@ function setViewMode(mode) {
 
 function setCompactView(compact) {
   compactView = compact;
-  document.getElementById('btnViewStandard').classList.toggle('active', !compact);
-  document.getElementById('btnViewCompact').classList.toggle('active', compact);
+  activerChoix('vueSeg', compact ? 1 : 0);
   if (!compact && viewMode === 'semaine') {
     viewMode = 'jour';
-    document.getElementById('btnViewJour').classList.add('active');
-    document.getElementById('btnViewSemaine').classList.remove('active');
-  }
-  if (compact && !document.getElementById('btnViewJour').classList.contains('active')
-             && !document.getElementById('btnViewSemaine').classList.contains('active')) {
-    document.getElementById('btnViewJour').classList.add('active');
+    activerChoix('rangeSeg', 0);
   }
   syncToolbar();
   buildPills(allFilms);
@@ -716,48 +750,8 @@ function syncToolbar() {
   // Re-mesure APRÈS le changement de visibilité : un conteneur masqué mesure 0,
   // et les flèches resteraient cachées au chargement.
   if (window._updateTypeArrows) window._updateTypeArrows();
-  // En 7J la date ne guide plus l'affichage : état inactif (mais toujours cliquable)
-  document.getElementById('dayBtn').classList.toggle('inactive', viewMode === 'semaine');
-}
-
-function toggleMobileCinemaPicker(e) {
-  e.stopPropagation();
-  const picker = document.getElementById('mobileCinemaPicker');
-  const dropdown = document.getElementById('mobileCinemaDropdown');
-  const isOpen = !dropdown.classList.contains('hidden');
-  if (isOpen) { closeMobileCinemaPicker(); return; }
-  closeBurger();
-  dropdown.classList.remove('hidden');
-  picker.classList.add('open');
-  document.getElementById('mobileCinemaBtn').setAttribute('aria-expanded','true');
-  setTimeout(() => document.addEventListener('click', closeMobileCinemaPicker, {once:true}), 0);
-}
-
-function closeMobileCinemaPicker() {
-  const picker = document.getElementById('mobileCinemaPicker');
-  const dropdown = document.getElementById('mobileCinemaDropdown');
-  if (!picker || !dropdown) return;
-  dropdown.classList.add('hidden');
-  picker.classList.remove('open');
-  document.getElementById('mobileCinemaBtn').setAttribute('aria-expanded','false');
-}
-
-function toggleBurger(e) {
-  e.stopPropagation();
-  const dropdown = document.getElementById('burgerDropdown');
-  const isOpen = !dropdown.classList.contains('hidden');
-  if (isOpen) { closeBurger(); return; }
-  closeMobileCinemaPicker();
-  dropdown.classList.remove('hidden');
-  document.getElementById('burgerBtn').setAttribute('aria-expanded','true');
-  setTimeout(() => document.addEventListener('click', closeBurger, {once:true}), 0);
-}
-
-function closeBurger() {
-  const dropdown = document.getElementById('burgerDropdown');
-  if (!dropdown) return;
-  dropdown.classList.add('hidden');
-  document.getElementById('burgerBtn').setAttribute('aria-expanded','false');
+  // En 7J la date ne guide plus l'affichage : état atténué (mais toujours cliquable)
+  updateDayButton();
 }
 
 function openAbout()  { document.getElementById('aboutOverlay').classList.remove('hidden'); }
@@ -781,58 +775,42 @@ function getDaysUntilNextTuesday() {
 }
 
 function updateDayButton() {
+  const zone = document.getElementById('dateGroup');
+  if (!zone) return;
   const today = new Date(); today.setHours(0,0,0,0);
+  const days = getDaysUntilNextTuesday();
   const isToday = sameDay(selDate, today);
-  const label = isToday ? 'AUJ ' + selDate.getDate() : JOURS[selDate.getDay()].toUpperCase() + ' ' + selDate.getDate();
-  const el = document.getElementById('dayBtnLabel');
-  if (el) el.textContent = label;
+  const valeur = isToday ? 'AUJ ' + selDate.getDate() : JOURS[selDate.getDay()].toUpperCase() + ' ' + selDate.getDate();
+  const choisi = days.findIndex(d => sameDay(d, selDate));
   // Flèches visibles seulement si pertinentes (bornes : aujourd'hui → mardi de fin de semaine)
-  const days = getDaysUntilNextTuesday();
-  const lastDay = days[days.length - 1];
-  const prevBtn = document.getElementById('dayNavPrev');
-  const nextBtn = document.getElementById('dayNavNext');
-  if (prevBtn) prevBtn.classList.toggle('show', !isToday);
-  if (nextBtn) nextBtn.classList.toggle('show', !sameDay(selDate, lastDay));
-}
-
-function buildDayDropdown() {
-  const el = document.getElementById('dayDropdown');
-  if (!el) return;
-  const days = getDaysUntilNextTuesday();
-  const today = new Date(); today.setHours(0,0,0,0);
-  el.innerHTML = days.map(d => {
-    const isToday = sameDay(d, today);
-    const isSel = sameDay(d, selDate);
-    const label = isToday ? 'Aujourd\'hui' : d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
-    return `<div class="day-dropdown-item${isSel?' active':''}" data-day="${dKey(d)}" onclick="pickDay('${dKey(d)}')">
-      <span class="d-num">${d.getDate()}</span>
-      <span>${label}</span>
-    </div>`;
-  }).join('');
+  const precedent = !isToday, suivant = !sameDay(selDate, days[days.length - 1]);
+  const attenue = viewMode === 'semaine';
+  const pas = document.getElementById('jourPas');
+  // La liste n'est redessinée que si les jours ont changé : le composant garde ses mouvements.
+  if (pas && zone.dataset.jours === dKey(today)) {
+    changerStepper(pas, { valeur, choisi, precedent, suivant, attenue, sens: +selDate >= +(zone.dataset.jour || 0) ? 1 : -1 });
+  } else {
+    const elements = days.map(d => ({
+      label: sameDay(d, today) ? "Aujourd'hui" : d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' }),
+      numero: d.getDate(), onclick: `pickDay('${dKey(d)}')`,
+    }));
+    zone.innerHTML = Stepper({ id: 'jourPas', label: 'Jour', valeur, choisi, attenue,
+      precedent: { label: 'Jour précédent', onclick: 'navDay(-1)', cache: !precedent },
+      suivant: { label: 'Jour suivant', onclick: 'navDay(1)', cache: !suivant },
+      elements: /** @type {[MenuElement, ...MenuElement[]]} */ (elements) });
+    zone.dataset.jours = dKey(today);
+  }
+  zone.dataset.jour = String(+selDate);
 }
 
 function pickDay(dayKey) {
   const [y,m,d] = dayKey.split('-').map(Number);
   selDate = new Date(y, m-1, d);
-  document.getElementById('dayDropdown').classList.add('hidden');
   // Choisir une date depuis la vue 7J bascule sur la vue 1J au bon jour
   if (viewMode === 'semaine') { setViewMode('jour'); return; }
   updateDayButton();
-  buildDayDropdown();
   renderFilms(allFilms);
   pushRoute();
-}
-
-function toggleDayDropdown() {
-  const dd = document.getElementById('dayDropdown');
-  dd.classList.toggle('hidden');
-  if (!dd.classList.contains('hidden')) {
-    buildDayDropdown();
-    // Position fixe sous le bouton (le dropdown vit dans une barre qui peut scroller)
-    const r = document.getElementById('dayBtn').getBoundingClientRect();
-    dd.style.top = (r.bottom + 8) + 'px';
-    dd.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 236)) + 'px';
-  }
 }
 
 function navDay(delta) {
@@ -846,13 +824,6 @@ function navDay(delta) {
   renderFilms(allFilms);
   pushRoute();
 }
-
-document.addEventListener('click', e => {
-  const dd = document.getElementById('dayDropdown');
-  const wrap = document.querySelector('.day-selector-wrap');
-  // Le dropdown vit hors de la nav (cf. markup) : tester les deux conteneurs.
-  if (dd && wrap && !wrap.contains(e.target) && !dd.contains(e.target)) dd.classList.add('hidden');
-});
 
 // Fermer la fiche film avec Échap
 document.addEventListener('keydown', e => {
@@ -2982,15 +2953,26 @@ function evMoisSuivant() {
 }
 
 function updateMonthButton() {
-  const el = document.getElementById('monthBtnLabel');
-  if (el) el.textContent = (evMoisLabel(evMois).split(' ')[0] || '').toUpperCase();
-  const dispo = evMoisDispos();
-  const prev = document.getElementById('monthNavPrev');
-  const next = document.getElementById('monthNavNext');
+  const zone = document.getElementById('monthGroup');
+  if (!zone) return;
+  const valeur = (evMois && evMoisLabel(evMois).split(' ')[0] || '—').toUpperCase();
   // Mois vides non sélectionnables : aucune affordance ne mène à un mois sans
   // évènement (ni flèche grisée, ni page vide).
-  if (prev) prev.classList.toggle('show', dispo.some(m => m < evMois));
-  if (next) next.classList.toggle('show', dispo.some(m => m > evMois));
+  const dispo = evMoisDispos();
+  const precedent = dispo.some(m => m < evMois), suivant = dispo.some(m => m > evMois);
+  const choisi = dispo.indexOf(evMois);
+  const pas = document.getElementById('moisPas');
+  if (pas && zone.dataset.mois === dispo.join()) {
+    changerStepper(pas, { valeur, choisi, precedent, suivant, sens: evMois >= (zone.dataset.courant || '') ? 1 : -1 });
+  } else {
+    const elements = dispo.map(m => ({ label: evMoisLabelCap(m), onclick: `setEvMois('${m}')` }));
+    zone.innerHTML = Stepper({ id: 'moisPas', label: 'Mois', valeur, choisi,
+      precedent: { label: 'Mois précédent', onclick: 'navMonth(-1)', cache: !precedent },
+      suivant: { label: 'Mois suivant', onclick: 'navMonth(1)', cache: !suivant },
+      elements: /** @type {[MenuElement, ...MenuElement[]]} */ (elements.length ? elements : [{ label: 'Aucun mois à venir', onclick: '' }]) });
+    zone.dataset.mois = dispo.join();
+  }
+  zone.dataset.courant = evMois || '';
 }
 
 function setEvMois(mois) {
@@ -3013,32 +2995,6 @@ function evGoNextMonth() {
   if (suivant) { setEvMois(suivant); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 }
 
-function buildMonthDropdown() {
-  const el = document.getElementById('monthDropdown');
-  if (!el) return;
-  el.innerHTML = evMoisDispos().map(m => `
-    <div class="day-dropdown-item${m === evMois ? ' active' : ''}" onclick="setEvMois('${m}');closeMonthDropdown()">
-      <span>${evMoisLabelCap(m)}</span>
-    </div>`).join('') || '<div class="day-dropdown-item">Aucun mois à venir</div>';
-}
-
-function toggleMonthDropdown() {
-  const dd = document.getElementById('monthDropdown');
-  dd.classList.toggle('hidden');
-  if (!dd.classList.contains('hidden')) {
-    buildMonthDropdown();
-    const r = document.getElementById('monthBtn').getBoundingClientRect();
-    dd.style.top = (r.bottom + 8) + 'px';
-    dd.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 236)) + 'px';
-  }
-  document.getElementById('monthBtn').setAttribute('aria-expanded',
-    String(!dd.classList.contains('hidden')));
-}
-function closeMonthDropdown() {
-  document.getElementById('monthDropdown')?.classList.add('hidden');
-  document.getElementById('monthBtn')?.setAttribute('aria-expanded', 'false');
-}
-
 // Une catégorie sans évènement dans le mois affiché reste À SA PLACE mais devient
 // inatteignable — la liste ne se réordonne ni ne se raccourcit d'un mois à
 // l'autre, elle reste un repère stable ; seule la disponibilité change. C'est la
@@ -3057,8 +3013,8 @@ function buildEvTypeSeg() {
   // La catégorie ACTIVE n'est jamais désactivée : un filtre en cours doit rester
   // lisible dans la barre, même si un changement de salle vient de le vider.
   el.innerHTML = EV_TYPES.map(t => {
-    const vide = evTypeVide(t.id);
-    return `<button type="button" class="tb-btn${filtreType === t.id ? ' active' : ''}"${vide ? ' disabled' : ''} onclick="setFiltreType('${t.id}')">${escHtml(t.label)}</button>`;
+    return Button({ label: t.label, variant: 'discret', pressed: filtreType === t.id, disabled: evTypeVide(t.id),
+      onclick: `setFiltreType('${t.id}')` });
   }).join('');
   if (window._updateTypeArrows) window._updateTypeArrows();
 }
@@ -3093,12 +3049,6 @@ document.addEventListener('keydown', e => {
   if (!document.activeElement?.closest?.('#evSelection')) return;
   if (e.key === 'ArrowLeft')  { evFanStep(-1); e.preventDefault(); }
   if (e.key === 'ArrowRight') { evFanStep(1);  e.preventDefault(); }
-});
-
-document.addEventListener('click', e => {
-  const dd = document.getElementById('monthDropdown');
-  const wrap = document.getElementById('monthGroup');
-  if (dd && wrap && !wrap.contains(e.target) && !dd.contains(e.target)) closeMonthDropdown();
 });
 
 // ═══════════════════════════════════════════════════════════
@@ -3392,8 +3342,7 @@ function applyState(hash) {
     currentTab = onglet;
     document.getElementById('secSeances').classList.toggle('hidden', onglet !== 'seances');
     document.getElementById('secEvents').classList.toggle('hidden', onglet !== 'events');
-    document.getElementById('hTabS').classList.toggle('active', onglet === 'seances');
-    document.getElementById('hTabE').classList.toggle('active', onglet === 'events');
+    activerChoix('tabSeg', onglet === 'events' ? 1 : 0);
 
     if (onglet === 'events') {
       const type = p.get('type');
@@ -3409,10 +3358,8 @@ function applyState(hash) {
       const today = new Date(); today.setHours(0,0,0,0);
       const d = jour && /^\d{4}-\d{2}-\d{2}$/.test(jour) ? new Date(jour + 'T00:00:00') : today;
       selDate = d >= today ? d : today;
-      document.getElementById('btnViewJour').classList.toggle('active', viewMode === 'jour');
-      document.getElementById('btnViewSemaine').classList.toggle('active', viewMode === 'semaine');
-      document.getElementById('btnViewStandard').classList.toggle('active', !compactView);
-      document.getElementById('btnViewCompact').classList.toggle('active', compactView);
+      activerChoix('rangeSeg', viewMode === 'semaine' ? 1 : 0);
+      activerChoix('vueSeg', compactView ? 1 : 0);
       buildPills(allFilms);
       renderFilms(allFilms);
     }
@@ -3446,8 +3393,7 @@ function swTab(t) {
   currentTab = t;
   document.getElementById('secSeances').classList.toggle('hidden', t!=='seances');
   document.getElementById('secEvents') .classList.toggle('hidden', t!=='events');
-  document.getElementById('hTabS').classList.toggle('active', t==='seances');
-  document.getElementById('hTabE').classList.toggle('active', t==='events');
+  activerChoix('tabSeg', t === 'events' ? 1 : 0);
   // La barre cinémas RESTE : le filtre cinéma est commun aux deux onglets et
   // persiste au basculement (§8.3). Seuls le filtre type et le mois se
   // réinitialisent — c'est fait ici, à l'entrée dans l'onglet.
@@ -3490,15 +3436,20 @@ function initNavScroll() {
   const shell = document.getElementById('navShell');
   let lastY = window.scrollY;
   let accum = 0; // distance cumulée dans la même direction (anti-tremblement)
+  const replier = () => ['tabSeg', 'vueSeg'].forEach(id => {
+    const seg = document.getElementById(id);
+    if (seg) replierSegments(seg, shell.classList.contains('compact'));
+  });
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
     const dy = y - lastY;
     lastY = y;
     shell.classList.toggle('scrolled', y > 4);
-    if (y <= 8) { shell.classList.remove('compact'); accum = 0; return; }
+    if (y <= 8) { shell.classList.remove('compact'); accum = 0; replier(); return; }
     accum = (dy >= 0) === (accum >= 0) ? accum + dy : dy;
     if (accum > 24 && y > 64) shell.classList.add('compact');
     else if (accum < -24) shell.classList.remove('compact');
+    replier();
   }, { passive: true });
   window.addEventListener('resize', syncNavOffset);
   window.addEventListener('resize', () => requestAnimationFrame(evFanResync));
@@ -3523,11 +3474,8 @@ function initStrip(stripId, arrLId, arrRId) {
     const max = strip.scrollWidth - strip.clientWidth;
     const cacheG = max <= 4 || strip.scrollLeft <= 4;
     const cacheD = max <= 4 || strip.scrollLeft >= max - 4;
-    // Deux grammaires de flèche coexistent : `.strip-arrow` se masque par
-    // `.hidden`, `.day-nav-btn` s'ouvre en largeur par `.show`. On pilote les
-    // deux, ce qui laisse le choix du composant au markup.
-    arrL.classList.toggle('hidden', cacheG); arrL.classList.toggle('show', !cacheG);
-    arrR.classList.toggle('hidden', cacheD); arrR.classList.toggle('show', !cacheD);
+    arrL.classList.toggle('hidden', cacheG);
+    arrR.classList.toggle('hidden', cacheD);
   }
   strip.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
@@ -3557,6 +3505,7 @@ function initStrip(stripId, arrLId, arrRId) {
 
 async function boot() {
   updateHeaderSubtitle();
+  construireBarre();
   buildCinemaBar();
   initCinemaStrip();
   initNavScroll();
@@ -3592,8 +3541,6 @@ async function boot() {
   }
   renderEvents();
   document.getElementById('skeletons').remove();
-  document.getElementById('btnViewJour').classList.add('active');
-  document.getElementById('btnViewStandard').classList.add('active');
   syncToolbar();
   buildPills(allFilms);
   renderFilms(allFilms);

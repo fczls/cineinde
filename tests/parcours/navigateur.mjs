@@ -126,6 +126,14 @@ export async function ouvrirNavigateur({ pages = {}, jour = 31, absents = [], mu
       for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await envoyer('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
       await pause(150);
     },
+    /** Le focus posé sur l'élément, puis une vraie touche du clavier (Entrée par défaut, ou Échap). */
+    async clavier(nom, dans = 'body', touche = 'Enter') {
+      await attendre(`!!${trouver(nom, dans)}`, `« ${nom} » au clavier dans ${dans}`);
+      await lire(`${trouver(nom, dans)}.closest('button,a').focus()`);
+      const t = touche === 'Enter' ? { key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' } : { key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 };
+      for (const type of ['keyDown', 'keyUp']) await envoyer('Input.dispatchKeyEvent', { type, ...t });
+      await pause(150);
+    },
     erreurs: () => lire('window.__erreurs'),
     photo: async () => Buffer.from((await envoyer('Page.captureScreenshot', { format: 'png' })).data, 'base64'),
     async fermer() { ws.close(); chrome.kill(); serveur.closeAllConnections(); serveur.close(); await pause(300); rmSync(profil, { recursive: true, force: true, maxRetries: 5 }); },
