@@ -657,6 +657,16 @@ function construireBarre() {
   poser('stripArrowR', Button({ label: 'Faire défiler les cinémas à droite', icon: 'chevron-right', iconOnly: true, opaque: true }));
   poser('evTypeArrowL', Button({ label: 'Faire défiler les types à gauche', variant: 'discret', icon: 'chevron-left', iconOnly: true }));
   poser('evTypeArrowR', Button({ label: 'Faire défiler les types à droite', variant: 'discret', icon: 'chevron-right', iconOnly: true }));
+  // Évènements : titres de l'écran, flèches de la sélection, passés et mois suivant.
+  poser('evSelTitre', SectionLabel({ titre: 'Sélection', variant: 'encart' }));
+  poser('evListTitre', SectionLabel({ titre: 'Toute la programmation du mois', variant: 'encart' }));
+  // La flèche droite fait glisser l'éventail vers la DROITE (elle amène la carte de gauche au centre).
+  poser('evFanNav',
+    Button({ label: 'Évènement précédent', variant: 'contour', size: 'lg', icon: 'chevron-left', iconSize: 'md', iconOnly: true, id: 'evFanPrev', onclick: 'evFanStep(1)' })
+    + Button({ label: 'Voir le détail de l\'évènement', variant: 'gris', size: 'xl', icon: 'plus', iconOnly: true, id: 'evFanOpen' })
+    + Button({ label: 'Évènement suivant', variant: 'contour', size: 'lg', icon: 'chevron-right', iconSize: 'md', iconOnly: true, id: 'evFanNext', onclick: 'evFanStep(-1)' }));
+  poser('evPastZone', Button({ label: 'Voir les passés', pressed: false, id: 'evPastBtn', onclick: 'evTogglePasses()', attrs: { 'aria-controls': 'evList' } }));
+  poser('evNextWrap', Button({ label: 'Mois suivant', variant: 'gris', size: 'lg', id: 'evNextMonth', onclick: 'evGoNextMonth()' }));
   poser('aboutZone', Button({ label: 'À propos', variant: 'gris', size: 'lg', onclick: 'openAbout()' }));
   dessinerMenu('burgerPicker', { id: 'menuPlus', bouton: { label: 'Menu', variant: 'contour', icon: 'menu', iconOnly: true },
     elements: [{ label: 'À propos', onclick: 'openAbout()' }] });
@@ -2138,7 +2148,6 @@ function renderEvents() {
   const suivant = evMoisSuivant();
   const btn = document.getElementById('evNextMonth');
   btn.classList.toggle('hidden', !suivant);
-  if (suivant) btn.textContent = 'Mois suivant';
   document.getElementById('evListHead').classList.toggle('hidden', !events.length);
 }
 
@@ -2796,21 +2805,17 @@ function renderEvList(events) {
   const btn = document.getElementById('evPastBtn');
   btn.classList.toggle('hidden', !nPasses);
   btn.setAttribute('aria-pressed', String(evVoirPasses));
-  btn.textContent = evVoirPasses ? 'Masquer les passés' : `Voir les passés (${nPasses})`;
+  // Le texte seul change : remplacer le bouton ferait perdre le focus clavier.
+  btn.querySelector('.ui-btn-content > span').textContent = evVoirPasses ? 'Masquer les passés' : `Voir les passés (${nPasses})`;
 
   const tries = sortEvents(evVoirPasses ? events : [...aVenir], evMois);
   el.innerHTML = tries.map(ev => {
     const chip = evChipDates(ev, filtreCinema);
-    return `<div class="ev-row${aVenir.has(ev) ? '' : ' is-passe'}" data-poster="${escAttr(evAffiche(ev) || '')}" onclick="openEvent('${esc(ev.cle)}')">
-      <span class="ev-chip">${escHtml(eventDateChip(chip.dates, evMois, { mode: chip.mode, precision: ev.precision }))}</span>
-      <span class="ev-cat">${escHtml(evSousClasse(ev))}</span>
-      <span class="ev-sep-dot">•</span>
-      <span class="ev-row-titre">${escHtml(ev.titre)}</span>
-      <span class="ev-rule"></span>
-      <span class="ev-plus ev-plus-sm" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>
-      </span>
-    </div>`;
+    return EventRow({
+      date: eventDateChip(chip.dates, evMois, { mode: chip.mode, precision: ev.precision }),
+      type: evSousClasse(ev), titre: ev.titre, affiche: evAffiche(ev) || '',
+      passe: !aVenir.has(ev), onclick: `openEvent('${esc(ev.cle)}')`,
+    });
   }).join('');
 }
 
@@ -3117,30 +3122,20 @@ function renderEventDetail(ev) {
     const src = evFilmAffiche(f);
     const dates = evFilmDates(f._dates);
     // Sans affiche, la ligne se condense au lieu d'aligner un cadre vide.
-    // Toute la carte ouvre la fiche quand il y en a une : le « + » n'est plus
-    // qu'une affordance visuelle, comme sur les lignes de la programmation.
-    const ouvre = etat.titre
-      ? ` role="button" tabindex="0" onclick="openFilm('${esc(etat.titre)}')"`
-      + ` onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFilm('${esc(etat.titre)}')}"`
-      + ` aria-label="Ouvrir la fiche de ${escAttr(f.titre)}"` : '';
-    return `<div class="ev-film${src ? '' : ' is-condense'}${etat.titre ? ' is-ouvrable' : ''}"${ouvre}>
-      ${src ? `<div class="ev-film-visuel"><img src="${escAttr(src)}" alt="" loading="lazy" onerror="evCardFallback(this)"></div>` : ''}
-      <div class="ev-film-info">
-        <div class="ev-film-titre">${escHtml(f.titre)}</div>
-        ${dates ? `<div class="ev-film-dates">${escHtml(dates)}</div>` : ''}
-        ${etat.titre ? `<div class="ev-film-etat">${escHtml(etat.label)}</div>
-          <span class="ev-plus ev-plus-sm ev-film-plus" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>
-          </span>`
-        : (sousTitreSection ? '' : `<div class="ev-film-etat is-inactif">${escHtml(etat.label)}</div>`)}
-      </div>
-    </div>`;
+    // Tout le bloc ouvre la fiche quand il y en a une. Sans elle, dans la section
+    // « à venir », le titre de section dit déjà pourquoi : pas de mention répétée.
+    return EventFilm({
+      titre: f.titre, affiche: src, dates,
+      etat: etat.titre || !sousTitreSection ? etat.label : undefined,
+      onclick: etat.titre ? `openFilm('${esc(etat.titre)}')` : undefined,
+      onErreur: 'evCardFallback(this)',
+    });
   };
 
   const filmsHtml =
     (programmes.length ? `<div class="ev-films">${programmes.map(f => ligne(f, false)).join('')}</div>` : '')
     + (aVenir.length
-      ? `<div class="ev-films-head">Détails des séances à venir</div>
+      ? `<div class="ev-films-head">${SectionLabel({ titre: 'Détails des séances à venir' })}</div>
          <div class="ev-films ev-films--condense">${aVenir.map(f => ligne(f, true)).join('')}</div>`
       : '');
 

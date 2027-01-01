@@ -47,6 +47,7 @@ LOCALES_APPROUVEES = {
     "showtime.css": {f"--showtime-top-{n}{s}" for n in ("heure", "version", "reserver", "billet")
                      for s in ("", "-mobile")} | {"--showtime-largeur"},
     "menu.css": {"--menu-largeur-min", "--menu-hauteur-max", "--menu-numero"},
+    "eventFilm.css": {"--affiche-largeur"},
     "filmVisual.css": {"--visuel-hauteur", "--visuel-hauteur-mobile", "--visuel-hauteur-reduite"},
     "podium.css": {f"--podium-hauteur-{n}" for n in ("recompense", "nomination", "selection")} | {"--podium-dessus", "--podium-fuite"},
 }

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
 const NOMS = JSON.parse(lire('composants.json'));
 const exportes = NOMS.map(n => n[0].toUpperCase() + n.slice(1)).join(', ');
-const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton, FilmCard, ListRow, Hint, InfoField, Tabs, EventBanner, Podium, FilmVisual } =
+const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton, FilmCard, ListRow, Hint, InfoField, Tabs, EventBanner, Podium, FilmVisual, EventRow, EventFilm } =
   new Function(`${NOMS.map(n => lire(n + '.js')).join('\n')}; return { ${exportes} };`)();
 let vert = 0;
 const test = (nom, fn) => {
@@ -171,5 +171,18 @@ test('FilmVisual : secours sans image, croix et bande-annonce sur l’en-tête s
   assert.match(nu, /ui-visuel-vide.*aria-label="Fermer la fiche"/);
   assert.doesNotMatch(nu, /ui-visuel-bande/);
   assert.match(FilmVisual({ variant: 'entete', image: 'i.jpg', flou: true, onFermer: 'f()', bandeAnnonce: 'https://v.test/1' }), /ui-visuel-img--flou.*ui-visuel-bande.*href="https:\/\/v\.test\/1"/);
+});
+test('EventRow : un bouton, échappé, pâli quand l’évènement est passé', () => {
+  const ligne = EventRow({ date: '5', type: 'Rencontre', titre: 'A <b> "c"', onclick: "openEvent('x')" });
+  assert.match(ligne, /^<button type="button" class="ui-evrow" /);
+  assert.match(ligne, /A &lt;b&gt; &quot;c&quot;/);
+  assert.match(EventRow({ date: '5', type: 'R', titre: 't', onclick: '', passe: true }), /ui-evrow--passe/);
+});
+test('EventFilm : un bouton avec « + » seulement quand il mène quelque part', () => {
+  const ouvert = EventFilm({ titre: 'A "b"', affiche: 'i.jpg', onclick: 'f()' });
+  assert.match(ouvert, /^<button type="button".*aria-label="Ouvrir la fiche de A &quot;b&quot;".*ui-evfilm-plus/);
+  const informatif = EventFilm({ titre: 't', etat: 'Séance passée' });
+  assert.match(informatif, /^<div class="ui-evfilm ui-evfilm--sans-affiche">/);
+  assert.doesNotMatch(informatif, /ui-evfilm-plus|<img/);
 });
 console.log(`\n${vert} tests OK`);

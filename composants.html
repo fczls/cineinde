@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="src/ui/eventBanner.css">
 <link rel="stylesheet" href="src/ui/podium.css">
 <link rel="stylesheet" href="src/ui/filmVisual.css">
+<link rel="stylesheet" href="src/ui/eventRow.css">
+<link rel="stylesheet" href="src/ui/eventFilm.css">
 <!-- /@ui:css -->
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -138,6 +140,8 @@
         <li><a href="#button" data-route="button">Button</a></li>
         <li><a href="#emptystate" data-route="emptystate">EmptyState</a></li>
         <li><a href="#eventbanner" data-route="eventbanner">EventBanner</a></li>
+        <li><a href="#eventfilm" data-route="eventfilm">EventFilm</a></li>
+        <li><a href="#eventrow" data-route="eventrow">EventRow</a></li>
         <li><a href="#filmcard" data-route="filmcard">FilmCard</a></li>
         <li><a href="#filmvisual" data-route="filmvisual">FilmVisual</a></li>
         <li><a href="#hint" data-route="hint">Hint</a></li>
@@ -164,6 +168,8 @@
       <li class="carte"><div class="apercu" id="apercu-button" inert></div><h2><a href="#button">Button</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-emptystate" inert aria-hidden="true"></div><h2><a href="#emptystate">EmptyState</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-eventbanner" inert aria-hidden="true"></div><h2><a href="#eventbanner">EventBanner</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-eventfilm" inert aria-hidden="true"></div><h2><a href="#eventfilm">EventFilm</a></h2><p>disponible</p></li>
+      <li class="carte"><div class="apercu" id="apercu-eventrow" inert aria-hidden="true"></div><h2><a href="#eventrow">EventRow</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-filmcard" inert aria-hidden="true"></div><h2><a href="#filmcard">FilmCard</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-filmvisual" inert aria-hidden="true"></div><h2><a href="#filmvisual">FilmVisual</a></h2><p>disponible</p></li>
       <li class="carte"><div class="apercu" id="apercu-hint" inert aria-hidden="true"></div><h2><a href="#hint">Hint</a></h2><p>disponible</p></li>
@@ -358,6 +364,22 @@
     <h2 class="chapeau">Règles et contraintes</h2>
     <section class="regles" data-md="src/ui/filmVisual.md" aria-label="Règles d'usage"></section>
   </div>
+  <div id="v-eventfilm" hidden>
+    <h1>EventFilm</h1>
+    <p>Un film au programme d'un évènement. Cliquable seulement quand sa fiche existe.</p>
+    <h2>Cas</h2>
+    <div class="panneau" id="eventfilm-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/eventFilm.md" aria-label="Règles d'usage"></section>
+  </div>
+  <div id="v-eventrow" hidden>
+    <h1>EventRow</h1>
+    <p>Un évènement sur une ligne : date, type, titre et « + ».</p>
+    <h2>Cas</h2>
+    <div class="panneau" id="eventrow-cas"></div>
+    <h2 class="chapeau">Règles et contraintes</h2>
+    <section class="regles" data-md="src/ui/eventRow.md" aria-label="Règles d'usage"></section>
+  </div>
   <div id="v-menu" hidden>
     <h1>Menu</h1>
     <p>Une liste de choix qui s'ouvre sous un bouton. Essayez à la souris et au clavier.</p>
@@ -387,6 +409,8 @@
 <script src="src/ui/eventBanner.js"></script>
 <script src="src/ui/podium.js"></script>
 <script src="src/ui/filmVisual.js"></script>
+<script src="src/ui/eventRow.js"></script>
+<script src="src/ui/eventFilm.js"></script>
 <!-- /@ui:js -->
 <script>
 (function () {
@@ -493,6 +517,16 @@
   const entete = () => FilmVisual({ variant: 'entete', image: 'assets/visual-fallback.webp', onFermer: '', bandeAnnonce: '#filmvisual' });
   id('filmvisual-cas').innerHTML = '<h3>entete</h3>' + entete() + '<h3>affiche</h3><div class="essai-affiche">' + FilmVisual({ variant: 'affiche', image: 'assets/visual-fallback.webp' }) + '</div>';
   id('apercu-filmvisual').innerHTML = FilmVisual({ variant: 'entete', image: 'assets/visual-fallback.webp', onFermer: '' });
+
+  // ── Page EventFilm ──
+  const filmEv = () => EventFilm({ titre: 'Billy Elliot', affiche: 'assets/visual-fallback.webp', dates: 'Le 12 janvier', etat: 'Séance au programme', onclick: '' + 'void 0' });
+  id('eventfilm-cas').innerHTML = '<div>' + filmEv() + EventFilm({ titre: 'Film à annoncer', etat: 'Séance passée' }) + '</div>';
+  id('apercu-eventfilm').innerHTML = '<div>' + filmEv() + '</div>';
+
+  // ── Page EventRow ──
+  const ligneEv = passe => EventRow({ date: passe ? '3' : '6 → 12', type: 'Festival', titre: passe ? 'Évènement passé' : 'Les Saisons Hanabi', onclick: '', passe });
+  id('eventrow-cas').innerHTML = '<div>' + ligneEv(false) + ligneEv(true) + '</div>';
+  id('apercu-eventrow').innerHTML = '<div>' + ligneEv(false) + '</div>';
 
   // ── Page SegmentedControl ──
   const vues = () => SegmentedControl({ label: 'Type de vue', choisi: 0, compact: true, segments: [
@@ -751,6 +785,20 @@
       noms: { '.ui-visuel': 'Conteneur', '.ui-visuel-img': 'Image', '.ui-visuel-fermer': 'Croix', '.ui-visuel-bande': 'Bande-annonce' },
       variantes: [['en-tête', '.ui-visuel--entete']],
     },
+    eventfilm: {
+      echelle: 1.2, exemple: () => `<div class="anat-info">${filmEv()}</div>`,
+      parties: [['.ui-evfilm-visuel', 'Affiche, optionnelle', 'gauche'], ['.ui-evfilm-titre', 'Titre', 'droite'], ['.ui-evfilm-dates', 'Dates', 'droite'], ['.ui-evfilm-etat', 'État', 'droite'], ['.ui-evfilm-plus', '« + » (Icon), si cliquable', 'bas']],
+      cible: '.ui-evfilm', css: 'eventFilm.css',
+      noms: { '.ui-evfilm': 'Conteneur', '.ui-evfilm-visuel': 'Affiche', '.ui-evfilm-titre': 'Titre', '.ui-evfilm-dates': 'Dates', '.ui-evfilm-etat': 'État', '.ui-evfilm-plus': 'Plus' },
+      variantes: [['bloc', '.ui-evfilm']],
+    },
+    eventrow: {
+      echelle: 1.2, exemple: () => `<div class="anat-info">${ligneEv(false)}</div>`,
+      parties: [['.ui-evrow-date', 'Date', 'gauche'], ['.ui-evrow-type', 'Type', 'haut'], ['.ui-evrow-titre', 'Titre', 'bas'], ['.ui-evrow-filet', 'Filet', 'haut'], ['.ui-evrow-plus', '« + » (Icon)', 'droite']],
+      cible: '.ui-evrow', css: 'eventRow.css',
+      noms: { '.ui-evrow': 'Conteneur', '.ui-evrow-date': 'Date', '.ui-evrow-type': 'Type', '.ui-evrow-titre': 'Titre', '.ui-evrow-filet': 'Filet', '.ui-evrow-plus': 'Plus' },
+      variantes: [['ligne', '.ui-evrow']],
+    },
     segmentedcontrol: {
       echelle: 2, exemple: vues,
       parties: [['.ui-seg', 'Piste', 'gauche'], ['.ui-btn[aria-pressed="true"]', 'Choix actif (Button discret)', 'haut'], ['.ui-btn[aria-pressed="false"]', 'Autre choix', 'droite']],
@@ -891,7 +939,7 @@
   id('apercu-button').innerHTML = Button({ label: 'Réserver', variant: 'plein' });
   let pret = false;
   const montrer = () => {
-    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper', '#sectionlabel', '#skeleton', '#filmcard', '#listrow', '#hint', '#infofield', '#tabs', '#eventbanner', '#podium', '#filmvisual'].includes(location.hash) ? location.hash.slice(1) : '';
+    const route = ['#button', '#icon', '#tag', '#showtime', '#emptystate', '#menu', '#segmentedcontrol', '#stepper', '#sectionlabel', '#skeleton', '#filmcard', '#listrow', '#hint', '#infofield', '#tabs', '#eventbanner', '#podium', '#filmvisual', '#eventrow', '#eventfilm'].includes(location.hash) ? location.hash.slice(1) : '';
     id('v-accueil').hidden = route !== '';
     id('v-button').hidden = route !== 'button';
     id('v-icon').hidden = route !== 'icon';
@@ -904,6 +952,8 @@
     id('v-tabs').hidden = route !== 'tabs';
     id('v-eventbanner').hidden = route !== 'eventbanner';
     id('v-podium').hidden = route !== 'podium';
+    id('v-eventrow').hidden = route !== 'eventrow';
+    id('v-eventfilm').hidden = route !== 'eventfilm';
     id('v-filmvisual').hidden = route !== 'filmvisual';
     id('v-listrow').hidden = route !== 'listrow';
     id('v-filmcard').hidden = route !== 'filmcard';
