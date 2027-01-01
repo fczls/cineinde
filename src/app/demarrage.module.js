@@ -99,11 +99,11 @@ if (animate) {
   const setHeroMin = (hero, on) => {
     hero.classList.toggle('hero-min', on);
     if (!animate) return;                       // repli CSS : la classe suffit
-    const back = hero.querySelector('.d-back-btn');
-    const tkt  = hero.querySelector('.d-trailer-btn');
-    const minH = cssPx(hero, '--hero-min-h');
+    const back = hero.querySelector('.ui-visuel-fermer');
+    const tkt  = hero.querySelector('.ui-visuel-bande');
+    const minH = cssPx(hero, '--visuel-hauteur-reduite');
     animate(hero, {
-      height:       (on ? minH : cssPx(hero, '--hero-h')) + 'px',
+      height:       (on ? minH : cssPx(hero, '--visuel-hauteur-mobile')) + 'px',
       borderRadius: (on ? minH / 2 : cssPx(hero, '--radius-2xl')) + 'px',
     }, SPRING);
     // La croix passe de 12px de marge (visuel déplié) à 4px (barre) ; la
@@ -118,7 +118,7 @@ if (animate) {
     const body = e.target;
     if (!body || !body.classList || !body.classList.contains('d-body')) return;
     if (!window.matchMedia('(max-width:820px)').matches) return;
-    const hero = document.querySelector('.d-hero');
+    const hero = document.querySelector('.ui-visuel--entete');
     if (!hero) return;
     const on = hero.classList.contains('hero-min');
     if (on) {
@@ -128,7 +128,7 @@ if (animate) {
     // Ne pas réduire si les ~144px rendus au contenu suffiraient à faire
     // disparaître le scroll : le scrollTop serait écrêté sous EXPAND_AT et le
     // bloc rebondirait entre les deux états.
-    const gain = cssPx(hero, '--hero-h') - cssPx(hero, '--hero-min-h');
+    const gain = cssPx(hero, '--visuel-hauteur-mobile') - cssPx(hero, '--visuel-hauteur-reduite');
     const room = body.scrollHeight - body.clientHeight;
     if (body.scrollTop > COLLAPSE_AT && room > gain + COLLAPSE_AT) setHeroMin(hero, true);
   }, true);

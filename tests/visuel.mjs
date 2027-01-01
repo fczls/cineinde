@@ -1,11 +1,13 @@
 // Comparaison visuelle : le site d'ici face à celui d'une référence git, écran par écran, pixel par pixel.
 //   npm run visuel                → face à origin/main
 //   REF=HEAD npm run visuel       → face au dernier commit
+//   SEUL=fiche npm run visuel     → les seuls écrans dont le nom commence ainsi
 // Mêmes données et même date que les parcours. S'il y a des différences, ouvrir tests/visuel/index.html.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { FAUSSE_BASE } from './parcours/base.mjs';
+import { FICHE_PAGES } from './parcours/fiche.mjs';
 import { ouvrirNavigateur, pause } from './parcours/navigateur.mjs';
 
 const REF = process.env.REF || 'origin/main';
@@ -53,10 +55,27 @@ const RESERVATIONS = [
   // les cartes sur 7 jours ne s'atteignent que par l'adresse : « Détaillée » revient à un jour
   ['resa-semaine', async n => n.lire(`applyState('#/seances?periode=7j')`)],
 ];
+// La fiche bien remplie : évènement, prix, long palmarès, puis la consigne de réservation.
+const coulisses = async n => { await fiche(n); await n.cliquer('Coulisses', '#sidePanel'); await pause(600); };
+const auBas = n => n.lire(`(() => { for (const e of document.querySelectorAll('.detail-wrap, .d-body')) e.scrollTop = e.scrollHeight; })()`);
+const FICHES = [
+  ['fiche-riche', fiche],
+  ['fiche-evenement-deplie', async n => { await fiche(n); await n.cliquer('Rencontre', '#sidePanel'); }],
+  ['fiche-equipe', coulisses],
+  ['fiche-prix-ouverts', async n => { await coulisses(n); await n.cliquer('2 récompenses', '#sidePanel'); await pause(900); }],
+  ['fiche-palmares', async n => { await coulisses(n); await auBas(n); }],
+  ['fiche-d-un-evenement', async n => { await n.cliquer('Évènements', '#navShell'); await pause(900); await n.cliquer('Rencontre de décembre', '#evList'); await pause(900); }],
+];
+const FICHES_RESA = [
+  ['fiche-resa', async n => { await n.cliquer('Film réservable', '.main'); await pause(900); }],
+  ['fiche-resa-survol', async n => { await n.cliquer('Film réservable', '.main'); await pause(900); await n.survoler('Réserver 18:00 · Comédia', '#sidePanel'); await pause(600); }],
+];
 // Les écrans qui demandent une autre date ou des données qui n'arrivent pas.
 const CAS = [
   [{}, ECRANS],
   [{ avant: FAUSSE_BASE }, RESERVATIONS],
+  [{ pages: FICHE_PAGES }, FICHES],
+  [{ avant: FAUSSE_BASE }, FICHES_RESA],
   [{ jour: 30 }, [['aujourdhui-vide', async () => {}]]],
   [{}, BARRE_ORDINATEUR, [[1280, 500]]],
   [{}, BARRE_TELEPHONE, [[375, 812]]],
@@ -68,9 +87,10 @@ mkdirSync(DOSSIER, { recursive: true });
 const differents = [];
 let total = 0;
 for (const [options, ecrans, tailles = [[1280, 900], [375, 812]]] of CAS) {
-  const n = await ouvrirNavigateur({ ...options, pages: { 'reference.html': reference } });
+  const n = await ouvrirNavigateur({ ...options, pages: { ...options.pages, 'reference.html': reference } });
   try {
     for (const [largeur, hauteur] of tailles) for (const [nom, aller, chargement] of ecrans) {
+      if (!nom.startsWith(process.env.SEUL || '')) continue;
       let photos = [], pareil = false;
       // Une animation peut être prise à mi-course : un écart n'est retenu que s'il revient.
       for (let essai = 0; essai < 2 && !pareil; essai++) {
