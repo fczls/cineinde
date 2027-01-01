@@ -26,11 +26,14 @@ Les nombres sont ceux de `components.css`, rangés d'après le nom des classes (
 | 3 | **Cartes** (fait) | 70 | `FilmCard`, `Showtime`, `Tag` | aucun | **lien de réservation**, séance passée |
 | 4 | **Barre et navigation** (fait) | 88 | `Button`, `SegmentedControl`, `Stepper`, `Menu`, `Icon` | barre des cinémas et menus mobiles (à définir) | cinémas, menus sur téléphone, clavier |
 | 5 | **Fiche d'un film** (fait ; créés : `Tabs`, `EventBanner`, `Podium`, `FilmVisual`) | 153 | `Button`, `Tag`, `SectionLabel`, `Showtime`, `Hint`, `InfoField` | `Tabs`, `EventBanner`, `Podium`, visuel de fiche | onglets, prix, évènement déplié, lien direct |
-| 6 | **Évènements** (liste, sélection, page) | 68 | `Button`, `Tag`, `SectionLabel`, `Showtime` | ligne d'évènement, sélection en éventail, film d'évènement | ouvrir un évènement, sélection, type |
+| 6 | **Évènements** (fait ; créés : `EventRow`, `EventFilm` ; l'éventail reste en dur) | 68 | `Button`, `Tag`, `SectionLabel`, `Showtime` | ligne d'évènement, sélection en éventail, film d'évènement | ouvrir un évènement, sélection, type |
 | 7 | **Grille 7 jours** | 19 | `Showtime`, `SectionLabel` | `WeekGrid` | clic sur un titre et sur une heure |
 | 8 | **À propos** | 15 | `Button` | `Modal` | ouvrir, fermer, clavier |
 | 9 | **Intro** | 35 | `Button` | aucun (voir choix 4) | passer l'intro |
 | 10 | **Fermeture** : règles communes, `composants.html`, `DSDS.md` §3, `frontend.md`, suppression de la référence | 32 | | aucun | |
+
+**Décision (étape 6) :** l'éventail d'affiches de la sélection ne devient pas un composant. Ses valeurs restent en dur,
+tolérées par le lint : l'étape 10 ne pourra donc pas supprimer la référence en entier.
 
 Hors `components.css` : `template.html` (66), `composants.html` (28), `app.js` (27), `intro.js` (7),
 `brulure.js` (5). Ils se résorbent avec l'écran auquel ils appartiennent ; `composants.html` à l'étape 10.

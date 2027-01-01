@@ -345,18 +345,8 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 
 /* Étiquette de section (« Sélection », « Toute la programmation du mois ») :
    respiration narrative en italique — voix éditoriale du design system. */
-.ev-label{
-  display:block;width:fit-content;margin:0 auto 24px;padding:10px 20px;
-  border:1px solid var(--border2);border-radius:var(--radius-pill);
-  font-family:var(--font-display-italic);font-style:italic;
-  font-size:var(--fs-md);color:var(--text-2);
-}
 .ev-list-head{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:112px 0 24px;}
-.ev-list-head .ev-label{margin:0;}
-.ev-past-btn{background:transparent;cursor:pointer;transition:color .18s,border-color .18s,background .18s;}
-.ev-past-btn:hover{color:var(--text);border-color:var(--overlay-lg);background:var(--bg3);}
-.ev-past-btn[aria-pressed="true"]{color:var(--gold);}
-.ev-past-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.ev-list-head .ui-sec{margin:0;}
 /* La pastille de la SÉLECTION descend franchement, et l'éventail remonte par-
    dessus : en arrivant, l'animation vient la recouvrir au lieu de s'afficher en
    dessous. La pastille n'est donc pas un titre posé au-dessus d'un bloc, c'est
@@ -366,7 +356,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
    22px de vide. Le retrait est donc calé sur le cas le MOINS couvrant — le
    paysage ; le portrait, plus haut, recouvre davantage sans jamais atteindre le
    résumé (marge de la pastille = 210px, débord portrait ≈ 150px). */
-.ev-selection .ev-label{margin-top:210px;}
+.ev-sel-titre{margin-top:210px;}
 .ev-selection .ev-fan{margin-top:-240px;z-index:1;}
 
 /* ── Éventail de la sélection ──
@@ -463,7 +453,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
    jamais posé sous `prefers-reduced-motion`. */
 .ev-fan.ev-attente .ev-card{opacity:0;}
 /* Dégradation à une seule carte : ni cartes latérales, ni flèches, ni swipe. */
-.ev-selection.is-solo .ev-arrow{display:none;}
+.ev-selection.is-solo #evFanPrev,.ev-selection.is-solo #evFanNext{display:none;}
 
 .ev-meta{text-align:center;margin-bottom:20px;}
 .ev-meta-sous{font-family:var(--font-display-italic);font-style:italic;font-size:var(--fs-xl);color:var(--text-2);margin-bottom:6px;}
@@ -471,47 +461,8 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 .ev-meta-dates{font-size:var(--fs-md);color:var(--text-2);margin-top:8px;}
 
 .ev-fan-nav{display:flex;align-items:center;justify-content:center;gap:16px;}
-.ev-arrow{
-  width:44px;height:44px;border-radius:var(--radius-pill);
-  border:1px solid var(--border2);background:transparent;color:var(--text-2);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;
-  transition:color .18s,border-color .18s,background .18s;
-}
-.ev-arrow:hover{color:var(--text);border-color:var(--overlay-lg);}
-.ev-plus{
-  width:72px;height:72px;border-radius:var(--radius-pill);
-  border:none;background:var(--bg3);color:var(--text);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;
-  transition:background .18s,border-color .18s,transform .18s;
-}
-.ev-plus:hover{background:var(--bg4);transform:scale(1.04);}
-.ev-arrow:focus-visible,.ev-plus:focus-visible,.ev-row:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-
-/* ── Liste du mois ──
-   `[chip] [CATÉGORIE · sous-classe] [titre] ——— [+]` : l'étiquette de
-   catégorie se lit AVANT le titre, c'est une information structurante. */
+/* ── Liste du mois ── les lignes sont des EventRow. */
 .ev-list{display:flex;flex-direction:column;}
-.ev-row{
-  position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  padding:10px 44px 10px 0;cursor:pointer;
-  border-bottom:1px solid var(--border);
-}
-.ev-row:last-child{border-bottom:none;}
-.ev-row:hover .ev-plus-sm{background:var(--bg4);color:var(--text);}
-.ev-row:hover .ev-row-titre{color:var(--gold);}
-.ev-row.is-passe > *{opacity:.7;}
-.ev-chip{
-  flex-shrink:0;padding:4px 12px;border-radius:var(--radius-pill);
-  background:var(--bg3);color:var(--text-2);font-size:var(--fs-sm);white-space:nowrap;
-}
-.ev-cat{font-size:var(--fs-md);color:var(--text-2);white-space:nowrap;}
-.ev-sep-dot{color:var(--text-3);}
-.ev-row-titre{font-size:var(--fs-md);color:var(--text);transition:color .18s;}
-.ev-rule{flex:1 1 24px;min-width:24px;height:1px;background:var(--border);}
-.ev-plus-sm{
-  position:absolute;right:0;top:8px;width:32px;height:32px;
-  background:var(--bg3);color:var(--text-2);border:none;
-}
 
 /* ── Niveau 2 : détail d'un évènement ──
    Réutilise la grammaire deux blocs de la fiche film (`.d-hero` + `.d-body`,
@@ -524,39 +475,17 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 }
 .ev-pill-cine{background:var(--text);border-color:var(--text);color:var(--bg);}
 .ev-films{display:flex;flex-direction:column;gap:20px;margin-top:24px;}
-.ev-film{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:start;}
-.ev-film-visuel{border-radius:var(--radius-md);overflow:hidden;background:var(--bg2);line-height:0;}
-.ev-film-visuel img{width:100%;height:auto;display:block;}
-/* Sans affiche, la ligne se condense : un cadre vide ne dit rien et casse le rythme. */
-.ev-film.is-condense{grid-template-columns:1fr;gap:0;}
-/* La carte entière ouvre la fiche ; le « + » n'est plus qu'une affordance. */
-.ev-film.is-ouvrable{cursor:pointer;border-radius:var(--radius-md);transition:background .18s;}
-.ev-film.is-ouvrable:hover{background:var(--overlay-sm);}
-.ev-film.is-ouvrable:hover .ev-film-titre{color:var(--gold);}
-.ev-film.is-ouvrable:hover .ev-plus-sm{background:var(--bg4);color:var(--text);}
-.ev-film.is-ouvrable:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-.ev-film-titre{transition:color .18s;}
 .ev-films--condense{gap:10px;}
-.ev-films-head{
-  margin-top:32px;padding-bottom:8px;border-bottom:1px solid var(--border);
-  font-size:var(--fs-sm);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);
-}
-.ev-films--condense .ev-film-titre{font-size:var(--fs-lg);}
-.ev-film-titre{font-family:var(--font-display);font-weight:normal;font-size:var(--fs-xl);line-height:1.25;}
-.ev-film-dates{font-size:var(--fs-md);color:var(--text-3);margin-top:6px;}
+.ev-films-head{margin-top:var(--size-3xl);}
+.ev-films--condense .ui-evfilm-titre{font-size:var(--fs-lg);}
+/* la mention « Séance à venir » de la fiche d'un film sans séance */
 .ev-film-etat{font-size:var(--fs-md);color:var(--text);margin-top:10px;}
 /* Séance passée / non encore annoncée : information, pas affordance. */
 .ev-film-etat.is-inactif{color:var(--text-3);}
-.ev-film-plus{position:static;margin-top:12px;}
 
 .ev-next-wrap{display:flex;justify-content:center;margin-top:80px;}
-.ev-next{
-  width:100%;max-width:320px;padding:16px 24px;border-radius:var(--radius-pill);
-  border:1px solid var(--border);background:var(--bg2);color:var(--text-3);
-  font-family:'DM Sans',sans-serif;font-size:var(--fs-md);cursor:pointer;
-  transition:color .18s,border-color .18s,background .18s;
-}
-.ev-next:hover{color:var(--text);border-color:var(--border2);background:var(--bg3);}
+.ev-next-wrap .ui-btn{width:100%;max-width:320px;}
+
 
 /* Filtre par type : desktop uniquement (cf. maquette mobile).
    Barre élastique sur le modèle de la barre cinémas — c'est le seul groupe de
@@ -576,7 +505,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   .ev-type-wrap{display:none!important;}
   /* Mobile : l'éventail se navigue au swipe et au tap sur une carte latérale
      — pas de flèches (cf. maquette). */
-  .ev-arrow{display:none;}
+  #evFanPrev,#evFanNext{display:none;}
   .ev-col{padding:20px 12px 40px;}
   .ev-summary{font-size:var(--fs-lg);margin-bottom:72px;}
   .ev-fan{height:240px;}

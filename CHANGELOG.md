@@ -31,6 +31,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - `SegmentedControl` : un repli puis dépli rapide pendant le fondu laissait la bascule repliée (`src/ui/segmentedControl.js`).
 
 ### Ajouté
+- Écran des évènements : flèches, « + », « Voir les passés » et « Mois suivant » sur `Button`, les deux titres sur `SectionLabel`.
+- **`EventFilm`**, le film au programme d'un évènement (`src/ui/eventFilm.js`), avec une variable locale approuvée.
+- **`EventRow`**, la ligne de la liste des évènements (`src/ui/eventRow.js`). Les lignes s'ouvrent désormais au clavier. Parcours des évènements ajoutés.
 - **`FilmVisual`**, l'affiche et l'en-tête de la fiche (`src/ui/filmVisual.js`), avec trois variables locales approuvées. Un parcours couvre la réduction en barre sur téléphone.
 - **`Podium`**, le palmarès en trois marches (`src/ui/podium.js`), avec cinq variables locales approuvées.
 - **`EventBanner`**, le bandeau d'évènement de la fiche (`src/ui/eventBanner.js`). Galerie des composants rangée par ordre alphabétique.

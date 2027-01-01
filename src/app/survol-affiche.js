@@ -11,7 +11,7 @@
   let lastSrc = '';
   let lastRowY = null;
 
-  const ROWS = '.ui-row, .ev-row';
+  const ROWS = '.ui-row, .ui-evrow';
   // Au doigt, le « survol » simulé resterait collé après l'ouverture du détail.
   const peutSurvoler = window.matchMedia('(hover: hover)');
 
@@ -74,7 +74,7 @@
   // Le clic ouvre le détail et masque la liste sous le curseur : aucun
   // `mouseout` n'est garanti, on retire l'affiche nous-mêmes.
   document.addEventListener('click', function(e) {
-    if (e.target.closest('.ev-row')) hide();
+    if (/** @type {Element} */ (e.target).closest('.ui-evrow')) hide();
     // Liste des séances : la liste disparaît aussitôt, l'affiche ne doit pas traîner seule.
     if (/** @type {Element} */ (e.target).closest('.ui-row')) {
       clearTimeout(hideTimer);

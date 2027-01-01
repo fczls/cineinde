@@ -4,6 +4,7 @@
 // Données et date fixes (tests/parcours/), aucun accès à Internet ni à la base.
 import assert from 'node:assert/strict';
 import { after, afterEach, before, describe, test } from 'node:test';
+import { EVENEMENTS_PAGES } from './parcours/evenements.mjs';
 import { FICHE_PAGES } from './parcours/fiche.mjs';
 import { FAUSSE_BASE, LIEN_COMOEDIA, LIEN_LUMIERE } from './parcours/base.mjs';
 import { ouvrirNavigateur, pause } from './parcours/navigateur.mjs';
@@ -204,6 +205,95 @@ describe(`barre : ${PAGE}`, { concurrency: false }, () => {
     await n.attendreTexte('Rencontre de décembre', '#secEvents');
     await n.cliquer('Tous', BARRE);
     await n.attendre(`!location.hash.includes('type=')`, 'le retour à tous les types');
+  });
+});
+
+describe(`évènements : ${PAGE}`, { concurrency: false }, () => {
+  let n;
+  before(async () => { n = await ouvrirNavigateur({ pages: EVENEMENTS_PAGES }); });
+  after(async () => { await n?.fermer(); });
+  afterEach(async () => { assert.deepEqual(await n.erreurs(), [], 'erreur JavaScript dans la page'); });
+
+  const titreChoisi = () => n.lire(`document.querySelector('#evMeta .ev-meta-titre')?.textContent`);
+  const ficheOuverte = () => n.lire(`document.body.classList.contains('detail-open')`);
+  async function ouvrirEcran(options) {
+    await n.aller(PAGE, options);
+    await n.cliquer('Évènements', BARRE);
+    await n.attendreTexte('Festival d’hiver', '#evList');
+  }
+  /** La sélection n'apparaît qu'une fois à l'écran : on y va avant d'agir. */
+  async function montrerSelection() {
+    await n.lire(`document.getElementById('evFanNav').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+    await pause(1500);
+  }
+
+  test('évènements : une ligne ouvre la page de l’évènement, puis la fiche d’un de ses films', async () => {
+    await ouvrirEcran();
+    await n.cliquer('Festival d’hiver', '#evList');
+    await n.attendreTexte('Film jamais daté', FICHE);
+    await n.attendre(`location.hash.includes('ev=')`, 'l’évènement dans l’adresse');
+    await n.cliquer('Film des deux jours', FICHE);
+    await n.attendre(`location.hash.includes('film=')`, 'la fiche du film');
+    await n.attendreTexte('Séances', FICHE);
+  });
+
+  test('évènements : au clavier, une ligne s’ouvre avec Entrée', async () => {
+    await ouvrirEcran();
+    await n.clavier('Festival d’hiver', '#evList');
+    await n.attendreTexte('Film jamais daté', FICHE);
+  });
+
+  test('évènements : un évènement qui n’est qu’un film ouvre directement sa fiche', async () => {
+    await ouvrirEcran();
+    await n.cliquer('Avant-première d’essai', '#evList');
+    await n.attendre(`location.hash.includes('film=')`, 'la fiche du film');
+    assert.equal(await ficheOuverte(), true);
+    await n.cliquer('Fermer la fiche', 'body');
+    await n.attendre(`!document.body.classList.contains('detail-open')`, 'la fiche fermée');
+  });
+
+  test('évènements : les passés se montrent puis se cachent', async () => {
+    await ouvrirEcran();
+    assert.equal(await n.voit('Rencontre passée', '#evList'), false);
+    await n.cliquer('Voir les passés (1)', '#secEvents');
+    await n.attendreTexte('Rencontre passée', '#evList');
+    await n.cliquer('Masquer les passés', '#secEvents');
+    await n.attendre(`!document.getElementById('evList').innerText.includes('Rencontre passée')`, 'les passés cachés');
+  });
+
+  test('évènements : « Mois suivant » passe à janvier', async () => {
+    await ouvrirEcran();
+    await n.cliquer('Mois suivant', '#secEvents');
+    await n.attendreTexte('Rencontre de janvier', '#evList');
+    await n.attendre(`location.hash.includes('mois=2027-01')`, 'le mois dans l’adresse');
+  });
+
+  test('sélection : les flèches changent l’évènement mis en avant, « + » l’ouvre', async () => {
+    await ouvrirEcran();
+    await montrerSelection();
+    const premier = await titreChoisi();
+    assert.ok(premier, 'aucun évènement mis en avant');
+    await n.cliquer('Évènement suivant', '#evSelection');
+    const second = await titreChoisi();
+    assert.notEqual(second, premier);
+    await n.cliquer('Évènement précédent', '#evSelection');
+    assert.equal(await titreChoisi(), premier);
+    await n.clavier('Évènement précédent', '#evSelection', 'ArrowRight');
+    assert.notEqual(await titreChoisi(), premier);
+    await n.cliquer('Voir le détail de l\'évènement', '#evSelection');
+    await n.attendre(`document.body.classList.contains('detail-open')`, 'le détail ouvert');
+  });
+
+  test('évènements : sur téléphone, le balayage tourne la sélection et une ligne s’ouvre', async () => {
+    await ouvrirEcran({ largeur: 375, hauteur: 812 });
+    await montrerSelection();
+    const premier = await titreChoisi();
+    await n.lire(`(() => { const e = document.getElementById('evFan');
+      e.dispatchEvent(new PointerEvent('pointerdown', { clientX: 300, bubbles: true }));
+      e.dispatchEvent(new PointerEvent('pointerup', { clientX: 100, bubbles: true })); })()`);
+    assert.notEqual(await titreChoisi(), premier);
+    await n.cliquer('Festival d’hiver', '#evList');
+    await n.attendreTexte('Film jamais daté', FICHE);
   });
 });
 
