@@ -1,0 +1,6 @@
+/* Tabs — des onglets de même largeur, trait doré sous l'actif ; la barre reste en haut au défilement. */
+.ui-tabs{position:sticky;top:0;z-index:4;display:flex;gap:var(--size-xs);margin-bottom:var(--size-xl);background:var(--bg);border-bottom:1px solid var(--border);}
+.ui-tab{box-sizing:border-box;flex:1;display:flex;align-items:center;justify-content:center;gap:var(--size-sm);padding:var(--size-md) var(--size-sm);border:0;border-bottom:var(--size-2xs) solid transparent;background:none;cursor:pointer;font:inherit;font-size:var(--fs-md);line-height:var(--lh-base);color:var(--text-3);}
+.ui-tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--gold);}
+.ui-tab:focus-visible{outline:var(--size-2xs) solid var(--gold);}
+.ui-tab .ui-icon{color:var(--gold);}

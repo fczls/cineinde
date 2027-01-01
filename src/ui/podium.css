@@ -1,0 +1,49 @@
+/* Podium — trois marches en relief, toujours d'un tiers de largeur, centrées. */
+.ui-podium{
+  /* Variables locales : mesures propres à ce dessin, pas des tokens. */
+  --podium-hauteur-recompense:114px;--podium-hauteur-nomination:82px;--podium-hauteur-selection:56px;
+  --podium-dessus:18px;--podium-fuite:10px;
+  box-sizing:border-box;display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% / 3);justify-content:center;align-items:end;padding:var(--size-2xl) 0;line-height:var(--lh-base);
+}
+.ui-podium-marche{min-width:0;display:flex;flex-direction:column;align-items:center;}
+/* La teinte des récompenses est un champagne, à mi-chemin entre l'or du site et le blanc cassé. */
+.ui-podium-bloc{width:100%;}
+
+/* le dessus : plus la marche est basse, plus on le voit de biais.
+   Pas d'angle du côté d'une marche plus haute (à gauche). */
+.ui-podium-dessus{height:var(--podium-dessus);}
+.ui-podium-marche--recompense .ui-podium-dessus{clip-path:polygon(var(--podium-fuite) 0,calc(100% - var(--podium-fuite)) 0,100% 100%,0 100%);background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--gold) 50%,var(--text)) 32%,transparent),color-mix(in srgb,color-mix(in srgb,var(--gold) 50%,var(--text)) 15%,transparent));}
+.ui-podium-marche + .ui-podium-marche--recompense .ui-podium-dessus{clip-path:polygon(0 0,calc(100% - var(--podium-fuite)) 0,100% 100%,0 100%);}
+.ui-podium-marche--nomination .ui-podium-dessus{clip-path:polygon(calc(var(--podium-fuite) * 1.6) 0,calc(100% - calc(var(--podium-fuite) * 1.6)) 0,100% 100%,0 100%);background:linear-gradient(color-mix(in srgb,var(--text) 32%,transparent),color-mix(in srgb,var(--text) 15%,transparent));}
+.ui-podium-marche + .ui-podium-marche--nomination .ui-podium-dessus{clip-path:polygon(0 0,calc(100% - calc(var(--podium-fuite) * 1.6)) 0,100% 100%,0 100%);}
+.ui-podium-marche--selection .ui-podium-dessus{clip-path:polygon(calc(var(--podium-fuite) * 2.4) 0,calc(100% - calc(var(--podium-fuite) * 2.4)) 0,100% 100%,0 100%);background:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--text) 60%,transparent) 32%,transparent),color-mix(in srgb,color-mix(in srgb,var(--text) 60%,transparent) 15%,transparent));}
+.ui-podium-marche + .ui-podium-marche--selection .ui-podium-dessus{clip-path:polygon(0 0,calc(100% - calc(var(--podium-fuite) * 2.4)) 0,100% 100%,0 100%);}
+
+.ui-podium-face{height:var(--podium-hauteur-selection);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;}
+.ui-podium-marche--recompense .ui-podium-face{height:var(--podium-hauteur-recompense);background:
+  linear-gradient(transparent 45%,color-mix(in srgb,var(--bg) 50%,transparent)),
+  linear-gradient(90deg,color-mix(in srgb,color-mix(in srgb,var(--gold) 50%,var(--text)) 4%,transparent),transparent 22% 78%,color-mix(in srgb,color-mix(in srgb,var(--gold) 50%,var(--text)) 4%,transparent)),
+  linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--gold) 50%,var(--text)) 11%,transparent),color-mix(in srgb,color-mix(in srgb,var(--gold) 50%,var(--text)) 7%,transparent));}
+.ui-podium-marche--nomination .ui-podium-face{height:var(--podium-hauteur-nomination);background:
+  linear-gradient(transparent 45%,color-mix(in srgb,var(--bg) 50%,transparent)),
+  linear-gradient(90deg,color-mix(in srgb,var(--text) 4%,transparent),transparent 22% 78%,color-mix(in srgb,var(--text) 4%,transparent)),
+  linear-gradient(color-mix(in srgb,var(--text) 11%,transparent),color-mix(in srgb,var(--text) 7%,transparent));}
+.ui-podium-marche--selection .ui-podium-face{background:
+  linear-gradient(transparent 45%,color-mix(in srgb,var(--bg) 50%,transparent)),
+  linear-gradient(90deg,color-mix(in srgb,color-mix(in srgb,var(--text) 60%,transparent) 4%,transparent),transparent 22% 78%,color-mix(in srgb,color-mix(in srgb,var(--text) 60%,transparent) 4%,transparent)),
+  linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--text) 60%,transparent) 11%,transparent),color-mix(in srgb,color-mix(in srgb,var(--text) 60%,transparent) 7%,transparent));}
+
+/* chiffres tous au centre de la face la plus basse */
+.ui-podium-case{height:var(--podium-hauteur-selection);display:flex;align-items:center;font-family:var(--font-display);font-weight:var(--fw-regular);font-size:var(--fs-figure);line-height:var(--lh-tight);}
+.ui-podium-chiffre{opacity:var(--opacity-soft);background:linear-gradient(var(--text) 30%,color-mix(in srgb,var(--text) 45%,transparent));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.ui-podium-marche--recompense .ui-podium-chiffre{opacity:1;background-image:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--gold) 50%,var(--text)) 55%,var(--text)) 15%,color-mix(in srgb,var(--gold) 50%,var(--text)) 55%,color-mix(in srgb,color-mix(in srgb,var(--gold) 50%,var(--text)) 55%,transparent));}
+
+.ui-podium-mot{margin-top:var(--size-2xs);font-size:var(--fs-md);color:var(--text-3);}
+.ui-podium-marche--recompense .ui-podium-mot{color:color-mix(in srgb,color-mix(in srgb,var(--gold) 50%,var(--text)) 75%,var(--text-3));}
+
+/* la couronne, gravée dans la marche */
+.ui-podium-gravure{display:flex;margin-bottom:var(--size-md);color:var(--bg);filter:drop-shadow(0 1px 0 color-mix(in srgb,color-mix(in srgb,var(--gold) 50%,var(--text)) 16%,transparent));animation:ui-podium-graver .9s ease-out .15s both;}
+.ui-podium-gravure .ui-icon{width:var(--size-5xl);height:var(--size-5xl);}
+.ui-podium-gravure g{opacity:var(--opacity-soft);}
+@keyframes ui-podium-graver{from{opacity:0;transform:translateY(4px) scale(.94);filter:blur(4px);}}
+@media(prefers-reduced-motion:reduce){.ui-podium-gravure{animation:none;}}

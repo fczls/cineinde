@@ -4,6 +4,7 @@
 // Données et date fixes (tests/parcours/), aucun accès à Internet ni à la base.
 import assert from 'node:assert/strict';
 import { after, afterEach, before, describe, test } from 'node:test';
+import { FICHE_PAGES } from './parcours/fiche.mjs';
 import { FAUSSE_BASE, LIEN_COMOEDIA, LIEN_LUMIERE } from './parcours/base.mjs';
 import { ouvrirNavigateur, pause } from './parcours/navigateur.mjs';
 
@@ -317,5 +318,122 @@ describe(`réservation : ${PAGE}`, { concurrency: false }, () => {
     await pause(900);
     assert.deepEqual(await liens(FICHE), []);
     assert.equal(await n.lire(`/pour réserver/i.test(document.querySelector('${FICHE}').innerText)`), false);
+  });
+});
+
+describe(`fiche d’un film : ${PAGE}`, { concurrency: false }, () => {
+  const TITRE = 'Film des deux jours';
+  let n;
+  before(async () => { n = await ouvrirNavigateur({ pages: FICHE_PAGES }); });
+  after(async () => { await n?.fermer(); });
+  afterEach(async () => { assert.deepEqual(await n.erreurs(), [], 'erreur JavaScript dans la page'); });
+
+  async function ouvrir() {
+    await n.aller(PAGE);
+    await n.cliquer(TITRE, LISTE);
+    await n.attendre(`!!document.querySelector('${FICHE} [role=tablist]')`, 'les onglets de la fiche');
+    await pause(700);
+  }
+  const affiche = texte => n.lire(`document.querySelector('${FICHE}').innerText.toLowerCase().includes(${JSON.stringify(texte.toLowerCase())})`);
+  const onglet = nom => n.lire(`[...document.querySelectorAll('${FICHE} [role=tab]')].find(t => t.textContent.trim() === ${JSON.stringify(nom)}).getAttribute('aria-selected')`);
+  const attendreFiche = (texte, quoi) => n.attendre(`document.querySelector('${FICHE}').innerText.toLowerCase().includes(${JSON.stringify(texte.toLowerCase())})`, quoi);
+
+  test('onglets : « Coulisses » remplace les séances, « Séances » les ramène', async () => {
+    await ouvrir();
+    assert.equal(await onglet('Séances'), 'true');
+    assert.equal(await affiche('Tourné à Lyon.'), false);
+    await n.cliquer('Coulisses', FICHE);
+    assert.equal(await onglet('Coulisses'), 'true');
+    assert.equal(await affiche('Tourné à Lyon.'), true);
+    assert.equal(await affiche('Prochaines séances'), false);
+    assert.equal(await n.voit('VF', FICHE), false, 'les horaires sont masqués');
+    await n.cliquer('Séances', `${FICHE} [role=tablist]`);
+    assert.equal(await n.voit('VF', FICHE), true, 'les horaires reviennent');
+    assert.equal(await affiche('Tourné à Lyon.'), false);
+  });
+
+  test('onglets : les flèches du clavier changent d’onglet', async () => {
+    await ouvrir();
+    await n.clavier('Séances', `${FICHE} [role=tablist]`, 'ArrowRight');
+    assert.equal(await onglet('Coulisses'), 'true');
+    assert.equal(await affiche('Tourné à Lyon.'), true);
+    assert.equal(await n.lire(`document.activeElement.textContent.trim()`), 'Coulisses', 'le focus suit');
+    await n.clavier('Coulisses', `${FICHE} [role=tablist]`, 'ArrowRight');
+    assert.equal(await onglet('Séances'), 'true', 'après le dernier, le premier');
+  });
+
+  test('onglets : barre collée, le nouveau contenu reprend à son début', async () => {
+    await ouvrir();
+    await n.cliquer('Coulisses', FICHE);
+    await n.lire(`(() => { const d = document.querySelector('.detail-wrap'); d.scrollTop = d.scrollHeight; })()`);
+    const ecart = () => n.lire(`document.getElementById('dSeances').getBoundingClientRect().top - document.querySelector('${FICHE} [role=tablist]').getBoundingClientRect().bottom`);
+    await n.cliquer('Séances', `${FICHE} [role=tablist]`);
+    assert.ok(Math.abs(await ecart() - 20) < 2, `écart de ${await ecart()} px sous la barre`);
+  });
+
+  test('prix : le total remplace les films par le détail, puis les rend', async () => {
+    await ouvrir();
+    await n.cliquer('Coulisses', FICHE);
+    // « Ancien film » est aussi cité dans le détail : on ne regarde que les lignes d'une liste
+    const films = () => n.lire(`[...document.querySelectorAll('${FICHE} li')].some(li => li.checkVisibility() && li.textContent.trim() === 'Ancien film')`);
+    assert.equal(await films(), true);
+    await n.cliquer('2 récompenses', FICHE);
+    await attendreFiche('Meilleur son 2019', 'le détail des récompenses');
+    assert.equal(await films(), false);
+    await n.cliquer('2 récompenses', FICHE);
+    await attendreFiche('Ancien film', 'les films de retour');
+    assert.equal(await films(), true);
+    assert.equal(await affiche('Meilleur son 2019'), false);
+  });
+
+  test('prix : le palmarès montre 10 lignes, puis toutes', async () => {
+    await ouvrir();
+    await n.cliquer('Coulisses', FICHE);
+    assert.equal(await affiche('Catégorie 12'), false);
+    await n.cliquer('Voir les 12 lignes', FICHE);
+    assert.equal(await affiche('Catégorie 12'), true);
+    await n.cliquer('Replier', FICHE);
+    assert.equal(await affiche('Catégorie 12'), false);
+  });
+
+  test('bande-annonce : un lien vers la vidéo, dans un nouvel onglet', async () => {
+    await ouvrir();
+    assert.deepEqual(await n.lire(`[...document.querySelectorAll('${FICHE} a')].filter(a => a.checkVisibility() && a.textContent.trim() === 'Bande-annonce').map(a => [a.href, a.target, a.rel])`),
+      [['https://www.youtube.com/watch?v=essai', '_blank', 'noopener noreferrer']]);
+  });
+
+  test('visuel : sur téléphone, l’en-tête se réduit en barre au défilement puis se redéploie', async () => {
+    await n.aller(PAGE, { largeur: 375, hauteur: 812 });
+    await n.cliquer(TITRE, LISTE);
+    await n.attendre(`!!document.querySelector('${FICHE} [role=tablist]')`, 'la fiche');
+    await n.cliquer('Coulisses', FICHE);
+    await pause(700);
+    const hauteur = () => n.lire(`Math.round(document.querySelector('.ui-visuel--entete').getBoundingClientRect().height)`);
+    const defiler = y => n.lire(`document.querySelector('.d-body').scrollTop = ${y}`);
+    assert.equal(await hauteur(), 200);
+    await defiler(400);
+    await n.attendre(`Math.round(document.querySelector('.ui-visuel--entete').getBoundingClientRect().height) === 56`, 'l’en-tête réduit');
+    await defiler(0);
+    await n.attendre(`Math.round(document.querySelector('.ui-visuel--entete').getBoundingClientRect().height) === 200`, 'l’en-tête redéployé');
+  });
+
+  test('évènement : le bandeau se déplie et se replie', async () => {
+    await ouvrir();
+    const ouvert = () => n.lire(`document.querySelector('${FICHE} details').open`);
+    assert.equal(await affiche('en présence de l’équipe'), false);
+    await n.cliquer('Rencontre', FICHE);
+    assert.equal(await ouvert(), true);
+    assert.equal(await affiche('en présence de l’équipe'), true);
+    await n.cliquer('Rencontre', FICHE);
+    assert.equal(await ouvert(), false);
+  });
+
+  test('lien direct : l’adresse du film ouvre sa fiche, la croix la retire de l’adresse', async () => {
+    await n.aller(`${PAGE}#/seances?film=${encodeURIComponent(TITRE)}`);
+    await n.attendre(`document.body.classList.contains('detail-open')`, 'la fiche ouverte par l’adresse');
+    await n.attendreTexte(TITRE, FICHE);
+    await pause(700);
+    await n.cliquer('Fermer la fiche', 'body');
+    await n.attendre(`!document.body.classList.contains('detail-open') && !location.hash.includes('film=')`, 'l’adresse sans le film');
   });
 });

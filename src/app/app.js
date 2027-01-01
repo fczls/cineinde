@@ -119,32 +119,11 @@ function safeResaUrl(u) {
   return null;
 }
 
-// Billet (réf. Ticket-detail.svg). Silhouette partagée par les deux composants ;
-// les dégradés (liste) vivent dans un <defs> unique injecté dans le DOM
-// (#tkGradFill / #tkGradStroke) pour éviter des IDs dupliqués sur 30 boutons.
-const _TK_FILL = 'M20.4227 5.51439C20.6057 5.46536 20.7617 5.34564 20.8564 5.18158C20.9511 5.01752 20.9768 4.82256 20.9277 4.63957L20.1883 1.87978C20.0902 1.51381 19.8508 1.20179 19.5226 1.01234C19.1945 0.822905 18.8046 0.771568 18.4386 0.86963L1.87989 5.30653C1.51392 5.40459 1.2019 5.64402 1.01246 5.97214C0.823016 6.30026 0.77168 6.69019 0.869741 7.05616L1.60922 9.81595C1.65826 9.99894 1.77797 10.155 1.94203 10.2497C2.10609 10.3444 2.30106 10.3701 2.48404 10.321C3.033 10.1739 3.6179 10.2509 4.11008 10.5351C4.60226 10.8193 4.9614 11.2873 5.1085 11.8363C5.25559 12.3852 5.17858 12.9701 4.89442 13.4623C4.61026 13.9545 4.14222 14.3136 3.59327 14.4607C3.41028 14.5097 3.25427 14.6295 3.15955 14.7935C3.06483 14.9576 3.03916 15.1525 3.08819 15.3355L3.82767 18.0953C3.92574 18.4613 4.16516 18.7733 4.49328 18.9628C4.8214 19.1522 5.21134 19.2035 5.57731 19.1055L22.136 14.6686C22.502 14.5705 22.814 14.3311 23.0035 14.003C23.1929 13.6748 23.2443 13.2849 23.1462 12.9189L22.4067 10.1591C22.3577 9.97616 22.238 9.82015 22.0739 9.72543C21.9098 9.63071 21.7149 9.60504 21.5319 9.65407C20.9829 9.80116 20.398 9.72416 19.9058 9.44C19.4137 9.15584 19.0545 8.6878 18.9074 8.13884C18.7603 7.58989 18.8373 7.00498 19.1215 6.5128C19.4057 6.02062 19.8737 5.66148 20.4227 5.51439ZM4.63447 15.5867C5.37188 15.2194 5.95963 14.6085 6.29813 13.8574C6.63663 13.1063 6.70507 12.2613 6.49185 11.4656C6.27863 10.6698 5.79686 9.97226 5.12817 9.49107C4.45948 9.00988 3.645 8.77465 2.82273 8.82526L2.24964 6.68642L7.07926 5.39233L10.0372 16.4315L5.20757 17.7256L4.63447 15.5867Z';
-const _TK_STROKE = 'M1.93387 5.50741L18.4923 1.07059C18.8049 0.986825 19.1384 1.03058 19.4187 1.1924C19.699 1.35421 19.9036 1.62115 19.9874 1.93375L20.7269 4.69381C20.7615 4.82331 20.7431 4.96138 20.6761 5.07747C20.609 5.19356 20.4987 5.27856 20.3692 5.31336C19.7669 5.47475 19.2528 5.86878 18.941 6.40882C18.6293 6.94873 18.5449 7.5903 18.7062 8.19248C18.8676 8.79481 19.2616 9.30892 19.8016 9.62071C20.3416 9.93245 20.9839 10.0167 21.5862 9.85529C21.7157 9.8207 21.8538 9.83914 21.9699 9.90616C22.086 9.97327 22.1711 10.0835 22.2058 10.213L22.9453 12.973C23.029 13.2854 22.9849 13.6184 22.8233 13.8985C22.6615 14.1787 22.3945 14.3834 22.0819 14.4671L5.52346 18.904C5.21086 18.9877 4.87736 18.944 4.59709 18.7822C4.31708 18.6204 4.11244 18.3541 4.02867 18.0417L3.28911 15.2817C3.25441 15.1522 3.27301 15.0142 3.33998 14.898C3.40701 14.7819 3.51737 14.6969 3.64681 14.6621C4.2491 14.5008 4.76324 14.1067 5.07503 13.5667C5.38682 13.0267 5.47101 12.3844 5.30961 11.7821C5.14819 11.1799 4.75427 10.6665 4.21441 10.3548C3.67438 10.043 3.03213 9.95882 2.4298 10.1202C2.3003 10.1548 2.16223 10.1364 2.04614 10.0693C1.93005 10.0023 1.84505 9.89196 1.81025 9.76252L1.0707 7.00246C0.986937 6.68986 1.03069 6.35636 1.19251 6.07609C1.35432 5.79582 1.62127 5.59117 1.93387 5.50741ZM2.66611 9.04386L2.83506 9.03297C3.60937 8.98532 4.37727 9.20706 5.00695 9.66018C5.63639 10.1132 6.08984 10.7701 6.29063 11.5192C6.49141 12.2685 6.42743 13.0647 6.1087 13.772C5.78994 14.4792 5.23554 15.0543 4.54114 15.4002L4.38963 15.4761L5.06069 17.9806L10.2922 16.5788L7.22652 5.13767L1.99505 6.53944L2.66611 9.04386Z';
-// Composant 1 (détail) — même silhouette, aplat #CFBFAF, hauteur 20px.
-const TICKET_SVG_DETAIL = '<svg class="dc-tkt" width="24" height="20" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="' + _TK_FILL + '"/></svg>';
-// Composant « info réservation » (fiche) — billet métallique dégradé, identique
-// à celui de la liste ; c'est la pastille sombre qui l'entoure qui change de taille.
-const TICKET_SVG_HINT = '<svg class="d-resa-tkt" width="24" height="20" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="' + _TK_FILL + '" fill="url(#tkGradFill)"/><path d="' + _TK_STROKE + '" stroke="url(#tkGradStroke)" stroke-opacity="0.4" stroke-width="0.416667"/></svg>';
-
-// Composant 1 — pastille de la fiche « Séances de la semaine ». Lien valide →
-// <a> réservable (survol : la version bascule en billet) ; sinon → pastille
-// informative (span) inchangée.
-function detailChipHtml(s, past, soon) {
-  const cls = (past ? ' past' : '');
+// Pastille d'une séance dans la fiche : réservable si l'adresse est sûre et la séance à venir.
+function detailChipHtml(s, past) {
   const url = (ENABLE_RESA_LINKS && !past) ? safeResaUrl(s.resa_url) : null;
-  const timeH = escHtml(s.h), verH = escHtml(s.v);
-  if (url) {
-    const aria = 'Réserver ' + s.h + (s.cinema ? ' · ' + (SHORT_CINEMA[s.cinema] || s.cinema) : '');
-    return '<a class="d-chip resa js-resa' + cls + '" href="' + escAttr(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escAttr(aria) + '">'
-      + '<span class="dc-time">' + timeH + '</span>'
-      + '<span class="dc-swap"><span class="dc-ver">' + verH + '</span>' + TICKET_SVG_DETAIL + '</span>'
-      + '</a>';
-  }
-  return '<div class="d-chip' + cls + '"><span class="dc-time">' + timeH + '</span><span class="cv">' + verH + '</span></div>';
+  const commun = { variant: /** @type {const} */ ('pastille'), heure: s.h, version: s.v, cinema: s.cinema && (SHORT_CINEMA[s.cinema] || s.cinema) };
+  return url ? Showtime({ ...commun, href: url }) : Showtime({ ...commun, passee: !!past });
 }
 // Clé normalisée pour déduplication (même film à Comoedia/Lumière avec variantes de casse)
 // ⚠️ Miroir de `_normalize_title_key` (back) — contrat C3, à garder en phase.
@@ -671,6 +650,7 @@ function activerChoix(id, i) {
 
 /** Les éléments fixes de la barre : dessinés une fois, avant tout le reste. */
 function construireBarre() {
+  document.getElementById('detailClose').innerHTML = boutonFermer();
   /** @param {string} id  @param {string} html */
   const poser = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   poser('stripArrowL', Button({ label: 'Faire défiler les cinémas à gauche', icon: 'chevron-left', iconOnly: true, opaque: true }));
@@ -1277,7 +1257,7 @@ function openFilm(titre) {
 
   applyOpen();   // détail rendu, liste masquée, bloc visuel affiché
 
-  const dvImg = document.querySelector('#detailVisual .dv-img');
+  const dvImg = document.querySelector('#detailVisual .ui-visuel-img');
   const container = document.getElementById('detailVisual');
   if (!dvImg || !from.rect.width) return;
   const to = { rect: dvImg.getBoundingClientRect(), radius: getComputedStyle(container).borderRadius };
@@ -1318,7 +1298,7 @@ function closeDetail() {
     pushRoute();
   };
 
-  const dvImg = document.querySelector('#detailVisual .dv-img');
+  const dvImg = document.querySelector('#detailVisual .ui-visuel-img');
   const container = document.getElementById('detailVisual');
   if (!_flipEnabled() || !dvImg) { applyClose(); return; }
   // Mesurer le bloc AVANT de fermer (ensuite il passe en display:none).
@@ -1347,17 +1327,6 @@ function tmdbHiRes(url) {
   return typeof url === 'string' ? url.replace(/\/t\/p\/w\d+\//, '/t/p/original/') : url;
 }
 
-// Repli du bloc visuel : image distante cassée → fallback local + voile 60%.
-function visualFallback(img) {
-  img.onerror = null;
-  img.src = 'assets/visual-fallback.webp';
-  if (img.parentNode && !img.parentNode.querySelector('.dv-scrim')) {
-    const s = document.createElement('div');
-    s.className = 'dv-scrim';
-    img.parentNode.appendChild(s);
-  }
-}
-
 // Bandeau d'un évènement dans la fiche : replié, il dit quoi et quand ; déplié,
 // ce qui distingue la séance. Sans rien à déplier, ce n'est qu'une ligne.
 function evEncartHtml({ ev, creneaux }, titreFilm) {
@@ -1372,15 +1341,10 @@ function evEncartHtml({ ev, creneaux }, titreFilm) {
   const texte = evMentionUtile(evTexteSeance(ev));
   const invites = [...new Set(creneaux.map(c => evMentionUtile(c.invite || c.description)).filter(Boolean))]
     .filter(t => !texte.includes(t));
-  const autres = creneaux.slice(1).map(quand);
-  const detail = invites.map(t => `<p><strong>${escHtml(t)}</strong></p>`).join('')
-    + (texte ? `<p>${escHtml(texte)}</p>` : '')
-    + (autres.length ? `<p>Aussi : ${autres.map(escHtml).join(' ; ')}</p>` : '');
-  const tete = `<span class="d-ev-tete"><span class="d-ev-type">${escHtml(nom)}</span><span>${escHtml(quand(creneaux[0]))}</span></span>`;
-  return detail
-    ? `<details class="d-ev"><summary>${tete}<svg class="d-ev-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="d-ev-detail">${detail}</div></details>`
-    : `<div class="d-ev"><div class="d-ev-ligne">${tete}</div></div>`;
+  return EventBanner({ nom, quand: quand(creneaux[0]), mentions: invites, texte, autres: creneaux.slice(1).map(quand) });
 }
+
+const boutonFermer = () => Button({ variant: 'verre', size: 'lg', icon: 'close', iconOnly: true, label: 'Fermer la fiche', onclick: 'closeDetail()' });
 
 function renderDetail(film) {
   const poster = film._poster || null;
@@ -1419,15 +1383,13 @@ function renderDetail(film) {
           .map(([cinema, sess]) => {
             const short = SHORT_CINEMA[cinema] || cinema;
             const chips = sess.sort((a,b)=>a.h.localeCompare(b.h)).map(s => {
-              const past=isTod&&isPast(s.h), soon=isTod&&isSoon(s.h);
-              return detailChipHtml(s, past, soon);
+              return detailChipHtml(s, isTod&&isPast(s.h));
             }).join('');
             return `<div class="d-day-row"><span class="d-cine-tag">${short}</span><span class="d-chips">${chips}</span></div>`;
           }).join('');
       } else {
         const chips = seances.sort((a,b)=>a.h.localeCompare(b.h)).map(s => {
-          const past=isTod&&isPast(s.h), soon=isTod&&isSoon(s.h);
-          return detailChipHtml(s, past, soon);
+          return detailChipHtml(s, isTod&&isPast(s.h));
         }).join('');
         content = `<div class="d-chips">${chips}</div>`;
       }
@@ -1437,23 +1399,15 @@ function renderDetail(film) {
   document.getElementById('detailEmpty').classList.add('hidden');
   document.querySelector('.app').classList.add('has-detail');
   document.body.classList.add('detail-open');
-  // Bloc visuel (gauche, desktop) : backdrop/affiche du film, ou fallback + voile 60%.
-  // onerror : si l'image distante casse (backdrop TMDB 404), bascule sur le fallback.
-  // Bloc visuel = l'AFFICHE (même image que la carte de la liste) → le FLIP fait
-  // voyager la même image de la carte vers ce bloc.
+  // Bloc visuel (gauche, desktop) = l'AFFICHE, la même image que la carte de la
+  // liste : le FLIP la fait voyager de l'une à l'autre.
   const visSrc = poster || film._backdrop;
-  document.getElementById('detailVisual').innerHTML = visSrc
-    ? `<img class="dv-img" src="${tmdbHiRes(visSrc)}" alt="" onerror="visualFallback(this)" />`
-    : `<img class="dv-img" src="assets/visual-fallback.webp" alt="" /><div class="dv-scrim"></div>`;
+  document.getElementById('detailVisual').innerHTML = FilmVisual({ variant: 'affiche', image: visSrc && tmdbHiRes(visSrc) });
   const el = document.getElementById('detailContent');
   el.classList.remove('hidden');
   el.innerHTML = `
     <div class="d-hero fade">
-      ${(film._backdrop || poster)
-        ? `<img class="d-back ${film._backdrop ? 'sharp' : 'blurred'}" src="${tmdbHiRes(film._backdrop || poster)}" alt="" />`
-        : `<div class="d-back-ph" style="background:${film.color}"></div>`}
-      <div class="d-back-btn"><div class="d-back-btn-circle" onclick="closeDetail()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="white" stroke-width="1.75" stroke-linecap="round"/></svg></div></div>
-      ${film._trailer ? `<a class="d-trailer-btn" href="${film._trailer}" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 3l9 5-9 5V3z" fill="#201f1d"/></svg>Bande-annonce</a>` : ''}
+      ${FilmVisual({ variant: 'entete', image: (film._backdrop || poster) && tmdbHiRes(film._backdrop || poster), flou: !film._backdrop, onFermer: 'closeDetail()', bandeAnnonce: film._trailer })}
     </div>
     <div class="d-body fade">
       <div class="d-title-row">
@@ -1462,17 +1416,17 @@ function renderDetail(film) {
       ${film.titreOriginal && film.titreOriginal !== film.titre ? `<div class="d-orig">${film.titreOriginal}</div>` : ''}
       ${encarts.length ? `<div class="d-evs">${encarts.map(e => evEncartHtml(e, film.titre)).join('')}</div>` : ''}
       <div class="d-crew">
-        <div class="d-ci"><span class="lbl">Réalisation</span><span class="val">${film.realisateur ? escHtml(film.realisateur) : '—'}</span></div>
-        <div class="d-ci"><span class="lbl">Année</span><span class="val">${film.annee || '—'}</span></div>
-        <div class="d-ci"><span class="lbl">Durée</span><span class="val">${film.duree ? film.duree + ' min' : '—'}</span></div>
-        ${cast ? `<div class="d-ci d-ci-cast"><span class="lbl">Avec</span><span class="val">${cast}</span></div>` : ''}
+        ${InfoField({ label: 'Réalisation', valeur: film.realisateur || '—' })}
+        ${InfoField({ label: 'Année', valeur: String(film.annee || '—') })}
+        ${InfoField({ label: 'Durée', valeur: film.duree ? film.duree + ' min' : '—' })}
+        ${cast ? `<div class="d-ci-cast">${InfoField({ label: 'Avec', valeur: cast })}</div>` : ''}
       </div>
       ${synop ? `<p class="d-synopsis">${synop}</p>` : ''}
-      <div class="d-genres">${(film.genres||[]).map(g=>`<span class="d-genre">${g}</span>`).join('')}</div>
+      <div class="d-genres">${(film.genres||[]).map(g=>Tag({ label: g })).join('')}</div>
       <div class="d-seances">
       <div class="d-week-head">
-        <div class="d-week-lbl">${film.seancesHtml ? 'Séances' : 'Prochaines séances'}</div>
-        ${ENABLE_RESA_LINKS && film._sd.some(s => safeResaUrl(s.resa_url)) ? `<div class="d-resa-info"><span class="d-resa-ico">${TICKET_SVG_HINT}</span><span class="d-resa-txt">Pour réserver une séance, cliquer sur l'horaire<span class="d-resa-note">Ne fonctionne pas sur Comoedia.</span></span></div>` : ''}
+        <div class="d-week-lbl">${SectionLabel({ titre: film.seancesHtml ? 'Séances' : 'Prochaines séances', niveau: 3 })}</div>
+        ${ENABLE_RESA_LINKS && film._sd.some(s => safeResaUrl(s.resa_url)) ? Hint({ texte: "Pour réserver une séance, cliquer sur l'horaire", note: 'Ne fonctionne pas sur Comoedia.' }) : ''}
       </div>
       ${film.seancesHtml || weekHtml}
       </div>
@@ -1501,64 +1455,26 @@ function coPersonnes(f) {
   });
   return [...m.values()];
 }
-// Une ligne en deux colonnes : la personne et le total de ses récompenses à
-// gauche, ses films à droite. Le bouton remplace les films par le détail.
-// Sans aucune récompense, le total est celui des nominations.
-function coPrix(liste, i) {
+// Les récompenses passées d'une personne, film par film. Sans aucune récompense,
+// le total est celui des nominations.
+function coPrix(liste) {
   const oeuvres = (liste || []).filter(o => o.top);
-  if (!oeuvres.length) return ['', ''];
+  if (!oeuvres.length) return undefined;
   const somme = type => oeuvres.filter(o => o.type === type).reduce((s, o) => s + o.total, 0);
   const [n, mot] = somme('recompenses') ? [somme('recompenses'), 'récompense'] : [somme('nominations'), 'nomination'];
-  return [`<button type="button" class="co-prix" data-co-prix aria-expanded="false" aria-controls="coPrix${i}">${n} ${mot}${n > 1 ? 's' : ''}</button>`,
-    `<div id="coPrix${i}" data-co-detail hidden>${oeuvres.map(coOeuvre).join('')}</div>`];
-}
-// « 2 récompenses sur Aviator, parmi : … » ; nominations si le film n'a rien gagné.
-function coOeuvre(o) {
-  const mot = o.type === 'recompenses' ? 'récompense' : 'nomination';
-  return `<h4>${o.total} ${mot}${o.total > 1 ? 's' : ''} sur <i>${escHtml(o.oeuvre)}</i>${o.total > o.top.length ? ', parmi' : ''} :</h4>
-    <ul>${o.top.map(x => `<li>${escHtml(coMaj(x.nom))}${x.annee ? ' ' + escHtml(x.annee) : ''}</li>`).join('')}</ul>`;
+  return { resume: `${n} ${mot}${n > 1 ? 's' : ''}`, oeuvres: oeuvres.map(o => ({
+    oeuvre: o.oeuvre, total: o.total, type: o.type === 'recompenses' ? 'recompense' : 'nomination',
+    lignes: o.top.map(x => coMaj(x.nom) + (x.annee ? ' ' + x.annee : '')),
+  })) };
 }
 const coMaj = t => t.charAt(0).toUpperCase() + t.slice(1);
-const coEquipe = f => coPersonnes(f).map((p, i) => {
-  const [bouton, detail] = coPrix(p.prix_passes, i);
-  const films = p.autres_films?.length ? `<ul data-co-films>${p.autres_films.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul>` : '';
-  return `<div class="co-person"><div><small>${escHtml(p.roles.join(' · '))}</small><b>${escHtml(p.nom)}</b>${bouton}</div>
-    <div>${films}${detail}</div></div>`;
-}).join('');
+const coEquipe = f => coPersonnes(f).map(p => InfoField({
+  variant: 'personne', label: p.roles.join(' · '), valeur: p.nom, films: p.autres_films, prix: coPrix(p.prix_passes),
+})).join('');
 
 const CO_TYPES = [['recompenses','Lauréat',''], ['nominations','Nomination','nom'], ['selections','Sélection','nom'], ['autres','Prix / sélection','nom']];
 const CO_VISIBLES = 10;
 const coLignes = f => CO_TYPES.flatMap(([k, tag, cls]) => (f.palmares?.[k] || []).map(t => ({ t, tag, cls })));
-// Couronne de lauriers : gravée dans la marche des récompenses, et en petit
-// sur l'onglet « Coulisses ».
-// Une branche : une tige en arc et ses feuilles par paires ; l'autre est son miroir.
-const CO_BRANCHE = (() => {
-  const rad = d => d * Math.PI / 180, R = 8.5;
-  const point = a => [12 + R * Math.cos(rad(a)), 12 + R * Math.sin(rad(a))];
-  const feuille = (a, biais) => {
-    const [x, y] = point(a), sens = a + 90 + biais;
-    const cx = x + 1.9 * Math.cos(rad(sens)), cy = y + 1.9 * Math.sin(rad(sens));
-    return `<ellipse cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" rx="2.2" ry="1" transform="rotate(${sens} ${cx.toFixed(2)} ${cy.toFixed(2)})"/>`;
-  };
-  const [x0, y0] = point(100), [x1, y1] = point(236);
-  return `<path d="M${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}" fill="none" stroke-width="1"/>`
-    + [118, 146, 174, 202].map(a => feuille(a, -38) + feuille(a, 38)).join('') + feuille(232, 0);
-})();
-const coLauriers = (classe, taille, attrs, plus = 0) => `<svg class="${classe}" viewBox="0 0 24 24" width="${taille}" height="${taille}" ${attrs}><g fill="currentColor" stroke="currentColor" stroke-width="${plus}">${CO_BRANCHE}<g transform="matrix(-1 0 0 1 24 0)">${CO_BRANCHE}</g></g></svg>`;
-const CO_GRAVURE = coLauriers('co-grave', 50, 'aria-hidden="true"');
-
-// Podium : la hauteur dit le rang (récompense, nomination, sélection), pas la
-// quantité. Une rubrique absente ne fait pas monter les suivantes.
-function coPodium(p) {
-  const marches = [
-    [p.total_recompenses, 'récompense', 'or'],
-    [p.total_nominations, 'nomination', 'nom'],
-    [p.selections?.length, 'sélection', 'sel'],
-  ].filter(([n]) => n).map(([n, mot, rang]) => `<div class="co-marche ${rang}"><div class="co-bloc-marche"><div class="co-dessus"></div>
-    <div class="co-face">${rang === 'or' ? CO_GRAVURE : ''}<b>${n}</b></div></div><span>${mot}${n > 1 ? 's' : ''}</span></div>`);
-  return marches.length ? `<div class="co-podium">${marches.join('')}</div>` : '';
-}
-
 // Regroupé par cérémonie (« Oscars 2012 : Meilleur son ») : le titre du groupe
 // porte la cérémonie, chaque ligne la catégorie et son type. Un intitulé sans
 // « : » reste une ligne seule. Les groupes suivent leur première apparition.
@@ -1573,17 +1489,22 @@ function coGroupes(f) {
   });
   return [...m.values()];
 }
-function coPalmares(f) {
-  const p = f.palmares, nb = coLignes(f).length;
-  let n = 0;   // rang de la ligne, tous groupes confondus : 10 visibles d'abord
-  const cache = i => i >= CO_VISIBLES ? 'data-co-extra hidden' : '';
-  const groupes = coGroupes(f).map(g => {
-    const debut = n;
-    const lignes = g.lignes.map(l => `<li class="co-award" ${cache(n++)}><span>${escHtml(coMaj(l.categorie))}</span><em class="${l.cls}">${l.tag}</em></li>`).join('');
-    return `<div class="co-ceremonie" ${cache(debut)}>${g.ceremonie ? `<h4>${escHtml(g.ceremonie)}</h4>` : ''}<ul>${lignes}</ul></div>`;
+// Les `max` premières lignes, toutes cérémonies confondues.
+function coCeremonies(f, max) {
+  let reste = max;
+  return coGroupes(f).map(g => {
+    const lignes = g.lignes.slice(0, Math.max(reste, 0));
+    reste -= g.lignes.length;
+    return lignes.length ? InfoField({ variant: 'prix', label: g.ceremonie,
+      lignes: lignes.map(l => ({ categorie: coMaj(l.categorie), resultat: l.tag, gagne: !l.cls })) }) : '';
   }).join('');
-  return `${coPodium(p)}${groupes}
-    ${nb > CO_VISIBLES ? `<button type="button" class="co-all" data-co-all aria-expanded="false">Voir les ${nb} lignes</button>` : ''}`;
+}
+const coToutVoir = (f, ouvert) => Button({ label: ouvert ? 'Replier' : `Voir les ${coLignes(f).length} lignes`,
+  attrs: { 'data-co-all': '', 'aria-expanded': String(ouvert) } });
+function coPalmares(f) {
+  const p = f.palmares;
+  return `${Podium({ recompenses: p.total_recompenses, nominations: p.total_nominations, selections: p.selections?.length })}<div data-co-liste>${coCeremonies(f, CO_VISIBLES)}</div>
+    ${coLignes(f).length > CO_VISIBLES ? `<div class="co-all">${coToutVoir(f, false)}</div>` : ''}`;
 }
 
 // Un seul bloc : le texte est un récit continu (700 signes au plus), le découper
@@ -1599,11 +1520,6 @@ function coSources(f) {
   return `<div class="co-src">Sources : ${l.join(', ')}.</div>`;
 }
 
-// Les lauriers signalent, avant d'ouvrir l'onglet, que le film a été
-// récompensé (les prix passés de l'équipe ne comptent pas). Traits épaissis :
-// l'icône est petite.
-const CO_LAURIERS = coLauriers('co-lauriers', 20, 'role="img" aria-label="Film récompensé"', .5);
-
 // Une rubrique vide est omise ; un film sans aucune rubrique n'a pas d'onglets.
 function coulissesHtml(f) {
   const blocs = [
@@ -1613,36 +1529,6 @@ function coulissesHtml(f) {
   ].filter(([, plein]) => plein)
    .map(([titre, , rendu]) => `<section class="co-bloc"><h3 class="co-h">${titre}</h3>${rendu(f)}</section>`);
   return blocs.length ? blocs.join('') + coSources(f) : '';
-}
-
-// Films ⇄ récompenses : le contenu sortant s'efface, l'entrant apparaît, et ce
-// qui suit glisse vers sa nouvelle place (transform seul, pas de hauteur animée).
-// L'état voulu est lu sur le bouton : un second clic pendant le fondu l'emporte.
-async function coBascule(ligne) {
-  const colonne = ligne.lastElementChild;
-  const appliquer = () => {
-    const ouvert = ligne.querySelector('[data-co-prix]').getAttribute('aria-expanded') === 'true';
-    ligne.querySelector('[data-co-detail]').hidden = !ouvert;
-    const films = ligne.querySelector('[data-co-films]');
-    if (films) films.hidden = ouvert;
-  };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return appliquer();
-  colonne.getAnimations().forEach(a => a.cancel());
-  const sortie = colonne.animate({ opacity: [1, 0], transform: ['none', 'translateY(-4px)'] },
-    { duration: 220, easing: 'ease-in', fill: 'forwards' });
-  try { await sortie.finished; } catch { return; }   // annulée par un nouveau clic
-  const suite = [];
-  for (let el = ligne; el && el.id !== 'dCoulisses'; el = el.parentElement)
-    for (let s = el.nextElementSibling; s; s = s.nextElementSibling) suite.push(s);
-  const avant = suite.map(s => s.getBoundingClientRect().top);
-  appliquer();
-  sortie.cancel();
-  suite.forEach((s, i) => {
-    const d = avant[i] - s.getBoundingClientRect().top;
-    if (d) s.animate({ transform: [`translateY(${d}px)`, 'none'] }, { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
-  });
-  colonne.animate({ opacity: [0, 1], transform: ['translateY(6px)', 'none'] },
-    { duration: 420, delay: 120, easing: 'ease-out', fill: 'backwards' });
 }
 
 async function ajouterCoulisses(film, body) {
@@ -1655,41 +1541,26 @@ async function ajouterCoulisses(film, body) {
   seances.id = 'dSeances';
   seances.setAttribute('role', 'tabpanel');
   if (!film.seancesHtml) seances.querySelector('.d-week-lbl').classList.add('hidden');   // l'onglet le dit déjà
-  seances.insertAdjacentHTML('beforebegin', `<div class="co-tabs" role="tablist">
-    <button type="button" role="tab" aria-selected="true" aria-controls="dSeances">Séances</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="dCoulisses">Coulisses${fiche.palmares?.recompenses?.length ? CO_LAURIERS : ''}</button></div>`);
-  seances.insertAdjacentHTML('afterend', `<div id="dCoulisses" role="tabpanel" class="hidden">${html}</div>`);
+  seances.setAttribute('aria-labelledby', 'ongletSeances');
+  // Les lauriers signalent, avant d'ouvrir l'onglet, que le film a été récompensé
+  // (les prix passés de l'équipe ne comptent pas).
+  const prime = fiche.palmares?.recompenses?.length
+    ? { icon: /** @type {const} */ ('laurel'), iconLabel: 'Film récompensé' } : {};
+  seances.insertAdjacentHTML('beforebegin', Tabs({ label: 'Rubriques de la fiche', choisi: 0, onglets: [
+    { id: 'ongletSeances', label: 'Séances', panneau: 'dSeances' },
+    { id: 'ongletCoulisses', label: 'Coulisses', panneau: 'dCoulisses', ...prime },
+  ] }));
+  seances.insertAdjacentHTML('afterend', `<div id="dCoulisses" role="tabpanel" aria-labelledby="ongletCoulisses" hidden>${html}</div>`);
 
-  const barre = body.querySelector('.co-tabs');
-  const onglets = [...barre.children];
-  barre.addEventListener('click', e => {
-    const tab = e.target.closest('[role="tab"]');
-    if (!tab) return;
-    // Sur mobile c'est .d-body qui défile, sur desktop son parent.
-    const scroller = getComputedStyle(body).overflowY === 'auto' ? body : body.closest('.detail-wrap');
-    const colle = scroller && barre.getBoundingClientRect().top <= scroller.getBoundingClientRect().top + 1;
-    onglets.forEach(o => {
-      o.setAttribute('aria-selected', o === tab);
-      body.querySelector('#' + o.getAttribute('aria-controls')).classList.toggle('hidden', o !== tab);
-    });
-    // Barre collée : revenir en tête du panneau qu'on ouvre.
-    if (colle) scroller.scrollTop += body.querySelector('#' + tab.getAttribute('aria-controls')).getBoundingClientRect().top - barre.getBoundingClientRect().bottom - 20;
-  });
   const coulisses = body.querySelector('#dCoulisses');
   coulisses.addEventListener('click', e => {
-    const prix = e.target.closest('[data-co-prix]');
-    if (prix) {
-      const ouvrir = prix.getAttribute('aria-expanded') === 'false';
-      const ligne = prix.closest('.co-person');
-      prix.setAttribute('aria-expanded', ouvrir);
-      coBascule(ligne);
-    }
     const all = e.target.closest('[data-co-all]');
     if (all) {
       const ouvrir = all.getAttribute('aria-expanded') === 'false';
-      coulisses.querySelectorAll('[data-co-extra]').forEach(x => x.hidden = !ouvrir);
-      all.setAttribute('aria-expanded', ouvrir);
-      all.textContent = ouvrir ? 'Replier' : `Voir les ${coLignes(fiche).length} lignes`;
+      coulisses.querySelector('[data-co-liste]').innerHTML = coCeremonies(fiche, ouvrir ? Infinity : CO_VISIBLES);
+      const zone = all.parentElement;
+      zone.innerHTML = coToutVoir(fiche, ouvrir);
+      zone.querySelector('button').focus({ preventScroll: true });
     }
   });
 }
@@ -3141,7 +3012,7 @@ function evSeancesHtml(creneaux, datesConnues) {
         .filter(h => h && h !== '00:00'))].sort();
       if (!heures.length) return '';
       const chips = `<span class="d-chips">${heures.map(h =>
-        `<span class="d-chip${jour < today ? ' past' : ''}">${escHtml(h)}</span>`).join('')}</span>`;
+        Showtime({ variant: 'pastille', heure: h, passee: jour < today })).join('')}</span>`;
       return multiCinema
         ? `<div class="d-day-row"><span class="d-cine-tag">${escHtml(SHORT_CINEMA[salle] || salle)}</span>${chips}</div>`
         : chips;
@@ -3212,9 +3083,7 @@ function renderEventDetail(ev) {
   const affiche = evAffiche(ev);
   // Pas de nouvel asset : on réutilise l'affiche (recadrée) ou le backdrop du
   // film. Le recadrage d'une affiche portrait est assumé.
-  document.getElementById('detailVisual').innerHTML = affiche
-    ? `<img class="dv-img" src="${escAttr(tmdbHiRes(affiche))}" alt="" onerror="visualFallback(this)" />`
-    : '<img class="dv-img" src="assets/visual-fallback.webp" alt="" /><div class="dv-scrim"></div>';
+  document.getElementById('detailVisual').innerHTML = FilmVisual({ variant: 'affiche', image: affiche && tmdbHiRes(affiche) });
 
   // Pastilles cinéma : salles DISTINCTES des créneaux, héritant du filtre actif
   // au niveau 1 (un évènement joué dans deux salles en affiche deux ; une seule
@@ -3282,9 +3151,7 @@ function renderEventDetail(ev) {
   el.classList.remove('hidden');
   el.innerHTML = `
     <div class="d-hero fade">
-      ${affiche ? `<img class="d-back sharp" src="${escAttr(tmdbHiRes(affiche))}" alt="" onerror="evCardFallback(this)" />`
-                : '<div class="d-back-ph"></div>'}
-      <div class="d-back-btn"><div class="d-back-btn-circle" onclick="closeDetail()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="white" stroke-width="1.75" stroke-linecap="round"/></svg></div></div>
+      ${FilmVisual({ variant: 'entete', image: affiche && tmdbHiRes(affiche), onFermer: 'closeDetail()', onErreur: 'evCardFallback(this)' })}
     </div>
     <div class="d-body fade">
       <div class="d-title">${escHtml(ev.titre)}</div>

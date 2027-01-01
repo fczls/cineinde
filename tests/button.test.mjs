@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const lire = f => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
 const NOMS = JSON.parse(lire('composants.json'));
 const exportes = NOMS.map(n => n[0].toUpperCase() + n.slice(1)).join(', ');
-const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton, FilmCard, ListRow, Hint, InfoField } =
+const { Button, Icon, Tag, Showtime, EmptyState, Menu, SegmentedControl, Stepper, SectionLabel, Skeleton, FilmCard, ListRow, Hint, InfoField, Tabs, EventBanner, Podium, FilmVisual } =
   new Function(`${NOMS.map(n => lire(n + '.js')).join('\n')}; return { ${exportes} };`)();
 let vert = 0;
 const test = (nom, fn) => {
@@ -138,5 +138,38 @@ test('InfoField : trois variantes, textes échappés, options absentes si non do
   const prix = InfoField({ variant: 'prix', lignes: [{ categorie: 'c', resultat: 'oui', gagne: true }, { categorie: 'd', resultat: 'non' }] });
   assert.equal(prix.match(/resultat--gagne/g)?.length, 1);
   assert.doesNotMatch(prix, /<h4/);
+});
+test('Tabs : un seul onglet actif et atteint par Tab, textes échappés', () => {
+  const h = Tabs({ label: 'a"b', choisi: 1, onglets: [{ id: 'u', label: '<i>', panneau: 'p' }, { id: 'd', label: 'Deux', panneau: 'q', icon: 'laurel', iconLabel: 'Primé' }] });
+  assert.match(h, /aria-label="a&quot;b"/);
+  assert.match(h, /id="u" aria-controls="p" aria-selected="false" tabindex="-1">&lt;i&gt;</);
+  assert.match(h, /id="d" aria-controls="q" aria-selected="true" tabindex="0">Deux<svg[^>]*aria-label="Primé"/);
+});
+test('EventBanner : dépliable seulement avec un détail, textes échappés', () => {
+  const simple = EventBanner({ nom: '<b>', quand: 'jeudi' });
+  assert.match(simple, /^<div class="ui-ev">.*&lt;b&gt;/);
+  assert.doesNotMatch(simple, /<summary|ui-ev-detail/);
+  const plein = EventBanner({ nom: 'n', quand: 'q', mentions: ['<i>'], texte: 't', autres: ['a', 'b'] });
+  assert.match(plein, /^<details class="ui-ev">.*<strong>&lt;i&gt;<\/strong>.*<p>t<\/p><p>Aussi : a ; b<\/p>/);
+});
+test('Podium : une marche par rubrique remplie, la couronne sur les récompenses seules', () => {
+  assert.equal(Podium({}), '');
+  assert.equal(Podium({ selections: 0 }), '');
+  const un = Podium({ nominations: 1 });
+  assert.equal(un.match(/ui-podium-marche--/g).length, 1);
+  assert.match(un, />nomination</);
+  assert.doesNotMatch(un, /gravure/);
+  const trois = Podium({ recompenses: 2, nominations: 3, selections: 4 });
+  assert.equal(trois.match(/ui-podium-marche--/g).length, 3);
+  assert.equal(trois.match(/ui-podium-gravure/g).length, 1);
+  assert.match(trois, />récompenses<.*>nominations<.*>sélections</);
+});
+test('FilmVisual : secours sans image, croix et bande-annonce sur l’en-tête seul', () => {
+  assert.match(FilmVisual({ variant: 'affiche' }), /visual-fallback\.webp.*ui-visuel-voile/);
+  assert.match(FilmVisual({ variant: 'affiche', image: 'a"b.jpg' }), /src="a&quot;b\.jpg"/);
+  const nu = FilmVisual({ variant: 'entete', onFermer: 'f()' });
+  assert.match(nu, /ui-visuel-vide.*aria-label="Fermer la fiche"/);
+  assert.doesNotMatch(nu, /ui-visuel-bande/);
+  assert.match(FilmVisual({ variant: 'entete', image: 'i.jpg', flou: true, onFermer: 'f()', bandeAnnonce: 'https://v.test/1' }), /ui-visuel-img--flou.*ui-visuel-bande.*href="https:\/\/v\.test\/1"/);
 });
 console.log(`\n${vert} tests OK`);
