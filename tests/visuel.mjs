@@ -5,6 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { FAUSSE_BASE } from './parcours/base.mjs';
 import { ouvrirNavigateur, pause } from './parcours/navigateur.mjs';
 
 const REF = process.env.REF || 'origin/main';
@@ -27,9 +28,20 @@ const ECRANS = [
   ['jour-sans-seance', async n => { await n.lire(`navDay(1)`); await pause(600); await n.lire(`setCinema('Le Zola')`); }],
   ['semaine-jour-vide', async n => { await n.cliquer('Liste', '#navShell'); await n.cliquer('7J', '#navShell'); await pause(600); await n.lire('scrollTo(0, document.body.scrollHeight)'); }],
 ];
+// Les cartes avec des liens de réservation, au repos, au survol et au clavier.
+const RESA = 'Réserver 18:00 à Comédia — Film réservable';
+const RESERVATIONS = [
+  ['resa', async () => {}],
+  ['resa-survol', async n => { await n.survoler(RESA, '.main'); await pause(600); }],
+  ['resa-carte-survol', async n => { await n.survoler('Film réservable', '.main'); await pause(600); }],
+  ['resa-cinema-seul', async n => n.lire(`setCinema('Le Comoedia')`)],
+  // les cartes sur 7 jours ne s'atteignent que par l'adresse : « Détaillée » revient à un jour
+  ['resa-semaine', async n => n.lire(`applyState('#/seances?periode=7j')`)],
+];
 // Les écrans qui demandent une autre date ou des données qui n'arrivent pas.
 const CAS = [
   [{}, ECRANS],
+  [{ avant: FAUSSE_BASE }, RESERVATIONS],
   [{ jour: 30 }, [['aujourdhui-vide', async () => {}]]],
   [{ muets: ['programme.json'] }, [['chargement', async n => n.lire('document.getAnimations().forEach(a => { a.pause(); a.currentTime = 0; })'), { charge: false }]]],
 ];

@@ -4,6 +4,7 @@
 // Données et date fixes (tests/parcours/), aucun accès à Internet ni à la base.
 import assert from 'node:assert/strict';
 import { after, afterEach, before, describe, test } from 'node:test';
+import { FAUSSE_BASE, LIEN_COMOEDIA, LIEN_LUMIERE } from './parcours/base.mjs';
 import { ouvrirNavigateur, pause } from './parcours/navigateur.mjs';
 
 const PAGE = process.env.PAGE || 'index.html';
@@ -158,4 +159,81 @@ describe(`messages : ${PAGE}`, { concurrency: false }, () => {
     await n.lire(`setCinema('Le Zola')`);   // aucune séance du Zola dans les données d'essai
     await n.attendre(`document.querySelector('.main').innerText.includes('Aucune séance programmée')`, 'le message');
   }));
+});
+
+// Les liens de réservation : ce qui mène à la billetterie, et surtout ce qui ne doit pas y mener.
+describe(`réservation : ${PAGE}`, { concurrency: false }, () => {
+  const RESA = 'Film réservable', REFUS = 'Film aux liens refusés';
+  let n;
+  before(async () => { n = await ouvrirNavigateur({ avant: FAUSSE_BASE }); });
+  after(async () => { await n?.fermer(); });
+  afterEach(async () => { assert.deepEqual(await n.erreurs(), [], 'erreur JavaScript dans la page'); });
+
+  // Ce que le visiteur peut suivre : le nom annoncé, l'adresse, et le nouvel onglet.
+  const liens = zone => n.lire(`[...document.querySelectorAll('${zone} a[href]')].filter(a => a.checkVisibility() && /^réserver/i.test(a.getAttribute('aria-label') || ''))
+    .map(a => ({ nom: a.getAttribute('aria-label'), adresse: a.href, onglet: a.target, rel: a.rel }))`);
+  const ficheOuverte = () => n.lire(`document.body.classList.contains('detail-open')`);
+  const lien = (nom, adresse) => ({ nom, adresse, onglet: '_blank', rel: 'noopener noreferrer' });
+
+  async function ouvrir() {
+    await n.aller(PAGE);
+    await n.attendreTexte(RESA, LISTE);
+  }
+
+  test('cartes : un lien par séance à venir vers la bonne billetterie, et aucun autre', async () => {
+    await ouvrir();
+    assert.deepEqual(await liens(LISTE), [
+      lien(`Réserver 18:00 à Comédia — ${RESA}`, LIEN_COMOEDIA),
+      lien(`Réserver 19:00 à Terreaux — ${RESA}`, LIEN_LUMIERE),
+    ], 'ni la séance passée, ni les adresses douteuses ne sont des liens');
+  });
+
+  test('cartes : réserver n’ouvre pas la fiche', async () => {
+    await ouvrir();
+    await n.cliquer(`Réserver 18:00 à Comédia — ${RESA}`, LISTE);
+    await pause(500);
+    assert.equal(await ficheOuverte(), false);
+  });
+
+  test('cartes : une séance passée ou au lien refusé ouvre la fiche', async () => {
+    for (const nom of [`10:00 · Comédia — ${RESA}`, `20:00 · Comédia — ${REFUS}`]) {
+      await ouvrir();
+      await n.cliquer(nom, LISTE);
+      await n.attendre(`document.body.classList.contains('detail-open')`, `la fiche après « ${nom} »`);
+    }
+  });
+
+  test('cartes : avec un seul cinéma choisi, les liens restent', async () => {
+    await ouvrir();
+    await n.lire(`setCinema('Le Comoedia')`);
+    await pause(700);
+    assert.deepEqual(await liens(LISTE), [lien(`Réserver 18:00 — ${RESA}`, LIEN_COMOEDIA)]);
+  });
+
+  // les cartes sur 7 jours ne s'atteignent que par l'adresse
+  test('cartes sur 7 jours : les mêmes liens, et la fiche s’ouvre', async () => {
+    await ouvrir();
+    await n.lire(`applyState('#/seances?periode=7j')`);
+    await n.attendreTexte('Aujourd\'hui', LISTE);
+    await pause(700);
+    assert.deepEqual((await liens(LISTE)).map(l => l.adresse), [LIEN_COMOEDIA, LIEN_LUMIERE]);
+    await n.cliquer(RESA, LISTE);
+    await n.attendre(`document.body.classList.contains('detail-open')`, 'la fiche depuis la vue 7 jours');
+  });
+
+  test('fiche : les mêmes billetteries, et la consigne de réservation', async () => {
+    await ouvrir();
+    await n.cliquer(RESA, LISTE);
+    await pause(900);
+    assert.deepEqual((await liens(FICHE)).map(l => [l.adresse, l.onglet]), [[LIEN_COMOEDIA, '_blank'], [LIEN_LUMIERE, '_blank']]);
+    assert.equal(await n.lire(`/pour réserver/i.test(document.querySelector('${FICHE}').innerText)`), true);
+  });
+
+  test('fiche : un film sans lien sûr n’en montre aucun, ni la consigne', async () => {
+    await ouvrir();
+    await n.cliquer(REFUS, LISTE);
+    await pause(900);
+    assert.deepEqual(await liens(FICHE), []);
+    assert.equal(await n.lire(`/pour réserver/i.test(document.querySelector('${FICHE}').innerText)`), false);
+  });
 });
