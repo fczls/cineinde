@@ -112,12 +112,17 @@
   /* Interlignes */
   --lh-tight: 1;
   --lh-base: 1.5;
+  /* Durées */
+  --duration-fast: 150ms;
+  --duration-base: 180ms;
 }
 /* @tokens:end */
 /* Button — 7 variantes, 4 tailles. Couleurs, rayons et espacements : tokens. */
 .ui-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid transparent;border-radius:var(--radius-pill);background:transparent;cursor:pointer;font-family:var(--font-body);font-size:var(--fs-sm);font-weight:var(--fw-medium);line-height:var(--lh-tight);letter-spacing:var(--ls-lg);text-transform:uppercase;text-decoration:none;white-space:nowrap;}
 .ui-btn-content{display:inline-flex;align-items:center;gap:var(--size-sm);}
-.ui-btn-icon{display:inline-flex;}
+.ui-btn-icon,.ui-btn-suffixe{display:inline-flex;}
+/* Piste : le fond arrondi qui réunit des boutons (bascules, sélecteur de date, filtre de la barre). */
+.ui-piste{align-items:center;gap:var(--size-2xs);padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);}
 
 .ui-btn--xs{height:var(--size-3xl);padding:0 var(--size-lg);letter-spacing:var(--ls-md);}
 .ui-btn--md{height:var(--size-4xl);padding:0 var(--size-xl);}
@@ -143,11 +148,18 @@
   .ui-btn--md.ui-btn--compact{width:var(--size-4xl);padding:0;}
   .ui-btn--compact .ui-btn-icon{display:inline-flex;}
   .ui-btn--compact .ui-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .ui-btn--compact .ui-btn-suffixe{display:none;}
 }
+/* Le même repli, demandé par le contexte (barre réduite au défilement) : `.is-replie` sur un parent.
+   Une media query ne peut pas partager ses règles avec une classe : les deux blocs vont ensemble. */
+.is-replie .ui-btn--compact{width:var(--size-4xl);padding:0;}
+.is-replie .ui-btn--compact .ui-btn-icon{display:inline-flex;}
+.is-replie .ui-btn--compact .ui-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.is-replie .ui-btn--compact .ui-btn-suffixe{display:none;}
 /* « or » : la valeur choisie, qui ouvre une liste (date, mois) */
 .ui-btn--or{color:var(--gold);border-color:var(--gold-dim);background:var(--bg3);}
 .ui-btn--or .ui-btn-icon{opacity:var(--opacity-soft);}
-.ui-btn--gris{background:var(--bg3);color:var(--text);transition:transform .18s;}
+.ui-btn--gris{background:var(--bg3);color:var(--text);transition:transform var(--duration-base);}
 .ui-btn--gris:not(.ui-btn--icon){color:var(--text-2);}
 .ui-btn--verre{background:var(--scrim-md);border-color:var(--border);color:var(--text);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
 @media(prefers-reduced-motion:reduce){.ui-btn--gris{transition:none;}}
@@ -205,7 +217,7 @@
 .ui-show--carte{font-size:var(--fs-xl);font-weight:var(--fw-regular);height:var(--size-6xl);width:var(--showtime-largeur);min-width:var(--showtime-largeur);margin:0;padding:var(--size-sm) var(--size-2xl);
   border-radius:var(--radius-md);border:1px solid var(--bg4);background:var(--bg2);cursor:pointer;
   display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
-  transition:background .15s,border-color .15s;box-shadow:inset 0 1px 0 var(--overlay-sm);}
+  transition:background var(--duration-fast),border-color var(--duration-fast);box-shadow:inset 0 1px 0 var(--overlay-sm);}
 button.ui-show{line-height:normal;}
 .ui-show--carte:hover{background:var(--bg3);border-color:var(--neutral-lo);}
 .ui-show--carte.ui-show--passee{color:var(--neutral-mid);opacity:var(--opacity-half);cursor:default;}
@@ -223,7 +235,7 @@ button.ui-show{line-height:normal;}
 .ui-show--pastille{font-size:var(--fs-md);padding:var(--size-sm);border-radius:var(--radius-md);background:var(--overlay-sm);border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:var(--size-xs);}
 .ui-show--pastille.ui-show--passee{color:var(--text-3);opacity:var(--opacity-half);}
 .ui-show-cv{font-size:var(--fs-md);opacity:var(--opacity-half);letter-spacing:var(--ls-sm);}
-.ui-show--pastille.ui-show--resa{cursor:pointer;transition:border-color .18s,background .18s;}
+.ui-show--pastille.ui-show--resa{cursor:pointer;transition:border-color var(--duration-base),background var(--duration-base);}
 .ui-show--pastille .dc-swap{position:relative;display:inline-flex;align-items:center;justify-content:center;height:var(--size-xl);}
 .ui-show--pastille .dc-ver{font-size:var(--fs-md);opacity:var(--opacity-half);letter-spacing:var(--ls-sm);}
 .ui-show--pastille .dc-tkt path{fill:var(--gold-light);}
@@ -237,7 +249,7 @@ html:not(.motion-ready) .ui-show--carte.ui-show--resa:is(:hover,:focus-visible) 
 html:not(.motion-ready) .ui-show--carte.ui-show--resa:is(:hover,:focus-visible) .rz-ver{opacity:0;}
 html:not(.motion-ready) .ui-show--carte.ui-show--resa:is(:hover,:focus-visible) .rz-lbl{opacity:1;}
 html:not(.motion-ready) .ui-show--carte.ui-show--resa:is(:hover,:focus-visible) .rz-tkt-wrap{opacity:1;transform:translateY(0);}
-html:not(.motion-ready) .ui-show--pastille :is(.dc-ver,.dc-tkt){transition:opacity .18s ease;}
+html:not(.motion-ready) .ui-show--pastille :is(.dc-ver,.dc-tkt){transition:opacity var(--duration-base) ease;}
 html:not(.motion-ready) .ui-show--pastille.ui-show--resa:is(:hover,:focus-visible) .dc-ver{opacity:0;}
 html:not(.motion-ready) .ui-show--pastille.ui-show--resa:is(:hover,:focus-visible) .dc-tkt{opacity:1;}
 
@@ -262,42 +274,31 @@ html:not(.motion-ready) .ui-show--pastille.ui-show--resa:is(:hover,:focus-visibl
 /* Menu — reprend la liste des dates du site ; un seul style, choix actuel en doré. */
 /* Variables locales, propres à ce composant : largeur minimale, hauteur avant défilement, colonne du numéro. */
 .ui-menu{display:inline-block;--menu-largeur-min:220px;--menu-hauteur-max:300px;--menu-numero:28px;}
-/* Replié par le contexte (`.is-replie` sur un parent) : un bouton `compact` passe en icône seule, comme sur téléphone. */
-.is-replie .ui-menu > .ui-btn--compact{width:var(--size-4xl);padding:0;}
-.is-replie .ui-menu > .ui-btn--compact .ui-btn-icon{display:inline-flex;}
-.is-replie .ui-menu > .ui-btn--compact .ui-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
-.ui-menu-chevron{display:inline-flex;transition:transform .18s;}
+.ui-menu .ui-btn-suffixe{transition:transform var(--duration-base);}
 /* liste ouverte : le chevron se retourne */
-.ui-menu > .ui-btn[aria-expanded="true"] .ui-menu-chevron{transform:rotate(180deg);}
-@media(prefers-reduced-motion:reduce){.ui-menu-chevron{transition:none;}}
-/* en icône seule (téléphone, barre réduite), pas de chevron */
-.is-replie .ui-menu > .ui-btn--compact .ui-menu-chevron{display:none;}
-@media(max-width:820px){.ui-menu > .ui-btn--compact .ui-menu-chevron{display:none;}}
+.ui-menu > .ui-btn[aria-expanded="true"] .ui-btn-suffixe{transform:rotate(180deg);}
+@media(prefers-reduced-motion:reduce){.ui-menu .ui-btn-suffixe{transition:none;}}
 .ui-menu-liste{position:fixed;inset:auto;margin:0;box-sizing:border-box;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius-lg);
   padding:var(--size-sm);min-width:var(--menu-largeur-min);max-height:var(--menu-hauteur-max);overflow-y:auto;box-shadow:0 16px 48px var(--scrim-xl);color:var(--text-3);}
 .ui-menu-element{box-sizing:border-box;display:flex;align-items:center;gap:var(--size-sm);width:100%;margin:0;padding:var(--size-sm) var(--size-md);border-style:none;background:none;
-  border-radius:var(--radius-md);cursor:pointer;font-family:var(--font-body);font-size:var(--fs-md);line-height:var(--lh-base);text-align:left;color:var(--text-3);transition:background .15s;}
+  border-radius:var(--radius-md);cursor:pointer;font-family:var(--font-body);font-size:var(--fs-md);line-height:var(--lh-base);text-align:left;color:var(--text-3);transition:background var(--duration-fast);}
 .ui-menu-element:hover{background:var(--border);color:var(--text);}
 .ui-menu-element:focus-visible{outline:2px solid var(--text);outline-offset:calc(-1 * var(--size-2xs));}
 .ui-menu-element[aria-current]{background:var(--gold);color:var(--bg2);}
 .ui-menu-numero{font-family:var(--font-display);min-width:var(--menu-numero);}
 @media(prefers-reduced-motion:reduce){.ui-menu-element{transition:none;}}
-/* SegmentedControl — la piste des bascules du site ; les choix sont des Button discrets. */
-.ui-seg{position:relative;display:inline-flex;align-items:center;gap:var(--size-2xs);padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);}
+/* SegmentedControl — les bascules du site, posées sur `.ui-piste` ; les choix sont des Button discrets. */
+.ui-seg{position:relative;display:inline-flex;}
 .ui-seg[hidden]{display:none;}
-.ui-seg > .ui-btn{transition:color .18s,border-color .18s,background .18s;}
+.ui-seg > .ui-btn{transition:color var(--duration-base),border-color var(--duration-base),background var(--duration-base);}
 
 /* Le fond qui glisse d'un choix à l'autre ; le choix d'arrivée reste transparent pendant le trajet. */
 .ui-seg-fond{position:absolute;box-sizing:border-box;border:1px solid var(--gold-dim);border-radius:var(--radius-pill);background:var(--bg3);transform-origin:left;pointer-events:none;}
-.ui-seg--glisse > .ui-btn[aria-pressed="true"]{background:transparent;border-color:transparent;transition:color .18s;}
+.ui-seg--glisse > .ui-btn[aria-pressed="true"]{background:transparent;border-color:transparent;transition:color var(--duration-base);}
 
-/* Replié par le contexte (barre réduite au défilement) : même rendu que sur téléphone. */
-.ui-seg--replie > .ui-btn--compact{width:var(--size-4xl);padding:0;}
-.ui-seg--replie .ui-btn--compact .ui-btn-icon{display:inline-flex;}
-.ui-seg--replie .ui-btn--compact .ui-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
 @media(prefers-reduced-motion:reduce){.ui-seg > .ui-btn{transition:none;}}
-/* Stepper — la piste des sélecteurs de date et de mois du site ; flèches et valeur viennent de Button et Menu. */
-.ui-step{display:inline-flex;align-items:center;gap:var(--size-2xs);padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);}
+/* Stepper — les sélecteurs de date et de mois du site ; flèches et valeur viennent de Button et Menu. */
+.ui-step{display:inline-flex;}
 .ui-step-fleche{display:inline-flex;}
 .ui-step-fleche[hidden]{display:none;}
 /* sur téléphone, comme le site : la valeur sans son icône */
@@ -366,7 +367,7 @@ html:not(.motion-ready) .ui-show--pastille.ui-show--resa:is(:hover,:focus-visibl
 @media(prefers-reduced-motion:reduce){.ui-film-halo{transition:none;}}
 /* ListRow — la ligne de la vue liste. La colonne du milieu laisse la place à l'affiche que la page montre au survol. */
 .ui-row{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr);align-items:center;box-sizing:border-box;width:100%;margin:0;padding:var(--size-md) 0;
-  background:none;border:0;border-bottom:1px solid var(--border);font-family:var(--font-body);line-height:var(--lh-base);color:var(--text);text-align:left;cursor:pointer;transition:background .15s;}
+  background:none;border:0;border-bottom:1px solid var(--border);font-family:var(--font-body);line-height:var(--lh-base);color:var(--text);text-align:left;cursor:pointer;transition:background var(--duration-fast);}
 .ui-row:last-child{border-bottom-color:transparent;}
 .ui-row:hover{background:var(--overlay-sm);}
 .ui-row:focus-visible{outline:2px solid var(--gold);}
@@ -529,9 +530,9 @@ summary.ui-ev-ligne:focus-visible{outline:var(--size-2xs) solid var(--gold);outl
 .ui-evrow-date{flex-shrink:0;padding:var(--size-xs) var(--size-md);border-radius:var(--radius-pill);background:var(--bg3);color:var(--text-2);font-size:var(--fs-sm);white-space:nowrap;}
 .ui-evrow-type{color:var(--text-2);white-space:nowrap;}
 .ui-evrow-point{color:var(--text-3);}
-.ui-evrow-titre{transition:color .18s;}
+.ui-evrow-titre{transition:color var(--duration-base);}
 .ui-evrow-filet{flex:1 1 var(--size-2xl);min-width:var(--size-2xl);height:1px;background:var(--border);}
-.ui-evrow-plus{position:absolute;right:0;top:var(--size-sm);display:flex;align-items:center;justify-content:center;width:var(--size-3xl);height:var(--size-3xl);border-radius:var(--radius-pill);background:var(--bg3);color:var(--text-2);transition:background .18s,color .18s;}
+.ui-evrow-plus{position:absolute;right:0;top:var(--size-sm);display:flex;align-items:center;justify-content:center;width:var(--size-3xl);height:var(--size-3xl);border-radius:var(--radius-pill);background:var(--bg3);color:var(--text-2);transition:background var(--duration-base),color var(--duration-base);}
 .ui-evrow:hover .ui-evrow-titre{color:var(--gold);}
 .ui-evrow:hover .ui-evrow-plus{background:var(--bg4);color:var(--text);}
 .ui-evrow--passe > *{opacity:var(--opacity-half);}
@@ -545,11 +546,11 @@ summary.ui-ev-ligne:focus-visible{outline:var(--size-2xs) solid var(--gold);outl
 .ui-evfilm-visuel{display:block;overflow:hidden;border-radius:var(--radius-md);background:var(--bg2);}
 .ui-evfilm-visuel img{display:block;width:100%;height:auto;}
 .ui-evfilm-info,.ui-evfilm-titre,.ui-evfilm-dates,.ui-evfilm-etat{display:block;}
-.ui-evfilm-titre{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:var(--fw-regular);transition:color .18s;}
+.ui-evfilm-titre{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:var(--fw-regular);transition:color var(--duration-base);}
 .ui-evfilm-dates{margin-top:var(--size-xs);font-size:var(--fs-md);color:var(--text-3);}
 .ui-evfilm-etat{margin-top:var(--size-sm);font-size:var(--fs-md);color:var(--text-3);}
-.ui-evfilm-plus{display:flex;align-items:center;justify-content:center;width:var(--size-3xl);height:var(--size-3xl);margin-top:var(--size-md);border-radius:var(--radius-pill);background:var(--bg3);color:var(--text-2);transition:background .18s,color .18s;}
-.ui-evfilm--ouvrable{cursor:pointer;transition:background .18s;}
+.ui-evfilm-plus{display:flex;align-items:center;justify-content:center;width:var(--size-3xl);height:var(--size-3xl);margin-top:var(--size-md);border-radius:var(--radius-pill);background:var(--bg3);color:var(--text-2);transition:background var(--duration-base),color var(--duration-base);}
+.ui-evfilm--ouvrable{cursor:pointer;transition:background var(--duration-base);}
 .ui-evfilm--ouvrable .ui-evfilm-etat{color:var(--text);}
 .ui-evfilm--ouvrable:hover{background:var(--overlay-sm);}
 .ui-evfilm--ouvrable:hover .ui-evfilm-titre{color:var(--gold);}
@@ -618,8 +619,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 .tb-zone{display:flex;flex-shrink:0;}
 /* Cadre de la barre : il porte les flèches quand elle ne tient plus en largeur. */
 .tb-cadre{position:relative;display:flex;flex-shrink:0;margin:0 auto;}
-/* Piste du filtre de genre : la même que celles des bascules et du sélecteur de date. */
-.tb-genre{padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);}
 /* Segment 1J/7J : ouverture/fermeture animée au lieu d'un display:none brutal.
    Technique grid 0fr→1fr : anime la largeur AUTO exacte du contenu (symétrique,
    pas de temps mort). margin négative = annule le gap flex quand replié. */
@@ -758,7 +757,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   padding:var(--size-sm) var(--size-xl);cursor:pointer;
   font-size:var(--fs-md);font-weight:var(--fw-semibold);text-transform:uppercase;color:var(--text);
   border-bottom:1px solid var(--border);border-right:1px solid var(--border2);
-  line-height:var(--lh-base);transition:background .15s;
+  line-height:var(--lh-base);transition:background var(--duration-fast);
 }
 .cw-film-label:hover{background:var(--overlay-sm);}
 .cw-film-label.active{background:var(--overlay-gold-sm);}
@@ -766,7 +765,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   padding:var(--size-sm);text-align:center;
   font-size:var(--fs-sm);color:var(--neutral-hi);line-height:var(--lh-base);
   border-bottom:1px solid var(--border);border-right:1px solid var(--border);
-  vertical-align:middle;cursor:pointer;transition:background .15s;
+  vertical-align:middle;cursor:pointer;transition:background var(--duration-fast);
   white-space:pre-line;
 }
 .cw-times:hover{background:var(--overlay-sm);}
@@ -1052,7 +1051,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
    Barre élastique sur le modèle de la barre cinémas — c'est le seul groupe de
    la toolbar autorisé à rétrécir, les autres gardent leur largeur. */
 /* La bulle noire est portée par le conteneur : flèches et liste vivent DANS la même. */
-.ev-type-wrap{display:flex;align-items:center;gap:var(--size-2xs);padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);flex:1 1 auto;min-width:0;}
+.ev-type-wrap{display:flex;flex:1 1 auto;min-width:0;}
 .ev-type-arrow{display:flex;}
 .ev-type-seg{
   display:flex;align-items:center;gap:2px;
@@ -1469,14 +1468,15 @@ function Icon({ name, size = 'sm', label }) {
  * @property {Record<`data-${string}` | `aria-${string}`, string>} [attrs]  Ni `class` ni `style`.
  */
 /**
+ * `suffixIcon` : un second picto après le texte, masqué quand le bouton passe en icône seule.
  * Contenu et taille (32, 40, 48 ou 72 px ; défaut md). `iconSize` : 16 (sm) ou 18 px (md). `icon` : un nom d'`Icon`,
  * pas un dessin collé. `iconEnd` : icône après le texte. `xl` : icône seule.
  * @typedef {(
- *     {size?: 'xs'|'md'|'lg', icon: IconName, iconSize?: 'sm'|'md', iconOnly: true, iconEnd?: never, compact?: never}
- *   | {size?: 'md', icon: IconName, iconSize?: 'sm'|'md', iconOnly?: false, iconEnd?: never, compact: true}
- *   | {size?: 'xs'|'md'|'lg', icon: IconName, iconSize?: 'sm'|'md', iconOnly?: false, iconEnd?: boolean, compact?: never}
- *   | {size?: 'xs'|'md'|'lg', icon?: never, iconSize?: never, iconOnly?: false, iconEnd?: never, compact?: never}
- *   | {size: 'xl', icon: IconName, iconSize?: never, iconOnly: true, iconEnd?: never, compact?: never}
+ *     {size?: 'xs'|'md'|'lg', icon: IconName, iconSize?: 'sm'|'md', iconOnly: true, iconEnd?: never, compact?: never, suffixIcon?: never}
+ *   | {size?: 'md', icon: IconName, iconSize?: 'sm'|'md', iconOnly?: false, iconEnd?: never, compact: true, suffixIcon?: IconName}
+ *   | {size?: 'xs'|'md'|'lg', icon: IconName, iconSize?: 'sm'|'md', iconOnly?: false, iconEnd?: boolean, compact?: never, suffixIcon?: IconName}
+ *   | {size?: 'xs'|'md'|'lg', icon?: never, iconSize?: never, iconOnly?: false, iconEnd?: never, compact?: never, suffixIcon?: IconName}
+ *   | {size: 'xl', icon: IconName, iconSize?: never, iconOnly: true, iconEnd?: never, compact?: never, suffixIcon?: never}
  * )} ButtonContenu
  */
 /**
@@ -1500,7 +1500,7 @@ function Icon({ name, size = 'sm', label }) {
 function Button(props) {
   const {
     label, variant = 'contour', size = 'md', icon, iconOnly = false, iconEnd = false,
-    iconSize = 'sm', compact = false, pressedStyle, opaque = false, pressed, disabled = false, loading = false, href, newTab = false, id, onclick, attrs = {},
+    iconSize = 'sm', suffixIcon, compact = false, pressedStyle, opaque = false, pressed, disabled = false, loading = false, href, newTab = false, id, onclick, attrs = {},
   } = props;
   /** @param {string} s */
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1528,7 +1528,8 @@ function Button(props) {
 
   const picto = icon ? `<span class="ui-btn-icon" aria-hidden="true">${Icon({ name: icon, size: size === 'xl' ? 'lg' : iconSize })}</span>` : '';
   const texte = iconOnly ? '' : `<span${compact ? ' class="ui-btn-label"' : ''}>${esc(label)}</span>`;
-  const contenu = iconEnd ? texte + picto : picto + texte;
+  const suffixe = suffixIcon && !iconOnly ? `<span class="ui-btn-suffixe" aria-hidden="true">${Icon({ name: suffixIcon, size: iconSize })}</span>` : '';
+  const contenu = (iconEnd ? texte + picto : picto + texte) + suffixe;
   const roue = loading ? '<span class="ui-btn-spinner" aria-hidden="true"></span>' : '';
   const balise = lien ? 'a' : 'button';
   return `<${balise} ${a.join(' ')}><span class="ui-btn-content">${contenu}</span>${roue}</${balise}>`;
@@ -1638,23 +1639,21 @@ function EmptyState({ titre, message, icon = 'reel', action }) {
 
 /**
  * @typedef {{label: string, onclick: string, numero?: number}} MenuElement
- * @typedef {{label: string, variant?: 'or'|'contour'|'discret'} & ({icon?: IconName, iconEnd?: boolean, iconOnly?: false, compact?: never} | {icon: IconName, iconOnly: true, iconEnd?: never, compact?: never} | {icon: IconName, compact: true, iconOnly?: false, iconEnd?: never})} MenuBouton
+ * @typedef {{label: string, variant?: 'or'|'contour'|'discret'} & ({icon?: IconName, iconEnd?: boolean, iconOnly?: false, compact?: never, suffixIcon?: IconName} | {icon: IconName, iconOnly: true, iconEnd?: never, compact?: never, suffixIcon?: never} | {icon: IconName, compact: true, iconOnly?: false, iconEnd?: never, suffixIcon?: IconName})} MenuBouton
  * @typedef {object} MenuProps
  * @property {string} id  Unique dans la page.
  * @property {MenuBouton} bouton  Le bouton qui ouvre.
  * @property {[MenuElement, ...MenuElement[]]} elements
  * @property {number} [choisi]  Position (à partir de 0) du seul choix actuel.
- * @property {boolean} [chevron]  Chevron après le texte : signale une liste. Absent quand le bouton est en icône seule.
  */
 
 /** @param {MenuProps} props  @returns {string} */
-function Menu({ id, bouton, elements, choisi, chevron = false }) {
+function Menu({ id, bouton, elements, choisi }) {
   /** @param {unknown} v */
   const txt = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const liste = `${txt(id)}-liste`;
   const ouvreur = Button(/** @type {ButtonProps} */ ({ ...bouton, attrs: { 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': `${id}-liste` } }))
-    .replace('<button ', `<button popovertarget="${liste}" `)
-    .replace(/<\/span><\/button>$/, fin => (chevron ? `<span class="ui-menu-chevron">${Icon({ name: 'chevron-down' })}</span>` : '') + fin);
+    .replace('<button ', `<button popovertarget="${liste}" `);
   const lignes = elements.map(({ label, onclick, numero }, i) =>
     `<button type="button" class="ui-menu-element"${i === choisi ? ' aria-current="true"' : ''} onclick="${txt(onclick)}">`
     + (numero === undefined ? '' : `<span class="ui-menu-numero" aria-hidden="true">${txt(numero)}</span>`)
@@ -1703,7 +1702,7 @@ function SegmentedControl({ label, choisi, id, compact = false, segments }) {
   const choix = /** @type {SegmentLibre[]} */ (segments).map(({ label: nom, onclick, icon, disabled }, i) =>
     Button(/** @type {ButtonProps} */ ({ label: nom, onclick, icon, disabled, compact, variant: 'discret', pressed: i === choisi,
       iconSize: icon ? 'md' : undefined }))).join('');
-  return `<div class="ui-seg" role="group" aria-label="${txt(label)}"${id ? ` id="${txt(id)}"` : ''}>${choix}</div>`;
+  return `<div class="ui-seg ui-piste" role="group" aria-label="${txt(label)}"${id ? ` id="${txt(id)}"` : ''}>${choix}</div>`;
 }
 
 // ── Mouvement ── API d'animation du navigateur, sur transform et opacity seulement.
@@ -1739,7 +1738,7 @@ function replierSegments(seg, replie) {
   const voulu = replie ? 'oui' : 'non';
   if ((seg.dataset.replie ?? 'non') === voulu) return;
   seg.dataset.replie = voulu;
-  const changer = () => seg.classList.toggle('ui-seg--replie', seg.dataset.replie === 'oui');
+  const changer = () => seg.classList.toggle('is-replie', seg.dataset.replie === 'oui');
   if (!segAnimable(seg)) { changer(); return; }
   const contenus = segChoix(seg).map(b => /** @type {HTMLElement} */ (b.querySelector('.ui-btn-content')));
   const sorties = contenus.map(c => c.animate({ opacity: [1, 0] }, { duration: 100, fill: 'forwards' }));
@@ -1794,7 +1793,7 @@ function Stepper({ id, label, valeur, precedent, suivant, elements, choisi, atte
   /** @param {StepperFleche} f  @param {'precedent'|'suivant'} cote  @param {IconName} icon */
   const fleche = (f, cote, icon) => `<span class="ui-step-fleche" data-cote="${cote}"${f.cache ? ' hidden' : ''}>`
     + Button({ label: f.label, onclick: f.onclick, variant: 'discret', icon, iconOnly: true }) + '</span>';
-  return `<div class="ui-step" id="${txt(id)}" role="group" aria-label="${txt(label)}">`
+  return `<div class="ui-step ui-piste" id="${txt(id)}" role="group" aria-label="${txt(label)}">`
     + fleche(precedent, 'precedent', 'chevron-left')
     + Menu({ id: `${id}-menu`, choisi, elements, bouton: { label: valeur, variant: attenue ? 'discret' : 'or', icon: 'calendar', iconEnd: true } })
     + fleche(suivant, 'suivant', 'chevron-right')
@@ -2345,7 +2344,7 @@ function EventFilm({ titre, affiche, dates, etat, onclick, onErreur }) {
       <div class="tb-zone" id="tabZone"></div>
       <div class="tb-zone" id="dateGroup"></div>
       <div class="tb-zone" id="monthGroup"></div>
-      <div class="tb-zone tb-genre hidden" id="genreZone"></div>
+      <div class="tb-zone ui-piste hidden" id="genreZone"></div>
       <div class="tb-zone" id="viewSeg"></div>
       <div class="range-wrap" id="rangeWrap"></div>
 
@@ -2354,7 +2353,7 @@ function EventFilm({ titre, affiche, dates, etat, onclick, onErreur }) {
            Même mécanique que la barre cinémas : largeur élastique, défilement
            horizontal et flèches conditionnelles, pour ne jamais sortir de
            l'écran ni chevaucher le logo. -->
-      <div class="ev-type-wrap" id="evTypeWrap">
+      <div class="ev-type-wrap ui-piste" id="evTypeWrap">
         <span class="ev-type-arrow" id="evTypeArrowL"></span>
         <div class="ev-type-seg" role="group" aria-label="Type d'évènement" id="evTypeSeg"></div>
         <span class="ev-type-arrow" id="evTypeArrowR"></span>
@@ -3154,13 +3153,14 @@ function dessinerGenre() {
   zone.dataset.cle = cle;
   dessinerMenu('genreZone', {
     id: 'menuGenre',
-    bouton: { label: filtreGenre || 'Genre', variant: filtreGenre ? 'or' : 'discret', icon: 'filter', compact: true },
+    bouton: { label: filtreGenre || 'Genre', variant: filtreGenre ? 'or' : 'discret', icon: 'filter', compact: true,
+      // au repos, rien d'autre ne dit que « Genre » ouvre une liste
+      suffixIcon: filtreGenre ? undefined : 'chevron-down' },
     elements: /** @type {[MenuElement, ...MenuElement[]]} */ ([
       { label: 'Tous les genres', onclick: 'setGenre(null)' },
       ...genres.map(([g, n]) => ({ label: `${g} · ${n}`, onclick: `setGenre('${genreSlug(g)}')` })),
     ]),
     choisi: filtreGenre ? genres.findIndex(([g]) => g === filtreGenre) + 1 : 0,
-    chevron: !filtreGenre,   // au repos, rien d'autre ne dit que « Genre » ouvre une liste
   });
 }
 

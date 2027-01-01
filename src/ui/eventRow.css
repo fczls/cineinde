@@ -6,9 +6,9 @@
 .ui-evrow-date{flex-shrink:0;padding:var(--size-xs) var(--size-md);border-radius:var(--radius-pill);background:var(--bg3);color:var(--text-2);font-size:var(--fs-sm);white-space:nowrap;}
 .ui-evrow-type{color:var(--text-2);white-space:nowrap;}
 .ui-evrow-point{color:var(--text-3);}
-.ui-evrow-titre{transition:color .18s;}
+.ui-evrow-titre{transition:color var(--duration-base);}
 .ui-evrow-filet{flex:1 1 var(--size-2xl);min-width:var(--size-2xl);height:1px;background:var(--border);}
-.ui-evrow-plus{position:absolute;right:0;top:var(--size-sm);display:flex;align-items:center;justify-content:center;width:var(--size-3xl);height:var(--size-3xl);border-radius:var(--radius-pill);background:var(--bg3);color:var(--text-2);transition:background .18s,color .18s;}
+.ui-evrow-plus{position:absolute;right:0;top:var(--size-sm);display:flex;align-items:center;justify-content:center;width:var(--size-3xl);height:var(--size-3xl);border-radius:var(--radius-pill);background:var(--bg3);color:var(--text-2);transition:background var(--duration-base),color var(--duration-base);}
 .ui-evrow:hover .ui-evrow-titre{color:var(--gold);}
 .ui-evrow:hover .ui-evrow-plus{background:var(--bg4);color:var(--text);}
 .ui-evrow--passe > *{opacity:var(--opacity-half);}

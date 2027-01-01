@@ -61,8 +61,6 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 .tb-zone{display:flex;flex-shrink:0;}
 /* Cadre de la barre : il porte les flèches quand elle ne tient plus en largeur. */
 .tb-cadre{position:relative;display:flex;flex-shrink:0;margin:0 auto;}
-/* Piste du filtre de genre : la même que celles des bascules et du sélecteur de date. */
-.tb-genre{padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);}
 /* Segment 1J/7J : ouverture/fermeture animée au lieu d'un display:none brutal.
    Technique grid 0fr→1fr : anime la largeur AUTO exacte du contenu (symétrique,
    pas de temps mort). margin négative = annule le gap flex quand replié. */
@@ -201,7 +199,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   padding:var(--size-sm) var(--size-xl);cursor:pointer;
   font-size:var(--fs-md);font-weight:var(--fw-semibold);text-transform:uppercase;color:var(--text);
   border-bottom:1px solid var(--border);border-right:1px solid var(--border2);
-  line-height:var(--lh-base);transition:background .15s;
+  line-height:var(--lh-base);transition:background var(--duration-fast);
 }
 .cw-film-label:hover{background:var(--overlay-sm);}
 .cw-film-label.active{background:var(--overlay-gold-sm);}
@@ -209,7 +207,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   padding:var(--size-sm);text-align:center;
   font-size:var(--fs-sm);color:var(--neutral-hi);line-height:var(--lh-base);
   border-bottom:1px solid var(--border);border-right:1px solid var(--border);
-  vertical-align:middle;cursor:pointer;transition:background .15s;
+  vertical-align:middle;cursor:pointer;transition:background var(--duration-fast);
   white-space:pre-line;
 }
 .cw-times:hover{background:var(--overlay-sm);}
@@ -495,7 +493,7 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
    Barre élastique sur le modèle de la barre cinémas — c'est le seul groupe de
    la toolbar autorisé à rétrécir, les autres gardent leur largeur. */
 /* La bulle noire est portée par le conteneur : flèches et liste vivent DANS la même. */
-.ev-type-wrap{display:flex;align-items:center;gap:var(--size-2xs);padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);flex:1 1 auto;min-width:0;}
+.ev-type-wrap{display:flex;flex:1 1 auto;min-width:0;}
 .ev-type-arrow{display:flex;}
 .ev-type-seg{
   display:flex;align-items:center;gap:2px;

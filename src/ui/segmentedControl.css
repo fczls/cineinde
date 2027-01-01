@@ -1,14 +1,10 @@
-/* SegmentedControl — la piste des bascules du site ; les choix sont des Button discrets. */
-.ui-seg{position:relative;display:inline-flex;align-items:center;gap:var(--size-2xs);padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);}
+/* SegmentedControl — les bascules du site, posées sur `.ui-piste` ; les choix sont des Button discrets. */
+.ui-seg{position:relative;display:inline-flex;}
 .ui-seg[hidden]{display:none;}
-.ui-seg > .ui-btn{transition:color .18s,border-color .18s,background .18s;}
+.ui-seg > .ui-btn{transition:color var(--duration-base),border-color var(--duration-base),background var(--duration-base);}
 
 /* Le fond qui glisse d'un choix à l'autre ; le choix d'arrivée reste transparent pendant le trajet. */
 .ui-seg-fond{position:absolute;box-sizing:border-box;border:1px solid var(--gold-dim);border-radius:var(--radius-pill);background:var(--bg3);transform-origin:left;pointer-events:none;}
-.ui-seg--glisse > .ui-btn[aria-pressed="true"]{background:transparent;border-color:transparent;transition:color .18s;}
+.ui-seg--glisse > .ui-btn[aria-pressed="true"]{background:transparent;border-color:transparent;transition:color var(--duration-base);}
 
-/* Replié par le contexte (barre réduite au défilement) : même rendu que sur téléphone. */
-.ui-seg--replie > .ui-btn--compact{width:var(--size-4xl);padding:0;}
-.ui-seg--replie .ui-btn--compact .ui-btn-icon{display:inline-flex;}
-.ui-seg--replie .ui-btn--compact .ui-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
 @media(prefers-reduced-motion:reduce){.ui-seg > .ui-btn{transition:none;}}

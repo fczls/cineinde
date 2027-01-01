@@ -21,7 +21,7 @@ function Stepper({ id, label, valeur, precedent, suivant, elements, choisi, atte
   /** @param {StepperFleche} f  @param {'precedent'|'suivant'} cote  @param {IconName} icon */
   const fleche = (f, cote, icon) => `<span class="ui-step-fleche" data-cote="${cote}"${f.cache ? ' hidden' : ''}>`
     + Button({ label: f.label, onclick: f.onclick, variant: 'discret', icon, iconOnly: true }) + '</span>';
-  return `<div class="ui-step" id="${txt(id)}" role="group" aria-label="${txt(label)}">`
+  return `<div class="ui-step ui-piste" id="${txt(id)}" role="group" aria-label="${txt(label)}">`
     + fleche(precedent, 'precedent', 'chevron-left')
     + Menu({ id: `${id}-menu`, choisi, elements, bouton: { label: valeur, variant: attenue ? 'discret' : 'or', icon: 'calendar', iconEnd: true } })
     + fleche(suivant, 'suivant', 'chevron-right')

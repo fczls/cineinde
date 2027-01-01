@@ -9,8 +9,8 @@ ICI = Path(__file__).parent
 IMAGE = 'assets/visual-fallback.webp'
 
 
-def film(titre, cinema, seances, imdb=None):
-    return {'titre': titre, 'annee': 2026, 'realisateur': 'Nom Prénom', 'duree': 100, 'genres': ['Drama'],
+def film(titre, cinema, seances, imdb=None, genre='Drama'):
+    return {'titre': titre, 'annee': 2026, 'realisateur': 'Nom Prénom', 'duree': 100, 'genres': [genre],
             'synopsis': 'Résumé.', 'imdbId': imdb, 'cinema': cinema, 'source': 'essai', 'poster': IMAGE,
             'seances': [{'date': d, 'heure': h, 'version': 'VF'} for d, h in seances]}
 
@@ -26,7 +26,7 @@ programme = {
     'generated_at': '2026-12-31T06:00:00',
     'films': [
         film('Film des deux jours', 'Le Comoedia', [('2026-12-31', '18:00'), ('2027-01-01', '20:00')], 'tt0000001'),
-        film('Film du jour seulement', 'Lumière Terreaux', [('2026-12-31', '21:00')]),
+        film('Film du jour seulement', 'Lumière Terreaux', [('2026-12-31', '21:00')], genre='Comedy'),
         film('Film de demain seulement', 'Lumière Terreaux', [('2027-01-01', '16:00')]),
     ],
     'evenements': [evenement('Rencontre de décembre', '2026-12-31'), evenement('Rencontre de janvier', '2027-01-15')],

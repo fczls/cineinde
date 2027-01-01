@@ -719,13 +719,14 @@ function dessinerGenre() {
   zone.dataset.cle = cle;
   dessinerMenu('genreZone', {
     id: 'menuGenre',
-    bouton: { label: filtreGenre || 'Genre', variant: filtreGenre ? 'or' : 'discret', icon: 'filter', compact: true },
+    bouton: { label: filtreGenre || 'Genre', variant: filtreGenre ? 'or' : 'discret', icon: 'filter', compact: true,
+      // au repos, rien d'autre ne dit que « Genre » ouvre une liste
+      suffixIcon: filtreGenre ? undefined : 'chevron-down' },
     elements: /** @type {[MenuElement, ...MenuElement[]]} */ ([
       { label: 'Tous les genres', onclick: 'setGenre(null)' },
       ...genres.map(([g, n]) => ({ label: `${g} · ${n}`, onclick: `setGenre('${genreSlug(g)}')` })),
     ]),
     choisi: filtreGenre ? genres.findIndex(([g]) => g === filtreGenre) + 1 : 0,
-    chevron: !filtreGenre,   // au repos, rien d'autre ne dit que « Genre » ouvre une liste
   });
 }
 

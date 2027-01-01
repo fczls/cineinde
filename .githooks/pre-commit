@@ -27,6 +27,11 @@ trap 'rm -rf "$copie"' EXIT
 git checkout-index --all --prefix="$copie/"
 [ -f "$copie/design/check_tokens.py" ] || exit 0
 
+# Redondances : une alerte, jamais un refus (design/DSDS.md §5).
+if [ -f "$copie/design/check_redondances.py" ]; then
+	"$python" -B "$copie/design/check_redondances.py" || echo "pre-commit : redondances signalées, commit non bloqué." >&2
+fi
+
 if ! "$python" -B "$copie/design/check_tokens.py"; then
 	echo "✗ pre-commit : commit refusé. Corriger, puis « git add » et recommencer." >&2
 	exit 1

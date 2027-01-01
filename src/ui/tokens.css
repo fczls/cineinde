@@ -88,5 +88,8 @@
   /* Interlignes */
   --lh-tight: 1;
   --lh-base: 1.5;
+  /* Durées */
+  --duration-fast: 150ms;
+  --duration-base: 180ms;
 }
 /* @tokens:end */

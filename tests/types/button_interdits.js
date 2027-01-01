@@ -11,8 +11,13 @@ Button({ label: 'a', href: '/x', newTab: true, disabled: true });
 Button({ label: 'a', pressed: true, pressedStyle: 'plein' });
 Button({ label: 'a', icon: 'reel', compact: true });
 Button({ label: 'a', icon: 'close', iconOnly: true, opaque: true });
+Button({ label: 'a', icon: 'filter', compact: true, suffixIcon: 'chevron-down' });
 
 // Interdits
+// @ts-expect-error second picto sur une icône seule
+Button({ label: 'a', icon: 'plus', iconOnly: true, suffixIcon: 'chevron-down' });
+// @ts-expect-error second picto qui n'existe pas
+Button({ label: 'a', suffixIcon: 'fleche' });
 // @ts-expect-error « Activé » sur plein
 Button({ label: 'a', variant: 'plein', pressed: true });
 // @ts-expect-error « Activé » sur image

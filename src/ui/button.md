@@ -48,6 +48,7 @@ Le bouton de la bibliothèque. Aperçu : [`composants.html`](../../composants.ht
 | `pressed` | oui ou non (`contour`, `discret`) | |
 | `pressedStyle` | `plein` : fond doré quand activé (`contour`) | contour doré |
 | `compact` | oui : texte sur grand écran, icône seule sous 820 px (`md`, avec `icon`) | non |
+| `suffixIcon` | nom d'`Icon` : second picto après le texte, masqué en icône seule | aucun |
 | `opaque` | oui : fond opaque, quand un contenu défile dessous (`contour`) | non |
 | `disabled`, `loading` | oui ou non | non |
 | `href`, `newTab` | adresse, nouvel onglet | |
@@ -111,3 +112,8 @@ Button({ label: 'Réserver', variant: 'plein', onclick: 'reserver()' })
 Button({ label: 'Bande-annonce', variant: 'image', icon: 'play', href: url, newTab: true })
 Button({ label: 'Fermer', variant: 'discret', icon: 'close', iconOnly: true })
 ```
+
+## Repli et piste
+
+- **`.is-replie`** posée sur un parent : les boutons `compact` qu'il contient passent en icône seule, comme sous 820 px. C'est la seule règle de repli : ne pas la recopier dans un autre composant.
+- **`.ui-piste`** : le fond arrondi qui réunit des boutons (alignement, écart, marge, fond, rayon). La disposition (`display`) reste au composant qui la porte.

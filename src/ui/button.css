@@ -1,7 +1,9 @@
 /* Button — 7 variantes, 4 tailles. Couleurs, rayons et espacements : tokens. */
 .ui-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid transparent;border-radius:var(--radius-pill);background:transparent;cursor:pointer;font-family:var(--font-body);font-size:var(--fs-sm);font-weight:var(--fw-medium);line-height:var(--lh-tight);letter-spacing:var(--ls-lg);text-transform:uppercase;text-decoration:none;white-space:nowrap;}
 .ui-btn-content{display:inline-flex;align-items:center;gap:var(--size-sm);}
-.ui-btn-icon{display:inline-flex;}
+.ui-btn-icon,.ui-btn-suffixe{display:inline-flex;}
+/* Piste : le fond arrondi qui réunit des boutons (bascules, sélecteur de date, filtre de la barre). */
+.ui-piste{align-items:center;gap:var(--size-2xs);padding:var(--size-xs);background:var(--bg);border-radius:var(--radius-pill);}
 
 .ui-btn--xs{height:var(--size-3xl);padding:0 var(--size-lg);letter-spacing:var(--ls-md);}
 .ui-btn--md{height:var(--size-4xl);padding:0 var(--size-xl);}
@@ -27,11 +29,18 @@
   .ui-btn--md.ui-btn--compact{width:var(--size-4xl);padding:0;}
   .ui-btn--compact .ui-btn-icon{display:inline-flex;}
   .ui-btn--compact .ui-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .ui-btn--compact .ui-btn-suffixe{display:none;}
 }
+/* Le même repli, demandé par le contexte (barre réduite au défilement) : `.is-replie` sur un parent.
+   Une media query ne peut pas partager ses règles avec une classe : les deux blocs vont ensemble. */
+.is-replie .ui-btn--compact{width:var(--size-4xl);padding:0;}
+.is-replie .ui-btn--compact .ui-btn-icon{display:inline-flex;}
+.is-replie .ui-btn--compact .ui-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.is-replie .ui-btn--compact .ui-btn-suffixe{display:none;}
 /* « or » : la valeur choisie, qui ouvre une liste (date, mois) */
 .ui-btn--or{color:var(--gold);border-color:var(--gold-dim);background:var(--bg3);}
 .ui-btn--or .ui-btn-icon{opacity:var(--opacity-soft);}
-.ui-btn--gris{background:var(--bg3);color:var(--text);transition:transform .18s;}
+.ui-btn--gris{background:var(--bg3);color:var(--text);transition:transform var(--duration-base);}
 .ui-btn--gris:not(.ui-btn--icon){color:var(--text-2);}
 .ui-btn--verre{background:var(--scrim-md);border-color:var(--border);color:var(--text);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
 @media(prefers-reduced-motion:reduce){.ui-btn--gris{transition:none;}}
