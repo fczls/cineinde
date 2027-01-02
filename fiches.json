@@ -1784,7 +1784,23 @@
    },
    {
     "rubrique": "Cérémonies",
-    "texte": "2026 : Prix José María Forqué, décerné à Madrid (): meilleur long métrage de fiction"
+    "texte": "2026 : British Independent Film Awards, décernés à Londres ( : meilleur film international indépendant"
+   },
+   {
+    "rubrique": "Cérémonies",
+    "texte": "2026 : Gotham Independent Film Awards, décernés à New York (): prix du public"
+   },
+   {
+    "rubrique": "Cérémonies",
+    "texte": "2026 : Prix José María Forqué, décernés à Madrid (): meilleur long métrage de fiction"
+   },
+   {
+    "rubrique": "Cérémonies",
+    "texte": "2027 :"
+   },
+   {
+    "rubrique": "Nominations",
+    "texte": "3 janvier 2027 au cinéma : 32e cérémonie des Critics' Choice Movie Awards, à Santa Monica () : meilleur film, meilleure réalisation, meilleur acteur dans un second rôle (pour Guitarricadelafuente), meilleure distribution, meilleur scénario adapté, meilleur montage, meilleure photographie, meilleurs costumes, meilleure musique de film (pour Raül Refree), meilleure chanson originale, meilleur film étranger"
    },
    {
     "rubrique": "Nominations",
@@ -3079,7 +3095,18 @@
    "total_recompenses": 3,
    "total_nominations": 2
   },
-  "prix_film": [],
+  "prix_film": [
+   {
+    "type": "Prix",
+    "nom": "Austin Film Critics Association Awards 2026",
+    "annee": "2026"
+   },
+   {
+    "type": "Prix",
+    "nom": "Best film",
+    "annee": "2026"
+   }
+  ],
   "prix_pour_ce_film": [],
   "wikipedia_prix": [
    {
@@ -7112,5 +7139,62 @@
   ],
   "tournage": "Depuis la fin des années 1980, le réalisateur-scénariste français Francis Veber, fort du succès commercial de ses comédies en France, s'est expatrié aux États-Unis pour proposer des projets de films à Hollywood et officier comme script doctor. Aucun de ses films américains, dont les remakes de ses propres comédies françaises, ne trouve leur public. Après l'échec du dernier, Sur la corde raide (1992), Veber décide de revenir à l'écriture pour le théâtre de ses débuts, dans un élan désemparé, pour panser [s]es plaies. Il n'avait plus écrit de pièce depuis Le Contrat en 1969, base du film L'Emmerdeur (1973).",
   "wikipedia": "https://fr.wikipedia.org/wiki/Le_D%C3%AEner_de_cons_(film)"
+ },
+ {
+  "titre": "Fujiko",
+  "imdbId": "tt41653540",
+  "equipe": [
+   {
+    "role": "Réalisation",
+    "nom": "木村太一",
+    "autres_films": [
+     "ELLEGARDEN : Lost & Found (2022)",
+     "GIRL ELECTRIC (2016)",
+     "Coldplay: A Film for the Future (2025)"
+    ],
+    "prix_passes": [],
+    "source": "TMDB"
+   },
+   {
+    "role": "Image",
+    "nom": "川上智之",
+    "autres_films": [
+     "Cube (2021)",
+     "The Village (2023)",
+     "Shoutai (2024)"
+    ],
+    "prix_passes": [],
+    "source": "TMDB"
+   },
+   {
+    "role": "Montage",
+    "nom": "Aika Miyake",
+    "autres_films": [],
+    "prix_passes": [],
+    "source": "TMDB"
+   }
+  ],
+  "palmares": {
+   "source": "Wikidata",
+   "recompenses": [
+    "Japannual Audience Award"
+   ],
+   "nominations": [],
+   "selections": [],
+   "autres": [],
+   "total_recompenses": 1,
+   "total_nominations": 0
+  },
+  "prix_film": [
+   {
+    "type": "Prix",
+    "nom": "Japannual Audience Award",
+    "annee": "2026"
+   }
+  ],
+  "prix_pour_ce_film": [],
+  "wikipedia_prix": [],
+  "tournage": null,
+  "wikipedia": null
  }
 ]
